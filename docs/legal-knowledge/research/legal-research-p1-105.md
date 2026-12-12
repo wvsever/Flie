@@ -7,7 +7,7 @@ Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-6a4f751081ee5e1dd1d68005fa02f5bf
 
@@ -81,6 +81,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 178
 
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-aefc788aa1169633469b1af4`
@@ -110,6 +112,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 167
+
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -141,6 +145,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 82
 
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-e925e26cbae8c02190640037`
@@ -171,6 +177,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 70
 
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-e3fe57da0147dcb09d52659d`
@@ -200,6 +208,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 12; candidate signals: 85
+
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 

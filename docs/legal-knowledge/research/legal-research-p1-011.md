@@ -2,10 +2,10 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2d0e7ee7061240be7d3e26d0`
+Batch identity: `rb-b4a1a8b9215f1eaa9a12fbc5`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-f2ece3b5471b70290ab4e27ed2907510
 
@@ -199,18 +199,35 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-e12465bbb76b779aa6a982fb`
 - `p-cdd48d61bfe2075f4c76ff7d`
 
-## rq-c316a23dace02ceee0a878ca7acb19a5
+## rq-862900f5f6bf66633fe7b08bfe9400b3
 
 - Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
 - Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 18; candidate signals: 94
 
 Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-3e4a379bd29868f2a8179da9`
+- `p-935ca9302a9923ae30d83e5d`
+- `p-699033682d79ca766b2a8bfd`
+- `p-575d79f470844caf20bc554d`
+- `p-711d380f250d829a75ec072f`
+- `p-6157f12d726a598a2c11fe76`
+- `p-aef282665d175a03c3b7af22`
+- `p-0c4c87aa24998cc020ed6eb0`
+- `p-4cdad644f27fe4c01b7080e2`
+- `p-6fa519f7d0e2f2ac8308c4b7`
+- `p-951c2583fa59d0809e1afa79`
+- `p-ff05f9de00c541eaf01da353`
+- `p-937640800d04b535c6073c73`
+- `p-9202b8aa19777dbe27f7b00c`
+- `p-c6b949c5a26ada915d3c84a5`
+- `p-bce30e736deaefc4684896ca`
+- `p-bc8c0b8a7173bd57f24f1f12`
+- `p-ddf546be2d6e105260a60719`
 
 ## rq-10ddb60745b997655697d6d62b1bb67c
 

@@ -45,6 +45,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "être payée au plus tard au premier jour de paie qui"
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-c32737637b3f1b2b4519b300",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 49. Les heures complémentaires du crédit"
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-c32737637b3f1b2b4519b300",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hebdomadaire visé aux articles 16 ou 30 sont"
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-c32737637b3f1b2b4519b300",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "rémunérées au taux normal du salaire horaire de"
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-c32737637b3f1b2b4519b300",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "plets de repos visés aux articles 17 ou 32, § 2 et 3."
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 5. De bepalingen van deze overeenkomst"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn van toepassing op de in artikel 1 bedoelde"
+    },
+    {
+      "id": "e11",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-4cbccd595557cf3aa1728443",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werknemers die voltijds zijn tewerkgesteld."
     }
   ],
   "actor": {
@@ -52,10 +122,15 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Pays the extra hours of the weekly credit at the worker's normal hourly rate, at the time the full compensatory rest days are granted.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Pays the extra hours of the weekly credit at the worker's normal hourly rate, at the time the full compensatory rest days are granted (art. 49; the annexed model form repeats it). Art. 49 covers the weekly credit of art. 16 (flexible week) and of art. 30 (10-hours-a-day regime), with rest days under art. 17 or art. 32 §§ 2-3.",
+    "evidenceIds": ["e5", "e6", "e7", "e8", "e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The provisions of the agreement apply only to the workers referred to in art. 1 (PC 124 blue-collar workers) who are employed full-time (art. 5, context).",
+      "evidenceIds": ["e9", "e10", "e11"]
+    }
+  ],
   "exceptions": [
     {
       "text": "If the rest cannot be granted before the employment contract ends, the extra hours are paid at the latest on the first pay day after the end of the contract (operative Art. 50, context).",
@@ -68,19 +143,13 @@
     "Research package rq-b01ac7fe042824f613ca5a957e94f5f0. The source is a PC 124 sectoral collective labour agreement (CAO/CCT), not legislation. PC 124 CAO of 22 December 2005 on working-time organisation (78810/CO/124), in force 1 January 2006 for an indefinite period (Art. 58). The assigned passages are the model adhesion forms annexed to it (Art. 40 § 1); the forms mirror operative Articles 13-52 and are templates, not separate rules. No royal decree making it generally binding is among the archived sources (searched docs/legal-knowledge/generated/sources/ for decrees naming this agreement), so its binding status beyond the signatory organisations and their members was not verified.",
     "Later PC 124 agreements archived in the repository amend this CAO (12 June 2014 and 26 June 2023, notably Art. 53bis and Art. 54); whether the sectoral flexible-week (9 h) and 10 h regimes, their forms and the approval procedure are still applied in this form was not verified.",
     "Only the beginning of the payment sentence is in the assigned passage; Art. 49 and Art. 50 are outside this package and cited as context. No overtime premium is stated for these extra hours; this is not a statement about overtime under the Labour Act.",
-    "This proposition is based on the annexed model form; the corresponding article of the main 2005 agreement is covered by proposition lk-e9907407-788a-417b-97f1-497f36eb6fc8, which should be read together with this one.",
-    "Research proposition only: not legal advice and no executable rule. Empty arrays do not establish that no conditions, exceptions, timing or quantities exist."
+    "The operative rule is art. 49 of the main 2005 agreement (passage p-c32737637b3f1b2b4519b300), now quoted; the annexed model form (e1-e2) repeats it. Proposition lk-e9907407-788a-417b-97f1-497f36eb6fc8 covers art. 50 (payment at the latest on the first pay day after the contract ends), which is the exception stated here, and should be read together with this one.",
+    "Research proposition only: not legal advice and no executable rule. Empty arrays do not establish that no conditions, exceptions, timing or quantities exist.",
+    "LR5 improvement 2026-12-11: added the scope of art. 5 (passage p-4cbccd595557cf3aa1728443, context): the provisions of the agreement apply only to the art. 1 workers employed full-time. Art. 5 covers all provisions of the agreement and is not changed by the archived amending agreements of 8 October 2009, 12 June 2014 and 26 June 2023.",
+    "LR5 improvement 2026-12-11: art. 49 quoted as the primary evidence (it also covers the 10-hours-a-day credit of art. 30), and the cross-reference to lk-e9907407 corrected to art. 50.",
+    "LR5 improvement 2026-12-11: the FOD WASO posting sheet for PC 124 (source fps-employment-posting-sheet-pc124-en; guidance, not law; latest modification 13/10/2026; passages p-7a8c3d24f71275b4942f1c09 and p-f0e8a44a011b49a422cf011f) lists this agreement as 'CLA of 22 December 2005 (78810) (R.D.24/09/2006 - B.O.G.15/12/2006)', i.e. as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006). That decree is not archived and was not read, so binding force beyond the signatory organisations and their members remains unverified."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "da0039e851c70d0cbc53f3c6ea2009d247c6fd8782dcb847ce6e085b98fd19e1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the cited articles of the PC 124 working-time agreement of 22 December 2005 with its 2009, 2014 and 2023 amendments; the quotes support the claims, the missing binding decree is flagged, and the regime concerns working time in construction."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

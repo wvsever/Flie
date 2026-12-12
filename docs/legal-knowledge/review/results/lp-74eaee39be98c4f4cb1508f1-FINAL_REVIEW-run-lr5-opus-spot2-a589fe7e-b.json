@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74eaee39be98c4f4cb1508f1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-a589fe7e-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:14:58Z",
+  "completedAt": "2026-12-11T22:18:14Z",
+  "assigned": [
+    "lk-0602dc92-17be-460f-8854-f7408f3052c4",
+    "lk-11f7fa4a-050f-4528-a949-15d338adf9cb",
+    "lk-233411d0-29a2-4580-bfad-992a4c85757c",
+    "lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5",
+    "lk-4a49a5a7-bc21-4a92-a94c-a9a058b22532",
+    "lk-62b4f653-8713-48a5-b5ff-103346576427",
+    "lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380",
+    "lk-9ebff15a-9e97-40cf-922b-cd295e29cf96",
+    "lk-aed5c6e7-6d0e-41a5-9013-99d84a472d3d",
+    "lk-b7e59632-6ddd-4052-be37-10e27be73be2",
+    "lk-c9a2fb41-58d6-4533-a16e-029ac03d549a",
+    "lk-cad78813-3bb0-4f30-8a43-4154193728be",
+    "lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452",
+    "lk-decff2f7-6cd8-4602-87f7-1741b04945af",
+    "lk-e1ddf324-97b5-4d1e-979d-af8118910ac0",
+    "lk-e6892a74-cf9c-4af4-9c51-c437de297369",
+    "lk-e6afc984-3f46-48ac-b91a-aa98793280b5",
+    "lk-e816ee91-1198-4ddd-934c-cde9505d297e",
+    "lk-ebf4459c-27a0-4597-b325-77809bc91835",
+    "lk-f70ea5de-6e9c-4c03-a3bd-3b85dec405b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0602dc92-17be-460f-8854-f7408f3052c4",
+      "inputSha256": "3c22a896d99e02422acfad48172e10259abeb6d2b9869c0a7eb19ecfa6a6e91e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-214f2200e2e73bb90ee6fc4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-655144864a6d9f70e85a09ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d0e912fca0b2afb7e0ab019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c3c55a95683ce7151b7bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e88c447d5700526af6964fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-456a3c86012e24402803b439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86928aab5f24520a3d2cb0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 11 July 2018 on public offers of investment instruments (not archived)",
+        "Regulation (EU) 2017/1129 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3c22a896d99e02422acfad48172e10259abeb6d2b9869c0a7eb19ecfa6a6e91e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it is a young small company that borrowed through a licensed crowdfunding platform under ITC art. 21, 13°.",
+        "blind": true
+      },
+      "notes": "Art. 2bis and art. 21, 13° a)-f) checked against both FisconetPlus pages; electronic-copy rule from 1.1.2020 confirmed; non-triggering case: a company financed by bank loans or older than 48 months in the CBE."
+    },
+    {
+      "propositionId": "lk-11f7fa4a-050f-4528-a949-15d338adf9cb",
+      "inputSha256": "f23e9d4bc1f9fae7efc7149446fa91d15799b0124b9e70aeb99f732028621401",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 10, second paragraph, says the action 'kan worden ingesteld bij verzoekschrift op tegenspraak' (may be brought by adversarial petition); the title states it as the only route ('is brought ... by adversarial petition signed by a lawyer'). The action field already says 'possibly'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: '... is brought and handled as in summary proceedings and may be brought by adversarial petition (arts. 1034ter-1034sexies Judicial Code), signed by a lawyer; ...'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20547e0ba458190aac595e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e42fd119ecf9fb9f4d062793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-788bcc64bb20e674dace1e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fdf329e8d0269e8a3b7b0b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1912915b20b445aedaa71c88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f23e9d4bc1f9fae7efc7149446fa91d15799b0124b9e70aeb99f732028621401",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may bring or face an action to stop manifestly unfair payment clauses under arts. 8-10 of the Late Payment Act.",
+        "blind": true
+      },
+      "notes": "Art. 10 matches; arts. 8-9 and 11 read; only a wording point on the optional petition route."
+    },
+    {
+      "propositionId": "lk-233411d0-29a2-4580-bfad-992a4c85757c",
+      "inputSha256": "55e8a9622ec34bd86cb61154623e742087f18c68a7327429f1e2f8453e1f8da5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19bf9d7c02e4b179891ff14a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c00c43a1bc8fb588f07987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b52183f04a3a0616d88a5858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ace9fbd6fb1370ed05f08a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995d3ce85fe98cc9702c0964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dc9892827ce8b007da8032a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3c3b77cdd030fbcb49e8522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a6db3f51ac99d75a45585a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55e8a9622ec34bd86cb61154623e742087f18c68a7327429f1e2f8453e1f8da5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction company subject to corporate or personal income tax is bound by ITC art. 315.",
+        "blind": true
+      },
+      "notes": "Seven-year period confirmed by art. 91 and art. 96 (Section 1) of the Act of 18 December 2025; annotations correctly marked as editorial."
+    },
+    {
+      "propositionId": "lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5",
+      "inputSha256": "33923d811c07e2c87696466a73f590b93c6dc66dc9f083ea948874fc23f30434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29229dbe72b9dc8d1c35ba33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8abae3d5cd282ac23651bfa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c34c10f5e39dce0accfeee77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e58639d5b96137c90bdb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4ad767ec4e1d28e43c7b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d0e0fb5b36afbe72ee177",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd45b78874af2c2b06b70f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e55303fa54d43eea150fd575",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["FPS Economy circular no. 544.901 (full text, not archived)"],
+      "attestation": {
+        "propositionSha256": "33923d811c07e2c87696466a73f590b93c6dc66dc9f083ea948874fc23f30434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The values are published for works contracts under joint committee 124 and are used in price revision clauses of Belgian construction contracts.",
+        "blind": true
+      },
+      "notes": "Figures re-checked against the PDF summary, including 20,53517 x (1 + social-charge %) for every category and size band; labelled guidance."
+    },
+    {
+      "propositionId": "lk-4a49a5a7-bc21-4a92-a94c-a9a058b22532",
+      "inputSha256": "4b980b83459741456fc205e220ccc7bf6940fdfbbaab0bc4adacc1541ce5a5c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-459f016c239e29f1ee5d590b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a0ba7790339a75b17d2c9fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-175a7fcdf75b80abb337fa7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53ed2f28727a4e02fc03e096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-148f58227d739272327ee82c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 2013 (general implementing rules for public works), not re-read"
+      ],
+      "attestation": {
+        "propositionSha256": "4b980b83459741456fc205e220ccc7bf6940fdfbbaab0bc4adacc1541ce5a5c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company invoicing a Belgian contracting authority, subject to the public procurement execution rules.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2 and art. 3 third paragraph match the Justel text; art. 14 temporal scope and art. 2 definitions read."
+    },
+    {
+      "propositionId": "lk-62b4f653-8713-48a5-b5ff-103346576427",
+      "inputSha256": "4b4de6538b876ac5eeeabaefe9e02b6836f35e3691bc0a35702bb9b34ec23c42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a4dea06820a583a0eb35e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53ed2f28727a4e02fc03e096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f58227d739272327ee82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459f016c239e29f1ee5d590b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b4de6538b876ac5eeeabaefe9e02b6836f35e3691bc0a35702bb9b34ec23c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and civil-engineering works for business and public clients fall within the definition of a commercial transaction.",
+        "blind": true
+      },
+      "notes": "Art. 2 points 1-7 and art. 3 match; amendment markers correctly attributed."
+    },
+    {
+      "propositionId": "lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380",
+      "inputSha256": "c15abad478559bfe7c1f9d7a3655eb0bbe282c4c984e64bc8240935a39a1910f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e460331c5cca5a89f2e33518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-084bc98178eb3ebfb50aa2a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a12a10baaa7e248e8b0db41c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5e4ba83d94506a16ff790c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0abdd703eb79db77970373a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616414107ac9777ef1207f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951a4e568e680dbd763d9758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa0024392ebc22124c4ce73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c15abad478559bfe7c1f9d7a3655eb0bbe282c4c984e64bc8240935a39a1910f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The FPS Economy indices are those used in price revision clauses of Belgian construction contracts.",
+        "blind": true
+      },
+      "notes": "All page entries match the archived page of 9 December 2026; correctly labelled guidance with dated update entries."
+    },
+    {
+      "propositionId": "lk-9ebff15a-9e97-40cf-922b-cd295e29cf96",
+      "inputSha256": "8fdf1e24d9206de6b060bd05f81162a7dc727967396625f3c211ac3081d6c18f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3d6c5b09a9a1194818be622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e11a9af1062a0b84ab1bab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fdf329e8d0269e8a3b7b0b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1912915b20b445aedaa71c88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fdf1e24d9206de6b060bd05f81162a7dc727967396625f3c211ac3081d6c18f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as creditor or debtor in a commercial transaction covered by the Late Payment Act.",
+        "blind": true
+      },
+      "notes": "Art. 6 (2021 wording) and art. 7 match; condition that interest is due under the Act preserved."
+    },
+    {
+      "propositionId": "lk-aed5c6e7-6d0e-41a5-9013-99d84a472d3d",
+      "inputSha256": "f81e07bc6f22866bcc2059889db4f4b943a9b3059a6cfd11b6c592dc131800d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e185db49cfcffcaf6568d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e3ee6f6a317c92cd0b10cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4945a2ac136cef35fe4c677a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c86cfbf4b07d9e5a9e5b2f37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-152eba181643fa85e718e2d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ce8aaea1e3e9644c701edd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 November 2013 and Act of 14 August 2021 transitional provisions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f81e07bc6f22866bcc2059889db4f4b943a9b3059a6cfd11b6c592dc131800d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether the Late Payment Act governs payments under a construction company's commercial contracts.",
+        "blind": true
+      },
+      "notes": "Art. 14 and the 2013 marker match; the inference about versions is flagged as such."
+    },
+    {
+      "propositionId": "lk-b7e59632-6ddd-4052-be37-10e27be73be2",
+      "inputSha256": "977229895d3fd89da4c02ab16e53ad139e4523c177f203be9e328b5635bffda3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ddd2a2974a171c7cce45c4b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a79504a037d4e8f25445f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5ddb8ad644715bc9a5b508",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "977229895d3fd89da4c02ab16e53ad139e4523c177f203be9e328b5635bffda3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an enterprise with an accounting obligation under art. III.82 unless an exclusion in § 1, second paragraph, applies.",
+        "blind": true
+      },
+      "notes": "Art. III.88 second paragraph matches; III.82 exclusions and III.86 (supporting documents, 7/3 years) checked as context."
+    },
+    {
+      "propositionId": "lk-c9a2fb41-58d6-4533-a16e-029ac03d549a",
+      "inputSha256": "b3157b0b70917b58dda924c17190114fde2a62cb3dd16a9c0374ce792d5bbb15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3157b0b70917b58dda924c17190114fde2a62cb3dd16a9c0374ce792d5bbb15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects whether a Flemish renovation customer's invoice from a construction contractor counts for Mijn VerbouwPremie.",
+        "blind": true
+      },
+      "notes": "Art. 5.191 version 1536102 (from 1.1.2026, no later version in the archive) and art. 5.189 § 2 category 6° checked in the JSON; framed correctly as an eligibility rule, not a contractor duty."
+    },
+    {
+      "propositionId": "lk-cad78813-3bb0-4f30-8a43-4154193728be",
+      "inputSha256": "0ef950f24f17802871035fcc08a19c5627f11f7698aed99732dc93e06eadba48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-942f8df7963940869fc0d5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028a82c90564cea435384db8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd0b2bd575fc65ff663caf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c90c1cbf88a52dc463d115b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce933cc0af238dc7f24bf87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b76b14ed0fe6e1fcdd45978",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ef950f24f17802871035fcc08a19c5627f11f7698aed99732dc93e06eadba48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company registered in the CBE must put its enterprise number and an EEA payment account on its documents.",
+        "blind": true
+      },
+      "notes": "Art. III.25 first and second paragraphs and III.49 match; title limited to those paragraphs (vehicle marking in the third paragraph is outside it)."
+    },
+    {
+      "propositionId": "lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452",
+      "inputSha256": "6a6bdb16573cc98f8d3ea83d6a68a91d252cf0ee09886a9ac977d0a1e673ef0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d77f3669f0778777ef98fc07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-776e328a9a43ef6b57db370e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffeba0919e7d5e24482dc83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83029d2410d3934ac8d8a838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665de91e7309ff76cafaa9de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6a6bdb16573cc98f8d3ea83d6a68a91d252cf0ee09886a9ac977d0a1e673ef0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical rule for a construction company that was a qualifying start-up borrower; current text is in lk-0602dc92.",
+        "blind": true
+      },
+      "notes": "2017 Gazette text of art. 2bis and art. 2 (tax year 2017, 30 June 2017) match; historical status stated in title."
+    },
+    {
+      "propositionId": "lk-decff2f7-6cd8-4602-87f7-1741b04945af",
+      "inputSha256": "25ae5f6da1759c170397855dea726e61528876084a87a07f8f5b88bda72611a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea7fd15eeb8bcc636c91285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4ae6a57b52e31452bc441f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "25ae5f6da1759c170397855dea726e61528876084a87a07f8f5b88bda72611a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company contracting with private consumers.",
+        "blind": true
+      },
+      "notes": "VI.83 17°, 24°, 27°, 28° and VI.84 § 1 match; full black list read."
+    },
+    {
+      "propositionId": "lk-e1ddf324-97b5-4d1e-979d-af8118910ac0",
+      "inputSha256": "0afe1b62e83d1cbbfe819260a7ff913eda9f41c3cae661857361955ee8d7c393",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d42fa10586f34f0b61b87109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2272004967ffcf1b9e63fc34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5ea79c419d8fab9a1e7f7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d367d8e04971a812e55c1da3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0afe1b62e83d1cbbfe819260a7ff913eda9f41c3cae661857361955ee8d7c393",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Guidance for price revision clauses in Belgian construction contracts using the materials index.",
+        "blind": true
+      },
+      "notes": "All three cases and both formulas match the FPS note; labelled guidance."
+    },
+    {
+      "propositionId": "lk-e6892a74-cf9c-4af4-9c51-c437de297369",
+      "inputSha256": "341cb571e0714a188f392e52f4174d7179d3061c5a661839965f026de55bf3bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b668e6e5f1c4a9e0eb9c6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1daea3baccd194a1cfea31db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25498c98262ae67e9dca778e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce55c19e1b79ba830f83358c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6757d883432a27db05c105c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fd498f2f11fc0176287af98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84afd587e996cc9f270054aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bbe870f3da63c332a2f77da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c1f143dc86f72abeef7e50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law art. VII.91 wording before 14 August 2026 (earlier Justel version not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "341cb571e0714a188f392e52f4174d7179d3061c5a661839965f026de55bf3bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects when a construction contractor paid from a customer's linked or deferred-payment consumer credit may receive the credit amount.",
+        "blind": true
+      },
+      "notes": "VII.91 (2026 wording with the advance exception, in force 14.8.2026), VII.147/4-5 and I.9 64° match; the advance exception is correctly limited to VII.91."
+    },
+    {
+      "propositionId": "lk-e6afc984-3f46-48ac-b91a-aa98793280b5",
+      "inputSha256": "1e3c0b183bc4997974c8716bee0cabc30ec9727c7d771c8a2e5f730c72521e2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60c2d08ca5a4a477c4ca9aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ea0e57fdfac00bb020675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5305aa8f53881db5c8d6ad19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0da0b0bf1d9e0b20c4f4482",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db380129ce1933f81b17404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3207ce69490222401948bf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74858ac3a3d881bceb79a3be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc4279ed734633a916d50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b496a9275d8c35bb4ad432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5513c941c52518306cb487e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39aea9874c71f32e0cb8a483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95cc916064d9793bd0e1a90b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e3c0b183bc4997974c8716bee0cabc30ec9727c7d771c8a2e5f730c72521e2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company indicating prices to consumers.",
+        "blind": true
+      },
+      "notes": "VI.3, VI.4, VI.7 and royal decree of 30 June 1996 arts. 13 and 16-17 match; continued effect of the 1996 decree flagged as unverified."
+    },
+    {
+      "propositionId": "lk-e816ee91-1198-4ddd-934c-cde9505d297e",
+      "inputSha256": "8a1af933bbf689354a8b24a0da00348431cfcf38e21d2d8851f453cd53ee27c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the penalty for obstructing the officials was not located. Art. XV.126 of the same archived Code punishes 'een vrijwillige verhindering of belemmering' of the functions of the officials of art. XV.2 with a level 4 sanction (level 5 on repeat within five years). That supports the inferred correlative duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Cite art. XV.126 (economic-law-code-2013) as the sanction for wilful obstruction and replace the 'penalty ... was not located' wording; keep the duty labelled as inferred.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says data are presented 'within a reasonable deadline'; art. XV.3, 5° lets the officials set a deadline 'desgevallend' (where appropriate), which must then be reasonable. The timing field states this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Title: '... and have electronic data presented in a readable and intelligible form, within any reasonable deadline they set (...)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b30019cc0a51031a266bf91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-832c9d19095ee6d1a08cfe64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576ebb13221603efa9c4e507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb94122c135b00172c6bc8c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a1af933bbf689354a8b24a0da00348431cfcf38e21d2d8851f453cd53ee27c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be subject to an FPS Economy inspection under Book XV.",
+        "blind": true
+      },
+      "notes": "XV.2 § 1 and XV.3, 5° match; inferred duty labelled as such; two wording and coverage points."
+    },
+    {
+      "propositionId": "lk-ebf4459c-27a0-4597-b325-77809bc91835",
+      "inputSha256": "0804913150d06ea5d85c0213ef16ab56271ecc50830ac098492170abd7cd033a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4db380129ce1933f81b17404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3207ce69490222401948bf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d4c30621476a03101f36768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0804913150d06ea5d85c0213ef16ab56271ecc50830ac098492170abd7cd033a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company takes a cash payment from a consumer in person.",
+        "blind": true
+      },
+      "notes": "VI.7/1-VI.7/3 match; conditions of VI.7/1 § 3 preserved."
+    },
+    {
+      "propositionId": "lk-f70ea5de-6e9c-4c03-a3bd-3b85dec405b0",
+      "inputSha256": "ca96750f36356bc1f445fb091a33f1f429677c55844f9df5a2b4702886f01bca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-199b27c933fb9fd511c3210e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4af995514d12ed5891750bbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962765cabc87d9107fce990",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ca96750f36356bc1f445fb091a33f1f429677c55844f9df5a2b4702886f01bca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that is an SME and chases overdue consumer debts with an interest clause.",
+        "blind": true
+      },
+      "notes": "XIX.2 § 4 matches, including the SME definition by reference to CCA art. 1:24 § 1 and the XIX.4 interest reference."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

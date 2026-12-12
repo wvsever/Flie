@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-04389d06cc1b00cc3bb2b53e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n60-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c8baef0655650d42e40df0fc49645176a0233120",
+  "startedAt": "2026-12-11T05:58:20Z",
+  "completedAt": "2026-12-11T06:06:27Z",
+  "assigned": [
+    "lk-29e349ed-9058-46d9-b9e7-bf8926cee4be",
+    "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+    "lk-ba4f0324-050d-4e09-b463-c87078c6d342",
+    "lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53",
+    "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+    "lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1",
+    "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+    "lk-d4e8a11a-f733-4494-a923-8320d15de70b",
+    "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6",
+    "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c",
+    "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c",
+    "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+    "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+    "lk-13f33fdc-3eba-49c4-aeeb-a0848542bcbb",
+    "lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37",
+    "lk-864b7114-818c-4e3b-afd6-127fb496bb51",
+    "lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8",
+    "lk-dce3d43b-2196-4423-9978-b7db8309f0fb",
+    "lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6240 propositions; 87 version-status warnings, none for the assigned propositions or the five new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (none on assigned or new propositions), 0 cycles; register 0 errors, 0 warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 0,
+      "detail": "guard: ok"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "items": [
+    {
+      "propositionId": "lk-29e349ed-9058-46d9-b9e7-bf8926cee4be",
+      "inputSha256": "a5ef1fe0ece398b515b8004cabbd580fd763af9dfb2b2a3513aee88dac80b789",
+      "outputSha256": "a5ef1fe0ece398b515b8004cabbd580fd763af9dfb2b2a3513aee88dac80b789",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8644b7f4f5d8ce5d4fd1e20e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 18 April 1974 after its archived text update of 14 February 2008 (no later version archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+      "inputSha256": "1978850ea89fafc56a98afa31f466cf016c6d5837b2125791c94446a6d92468b",
+      "outputSha256": "1978850ea89fafc56a98afa31f466cf016c6d5837b2125791c94446a6d92468b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of royal decree no. 213 after its archived text update of 10 January 2022",
+        "Current RSZ/DmfA instructions on the PC 124 rest-day contribution; the archived CAO pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution is a PDF without a usable text layer here, so whether the 2.6% is still levied separately was not checked (the proposition already bounds this)",
+        "Current RSZ/DmfA instructions on how the RD no. 213 art. 6 contribution is collected for PC 124 (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-ba4f0324-050d-4e09-b463-c87078c6d342",
+      "inputSha256": "015ee2caa563401bbc857c0b22984177cf6a236d5ce286209c96004f56ee7103",
+      "outputSha256": "015ee2caa563401bbc857c0b22984177cf6a236d5ce286209c96004f56ee7103",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d23a246bb64a4a061e36e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa85fbb13ac1f5b740ca77a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b69595e3cc79174ae6ba8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-863d37dbaf40933dd57c0f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9c5e11b93f0c8bf81fe957",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the Public Holidays Act of 4 January 1974 after its archived text update of 31 December 2020",
+        "Royal decrees setting the cases in which make-up of holiday hours is allowed (art. 5, not archived or not read)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53",
+      "inputSha256": "36a6c1bb204fc5136e1e2a7ecdb7580a518da11d7e4f1106f5aa694d5e000159",
+      "outputSha256": "36a6c1bb204fc5136e1e2a7ecdb7580a518da11d7e4f1106f5aa694d5e000159",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1350d64abdc0d32c40f32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e799380183306ec5f30bb9b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e52db2677454f22c87610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b339fa4ead9d3403e6bd58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 18 April 1974 after its archived text update of 14 February 2008 (no later version archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+      "inputSha256": "cbb507ad1e0e021bd243bd0c0f1bc1fe7203d2c971f73478bc797493e811f7a9",
+      "outputSha256": "cbb507ad1e0e021bd243bd0c0f1bc1fe7203d2c971f73478bc797493e811f7a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fce5811fb01679579b25d22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be8c88b9873a8fc07ccee37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281b12b68ebb9a0235507e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 18 April 1974 after its archived text update of 14 February 2008 (no later version archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1",
+      "inputSha256": "8af116d350d6e4e5bca6e396ba7b9c6975571d627ee476f76fca864c40c7b6f7",
+      "outputSha256": "8af116d350d6e4e5bca6e396ba7b9c6975571d627ee476f76fca864c40c7b6f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of royal decree no. 213 after its archived text update of 10 January 2022",
+        "Annual royal decrees fixing rest-day dates were not re-read; the CAO claims in the limitations were spot-checked only (art. 3 of the 2022 CAO and art. 7 of the 2026 CAO contain the ban and the transport exclusion)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+      "inputSha256": "a173fc173b15f0f4401b6eede3a6c9ea9c0c45e402365eb816e5d96ec092375c",
+      "outputSha256": "a173fc173b15f0f4401b6eede3a6c9ea9c0c45e402365eb816e5d96ec092375c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-260db1982738258eb4f75030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of royal decree no. 213 after its archived text update of 10 January 2022"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d4e8a11a-f733-4494-a923-8320d15de70b",
+      "inputSha256": "9181b4d9f9c9e40f75e54f935746362eeb8e7fc92ef0e6d11ab18afe6de518ee",
+      "outputSha256": "9181b4d9f9c9e40f75e54f935746362eeb8e7fc92ef0e6d11ab18afe6de518ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c05b3c83652a755e4414404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3a1692cbb2a2497a896fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1350d64abdc0d32c40f32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 18 April 1974 after its archived text update of 14 February 2008 (no later version archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6",
+      "inputSha256": "a332b3a2ad6e34fcc9122020efe8413fcf014293b02492717a669ca1afee0b87",
+      "outputSha256": "a332b3a2ad6e34fcc9122020efe8413fcf014293b02492717a669ca1afee0b87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665fdd4a1c52ecb27e4b7de8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fb75bf9d2de2a959e7862d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the Public Holidays Act of 4 January 1974 after its archived text update of 31 December 2020",
+        "Royal decree designating the official to be notified under art. 13 § 3"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c",
+      "inputSha256": "48493e707e00b1fad59a20d1331385817d0528ec3bb342dd9580317cef329984",
+      "outputSha256": "48493e707e00b1fad59a20d1331385817d0528ec3bb342dd9580317cef329984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa85fbb13ac1f5b740ca77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464c1333c58a84fa47c51df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-060aa16377733b48a8b7173c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03868b11f2d0ad2bc16bce7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the Public Holidays Act of 4 January 1974 after its archived text update of 31 December 2020",
+        "pc124-public-holidays-replacement decisions (not re-read; the proposition already says so)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c",
+      "inputSha256": "f7bdb6fee921aa5b0adcf72b53fcd850ad8bced968bc2d5d47f23fc061b767d8",
+      "outputSha256": "b24ac516cb8d28e4668c24e870b06bd2c6a6e87c88690efa3493e85acd745f71",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The limitation says the implementing royal decree on the manner of notification and payment was not verified, but it is archived: RD 3 July 1996 art. 245quinquiesdecies (health-insurance-royal-decree-1996-07-03, p-27bc4fdca90248f020d0177b; inserted by RD 28 March 2024, in force 1 April 2024) requires the notification to RIZIV electronically (paper form only if electronic notification is impossible) and states that the employer receives an invitation to pay the 1,800 EUR after RIZIV receives the notification. This does not change the 45-day term, actor or amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "Cite RD 3 July 1996 art. 245quinquiesdecies (p-27bc4fdca90248f020d0177b) for the electronic notification (paper fallback) and the invitation to pay, and drop 'not verified' for the implementing decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: royal decree of 3 July 1996, art. 245quinquiesdecies (inserted by royal decree of 28 March 2024, in force 1 April 2024) requires electronic notification to RIZIV (paper form only where electronic notification is not possible) and states that the employer then receives an invitation to pay the EUR 1,800 contribution. Added as a timing claim with evidence e15-e18; the stale 'not verified' limitation was corrected and a dated LR5 limitation quotes the decree.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "p-27bc4fdca90248f020d0177b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cbe57703291f541a5c8d656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfd0131c4ae392b9ffed651",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65323a31d93eeb632cc4aae4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80d6e3ecd930c43ba6de6095",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34491f5cc9fd694edf89628d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecc20bf4eccfa5b004f86539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41485d1ea713521fb3fb521e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cf5d7630292047e0c476ded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-931a72c33a4f22214776389d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3532b6ec0f3df77fdf1c391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c826e3a1f7771393c5d3c901",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee90f917fa377fa168653501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09dab29d8ebfbbd93a7f81fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-075cfbba322c9d3ced2f60ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fd380ac1b7eaa67331477e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 16 October 2023 (not archived; its effect read from Justel annotations)",
+        "Implementing royal decree on the manner of notification and payment to RIZIV",
+        "Act of 16 October 2023 (amending art. 10 and Programme Act 2022 art. 168; effect read from Justel annotations only)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews n60-a and n60-b verified against the archived texts and resolved; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+      "inputSha256": "6c7c7051130786eb47ca751ee09a965f475393c8a27d14c217c8e9ebc4561023",
+      "outputSha256": "6c7c7051130786eb47ca751ee09a965f475393c8a27d14c217c8e9ebc4561023",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d14b29893114de825791bf1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20e05e9cb495fc4d3db1dc71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0f2e6063c52bce540eb86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3919dd0a8e22e4fa039d3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab0b838a214a797928c31556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bbd3a7c17c287176b6a4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f8a014c2760647168a0b9fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24bb84b648cc0942eee5680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3647d7327c7525892c4163f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063297d32076a83f64240b35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edca98aa201a71aacd95fb29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-294b97c21be2e9dfba9738c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c6a4dc6f2e490119210b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cec5043b1dace2500185e9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d789586b49dca879abe93e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-212644ae86c257db1a758f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39e9c653779cc2fff0a7bfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-047a6285a04879ef815737bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 and annex 2 of CAO 202739/CO/200 (not compared)",
+        "FOD WASO agreement search showing no binding royal decree (not archived)",
+        "FOD WASO agreement search on the binding status of 202739/CO/200 (read by the author 8 Dec 2026, not archived)",
+        "Annexes 1 and 2 of CAO 202739/CO/200 (pension rules and exclusion rules) not read"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+      "inputSha256": "e750b54cc7ffaebc97ef8a854c6f170268a75473387b9e323328425b41b3792b",
+      "outputSha256": "54ca6ac09ed9912da78cb629fec4e05cfa08260d2bb52e8bfcbff854062e9251",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f1] The timing claim says that until 1 January 2028 'the 2024 values stay in force', and the first quantity gives S2, S1bis and S1 as the values from 1 April 2024 to 31 December 2027. Art. 179, 7° of the Programme Act of 22 December 2023 (context passage p-8143d1ede4506f37b66e30ed) replaces art. 2, § 2, second paragraph, of the Act of 20 December 1999 so that the King may, by royal decree deliberated in the Council of Ministers, change the amounts of the wage thresholds and of the reduction in §§ 1, 1/1 and 1/2. The consolidated Act and the implementing royal decrees are not archived, so the texts do not show that the statutory thresholds are unchanged until 2028; stating that they 'stay in force' presents an unchecked current value as settled for a P0 financial threshold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Cite p-8143d1ede4506f37b66e30ed (art. 2, § 2, second paragraph, as replaced) and state that the King may change the thresholds and amounts by royal decree; replace 'until then the 2024 values stay in force' by 'until then the statutory percentages of the Programme Act of 22 December 2023 apply, subject to any royal decree under art. 2, § 2, second paragraph, which was not checked'; label the 2024-2027 quantity as the statutory formula, not a verified current value.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 179, 7° of the Programme Act of 22 December 2023 replaces art. 2, § 2, second paragraph, so that the King 'kan bij een in Ministerraad overlegd besluit ... de bedragen van de loongrenzen en de bijdragevermindering, bedoeld in § 1, § 1/1 en § 1/2 wijzigen'. The claim that the 2024 values 'stay in force' was removed. Timing, quantities and a new exception now state the archived statutory formulas, the 1 January 2028 change (Programme Act of 30 May 2026, arts. 101-102) and that any intermediate change by royal decree is unknown because the consolidated Act and the decrees are not archived.",
+          "resolutionEvidence": ["e8", "e9", "e5", "e6", "e7", "p-8143d1ede4506f37b66e30ed"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1/text",
+          "explanation": "[Opus b f1] The timing claim states that until 1 January 2028 'the 2024 values stay in force', and quantities[0] gives S2, S1bis and S1 as the values 'from 1 April 2024 to 31 December 2027'. That is not established: the consolidated Act of 20 December 1999 is not archived (limitations), and art. 2, § 2, second paragraph, as replaced by the same art. 179, 7° of the Programme Act of 22 December 2023 (context passage p-8143d1ede4506f37b66e30ed), lets the King change 'de bedragen van de loongrenzen en de bijdragevermindering' of §§ 1, 1/1 and 1/2 by royal decree. Only the absence of a statutory change in the archived Programme Act of 30 May 2026 is shown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7"],
+          "missingSource": "Consolidated Act of 20 December 1999, art. 2, and royal decrees under its art. 2, § 2",
+          "proposedCorrection": "Reword: the Programme Act of 30 May 2026 changes S2 and S1bis from 1 January 2028; the archived texts show no other statutory change, but the consolidated Act and the royal decrees that may change the wage limits (art. 2, § 2, second paragraph, as replaced by art. 179, 7°) were not read, so the values until then are the statutory formulas as enacted in 2023, not verified as current. Add the King's power to change the wage limits and reduction amounts as a condition or exception citing p-8143d1ede4506f37b66e30ed.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as a f1: the King's power under art. 2, § 2, second paragraph (as replaced by art. 179, 7°) is cited as an exception (new evidence e8, e9 from p-8143d1ede4506f37b66e30ed); timing and quantities give the 2023 statutory formulas as enacted, not verified as current, and say intermediate royal-decree changes are unknown.",
+          "resolutionEvidence": ["e8", "e9", "p-8143d1ede4506f37b66e30ed"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title reads 'wage thresholds S1, S1bis and S2 (x1.08 for manual workers)', attaching the 1.08 factor to the wage thresholds. In art. 2, §§ 1/1 b) and 1/2 b) (e2, e3) 'maal 1,08 voor de handarbeiders' applies to the maximum reduction amount set by the King, not to S1, S1bis or S2. For PC 124 manual workers this misreading would change which wages qualify. The action text attaches it correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Title: 'Work bonus reduction of employee social security contributions split into parts A and B with wage thresholds S1, S1bis and S2; maximum amounts set by royal decree (x1.08 for manual workers), from 1 April 2024'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in § 1/1 b) and § 1/2 b) (e2, e3): '(maal 1,08 voor de handarbeiders)' qualifies 'een maximaal door de Koning bij in Ministerraad overlegd besluit te bepalen bedrag', not S1, S1bis or S2. Title now attaches the factor to the maximum amounts of parts A and B; quantity 1 states expressly that the factor does not apply to the thresholds.",
+          "resolutionEvidence": ["e2", "e3", "p-2f60489d86e2dd052591fb51"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f881a95c47e52bae2f5cbab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f60489d86e2dd052591fb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8143d1ede4506f37b66e30ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-208acd46ffd21d473da3ab4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92bfd43962a6ffc6103dbe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d03ff1c712ff86f0284eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe9ac2239ddf70d6ee072771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c914e5478faa290b77caf5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55304240b827920f0c60b6cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Act of 20 December 1999 (not archived)",
+        "Royal decrees setting the work-bonus maximum amounts and any royal decree changing the wage thresholds under art. 2, § 2, second paragraph",
+        "Consolidated Act of 20 December 1999 (work bonus), current wording of art. 2 (not archived)",
+        "Royal decrees under art. 2, § 2 of the Act of 20 December 1999 fixing the maximum amounts and any change to the wage limits (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews n60-a and n60-b verified against the archived texts and resolved; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-13f33fdc-3eba-49c4-aeeb-a0848542bcbb",
+      "inputSha256": "a8126538148ea103af784117077b421ecffc3ae833465886fca8189161f34e75",
+      "outputSha256": "a8126538148ea103af784117077b421ecffc3ae833465886fca8189161f34e75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1430a8f80e4bea84dc4ec71f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f2fc78f822792bc2c4349c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6460b53895144fd756df581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4c5e55e6b42a2435ece281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a690e7c4c6308bb6105d4bc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the Programme Act (I) of 27 December 2006 after its archived update of 4 June 2024"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37",
+      "inputSha256": "9746f4d0a193527174b3b1987c9d4e052c440446bedc4b68f8934fcfc177e09a",
+      "outputSha256": "1382788194a0276a80739b11a0ac989c676cee32e0ff298e582f61f22a9d1d15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The timing claim says that for 1 July to 31 December 2022 'art. 55 keeps the wage owed and the recovery under the Act of 30 July 2022'. Art. 55 keeps the worker's entitlement to the wage still owed for that period under art. 2 of the 2022 Act, but lets RVA recover the benefits not yet recovered under art. 3 of the 2022 Act on the basis of art. 54 of the Programme Act; the recovery is not kept under the 2022 Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Reword: 'For 1 July to 31 December 2022, art. 55 keeps the wage still owed under art. 2 of the Act of 30 July 2022, and benefits not yet recovered under art. 3 of that Act may be recovered under art. 54.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. 55, second paragraph, says benefits for 1 July to 31 December 2022 'die door de Rijksdienst voor Arbeidsvoorziening nog niet werden teruggevorderd op basis van artikel 3 van de wet van 30 juli 2022 ... kunnen ... worden teruggevorderd op basis van artikel 54'. Timing reworded accordingly; new evidence e7.",
+          "resolutionEvidence": ["e6", "e7", "p-9c3ebe1c323398280066b5aa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d259e16e615a1422b00fd75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0bd50622b2b476eb55b328",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c3ebe1c323398280066b5aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eeb2ebe7d9cf77f0f8af24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-226b9d07eee125c074146204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5e583ca1e33c8240bfec05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8b8a222afec5e26b0043760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca209c82208d6c4c58feabfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews n60-a and n60-b verified against the archived texts and resolved; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-864b7114-818c-4e3b-afd6-127fb496bb51",
+      "inputSha256": "f1566efad66d09684c0cb06ca9c4753f5b0c27c72c02410ecd13719ee9a00aef",
+      "outputSha256": "f1566efad66d09684c0cb06ca9c4753f5b0c27c72c02410ecd13719ee9a00aef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81d17dedcd2e98d565409452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8443a25f3d7b1a6e4f200f9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22617f3cb9318807673f32d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13f24e07445079b4f54be21f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ac78a13242cb35493a79c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b7d34532a4caa2c08ab9533",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 4 November 1974 after its archived update of 25 April 2014"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8",
+      "inputSha256": "63bb742b22d7c0e35aef6f9213c599d5448a643e9a1336993d935b43884c28b8",
+      "outputSha256": "15b018669ac861626b3b7c2ad1d207b95d171e75f07721fb9254b5cf01e47a8f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The title and action state one rule: the rebuttable full-time presumption of art. 22ter (1969 Act) and art. 171 (1989 Act). The conditions, exceptions, timing and quantities add at least five independently amendable requirements from other instruments and from guidance: the art. 160/161 deviation document and its entries, the contents and signatures of the royal decree of 8 March 1990, the art. 164 time-tracking and art. 169 § 1 assimilation rules, the art. 157/159 publication, seven-working-day notice and contract-copy duties with their presence-registration exceptions, the art. 167 retention period, plus FOD WASO and Securex secondary material. A change to any one of these (for example the 1990 decree or art. 159) changes the digest of the presumption record, and the record's own last limitation says the split is still open. 49 evidence items under one actor/trigger/consequence cannot be reviewed or amended as one atomic proposition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e17", "e33", "e38", "e42", "e45", "e48"],
+          "proposedCorrection": "Keep this record for the presumption only (arts. 22ter and 171, with the two triggers as conditions and 'proof of the contrary' as exception). Move into successor propositions: (1) art. 160/161 deviation document and royal decree of 8 March 1990 contents; (2) art. 164/165/169 alternatives (time-tracking system, register, RSZ database); (3) art. 157/159 publication, notice term and contract-copy duties with the presence-registration exceptions; (4) art. 159/167 retention. Keep guidance (FOD WASO, Securex) as context in those successors, not as conditions here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five successors, each with a SPLIT_FROM edge and the original's regulatory link: lk-649cc03b-ba49-4e3e-b390-8510ea22bab8 (the presumption of art. 22ter and art. 171 with its two alternative triggers and rebuttal), lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab (art. 160 document, art. 161 entries, art. 169 § 2, royal decree of 8 March 1990), lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107 (art. 164 time-tracking system, presence registration with data in the RSZ database, art. 165 register, art. 169 § 1 assimilation; EXCEPTION_TO lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab), lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5 (arts. 157-159 publication, Work Rules Act notice term, one-year notice retention, 2024 presence-registration exceptions) and lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a (arts. 167-168 retention). Every legislative quote of the original was carried to its successor (renumbered), several were completed with verbatim quotes from the same passages (art. 161 timing, art. 164 b)-d), art. 158, art. 159 third paragraph, art. 168); guidance (FOD WASO) is cited only where it restates the law and otherwise, like the Securex form, kept as limitations quoting the original evidence. The presumption successor DEPENDS_ON the document, substitute and publication successors. The original keeps its text and evidence, lifecycle SPLIT, schema 1.2.0.",
+          "resolutionEvidence": [
+            "p-95ae83724ad7d7243f275b1f",
+            "p-82d72bc070af6961511bbc8c",
+            "p-16343b7e6194e6c086e5e005",
+            "p-b56a7c869561d0b95a480134",
+            "p-fb0d4c05eddcce966b496d2d",
+            "p-f16afc7718a07d68bc23f3b5",
+            "p-11de424793a96c35d55ab9a4",
+            "p-a2214e8810700ba60336c21a",
+            "p-bcc93b11c789c17dbe682c18",
+            "p-9c57d7855b9ae9b715355012",
+            "p-a95b38a3de62b64ae057c0c7",
+            "p-2c7c33fffcafa04ef7ab1a00",
+            "p-2f8add3f869fffaa15981b2b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The title and action state one rule, the rebuttable full-time presumption of art. 171 Programme Act 1989 / art. 22ter Act 1969, but the 15 conditions and 3 exceptions bundle independently amendable duties with their own actors, triggers and amendment histories: the art. 160 deviation document and its art. 161 and RD 8 March 1990 content, the art. 164/165/169 replacement systems, the art. 157/159 publication and retention duties with their 2024 presence-registration exceptions, the art. 167 retention period, the Work Rules Act notice term and four guidance-only statements (one of them, the 'most favourable schedule' rule, a different legal consequence). The record's own LR5 note says the split is still open. Presented as conditions of the presumption, these duties blur the Boolean structure (the presumption is triggered by missing entries or missing publication, not by every listed formality) and make the record impossible to keep current atomically. The legal content checked against arts. 157-171, art. 22ter and RD 8 March 1990 is otherwise accurate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e17", "e33", "e41"],
+          "proposedCorrection": "Keep this proposition to the presumption: actor employer, two alternative triggers (no entry in the art. 160/162/163/165 documents or no use of the art. 164 time-tracking system; no publication of the art. 157-159 schedules), rebuttal by proof of the contrary, with both statutory sources. Move into separate linked propositions (DEPENDS_ON / EXCEPTION_TO): (1) art. 160-161 deviation document and RD 8 March 1990 content and signatures; (2) art. 164, 165 and 169 § 1 substitutes, including the presence-registration database; (3) art. 157 and 159 publication, notice term and retention with their 2024 exceptions; (4) art. 167-168 retention; keep guidance-only statements as limitations of the relevant successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a f1. The presumption successor states the two triggers as alternatives (absence of entries in the art. 160/162/163/165 documents or non-use of the art. 164 system; absence of publication under arts. 157-159) and the rebuttal; the 'most favourable schedule' guidance consequence and the other guidance-only statements are limitations, not conditions.",
+          "resolutionEvidence": [
+            "p-95ae83724ad7d7243f275b1f",
+            "p-82d72bc070af6961511bbc8c",
+            "p-52ecca9e0677d6d371398d39"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ae83724ad7d7243f275b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82d72bc070af6961511bbc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0715ae2ea2eb8027baabf75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16343b7e6194e6c086e5e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a7c869561d0b95a480134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a95b38a3de62b64ae057c0c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcc93b11c789c17dbe682c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c57d7855b9ae9b715355012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6137ad9309fb4185da7f536e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96b182839ce37be0be15dee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc9791cbbe6012a7a7bcebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ceb4151b5ad0114c7cb511b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e77bfa70ebf74c7b94565aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8add3f869fffaa15981b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1146873f26f6b47ed1d35209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ff9e61e705c876178de8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c087fb2bcbde7a45a78364f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb28b60893a801687a8ef018",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107d533577602a7ecfda704c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98c8a2964647bc2ede0fc26c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed37cc2cfc2edc2f7ea55857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af3efbb7c1b9bc6d7779620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce720c7cc47a87cf3ef3084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76dbd2780de94ca9d52c30c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e4f009a25962911e358dc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a06e8558687963971ded40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ecca9e0677d6d371398d39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd21a5fa7a2ac37c79e743db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eda2cb0cd6dd4f0cd67202f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249f56800f0881ee0e68d495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ba637a7074793a6abef6637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aefbbaaee2308de6d372b663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa85b80f07ad349419c4bc99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64b9d6049c46ababd653dba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca67550e626910c94c4ec46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94dcb0b12bcec20116c7d896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f537af47333885be6f7c1d8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc8e1160c2896f9b32e7a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2214e8810700ba60336c21a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+        "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+        "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5",
+        "lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a"
+      ],
+      "unreadSources": [
+        "Annexed model of the royal decree of 8 March 1990 (Gazette 16 March 1990), archived only as a scan without text layer",
+        "Justel consolidation of the Programme Act of 22 December 1989 after its recorded update of 30 December 2022",
+        "FOD WASO guidance pages and Securex form (cited evidence outside the bundle; quotes verified only by the evidence check)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews n60-a and n60-b verified against the archived texts and resolved; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-dce3d43b-2196-4423-9978-b7db8309f0fb",
+      "inputSha256": "962ba6cea68118494474510064b303b5c7aa7441f2d8338981a80221d9530cb7",
+      "outputSha256": "962ba6cea68118494474510064b303b5c7aa7441f2d8338981a80221d9530cb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d67c113b833c52aaa9f906d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8497067759df0dfcd9fa88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402a5cf764b4010ad2bb6520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4da825fe1e39780057ba1c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1371d241384e69e7f99c6e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2303f7ae247ef50a738430c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-668fec4074fd33185ff93162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ae91778c1f0d43b9a1cf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c16bfe77501d07fd9d988e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a0f78537c8ef18cce341fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f4eae0bc2ba70c50e1eb45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594274be144c094d750e107e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca3ab2c55771c7ce4a503a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a780695f01af65c62d75ac6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f821f972d56b74652b9a67d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55114c1cb6ff51c5c01afaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0b9585eccf76116d2ac8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26242d071d76b898b7a76723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac076f2346391004b686c29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4226b8ca2a4b8dce28f61eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-151e744bdf16bb23774dcd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2ba3b985205b4e593fb1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8ec13402d2675427262e47e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4605cce88ad3ee651a3ec062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e98588c3fcef1e9b8f0fda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-328394a86a3ae9478b4af5b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4123cde08d7215830c475750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ae995bf492f86a549345b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-000a604e23270292a42cb06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904ed118342857aa267dceea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa294d72b998338a7615efe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebdd0f57c087da89d68ea248",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dbd73a27df85a282cb21323",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d106487f7920492bebe7c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ed522637b13bbb45c0b0b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1046f6332a67d11f29f342b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c74718c28817c1c6a86d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d234d78c6211c3874b8f8148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67620345ae8a910abb8dfc79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 31 July 2023 (numac 2023044881) that amended arts. 154bis and 275.1 (not archived; the proposition states this)",
+        "Act of 31 July 2023 on relance hours (arts. 67-68 targets; not archived)",
+        "Act of 31 July 2023 amending arts. 154bis and 275-1 WIB 92 (numac 2023044881, not archived)",
+        "Act of 31 July 2023 on the 2023-2024 interprofessional framework (relance hours), amended by arts. 67-68 of the same chapter"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b",
+      "inputSha256": "2ae4e2b3b0d012a2aa1b4a8744c133f5077839e29556939983586d2f9e83995e",
+      "outputSha256": "2ae4e2b3b0d012a2aa1b4a8744c133f5077839e29556939983586d2f9e83995e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8e86bf24c49b52c1ad940b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9098e6d15470d9a07f7c461b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34f01c2983b667a71b5770ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f1a5019edeb954f863ac3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d262cb4fd3a57c35f66287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1066feb2731e0bd86a6cdd30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a406a298f12c668e35c8535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f5a23a7ef36d7bab26aea35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7327777f226fa5f3e3e02825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93f5dc2aefbf5869162d1f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of the Wage Protection Act after its archived update of 14 April 2026",
+        "Labour Act of 16 March 1971 arts. 20 § 2, 20bis, 22, 3° and 26bis in current wording (not re-read for this review)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: no findings in either review; unchanged."
+    }
+  ],
+  "notes": "Claim fence 386. Reviews n60-a and n60-b decided against the archived texts; evidence IDs in resolutionEvidence refer to the new proposition evidence. New successor records of lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8: lk-649cc03b-ba49-4e3e-b390-8510ea22bab8, lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab, lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107, lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5, lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a (schema 1.2.0, review null, same regulatoryIds as the original; the original has no priority field, so none was added). Not touched: members of lp-1104f0725f48f8c0c980b229 and the registers."
+}

@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cef6440b6a7122e9b6fc4e25",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i88",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0728e2021282939e4e734ab77e339e32bf41938b",
+  "startedAt": "2026-12-11T08:34:03Z",
+  "completedAt": "2026-12-11T08:39:35Z",
+  "assigned": [
+    "lk-14a97316-9355-43da-8d01-170daf9fd85a",
+    "lk-1a224089-6720-402f-91a9-4c781da4a435",
+    "lk-22d0563e-29e3-45bf-bff8-1055426a6daf",
+    "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+    "lk-3f01fe4b-ea48-49f3-b39c-1dbedc9ee135",
+    "lk-40a87494-ab3b-4944-a54e-fce900c88cbc",
+    "lk-48b177b4-479a-4123-899c-9115c414bd08",
+    "lk-4b0ef572-e1c6-427a-a231-72c89909e111",
+    "lk-5d8421d8-40f0-417d-9327-46af04576cae",
+    "lk-5f0f33e4-4d75-4627-a538-83c735dbad00",
+    "lk-6c98e7b9-b8d4-4edb-a0c9-cbdbb1b942fe",
+    "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+    "lk-bcdfd2a0-e1c4-4743-96f2-300948ae051b",
+    "lk-c1939f28-27f2-4e03-9b49-0e0b47953c49",
+    "lk-c2b50116-cd03-4782-8d7a-eb37e83eccef",
+    "lk-c4de1075-bd16-4ecb-967a-326464ee1cca",
+    "lk-c7418546-8abf-4e05-824a-63b1bd12bffa",
+    "lk-d5bb5ea9-c6ec-4c4c-b9e3-e05e39ba5b22",
+    "lk-dc71d830-9345-43a8-a665-f3b2988b97d0",
+    "lk-e5324149-c498-4254-8a72-dd5bed3a0142"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14a97316-9355-43da-8d01-170daf9fd85a",
+      "inputSha256": "32899b61b8b05907f0d55a866ce2d1c0c460428f5eb176548def70c95255693c",
+      "outputSha256": "32899b61b8b05907f0d55a866ce2d1c0c460428f5eb176548def70c95255693c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6456e0ac094e7f462666a7f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3a0810501b3431454e17e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-280be7304e76c2be3e558788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44c2554b119f8ea51352cd3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c62db74182524f007f0545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2c4d4ebb9d287c0237fbc08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fd320ddea9e926703c99f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a67a481e82d1660d21602595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe139117ed4674d5cbe6c622",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b772447baff0ac356b35f0f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-1a224089-6720-402f-91a9-4c781da4a435",
+      "inputSha256": "9ff00644a6fda90a9c5130ec342ae4cf57e66c940d550bd04c67ddb7766d8cd6",
+      "outputSha256": "55ea655f3b1b973f7157389be19e6017d5bef201221aca7da191a152531fb718",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] § 5 (own-home condition of § 3, 2nd para., 1°, a) must stay met until 31 December of the fifth year, with declaration and one-fifth repayment) and § 6 (15-year letting for 1°, b) and c)) bind the 6% sale but are neither stated nor cross-referenced; they are in lk-4b0ef572 and the § 6 passage p-56516fef9992820a566b7c26.",
+          "proposedCorrection": "Add a limitation pointing to § 5 (lk-4b0ef572-e1c6-427a-a231-72c89909e111) and § 6 for the continuing conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified § 6 (p-56516fef9992820a566b7c26) names § 3, second paragraph, 1°, b) and c), and lk-4b0ef572 and lk-22d0563e state §§ 5 and 8. Added a limitation cross-referencing § 5 (lk-4b0ef572), § 6 (passage) and § 8 (lk-22d0563e); the proposition text itself was correct.",
+          "resolutionEvidence": [
+            "p-56516fef9992820a566b7c26",
+            "p-1ef8ab027ea0fddc98612ba8",
+            "p-a7b3c0f4cca1db3790779f83"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The 6% sale under rubric XXXVII § 3 is also subject to the durability conditions of § 5 (own-home use until 31 December of the fifth year, declaration within three months and repayment by fifths for § 3, 1°, a)) and § 6 (fifteen-year letting for § 3, 1°, b) and c), repayment by fifteenths), and to the per-buyer assessment of § 8. The proposition neither states nor cross-references them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8", "e14"],
+          "proposedCorrection": "Add a limitation pointing to § 5 (lk-4b0ef572-e1c6-427a-a231-72c89909e111), § 6 (p-56516fef9992820a566b7c26) and § 8 (lk-22d0563e-29e3-45bf-bff8-1055426a6daf) as further conditions of the § 3 rate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same resolution as f1. Verified § 6 (p-56516fef9992820a566b7c26) names § 3, second paragraph, 1°, b) and c), and lk-4b0ef572 and lk-22d0563e state §§ 5 and 8. Added a limitation cross-referencing § 5 (lk-4b0ef572), § 6 (passage) and § 8 (lk-22d0563e); the proposition text itself was correct.",
+          "resolutionEvidence": [
+            "p-56516fef9992820a566b7c26",
+            "p-1ef8ab027ea0fddc98612ba8",
+            "p-a7b3c0f4cca1db3790779f83"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-836fc34beeca72f146b36aa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8befb19796c04ce194973073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d7d4fc28e3cf4a49919a7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0630e45742ee0dbba0fff7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19f7fc600bfeb259fa4d9e92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ef8ab027ea0fddc98612ba8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "Verified § 6 (p-56516fef9992820a566b7c26) names § 3, second paragraph, 1°, b) and c), and lk-4b0ef572 and lk-22d0563e state §§ 5 and 8. Added a limitation cross-referencing § 5 (lk-4b0ef572), § 6 (passage) and § 8 (lk-22d0563e); the proposition text itself was correct."
+    },
+    {
+      "propositionId": "lk-22d0563e-29e3-45bf-bff8-1055426a6daf",
+      "inputSha256": "5512afb1654aeb6cba9228dde9d9ff69fe990f6593c9affcdf0d29d2d8d6f2cf",
+      "outputSha256": "5512afb1654aeb6cba9228dde9d9ff69fe990f6593c9affcdf0d29d2d8d6f2cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d916d78f32747bf92642d3da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b3c0f4cca1db3790779f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317e21ca38b329df651fe1da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+      "inputSha256": "c0738c920d6dfd30a67d370ee56f6a2123cd15316b86d3341ba0ca27e21ab15d",
+      "outputSha256": "fe6d79d2119f8a56af9d7505041bf3ef437996a10f00892c26f7ef33c440ba57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Rubric XXXI § 4 (same rubric, coordination text) says the reduced rate 'is in geen geval van toepassing' to work not concerning the dwelling itself (gardens, fences), to pools, saunas, mini-golf and tennis courts, and since 29 July 2025 (Act of 18 July 2025, art. 52) to supplying and attaching the specific part of a fossil-fuel central-heating installation. The proposition states when work 'is taxed at 6%' with only the collusion relief as exception and neither lists nor links § 4; a contractor replacing a gas or oil boiler in a ten-year-old home would wrongly read 6% as available.",
+          "proposedCorrection": "Add an exception citing rubric XXXI § 4, 1° to 3° (passage p-f28ccbca03deb6c33de4c2c9, or link lk-cb1a8540-6cf1-46ae-b005-24149f7a0883 for 3°), and mention it in the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Checked the coordination text of rubric XXXI § 4 (p-f28ccbca03deb6c33de4c2c9, same source and version as § 1) and the rubric note in p-78b53db80212a9973871b931: both reviews are right. Added three exceptions quoting § 4, 1°, 2° and 3° verbatim (e10-e13), a timing entry for the 29 July 2025 start of 3° from the coordination note (Act of 18 July 2025, arts. 52 and 55; e14), and named § 4 in the title and action. No EXCEPTION_TO link was added on this record because lk-cb1a8540 (outside the package) is the exception record and was not edited; it is cited in a limitation. The review binding the old digest was cleared.",
+          "resolutionEvidence": ["p-f28ccbca03deb6c33de4c2c9", "p-78b53db80212a9973871b931"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The proposition (title and action) states that work on a dwelling 'is taxed at 6%' when the § 1 conditions are met, but omits rubric XXXI § 4 (p-f28ccbca03deb6c33de4c2c9, same rubric, same version): the reduced rate 'is in geen geval van toepassing' to work not concerning the dwelling itself (landscaping, gardens, fences), to parts of pools, saunas, mini-golf, tennis courts and similar, and, since 29 July 2025 (§ 4, 3°, Act of 18 July 2025, art. 52), to supplying and attaching the specific part of a fossil-fuel central-heating installation including burners and boiler controls. Its only exception is the contest relief. A rule built on this proposition would apply 6% to excluded work, which is a material scope error for an invoicing default.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add an exception citing p-f28ccbca03deb6c33de4c2c9 (§ 4, 1° to 3°) with the three exclusions and the 29 July 2025 start of 3°, or at minimum qualify the title ('subject to the § 4 exclusions') and link lk-cb1a8540-6cf1-46ae-b005-24149f7a0883 for § 4, 3°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same resolution as f1. Checked the coordination text of rubric XXXI § 4 (p-f28ccbca03deb6c33de4c2c9, same source and version as § 1) and the rubric note in p-78b53db80212a9973871b931: both reviews are right. Added three exceptions quoting § 4, 1°, 2° and 3° verbatim (e10-e13), a timing entry for the 29 July 2025 start of 3° from the coordination note (Act of 18 July 2025, arts. 52 and 55; e14), and named § 4 in the title and action. No EXCEPTION_TO link was added on this record because lk-cb1a8540 (outside the package) is the exception record and was not edited; it is cited in a limitation. The review binding the old digest was cleared.",
+          "resolutionEvidence": ["p-f28ccbca03deb6c33de4c2c9", "p-78b53db80212a9973871b931"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba4aa6ec056da7afaa73c602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64928d1e4a0c64fd7c0076e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99ea70bbc14ed68f07b74f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0024fec2f2fb07eae3c58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b53db80212a9973871b931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ccbca03deb6c33de4c2c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "Checked the coordination text of rubric XXXI § 4 (p-f28ccbca03deb6c33de4c2c9, same source and version as § 1) and the rubric note in p-78b53db80212a9973871b931: both reviews are right. Added three exceptions quoting § 4, 1°, 2° and 3° verbatim (e10-e13), a timing entry for the 29 July 2025 start of 3° from the coordination note (Act of 18 July 2025, arts. 52 and 55; e14), and named § 4 in the titl"
+    },
+    {
+      "propositionId": "lk-3f01fe4b-ea48-49f3-b39c-1dbedc9ee135",
+      "inputSha256": "c6d62273905c37e7e8e261f3e358354e77713a5a759e9508e10e0a44a1fa62b1",
+      "outputSha256": "c6d62273905c37e7e8e261f3e358354e77713a5a759e9508e10e0a44a1fa62b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-980d903237e5925a1e4c64f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9189c3c233ec6c2bc69bbaff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca566c5f261bc1ec94fb24ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9a495fe9b11cc7f5085b77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b399ea679bd04c5377368ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6d38b3f78d13daf6ab8c2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaf169e8db5d292b1e1ddba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea06bc59dd309059c4fc2ab4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-40a87494-ab3b-4944-a54e-fce900c88cbc",
+      "inputSha256": "5e9fdac444daf057f03da22d6577bc044e3b51c5489dcd62631f174af25f672a",
+      "outputSha256": "1c30562f56d2c42588c9d846954971d8a022a9fbec7786d7e16b6c0818528601",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title says 6% 'applies' to heat pumps in dwellings for 2026-2030 without the § 2 conditions (end consumer, private use, dwelling first occupied less than ten years before the first invoice, emission benchmark and energy label, invoice statement); conditions[] is empty and the action only says 'if the conditions of § 2 are met'. The § 2 conditions are in lk-5f0f33e4 but not linked.",
+          "proposedCorrection": "Add 'subject to the § 2 conditions, including a dwelling first occupied less than ten years before the first invoice' to the title and link lk-5f0f33e4-4d75-4627-a538-83c735dbad00.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title now says the rate is subject to the § 2 conditions, naming end consumer, private-home use and first occupation less than ten years before the first invoice; added a condition quoting § 2 introductory words and 3° (e15, e16, p-87dc8f517069889d5087fd14) and a DEPENDS_ON relationship to lk-5f0f33e4 (schemaVersion raised to 1.2.0 for the relationships field).",
+          "resolutionEvidence": ["p-87dc8f517069889d5087fd14"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title states without qualification that 6% applies to heat pumps in or next to dwellings, while art. 1quater/1 § 2 makes it conditional on an end consumer, private-home use, a dwelling first occupied less than ten years before the first invoice, the EU emission and energy-label criteria and the invoice statement. The action says 'if the conditions of § 2 are met' and the conditions sit in lk-5f0f33e4, so the defect is presentational.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify the title ('subject to the conditions of § 2, in particular a dwelling first occupied less than ten years before the first invoice') and add lk-5f0f33e4-4d75-4627-a538-83c735dbad00 to the limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same resolution as f1. Title now says the rate is subject to the § 2 conditions, naming end consumer, private-home use and first occupation less than ten years before the first invoice; added a condition quoting § 2 introductory words and 3° (e15, e16, p-87dc8f517069889d5087fd14) and a DEPENDS_ON relationship to lk-5f0f33e4 (schemaVersion raised to 1.2.0 for the relationships field).",
+          "resolutionEvidence": ["p-87dc8f517069889d5087fd14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b9d8cb3eec5c6b1437b3ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44df5536be372423eb4a8b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87dc8f517069889d5087fd14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd481cad0be35cfc95b8cfa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fabddd8148b71c8767906fcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5adf841453ef5ebc44177ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-554072a0f5ac50a8a293c5f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b406ed7601b3fe836becedf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "Royal decree of 18 December 2025 on heat pumps (Official Gazette p. 99235) not archived",
+        "Royal decree of 18 December 2025 on heat pumps (Official Gazette p. 99235), cited only through the FisconetPlus recent-changes note",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "Title now says the rate is subject to the § 2 conditions, naming end consumer, private-home use and first occupation less than ten years before the first invoice; added a condition quoting § 2 introductory words and 3° (e15, e16, p-87dc8f517069889d5087fd14) and a DEPENDS_ON relationship to lk-5f0f33e4 (schemaVersion raised to 1.2.0 for the relationships field)."
+    },
+    {
+      "propositionId": "lk-48b177b4-479a-4123-899c-9115c414bd08",
+      "inputSha256": "61bf35fffa6c767be836ad50f9494e2667b3ef6855cf29786971a6669b4088f0",
+      "outputSha256": "d3c2fa0fbf6d8ae6c7503cfb2440128fb181a78b1311a1af81e4d6d0b770eab8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] § 5 (own-home condition must stay met until 31 December of the fifth year after first occupation; declaration within three months and one-fifth repayment) is a continuing condition of the § 1 rate and is not mentioned or linked; it is covered by lk-4b0ef572.",
+          "proposedCorrection": "Add a limitation linking lk-4b0ef572-e1c6-427a-a231-72c89909e111 for the five-year continuation rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation cross-referencing § 5 (lk-4b0ef572, five-year own-home continuation with declaration and repayment by fifths) and § 8 (lk-22d0563e, per-client-builder assessment). § 6 does not concern the § 1 own-home case, so it is not referenced.",
+          "resolutionEvidence": ["p-1ef8ab027ea0fddc98612ba8", "p-a7b3c0f4cca1db3790779f83"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0630e45742ee0dbba0fff7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19f7fc600bfeb259fa4d9e92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-836fc34beeca72f146b36aa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c300fe2d77c0b8f154142fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5adf841453ef5ebc44177ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-554072a0f5ac50a8a293c5f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b406ed7601b3fe836becedf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "Added a limitation cross-referencing § 5 (lk-4b0ef572, five-year own-home continuation with declaration and repayment by fifths) and § 8 (lk-22d0563e, per-client-builder assessment). § 6 does not concern the § 1 own-home case, so it is not referenced."
+    },
+    {
+      "propositionId": "lk-4b0ef572-e1c6-427a-a231-72c89909e111",
+      "inputSha256": "93171923cb69784596f620164b99ffbfdf2dd2f0f936ce66ae3a49dd74bde230",
+      "outputSha256": "93171923cb69784596f620164b99ffbfdf2dd2f0f936ce66ae3a49dd74bde230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d7d4fc28e3cf4a49919a7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef8ab027ea0fddc98612ba8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56516fef9992820a566b7c26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-5d8421d8-40f0-417d-9327-46af04576cae",
+      "inputSha256": "24958e71ac168c4b583f0cc6b9a97d48e633bf51263ffbfe398845bf1cd36111",
+      "outputSha256": "24958e71ac168c4b583f0cc6b9a97d48e633bf51263ffbfe398845bf1cd36111",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a99ea70bbc14ed68f07b74f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4245f0e983fd09cb389b3348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ccbca03deb6c33de4c2c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-5f0f33e4-4d75-4627-a538-83c735dbad00",
+      "inputSha256": "fff43e12c26f0dab6f91b39fa9fc8fbce88b7b8f77c47b9c2c81ba6cb16befb6",
+      "outputSha256": "fff43e12c26f0dab6f91b39fa9fc8fbce88b7b8f77c47b9c2c81ba6cb16befb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44df5536be372423eb4a8b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87dc8f517069889d5087fd14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd481cad0be35cfc95b8cfa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission Regulations (EU) 2015/1189 and 2015/1185 and Regulation (EU) 2017/1369, referred to by art. 1quater/1 § 2, 4°",
+        "Official Gazette text of royal decree no. 20 and any amendment published after the FisconetPlus coordination no. 39 (after February/March 2026); force on 11 December 2026 not verified against an official consolidation",
+        "Regulations (EU) 2015/1189, 2015/1185 and 2017/1369 (emission benchmarks and energy-label criterion) not archived",
+        "Royal decree of 18 December 2025 on heat pumps (Official Gazette p. 99235), cited only through the FisconetPlus recent-changes note",
+        "Royal decree of 18 December 2025 on heat pumps not archived",
+        "royal decree no. 20 coordination no. 39 is a FisconetPlus secondary source; no Official Gazette text or amendment after the royal decree of 14 February 2026 is archived, so currency on 11 December 2026 is unverified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-6c98e7b9-b8d4-4edb-a0c9-cbdbb1b942fe",
+      "inputSha256": "442532be0f0e39e815586da55aab1d8aca8b689d393b76fe563e8182ed443d87",
+      "outputSha256": "442532be0f0e39e815586da55aab1d8aca8b689d393b76fe563e8182ed443d87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02ad704a372a7ac3de990e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-742c41887cbf8c10fc4ad49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d70f46437f8807ffc83d5db2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e84562c8f2b725129f86eb1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c66bbaab287c4aa6c26abe3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-074ed521df043d53791c5c01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ee1ce89660bf55680647fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-351c90fa5e97f3b07011d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74fef7298610040c0ac8c17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6697cdb82da9c761f540aa4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44adf669a6d6d6c3aba2154a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5b9d5216912eb03317521fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08cfa81c821280b1f3446a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6162e436c70e076da3764e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7863767a1d9b1f85e931b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 23 November 2023, art. 13, not archived (history line only)",
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+      "inputSha256": "85fbabb382b21c417d1d5e019331bb48f657bbd0b6669cff5a27db35efb70dfd",
+      "outputSha256": "85fbabb382b21c417d1d5e019331bb48f657bbd0b6669cff5a27db35efb70dfd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcdb6e0f72954cda261128b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-913fbbb3f03d7512a8f70c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c6d0e72f87b0086e89bbd48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e56090e44a1729b2f6b7b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98394d3092186eec0c55e8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bce07e4d4a1e9671870154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-357ac86d2ae359237d293e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 53 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-bcdfd2a0-e1c4-4743-96f2-300948ae051b",
+      "inputSha256": "eea2559c750fc0f6bfabfd40fc558006237b3859c5aef81a626a9a12e6de0827",
+      "outputSha256": "eea2559c750fc0f6bfabfd40fc558006237b3859c5aef81a626a9a12e6de0827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca566c5f261bc1ec94fb24ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9a495fe9b11cc7f5085b77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e79cc02cfada3b33c84c45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9cc5bd0b2bd5bdc1ebe6ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdaf169e8db5d292b1e1ddba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea06bc59dd309059c4fc2ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa257a8830612837bb0d37f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15db28420c5b6b68a246d112",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c1939f28-27f2-4e03-9b49-0e0b47953c49",
+      "inputSha256": "21c9968530dfcf62073a6e850c42afb5a069333af3af4c8cf1c97142c685b769",
+      "outputSha256": "8c48840b1f00d82eb284021907b3e56bf62eae9137acaad089611821cdee6eab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] 'Seven years applied before 2023 (texts from 16 May 2014 and earlier)' overgeneralises: the FisconetPlus versions from 1 January 1993, 1 January 1995 and 1 January 2004 say 'gedurende tien jaar'; seven years applies from 9 January 2006 (Act of 27 December 2005), as lk-c7418546 records.",
+          "proposedCorrection": "Say 'seven years from 9 January 2006 until 2022 (ten years in the texts from 1993 to 2005)'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Read the archived versions of art. 60 § 1: texts from 1 January 1993 (p-998e3e7de14608fedfdc4d6f), 1 January 1995 (p-0b5894fa8070c10077f8784c) and 1 January 2004 (p-6935930f9ab85d551738102b) say ten years; the text from 9 January 2006 (p-35a3d94986cbd5e3d5ee947a, Act of 27 December 2005, art. 32) says seven. Both reviews are confirmed: ten years until 9 January 2006 (A: 1993-2004 texts; B: before 2006). Timing and quantities corrected with eight new quotes (e14-e21); the period before 1993 is not shown and stays unknown.",
+          "resolutionEvidence": [
+            "p-998e3e7de14608fedfdc4d6f",
+            "p-d1cbc26c66f9914295b411af",
+            "p-0b5894fa8070c10077f8784c",
+            "p-0ce5e55c8186a88fa887498f",
+            "p-6935930f9ab85d551738102b",
+            "p-765f4846dbe7f2d7e03ae75b",
+            "p-35a3d94986cbd5e3d5ee947a",
+            "p-eb15022a14cef4e61f68fbda"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing says seven years 'applied before 2023 (texts from 16 May 2014 and earlier)'. The archived history shows ten years in the texts from 1 January 1993, 1 January 1995 and 1 January 2004; seven years applied from 9 January 2006 (Act of 27 December 2005) until the 2023 change. The pre-2006 period is historical and does not affect current retention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Write 'seven years from 9 January 2006 until 2022 (ten years before 2006, see lk-c7418546-8abf-4e05-824a-63b1bd12bffa)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same resolution as f1. Read the archived versions of art. 60 § 1: texts from 1 January 1993 (p-998e3e7de14608fedfdc4d6f), 1 January 1995 (p-0b5894fa8070c10077f8784c) and 1 January 2004 (p-6935930f9ab85d551738102b) say ten years; the text from 9 January 2006 (p-35a3d94986cbd5e3d5ee947a, Act of 27 December 2005, art. 32) says seven. Both reviews are confirmed: ten years until 9 January 2006 (A: 1993-2004 texts; B: before 2006). Timing and quantities corrected with eight new quotes (e14-e21); the period before 1993 is not shown and stays unknown.",
+          "resolutionEvidence": [
+            "p-998e3e7de14608fedfdc4d6f",
+            "p-d1cbc26c66f9914295b411af",
+            "p-0b5894fa8070c10077f8784c",
+            "p-0ce5e55c8186a88fa887498f",
+            "p-6935930f9ab85d551738102b",
+            "p-765f4846dbe7f2d7e03ae75b",
+            "p-35a3d94986cbd5e3d5ee947a",
+            "p-eb15022a14cef4e61f68fbda"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06ad059fbdcf5cb38fb8952f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ca713d9f7d45913d5754f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6697cdb82da9c761f540aa4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44adf669a6d6d6c3aba2154a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b9d5216912eb03317521fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c5af5920cf88b71312e5fe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da73c90a357fbfeadeb35a75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e75bdfb759a2325789dbc2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad704a372a7ac3de990e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-742c41887cbf8c10fc4ad49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f46437f8807ffc83d5db2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcd142c61a4f77eed1c0e71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d341b7b790081a841d849eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af9ba0f50a0a57ee602f6f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e84562c8f2b725129f86eb1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c66bbaab287c4aa6c26abe3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3c3b77cdd030fbcb49e8522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31a6db3f51ac99d75a45585a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a6c93364dc62568addd124",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3734cc48004cd128136ab4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b252e33b81b28d78e54e75b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f3772def58430278b1579c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-652a93a5bb8e6f5ef3753e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08cfa81c821280b1f3446a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6162e436c70e076da3764e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca566c5f261bc1ec94fb24ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9a495fe9b11cc7f5085b77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e79cc02cfada3b33c84c45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-998e3e7de14608fedfdc4d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1cbc26c66f9914295b411af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b5894fa8070c10077f8784c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ce5e55c8186a88fa887498f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6935930f9ab85d551738102b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-765f4846dbe7f2d7e03ae75b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35a3d94986cbd5e3d5ee947a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb15022a14cef4e61f68fbda",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Erratum of 15 January 2026 to the Act of 18 December 2025 (only noted in the Justel header; its content was not checked)",
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "Read the archived versions of art. 60 § 1: texts from 1 January 1993 (p-998e3e7de14608fedfdc4d6f), 1 January 1995 (p-0b5894fa8070c10077f8784c) and 1 January 2004 (p-6935930f9ab85d551738102b) say ten years; the text from 9 January 2006 (p-35a3d94986cbd5e3d5ee947a, Act of 27 December 2005, art. 32) says seven. Both reviews are confirmed: ten years until 9 January 2006 (A: 1993-2004 texts; B: before "
+    },
+    {
+      "propositionId": "lk-c2b50116-cd03-4782-8d7a-eb37e83eccef",
+      "inputSha256": "8b40b74b5f95685860919d02b873f7f322121a5cdf8d996df196182909fe250c",
+      "outputSha256": "8b40b74b5f95685860919d02b873f7f322121a5cdf8d996df196182909fe250c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The transitional rule is FisconetPlus's rendering of art. 21, second paragraph, of the Act of 12 March 2023 and itself marks the entry-into-force reference '[oorspronkelijk 01.01.2024]'; after the royal decree of 17 December 2023 postponed the Act to 1 January 2025, whether the 1 January 2024 dates in the transitional rule also moved is not shown. Neither instrument is archived.",
+          "proposedCorrection": "State that the 1 January 2024 dates are as printed by FisconetPlus and may have moved with the postponement to 1 January 2025; unverified until the Act of 12 March 2023 and the royal decree of 17 December 2023 are archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Not fixed. The transitional rule (p-27d95ba32baf843d295a5716) is FisconetPlus's rendering of art. 21, second paragraph, of the Act of 12 March 2023 with the marker '[oorspronkelijk 01.01.2024]'; neither that Act nor the royal decree of 17 December 2023 is archived (only references to them in other sources), so whether its 1 January 2024 dates moved with the postponement cannot be verified from archived texts. Stays OPEN until those instruments are archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f5b881cd3915abd85b136d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9004c93cae48ba171d2ce4a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcdb6e0f72954cda261128b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e0b6bc0260ec4a19bde214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7bd0c1dabc4167ef974cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-465c507cea3f90ba25c426cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d95ba32baf843d295a5716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2fafca7a694cebcd38b2cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e56090e44a1729b2f6b7b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c452a7e9bffeeb8ff7462713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c2b918c9e2b7746d02a419",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 March 2023 (art. 21) and royal decree of 17 December 2023 (art. 35) not archived",
+        "Act of 12 March 2023 (art. 21) and royal decree of 17 December 2023 (art. 35), known only through the FisconetPlus note",
+        "Official Gazette/Justel consolidation of VAT Code art. 53 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "Not fixed. The transitional rule (p-27d95ba32baf843d295a5716) is FisconetPlus's rendering of art. 21, second paragraph, of the Act of 12 March 2023 with the marker '[oorspronkelijk 01.01.2024]'; neither that Act nor the royal decree of 17 December 2023 is archived (only references to them in other sources), so whether its 1 January 2024 dates moved with the postponement cannot be verified from arc"
+    },
+    {
+      "propositionId": "lk-c4de1075-bd16-4ecb-967a-326464ee1cca",
+      "inputSha256": "7f97b294fcd0becad3ea9eb8c5e760bbd088222a6f140275bd221ebf826d5612",
+      "outputSha256": "e3b836050decd572011c29940a8fe2ae8aed81078a9dcf7d1589ac31862d311e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says the 2013 text 'made the place of storage free'. The 2013 text (and the current one) keeps a derogation in § 2, second paragraph: Belgian-established taxable persons keep invoice copies and received invoices in Belgium unless stored electronically with full online access in Belgium; what 2013 removed was the EU-member-state limit and the prior notice. The timing item likewise omits this paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Write 'the 2013 text made the place of storage free in principle, but Belgian-established taxable persons still keep invoices in Belgium unless stored electronically with full online access from Belgium (no EU limit, no prior notice)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The 2013 text, § 2, second paragraph (p-7fb20cfed20aab85f52f65f1), keeps the Belgium storage rule for Belgian-established taxable persons unless stored electronically with full online access in Belgium; the current text (p-ca566c5f261bc1ec94fb24ad) is the same. Title and timing corrected with a new verbatim quote (e11).",
+          "resolutionEvidence": ["p-7fb20cfed20aab85f52f65f1", "p-ca566c5f261bc1ec94fb24ad"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44be5dddf7e4df5bf58e58bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b8c82ee4fbc97c0cf66e210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dc505e90a0ed12cf48a02d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f9e0fa4564f9b62086a8e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0219e3ffbaf6c4a4afbbcc6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452d695428fdb2e11284e380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022e1960720ce437a978f53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c6c0eb625fefbd0c1da51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fb20cfed20aab85f52f65f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17f2c0392facf447cb3193f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-351c90fa5e97f3b07011d66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74fef7298610040c0ac8c17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb15022a14cef4e61f68fbda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ee1ce89660bf55680647fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "The 2013 text, § 2, second paragraph (p-7fb20cfed20aab85f52f65f1), keeps the Belgium storage rule for Belgian-established taxable persons unless stored electronically with full online access in Belgium; the current text (p-ca566c5f261bc1ec94fb24ad) is the same. Title and timing corrected with a new verbatim quote (e11)."
+    },
+    {
+      "propositionId": "lk-c7418546-8abf-4e05-824a-63b1bd12bffa",
+      "inputSha256": "3cc769f00df7d1f5bcc2096693cdc175919cc991d17ab88048623ac01c1406d5",
+      "outputSha256": "3cc769f00df7d1f5bcc2096693cdc175919cc991d17ab88048623ac01c1406d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d1cbc26c66f9914295b411af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-998e3e7de14608fedfdc4d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bfd90c562c17dabb4f31f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7200fcf743c3bf8d377b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ce5e55c8186a88fa887498f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5894fa8070c10077f8784c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4224fa9cfeaa2310615d8ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a2ae0a357ded978278869d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-765f4846dbe7f2d7e03ae75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6935930f9ab85d551738102b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44be5dddf7e4df5bf58e58bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b8c82ee4fbc97c0cf66e210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc505e90a0ed12cf48a02d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb15022a14cef4e61f68fbda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a3d94986cbd5e3d5ee947a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f9e0fa4564f9b62086a8e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0219e3ffbaf6c4a4afbbcc6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452d695428fdb2e11284e380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcd142c61a4f77eed1c0e71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935a2e9952d171c6753d5080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d341b7b790081a841d849eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af9ba0f50a0a57ee602f6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c66bbaab287c4aa6c26abe3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-074ed521df043d53791c5c01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022e1960720ce437a978f53e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-d5bb5ea9-c6ec-4c4c-b9e3-e05e39ba5b22",
+      "inputSha256": "c19bef1bd70ae372678e0f96cf93b5568855c444ede19b91aade31f1da65cea4",
+      "outputSha256": "7d3d9458e543b6f2f1cabf7e96f094f1c91fc43309b162f423f9d7c62a1869f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action paraphrases authenticity of origin as 'identity of the supplier or issuer', dropping 'de dienstverrichter' that the current § 5 (e2) contains since 11 December 2023; for a construction contractor, the service provider is the usual case.",
+          "proposedCorrection": "Write 'identity of the supplier, the service provider or the issuer'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Action now reads 'identity of the supplier, the service provider or the issuer', matching e2 ('de leverancier of de dienstverrichter of de uitreiker').",
+          "resolutionEvidence": ["p-c9cc5bd0b2bd5bdc1ebe6ef8"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The action defines authenticity of origin as the identity of 'the supplier or issuer', omitting 'de dienstverrichter' which the current text and the cited quote e2 contain (since 11 December 2023). For a construction company, the service provider is the usual case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Read '(identity of the supplier, the service provider or the issuer)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same resolution as f1. Action now reads 'identity of the supplier, the service provider or the issuer', matching e2 ('de leverancier of de dienstverrichter of de uitreiker').",
+          "resolutionEvidence": ["p-c9cc5bd0b2bd5bdc1ebe6ef8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5e79cc02cfada3b33c84c45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9cc5bd0b2bd5bdc1ebe6ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652a93a5bb8e6f5ef3753e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08cfa81c821280b1f3446a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa257a8830612837bb0d37f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15db28420c5b6b68a246d112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97feeb26cf64a29bc2a24e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f92c0f46cda0cfa1346da7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 60 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "Action now reads 'identity of the supplier, the service provider or the issuer', matching e2 ('de leverancier of de dienstverrichter of de uitreiker')."
+    },
+    {
+      "propositionId": "lk-dc71d830-9345-43a8-a665-f3b2988b97d0",
+      "inputSha256": "212b02ed2f491c16f9248555ebb329f8208cc70bf2fc1e46f450e76c7104a5d1",
+      "outputSha256": "212b02ed2f491c16f9248555ebb329f8208cc70bf2fc1e46f450e76c7104a5d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-930807156088e5c12bd18567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2f6444f87e62a8312e3cf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c2b918c9e2b7746d02a419",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7545645b3a82de6399955b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c41820fd4d83f899da6a783e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d17f60cff0e425de42b80a04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 53 after the FisconetPlus page; amendments after the archived page not verified",
+        "Royal decree no. 1 (quarterly filing and dates) not read for this item",
+        "Royal decree no. 1 provisions on quarterly returns and filing dates (outside this proposition, stated as limitation)"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-e5324149-c498-4254-8a72-dd5bed3a0142",
+      "inputSha256": "e956bae9768f10d004950bd04354939f145a3de86e1eae5c8e662cefd180b8c5",
+      "outputSha256": "e956bae9768f10d004950bd04354939f145a3de86e1eae5c8e662cefd180b8c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-64c2b918c9e2b7746d02a419",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d17f60cff0e425de42b80a04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c4c3a9d83a7b1775b4fa7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e98394d3092186eec0c55e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette/Justel consolidation of VAT Code art. 53 after the FisconetPlus page; amendments after the archived page not verified"
+      ],
+      "notes": "No findings; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12,
+      "detail": "exit 0; 6258 propositions, no errors; only version-status warnings for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6258 records, 177 edges: 0 errors, 3 warnings (unrelated unresolved references), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

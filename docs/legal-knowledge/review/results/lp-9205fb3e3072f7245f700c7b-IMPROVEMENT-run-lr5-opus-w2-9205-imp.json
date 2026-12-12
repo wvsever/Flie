@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9205fb3e3072f7245f700c7b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-9205-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bf99e6e9b2190360af7122ed3ffb5c71af45da7",
+  "startedAt": "2026-12-11T23:04:11Z",
+  "completedAt": "2026-12-11T23:14:45Z",
+  "assigned": [
+    "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+    "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+    "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+    "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+    "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+    "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+      "inputSha256": "73af391dc520e575ce1c33f1b6869839fb1b206a8026c9546f4d9dc8618af306",
+      "outputSha256": "1251240067fe4111ac5d37347b169dad2be7b15dc65640e990a07272fc246847",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus w2-9205-a f1] The form states it applies to houses, apartments and apartment buildings ('Dit attest geldt voor woningen, appartementen en appartementsgebouwen', p-137b6716) and that the contractor is obliged to sign it; neither is recorded. The guidance also limits the bonus to roof covering or undersheet materials (p-9c39116a), consistent with the record.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a condition: the certificate applies to houses, apartments and apartment buildings, and the contractor must sign it.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the form scope (houses, apartments, apartment buildings) and the contractor duty to sign as a condition (e11, e13) and the actor (e12).",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w2-9205-b f1] The record presents the asbestos competence condition only as a person holding a valid 'attest eenvoudige handelingen' and says the Codex was not read, but the archived royal decree of 19 December 2025 (asbestos-codex-amendment-royal-decree-2025-12-19, in force 22 December 2025 per art. 64) inserts Codex arts. VI.4-19 to VI.4-24: removal by the simple-procedures technique may only be carried out by undertakings recognised under chapter I or listed by DG HUA under art. VI.4-23 (employers working only in their own undertaking may do so after notification and may not work for third parties); VI.4-21 adds undertaking conditions (only persons with the basic training and annual refreshers of VI.3-67 to VI.3-72, no agency workers, subcontractors also listed or recognised, validated work methods). A company could read this record as meaning that a worker's training attest suffices for roof asbestos removal for third parties.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a limitation citing asbestos-codex-amendment-royal-decree-2025-12-19 (Codex arts. VI.3-50 second paragraph, VI.4-20, VI.4-21, VI.4-23; in force 22 December 2025): beyond the form's personal attest, simple-procedure removal for third parties requires a recognised or DG HUA-listed undertaking. Link or create a separate proposition for that Codex rule; keep the form claim as the form's own declaration.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Codex art. VI.4-20 (inserted by RD 19 December 2025, effect 22 December 2025) limits simple-procedure removal to recognised or VI.4-23-listed undertakings, or an employer within its own undertaking after notifying HUA. Not re-derived here: a dated limitation and the title now state that the premium form does not establish that the undertaking may do the removal, pointing to existing records lk-a9bbe44e and lk-4c98ce56.",
+          "resolutionEvidence": ["p-72e97cdb7fbaa679f6b0c058"]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus w2-9205-b f2] The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, in force 1 March 2026, repealing the decree of 26 June 2025) is archived and states the same conditions (asbestos removal: person with a valid attest eenvoudige handelingen at the time of the works; OVAM code of good practice or Asbestcharter membership; contractor's signed attest). The limitation says the legal basis was not read.",
+          "proposedCorrection": "Cite mvp-technical-ministerial-decree-2026 as the binding basis for the conditions (for applications from 1 March 2026) and keep the form and category page as confirming sources.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Cited the ministerial decree of 25 February 2026, art. 3, 7 a)-b) and art. 6, 7 d) (from 1 March 2026), which state the same conditions (e15-e18); repeal of the 2025 decree referenced via lk-a8e1f0cf.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus w2-9205-b f3] The form limits the attest to woningen, appartementen en appartementsgebouwen, and the category page excludes asbestos from other applications (e.g. pipes in or outside chimney flues); neither scope limit is recorded.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the dwelling/apartment scope and the roof covering or undersheet-only limit with the category page's chimney-pipe example.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the dwelling scope and the category page roof-covering/undersheet-only limit with its chimney-pipe example (guidance).",
+          "resolutionEvidence": ["e11", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OVAM code of good practice Veilig werken met asbestdaken en -gevels (not archived)",
+        "Asbestcharter voor dakaannemers (not archived)"
+      ],
+      "notes": "Scope, signature, roof-only limit and 2026 decree basis added; Codex VI.4-20 undertaking rule flagged by reference."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "727c6d8d6dd61c1c0792c356bb80cbc54ddbd3764c5a340fcb37f5414a3001fa",
+      "outputSha256": "7d9840dd567a178bb82eb46f793457ac2341606379ec43003c981a1c5c23972b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus w2-9205-a f1] The form (p-cfaff2a3) states that the statement 'De warmtepomp is de enige centrale verwarming voor het hele gebouw' 'is altijd van toepassing bij een lucht-waterwarmtepomp', and the category page (p-b03c2375) repeats 'De lucht-waterwarmtepomp is de enige centrale verwarming voor het gebouw'. The record only links sole central heating to active cooling and omits that an air-water heat pump must always be the sole central heating of the building, an eligibility condition. The gas-grid question (e4) is recorded without its note that it need not be filled in for a hybrid heat pump.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add: an air-water heat pump must always be the sole central heating of the whole building (form note on p-cfaff2a3; category page p-b03c2375); for other types this applies where the heat pump is used for active cooling. Add that the gas-grid question is not filled in for a hybrid air-water heat pump.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on the form (p-cfaff2a3): the sole-central-heating statement always applies to an air-water heat pump, and the gas-grid question need not be filled in for a hybrid. Both added as conditions with new quotes e18-e20.",
+          "resolutionEvidence": ["e18", "e19", "e20", "p-cfaff2a37f76a6460d4616f1"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-a f2] The title states the requirements in the present tense although the record's own timing (e15) shows Mijn VerbouwPremie cannot be requested for non-residential buildings since 1 March 2026; a reader of the title alone sees a current requirement.",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Prefix the title with 'historical: applications up to 28 February 2026'.",
+          "rootCause": "STALE_VERSION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now begins Historical (applications up to 28 February 2026).",
+          "resolutionEvidence": ["e15"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus w2-9205-a f3] The limitation says Regulation (EU) No 811/2013 was not used because the category page does not apply it to non-residential buildings, but the form's own hybrid declaration (p-4450aeb3, e12's passage) requires a package label 'volgens gedelegeerde verordening (EU) nr. 811/2013'. The limitation should say the form itself names 811/2013 for the hybrid package label.",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Correct the limitation: the form requires the hybrid package label under Delegated Regulation (EU) No 811/2013; the archived text was not read for this record.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation corrected: the form itself requires the hybrid package label under Delegated Regulation (EU) No 811/2013 (new quote e21); the regulation text was not read.",
+          "resolutionEvidence": ["e21"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-b f1] The title reads as a current requirement although the record's own timing says applications for non-residential buildings are no longer possible since 1 March 2026; the archived ministerial decree of 25 February 2026 (in force 1 March 2026) has no non-residential provisions and repeals the decree of 26 June 2025.",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Mark the title as historical (applications up to 28 February 2026) and cite mvp-technical-ministerial-decree-2026 for the change.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title marked historical. The 2026 decree was not used to claim absence of non-residential provisions; the timing rests on the category page (e15).",
+          "resolutionEvidence": ["e15"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w2-9205-b f2] The form states that being the sole central heating of the whole building 'is altijd van toepassing bij een lucht-waterwarmtepomp'; the record only ties sole central heating to active cooling.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that an air-water heat pump must always be the sole central heating of the whole building.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added as the first condition.",
+          "resolutionEvidence": ["e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RESCERT certification scheme (not archived)",
+        "EN 14511 (paid standard)",
+        "Legal basis for non-residential applications up to 28 February 2026 (not read)"
+      ],
+      "notes": "Air-water sole-heating rule, hybrid gas-grid note and 811/2013 reference added; title marked historical."
+    },
+    {
+      "propositionId": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+      "inputSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
+      "outputSha256": "edf4f26506b5413a709db947fe2c4dc886c6f7cd954cbd8637e4cbadbdc76ae4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus w2-9205-a f1] The binding rule is archived: Welfare Act art. 33 § 1 (welfare-act-1996) reads 'In de ondernemingen met minder dan twintig werknemers mag de werkgever zelf de functie van preventieadviseur vervullen', and art. 35 sets one service per legal entity/technical business unit with a section per committee. The limitation says the Act was not read and leaves the exactly-twenty case open; the Act's 'minder dan twintig' settles it (at twenty the employer may not act as adviser himself). Art. 33 § 2 also requires an accredited external service where the internal service cannot perform all its tasks, which matters for the 'For Flie' note about a manager acting as his own adviser.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Welfare Act art. 33 § 1 and art. 35 as the binding basis; state that the employer may act as adviser only below twenty workers; add art. 33 § 2 (external service supplement) as a linked limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Welfare Act art. 33 para 1 (fewer than twenty) and para 2; added as binding evidence e7-e8, stated that at twenty or more the employer may not act as adviser, withdrew the stale exactly-twenty limitation. Art. 37 (sections, leadership) cited (e9-e10); art. 35 structure is carried by lk-ee82e5af.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-a f2] The title's 'above 20 the adviser is always an employee' omits the page's qualifier 'zonder comité', and the page's one-committee and multi-employer technical-business-unit models are not recorded.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Qualify the title: 'without a committee and with more than twenty workers'.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now carries the qualifier without a committee and above twenty workers, as guidance.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w2-9205-b f1] The archived Welfare Act (welfare-act-1996) art. 33 § 1 lets the employer act as prevention adviser 'in de ondernemingen met minder dan twintig werknemers' without any committee condition, which also settles the boundary the limitation leaves open (at exactly 20 workers the employer may not); art. 33 § 2 obliges the employer to call additionally on an accredited external service when the internal service cannot perform all its tasks itself; art. 39 lets the King set conditions for employers acting as their own adviser (Codex book II, not archived). The record omits these binding conditions and calls the Welfare Act unread although it is archived.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Rebase the threshold on Welfare Act art. 33 § 1 (fewer than 20 workers, so 20 excluded), add art. 33 § 2 (supplementary external service) and art. 39 (conditions set by the King, Codex not read) and remove the stale 'exactly twenty not addressed' limitation; cite art. 37 for the sections and leadership rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on welfare-act-1996: art. 33 para 1 says fewer than twenty without a committee condition, so twenty is excluded; para 2 external-service supplement added; art. 39 (conditions set by the King, after advice of the SME minister) noted in a limitation as not checked; stale limitation removed. Binding duty cross-referenced to lk-dcc783de.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-dbb0806c816e7f7bc59102f2",
+            "p-85e29a8f356207f6e46cebe7"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w2-9205-b f2] 'Above twenty the adviser is always an employee under an employment contract' comes only from the guidance page; art. 33 does not say so and Codex book II was not read.",
+          "proposedCorrection": "Flag this part as guidance pending the Codex text.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The always-an-employee statement is now a separate condition marked guidance only.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-b f3] The employer-as-adviser threshold (art. 33) and the section structure for several committees (arts. 35 § 3, 37) are independently amendable rules.",
+          "proposedCorrection": "Consider splitting the section structure into its own record.",
+          "id": "f5",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Not split: both parts summarise one guidance passage on structure models; the binding threshold already has its own record (lk-dcc783de). Justification recorded in a limitation.",
+          "resolutionEvidence": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-343bd386996623d75b888d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1417fed987003a33219b35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57285b082a58b1d144fba215",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Codex book II conditions for employers acting as their own prevention adviser (art. 39; not checked)"
+      ],
+      "notes": "Rebased threshold on Welfare Act art. 33; employee-contract statement marked guidance."
+    },
+    {
+      "propositionId": "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+      "inputSha256": "9c2767d0fe6de6ac3328d7922db77875d052c96e33742a95edcf040654db05a4",
+      "outputSha256": "b35a897ac53dcd0b4884dae22004111bab133eb438524b5e19cca090959ce942",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus w2-9205-a f1] The record bundles independently amendable requirements with different actors: (a) the client/utility company's repair technique duties (SB 250, sawing, no bituminous reuse, 30 cm responsibility), (b) the Ghent supplementary road-marking rule, which is an 'Aanvullende bepaling Stad Gent' outside 37.1 although the title attributes it to art. 37.1, and (c) a qualification requirement on the persons carrying out category 3 repairs ordered by a utility company or third-party client. Requirement (c) is the one Flie would record per worker and has a different actor and trigger.",
+          "evidenceIds": ["e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into: (1) art. 37.1 repair technique duties of the (utility) client; (2) Ghent supplementary rule on road markings (art. 37 preamble); (3) art. 37.1 qualification: category 3 repairs for a utility company or third-party client other than the City only by persons with a valid 'herstel standaardbestrating puntwerken' certificate. Link the category definition.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into three successors: art. 37.1 repair technique duties of the utility company or client (lk-6929ff17), the Ghent supplementary road-marking rule at the head of art. 37 (lk-6c9d65b0), and the category 3 repair qualification (lk-8c10d652, DEPENDS_ON the art. 50 category definition lk-8b58749c). Original kept as SPLIT.",
+          "resolutionEvidence": ["p-75986075d44efe85382a5c99", "p-cce4afbed54507ca931e0766"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus w2-9205-a f2] Omitted from 37.1: where the trench lies next to the kerb and the kerb is exposed, the City may require the client to re-lay it after cleaning gutters and kerbs; for monolithic paving the repair follows SB 250. The definition of 'categorie 3' works was not read or linked.",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the kerb re-laying power and the monolithic-paving rule; link the regulation's definition of category 3 works.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kerb re-laying power and the SB 250 rule for monolithic paving added in successor lk-6929ff17; category 3 definition linked from lk-8c10d652.",
+          "resolutionEvidence": ["p-75986075d44efe85382a5c99", "p-cce4afbed54507ca931e0766"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-b f1] The record bundles at least seven independently amendable rules of art. 37.1 and with different actors: the utility company or client's repair duties (materials, sawing, no cold asphalt, repair width, 30 cm responsibility, markings) and the qualification requirement for the persons who carry out category 3 repairs, which is the part Flie would use.",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Split the certificate rule ('herstel standaardbestrating puntwerken' for category 3 repairs ordered by a utility company or third-party client other than the City) into its own proposition, and keep the client's repair technique duties as a separate record.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Certificate rule split into lk-8c10d652; repair technique duties in lk-6929ff17; road-marking rule in lk-6c9d65b0.",
+          "resolutionEvidence": ["p-cce4afbed54507ca931e0766"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus w2-9205-b f2] 'Category 3' is not defined in the record; the City's power to require re-laying of an exposed kerb, the SB 250 rule for monolithic paving and the possible extra repair conditions during the 5-year sperperiode are omitted.",
+          "proposedCorrection": "Add the definition of category 3 works (art. 49 definitions) and the omitted art. 37.1 sentences.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Category 3 linked to art. 50 (lk-8b58749c; the definitions are in art. 50, not art. 49); kerb, monolithic paving and the 5-year closed-period conditions added to lk-6929ff17.",
+          "resolutionEvidence": ["p-cce4afbed54507ca931e0766"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (not archived)",
+        "Training scheme herstel standaardbestrating puntwerken (not archived)"
+      ],
+      "notes": "Split into three successors; original kept as SPLIT.",
+      "successorIds": [
+        "lk-6929ff17-cd80-43ce-8598-e7a619a08e91",
+        "lk-6c9d65b0-0f6d-40f0-b1a0-289ccab06364",
+        "lk-8c10d652-40d4-40f8-afaa-18ce60837312"
+      ]
+    },
+    {
+      "propositionId": "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+      "inputSha256": "3652f733ebef6770bbd0a2ac634dfe20068093a661a873e4a1dad35a710d7f0c",
+      "outputSha256": "49dcc77f9e441a408839b4cde7d6269b4f435c7e2107d8ce1a0b34af42a905b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus w2-9205-a f1] The action states that the service draws up monthly, quarterly and annual reports as if all apply. The archived Codex art. II.1-6 § 1, 2°, a) requires monthly reports for employers of groups A, B and C, and quarterly reports for employers with fewer than 50 workers that are not in group B; the annual report and the accident record sheet (or the accident declaration form under art. I.6-12) apply generally. For small construction employers which report applies depends on group and headcount.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the reporting clause with the Codex rule: monthly reports for groups A, B and C; quarterly reports for employers with fewer than 50 workers not in group B; annual report; accident record sheet or the accident declaration form under art. I.6-12. Cite Codex art. II.1-6.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Codex art. II.1-6 para 1, 2: action now states monthly reports for groups A, B and C, quarterly for employers under 50 not in group B, the annual report, and the accident record sheet or declaration form under art. I.6-12 (e12-e15). Binding record lk-a582d665 referenced.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-e565e9368486a9b48ada731b"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus w2-9205-a f2] Codex art. II.1-7 provides that the tasks of arts. II.1-4 to II.1-6 are carried out by the internal or the external service; the page says the same ('kunnen uitgevoerd worden door zowel de interne dienst als een externe dienst'). The action reads as a duty of the internal service alone. The page also lists for group C the workplace examinations and report-related tasks as internal; Codex arts. II.1-8 to II.1-10 give the binding lists, and 'certain accident investigations' are those after an accident causing four or more days of incapacity (art. II.1-10 § 2, 2°).",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Name the prevention advisers of the internal or external service as actor; add the group C internal tasks and the four-days-incapacity qualifier, citing Codex arts. II.1-7 to II.1-10.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor now the advisers of the internal or external service (art. II.1-7, e11; page e9); group C internal tasks added with arts. II.1-8/II.1-9 (e16, e17); four-days-incapacity qualifier of art. II.1-10 para 2 added (e19).",
+          "resolutionEvidence": ["e9", "e11", "e16", "e17", "e19"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus w2-9205-b f1] The page also says that for group C employers the basic tasks that must stay internal include, for example, workplace examinations and tasks related to drawing up reports; the record omits group C (where most small construction employers fall) and the title presents the 'for example' list for groups A and B as closed.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the group C internal basic tasks and mark both lists as illustrative ('bijvoorbeeld'); link the group definitions in lk-e68b9f45-1fad-476c-b4b4-4363c182b943.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Page group C examples added (e10); both page lists marked as examples (bijvoorbeeld) with the binding lists of Codex arts. II.1-8 and II.1-9 cited.",
+          "resolutionEvidence": ["e10", "e16", "e17"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus w2-9205-b f2] The page states that these tasks 'kunnen uitgevoerd worden door zowel de interne dienst als een externe dienst'; the action assigns them to the internal service.",
+          "proposedCorrection": "Phrase the action as tasks of the prevention services (internal, or external where allowed).",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action and actor now name the internal or external service.",
+          "resolutionEvidence": ["e9", "e11"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus w2-9205-b f3] The list of tasks and the allocation of tasks between internal and external services by group are separate rules.",
+          "proposedCorrection": "Consider splitting the internal/external allocation into its own record.",
+          "id": "f5",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Not split: task list and allocation summarise one guidance passage; binding tasks and reports already have records (lk-862b7494, lk-a582d665). Justification in a limitation.",
+          "resolutionEvidence": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babe26c95dcfdd4dbb9d5758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["FPS report models (DOCX, not archived)"],
+      "notes": "Reports by group, actor and group C/D allocation corrected against Codex II.1-6 to II.1-10."
+    },
+    {
+      "propositionId": "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+      "inputSha256": "7785f047632f3304c1afd0ab54661880f8a483088ceb5c0c848817b10f359f89",
+      "outputSha256": "7127a0e6f875ed618309763a0e94667c3f38b7e430ddda30f5d8793fb022f3e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus w2-9205-a f1] The archived Codex art. II.1-2 § 1 defines the groups: construction ('de bouwnijverheid', third paragraph, 2°, k) lowers group A to employers with more than 200 workers and puts employers with 50 to 200 workers in group B (3°); group C covers all employers with fewer than 200 workers not in groups A and B, so a construction employer with fewer than 50 workers is group C (or group D if fewer than 20 and the employer is the adviser). The record's 'group C: fewer than 200 workers without specific risks' (from the page) suggests construction employers cannot be in group C, which misclassifies the small construction companies Flie targets. The Codex counts by the employer's sector ('van wie de onderneming behoort tot'), not by the number of workers doing risky activities, and § 2 sets the counting method (calendar days in the personnel register over the four preceding quarters divided by 365, part-timers below three quarters counted half).",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Cite Codex art. II.1-2: group A more than 1,000 (more than 200 for construction); group B 200-1,000 or 50-200 for construction; group C fewer than 200 and not in A or B (including construction employers with fewer than 50 workers); group D fewer than 20 with the employer as adviser; add the § 2 headcount method. Keep the page's wording as guidance only.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Codex art. II.1-2: group B 50-200 for construction, group C fewer than 200 not in A or B. Quantities and title now state the Codex groups beside the page wording, including that a construction employer below 50 is in group C; the page sector-versus-exposed-worker difference is marked guidance; para 2 headcount method referenced to lk-2f6e6e02.",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus w2-9205-b f1] The page says the reduced thresholds apply when the number of workers performing the risky activity 'reaches' the limit (so 200 and 50 construction workers are inclusive) and that a change of group can also follow from total headcount limits (1000, 200); the record's 'above ... 200 in construction' leaves the boundary unclear and omits the headcount sentence.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "State the construction limits as reached (200 or more, 50 or more workers in construction activities) and add the total-headcount transition sentence.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the page total-headcount transition sentence (e10); boundary stated as unsettled: Codex says meer dan / tussen, the page bereikt is guidance.",
+          "resolutionEvidence": ["e10", "e11", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Codex II.1-2 groups stated beside the page; construction under 50 is group C."
+    },
+    {
+      "propositionId": "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099",
+      "inputSha256": "d6b723325443d3c98f8f9b79f8fdc21a63ad166658764f20c5c39ebaf80f1454",
+      "outputSha256": "3059427d4c83ba8c1792ca4ea3a2f41e169cc4bc0f71ae3a431c7a47f44216f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus w2-9205-a f1] The binding Welfare Act art. 33 § 1 (archived) puts the duty on 'elke werkgever' and art. 33 § 2 requires an accredited external service where the internal service cannot perform all its tasks. Art. 35 § 4 sets one service for a technical business unit made up of several legal entities, and Codex book II, title 2 allows a common internal service (gemeenschappelijke interne dienst) for several employers. The record's 'every undertaking must set up its own internal service' omits these and cites only the page.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Cite Welfare Act art. 33 § 1 with the employer as actor; add art. 33 § 2 (external service supplement); add as exceptions art. 35 § 4 (one service per multi-entity technical business unit) and the common internal service of Codex book II, title 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Welfare Act arts. 33, 35 and 38: actor now every employer (e5), art. 33 para 2 supplement added (e6), art. 35 para 3 sections (e7), art. 35 para 4 single service for a multi-entity technical business unit and the art. 38 common service added as exceptions (e8-e10); Codex common internal service referenced to lk-d5c8df29.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus w2-9205-b f1] 'Every undertaking sets up its own internal service' is overstated against the archived Welfare Act: art. 35 § 4 provides one service for a technical business unit formed by several legal entities, art. 38 allows a common service for an employer or group of employers, and art. 33 § 2 requires supplementary recourse to an accredited external service. Art. 33 § 1 addresses 'elke werkgever'.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rebase on Welfare Act arts. 33 and 35 and add the art. 35 § 4 and art. 38 exceptions and the art. 33 § 2 external-service complement; update the limitation that the Act was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction: rebased on arts. 33 and 35, exceptions art. 35 para 4 and art. 38, art. 33 para 2 supplement, limitation updated.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "p-cf2f955384873c0a55963590",
+            "p-6a2a9a2fe3d055374500d2b0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab675dc9057c9c005b2eacf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a29c377e5d78ef401b7ed96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2414bb8ef83a297e808b92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Welfare Act arts. 34 and 49-50 (technical business unit determination; not read for this record)"
+      ],
+      "notes": "Actor employer; art. 33 para 2, art. 35 paras 3-4 and art. 38 added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

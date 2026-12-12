@@ -1,0 +1,1103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-13c70ef175f4a5bd2d8ecd8e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p103-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "305fc7d63674b082be168096cc9b08113377103c",
+  "startedAt": "2026-12-11T07:52:36Z",
+  "completedAt": "2026-12-11T07:57:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "late-payment-act-2002",
+      "sourceSha256": "ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b"
+    },
+    {
+      "sourceId": "fps-finance-late-payment-rate-page",
+      "sourceSha256": "6e70fc93d1aaefcf48ea178287438cb14a789229a54deebcb31a38130df3f59b"
+    },
+    {
+      "sourceId": "fps-finance-legal-interest-rates-note-2026-h2",
+      "sourceSha256": "8c596d8699e5bd29a86f6f8b11b6f335f0ed833e9f2e9255dc80b346019b518a"
+    }
+  ],
+  "assigned": [
+    "lk-293817a7-2025-43ff-afe7-94b0b78ba7a2",
+    "lk-45e34c8b-b8c5-4724-9d99-3c41b88f3a6e",
+    "lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6",
+    "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+    "lk-4d2775c5-bfa9-46f4-8f86-bc198a56cb89",
+    "lk-5133103e-37c6-42b1-a2eb-832f04219a5a",
+    "lk-5180faa2-211f-47ae-bd05-2aec53ef85fe",
+    "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+    "lk-63dd3214-d156-4105-bd4b-2c831e95ecfb",
+    "lk-66e737ce-dd61-432f-b032-524683e3a5c8",
+    "lk-6b7f6348-204f-48c3-9bbe-595d341521bf",
+    "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+    "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+    "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+    "lk-7ed9c705-2355-4b32-a46b-0b09e499fa13",
+    "lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a",
+    "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+    "lk-a649bfb5-04e6-4069-b7da-637f90ad5b64",
+    "lk-ac5ac52b-73bb-427e-9ce2-a408a4289e64",
+    "lk-b6a857d7-f312-4731-8db5-c5283006f198"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-293817a7-2025-43ff-afe7-94b0b78ba7a2",
+      "inputSha256": "ed551e93b4eda818a0844766aedc50b8f8efa72a7d91570ca71086afb44336c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. VI.2, 1st para., 3° also requires all services the consumer must pay in addition and any extra freight, delivery or postage costs (or the fact that they may be due); 6° (duration and termination conditions of indefinite or auto-renewing contracts) and 7° (sales conditions) are also omitted. The limitations only disclaim items 5 and 8 to 14, so the list reads as complete for the items it names.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add the mandatory extra services and extra delivery costs to the price item and items 6° and 7°, or state in the limitations that they were left out.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f71439c8a21fadc8a13bd4cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64238afe197903fcd8e34bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0da0b0bf1d9e0b20c4f4482",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c2d08ca5a4a477c4ca9aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Commission Implementing Regulation (EU) 2025/1960 (harmonised notice, referred to in art. VI.2/2): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ed551e93b4eda818a0844766aedc50b8f8efa72a7d91570ca71086afb44336c4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise (art. I.1, 1°) and its private homeowner customers acting outside their trade are consumers (art. I.1, 2°), so the rule reaches its contracts with such customers; whether a given customer is a consumer remains a fact for the company.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-45e34c8b-b8c5-4724-9d99-3c41b88f3a6e",
+      "inputSha256": "9804d60cd44dd15cd1d2a9f6654da55630a6547c66a374d9f7d89c2407d1521d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. I.22/1, 1° (archived text) defines amicable collection of debts as any act or practice of an enterprise aimed at inducing the consumer to pay an unpaid debt, excluding collection on an enforceable title; \"without court proceedings\" approximates this. A limitation also says Book XIX \"title 1\" while art. XIX.5 is in title 2 (stale wording). The stated penalty (level 4, art. XV.125/2/2, 2°) was verified in the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. I.22/1, 1° for the definition, word the actor as \"an enterprise acting to induce payment of an unpaid consumer debt other than on an enforceable title\", and correct \"title 1\" to \"title 2\" in the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df7891456b66d9c743503c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8624e503fbdbb5b122e4668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47778764151caf8cc7c8e06d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "9804d60cd44dd15cd1d2a9f6654da55630a6547c66a374d9f7d89c2407d1521d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XIX title 1 applies to every payment arrear of a consumer debt to an enterprise (art. XIX.1), which covers a construction company invoicing private customers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6",
+      "inputSha256": "437d0e340a4a9d07b468e96aa1f27c474749da68b744b86e0c08ef74d0fb9367",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. III.87 § 2 (books kept so that material continuity, regularity and unalterability of entries are ensured) is a separate requirement on how books are kept, not a prerequisite for the art. III.84/III.88 duties; listing it as a condition inverts the logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the III.87 § 2 requirement into the action (or a separate proposition) and leave conditions empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85724492a5e3d68c6c013407",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20d2b5d2db5167c80425bfb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dbb3b409884e56486ec63e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddd2a2974a171c7cce45c4b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a79504a037d4e8f25445f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5ddb8ad644715bc9a5b508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086e4aa6fc1786cd6e53aab0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Royal decree fixing the turnover threshold of art. III.85 and royal decrees on keeping books electronically: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "437d0e340a4a9d07b468e96aa1f27c474749da68b744b86e0c08ef74d0fb9367",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an accounting-obligated enterprise under Book III, so the bookkeeping rule and its sanction apply to it.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+      "inputSha256": "1ad49dc8feae752294ddf6e0144f7a2cd19b8ad20c4fb6fb87b01e5d0d524cf2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-11665fc746b21682c4f22549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7af5494648cd81dedb2fc0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2449465d7e2f314bfafef126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fed95d4f430412551d168b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da1049eedbb8f3a7c2acdaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25b226aae0ebf70ffcff1aaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8633073c3d74ac8b94db83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fac0e7da2aad249fd724baa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a6fc30f6d4ff7f222e9c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ad49dc8feae752294ddf6e0144f7a2cd19b8ad20c4fb6fb87b01e5d0d524cf2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise (art. I.1, 1°) and its private homeowner customers acting outside their trade are consumers (art. I.1, 2°), so the rule reaches its contracts with such customers; whether a given customer is a consumer remains a fact for the company.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-4d2775c5-bfa9-46f4-8f86-bc198a56cb89",
+      "inputSha256": "ab398af63a4fea54ad51f8c9e7f540b0c30f20d1f18bf7a7880f9c9a3d1dcd88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9517a33afd09e11e1202c24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff382764ddf5e40080201cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafb195a298b48d13fa37841",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Arts. VIII.34-VIII.35 (list of legal units) and any royal decree under art. VIII.39 § 3: not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "ab398af63a4fea54ad51f8c9e7f540b0c30f20d1f18bf7a7880f9c9a3d1dcd88",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. VIII.39 § 1 covers writings drawn up in the exercise of a business, which includes a construction company's quotations, measurement statements and invoices.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-5133103e-37c6-42b1-a2eb-832f04219a5a",
+      "inputSha256": "31bd91b4235d00063dbe874ffe19f0dc8c01f5e0fbc7766b4d9f8c632de8ca3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52cb17aa16bbeafec4d2bc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98704a4e28669156ae1323a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea2aea5bc2b7ddec7aedc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80707856c3d5d44ef3d2d2e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "31bd91b4235d00063dbe874ffe19f0dc8c01f5e0fbc7766b4d9f8c632de8ca3b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XIX title 1 applies to every payment arrear of a consumer debt to an enterprise (art. XIX.1), which covers a construction company invoicing private customers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-5180faa2-211f-47ae-bd05-2aec53ef85fe",
+      "inputSha256": "a4f7b724593d606b9589185c13b72561c4623c4d3bead1f75cb26d2b532bda07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1876c51db2b1a6343d549a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8fde98792cb28d44d224b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3299c313776b34f9ddcdf3b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4f7b724593d606b9589185c13b72561c4623c4d3bead1f75cb26d2b532bda07",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise (art. I.1, 1°) and its private homeowner customers acting outside their trade are consumers (art. I.1, 2°), so the rule reaches its contracts with such customers; whether a given customer is a consumer remains a fact for the company.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+      "inputSha256": "7f4f65151cf71d06ae7b8769b9aa16ce09df2f3c8d036f9b0d487027159bae16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Exclusion (a) of art. I.1, 1° is cumulative: an organisation without legal personality is excluded only if it has no distribution purpose AND does not in fact make distributions to its members or persons with decisive influence. The exception text gives only the first limb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add \"and does not in fact make distributions to its members or to persons with decisive influence over its policy\".",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27598813d5bf32fcd71fcd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "7f4f65151cf71d06ae7b8769b9aa16ce09df2f3c8d036f9b0d487027159bae16",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definitions classify a construction company as an enterprise and its private customers acting outside their trade as consumers, which decides whether the consumer rules apply.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-63dd3214-d156-4105-bd4b-2c831e95ecfb",
+      "inputSha256": "db184a93735009ce25f43780fe8395e748389e90f345a37268338b6ab525e8b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Items 32° and 33° sit inside the [1 ... ]1 bracket of art. VI.83, whose footnote (1) is the insertion by the Act of 21 December 2013 (in force 31 May 2014); the commencement can therefore be read from the archive rather than left unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally state that items 32° and 33° are part of the original text in force from 31 May 2014."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb5ee7747b6fd7a07614768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea7fd15eeb8bcc636c91285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df4ae6a57b52e31452bc441f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "db184a93735009ce25f43780fe8395e748389e90f345a37268338b6ab525e8b5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise (art. I.1, 1°) and its private homeowner customers acting outside their trade are consumers (art. I.1, 2°), so the rule reaches its contracts with such customers; whether a given customer is a consumer remains a fact for the company.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-66e737ce-dd61-432f-b032-524683e3a5c8",
+      "inputSha256": "29b8c0730adf38c59473d0ae5b262d8c031fac0231c6d57518cfc25d372ef8ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b5fe2a3d0f3f6b816aad008d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-564b34bea26c0d4c84c1fc16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9204165d91d0c43a6b4d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d87a70dd73d1fadfedb1993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313d245bffc3ef5887f2fc70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22bcd3fec80b18d410e62d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Regulation (EU) 260/2012 and SEPA scheme rules: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "29b8c0730adf38c59473d0ae5b262d8c031fac0231c6d57518cfc25d372ef8ee",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company collects customer invoices by direct debit; the limitations correctly bound the art. VII.29 effect for business payers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-6b7f6348-204f-48c3-9bbe-595d341521bf",
+      "inputSha256": "30fa418c57de604fb58876b97c4925eae4c4e9a6694d0bc9e400ebcba804c088",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The penalty proposition also restates the art. III.86 retention duty (seven and three years), which is an independently amendable obligation already stated in lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a; combining them makes the record change when either text changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Keep the sanction (art. XV.75 with art. XV.70 ranges) and refer to lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a for the retention periods.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cf579efaee495f612e5a7ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78237c995f4dd90954168149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee5255265893412c20fad10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9dbb3b409884e56486ec63e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086e4aa6fc1786cd6e53aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddd2a2974a171c7cce45c4b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Act on criminal-fine surcharges (opdeciemen): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "30fa418c57de604fb58876b97c4925eae4c4e9a6694d0bc9e400ebcba804c088",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an accounting-obligated enterprise under Book III, so the bookkeeping rule and its sanction apply to it.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+      "inputSha256": "2099739f073c5c3ddb9031827fc83443d51b34c85607b9a2b4b02eb2b4ebacf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Implementing royal decree on proof documents under art. VI.89 § 2 (particulars, exempted or covered services): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2099739f073c5c3ddb9031827fc83443d51b34c85607b9a2b4b02eb2b4ebacf7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise (art. I.1, 1°) and its private homeowner customers acting outside their trade are consumers (art. I.1, 2°), so the rule reaches its contracts with such customers; whether a given customer is a consumer remains a fact for the company.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+      "inputSha256": "44910a4ff5a0e7d49d2ea208e71a0e7eb6297d6cfbd6c16049e4daa788766cd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4c30621476a03101f36768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52c0075799f5d6466dd31949",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Act of 18 September 2017 (anti-money-laundering, book III cash limits): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "44910a4ff5a0e7d49d2ea208e71a0e7eb6297d6cfbd6c16049e4daa788766cd0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies if the company's staff take payment in euro from a private customer in person; the limitations bound the fit of the sales-area security exception to site payments.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+      "inputSha256": "a127c4de3f92f7df172bdfc3725d41acd5acaaa73e3f770bca1c594d7c2ee905",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. VI.70 § 2 (not cited) limits the action: supplementary costs are not refunded where the consumer expressly chose a delivery other than the cheapest standard delivery offered; art. VI.72 § 2 likewise ends ancillary contracts without cost \"save the costs of art. VI.70 § 2 and art. VI.71\", which the second exception drops.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add art. VI.70 § 2 as an exception and the cost proviso to the ancillary-contract exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The proposition does not point to the art. VI.73 exclusions (context passage p-8e598df035314ef254f43f61, stated in lk-d88fc745-93ff-4101-8a8c-4db10ba9586f), in particular 14° (construction of new buildings and substantial conversion of existing buildings), 8° (urgent repairs requested by the consumer) and 3° (goods made to specification). For a construction company these decide whether a withdrawal, and so this refund duty, arises at all.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the duty presupposes a withdrawal right and refer to lk-d88fc745-93ff-4101-8a8c-4db10ba9586f (art. VI.73).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05bc11984b259793d642925f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "a127c4de3f92f7df172bdfc3725d41acd5acaaa73e3f770bca1c594d7c2ee905",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's off-premises contracts with private customers where a withdrawal right exists; art. VI.73, 14° removes that right for new-build and substantial renovation contracts.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-7ed9c705-2355-4b32-a46b-0b09e499fa13",
+      "inputSha256": "8e76b8e9da6aacde7170e5e81a51a2d24ad035b78d6811935cdee8f22f72a3ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4af995514d12ed5891750bbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8962765cabc87d9107fce990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7891456b66d9c743503c8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e76b8e9da6aacde7170e5e81a51a2d24ad035b78d6811935cdee8f22f72a3ae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XIX title 1 applies to every payment arrear of a consumer debt to an enterprise (art. XIX.1), which covers a construction company invoicing private customers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a",
+      "inputSha256": "5edf36831bd477d28b47561219d0e2c99e4713b1c1321794c0e2c94e612f8650",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9dbb3b409884e56486ec63e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086e4aa6fc1786cd6e53aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddd2a2974a171c7cce45c4b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Income Tax Code art. 315 and VAT Code retention rules: not read (stated in the limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "5edf36831bd477d28b47561219d0e2c99e4713b1c1321794c0e2c94e612f8650",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an accounting-obligated enterprise under Book III, so the bookkeeping rule and its sanction apply to it.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+      "inputSha256": "d171deb9ad6f6422d9f951679d4014c3b052dae9fe2c6827569b3cd9ed9a3fbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. VI.50 § 2 (in the cited passage, not reflected) limits the action: supplementary costs of a non-standard delivery expressly chosen by the consumer are not refunded; art. VI.52 § 2 ends ancillary contracts without cost \"save the costs of art. VI.50 § 2 and art. VI.51\", which the second exception drops.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add art. VI.50 § 2 as an exception and the cost proviso to the ancillary-contract exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "No pointer to the art. VI.53 exclusions (context passage p-53853f18702b433692b4f396, stated in lk-e0725af2-ec2d-4281-a50c-d75289a66a8b), such as fully performed services, goods made to specification and urgent repairs, which decide whether withdrawal and this refund duty arise.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation referring to lk-e0725af2-ec2d-4281-a50c-d75289a66a8b (art. VI.53).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f586e6a94b2489e48c57bbc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6463277a21fcc0992062256b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35935908f5795cc7c1511353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f1b9c25fbed2fedd643c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53853f18702b433692b4f396",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "d171deb9ad6f6422d9f951679d4014c3b052dae9fe2c6827569b3cd9ed9a3fbe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's distance contracts with private customers where a withdrawal right exists under art. VI.47 and art. VI.53 does not exclude it.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-a649bfb5-04e6-4069-b7da-637f90ad5b64",
+      "inputSha256": "8a2b13b9377d8dba73a98b3469f81ae64f50c038a2da9832296f11fe091fb0b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The statement that missing § 3 content \"remains penalised under art. XV.125/2/1\" has no cited passage. It is correct on the archived text: art. XV.125/2/1, 1° punishes breaches of art. XIX.2 §§ 1 to 3, including the mandatory particulars, with a level-2 sanction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an evidence item quoting art. XV.125/2/1, 1° or move the sentence to the limitations as context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-199b27c933fb9fd511c3210e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4af995514d12ed5891750bbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962765cabc87d9107fce990",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52cb17aa16bbeafec4d2bc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98704a4e28669156ae1323a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea2aea5bc2b7ddec7aedc40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "8a2b13b9377d8dba73a98b3469f81ae64f50c038a2da9832296f11fe091fb0b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XIX title 1 applies to every payment arrear of a consumer debt to an enterprise (art. XIX.1), which covers a construction company invoicing private customers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-ac5ac52b-73bb-427e-9ce2-a408a4289e64",
+      "inputSha256": "357a2533f1eb2ad78d651be0a5834b6e598ac46d8fecb5f83fda94a0b4b5e272",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8fde98792cb28d44d224b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3299c313776b34f9ddcdf3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b5f32578c84bcbf56762c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313d245bffc3ef5887f2fc70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b22bcd3fec80b18d410e62d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825d0495f832d82105e065a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Regulation (EU) 260/2012 and art. VII.3 § 1, 11°: not read (stated in the limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "357a2533f1eb2ad78d651be0a5834b6e598ac46d8fecb5f83fda94a0b4b5e272",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company invoices or takes payment and could add a payment-method surcharge.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    },
+    {
+      "propositionId": "lk-b6a857d7-f312-4731-8db5-c5283006f198",
+      "inputSha256": "62d362a755c879ebd2587196ee183d53be9e59d6374005a806711dab4166d324",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/quantities/2",
+          "explanation": "The 10.5% second-half-2026 figure is correctly labelled as FPS Finance guidance and does not set the cap; the Gazette notice is not archived, so the applicable figure stays unknown. The two readings of the reference-rate cap are an interpretation question, not recorded in the open-question register; no Flie behaviour depends on them yet (no executable rule, ADR 0025), so under D-047877e9 they are documentation only. Level-2 penalty (art. XV.125/2/1, 3°) verified in the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13", "e14"],
+          "proposedCorrection": "If a calculation is ever built, record the two readings in the open-question register and let the administrator set the company value."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8962765cabc87d9107fce990",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7891456b66d9c743503c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8624e503fbdbb5b122e4668",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175a7fcdf75b80abb337fa7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d6c5b09a9a1194818be622",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e11a9af1062a0b84ab1bab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a087ef6129865ac554bda6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bf069abc5a270abe015f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-227b717f460122a5dbb30c21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d47766780db5deb28c944a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbdb7d56362b24304dc0fc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-820ebbce5b6790092b03802a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication and French text of the cited Code of Economic Law articles (Justel Dutch consolidation is a reading aid; amendments after the archived copy not checked)",
+        "Belgian Official Gazette notice of the commercial late-payment rate for the second half of 2026: not archived (FPS Finance note leaves its date blank)"
+      ],
+      "attestation": {
+        "propositionSha256": "62d362a755c879ebd2587196ee183d53be9e59d6374005a806711dab4166d324",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XIX title 1 applies to every payment arrear of a consumer debt to an enterprise (art. XIX.1), which covers a construction company invoicing private customers.",
+        "blind": true
+      },
+      "notes": "No CRITICAL or MAJOR finding. Cited articles checked against the archived Justel text (copy to 4 August 2026, amendments to 20 November 2026); no later amendment marker on the cited provisions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6252 propositions checked, no error; no warning for the 20 assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6252 records, 169 edges: 0 errors, 3 warnings (unrelated records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  },
+  "notes": "Blind initial review. Penalty references (arts. XV.125/2/1 and XV.125/2/2) and the Book XIX definitions (art. I.22/1) were checked in the archived Code of Economic Law outside the bundle passages."
+}

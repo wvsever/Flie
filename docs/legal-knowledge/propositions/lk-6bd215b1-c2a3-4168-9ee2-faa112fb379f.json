@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
   "kind": "threshold",
-  "title": "Internal prevention service page (guidance, not law): in the private sector a service has at least one prevention adviser; below 20 workers without a committee the employer may be the adviser himself, above 20 the adviser is always an employee; with several committees there is one section per committee, each with its own adviser, and one adviser leads the whole service",
+  "title": "Internal prevention service page (guidance, not law) checked against Welfare Act arts. 33 and 37: a private-sector service has at least one prevention adviser; in undertakings with fewer than twenty workers the employer may be the adviser himself (art. 33 § 1, so not at twenty or more), and the internal service is supplemented by an accredited external service for tasks it cannot perform (art. 33 § 2); the page adds, as guidance only, that without a committee and above twenty workers the adviser is always an employee under an employment contract; with sections (several committees) each section and the service as a whole have at least one adviser, and where a service or section has more than one adviser one of them leads it (art. 37)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -65,39 +65,88 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Eenzelfde preventieadviseur kan niet de leiding hebben van twee verschillende afdelingen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-dbb0806c816e7f7bc59102f2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In de ondernemingen met minder dan twintig werknemers mag de werkgever zelf de functie van preventieadviseur vervullen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-dbb0806c816e7f7bc59102f2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de werkgever aanvullend een beroep doen op een erkende externe dienst voor preventie en bescherming op het werk."
+    },
+    {
+      "id": "e9",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-af04955c32c5cc1055562f13",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dan wordt voor de Dienst als geheel en per afdeling minstens"
+    },
+    {
+      "id": "e10",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-af04955c32c5cc1055562f13",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van hen belast met de leiding van de Dienst."
     }
   ],
   "actor": {
     "text": "Private-sector employer organising its internal prevention service.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "Provides at least one prevention adviser; where there are several, appoints one to lead the service (and one per section).",
-    "evidenceIds": ["e1", "e5"]
+    "text": "Provides at least one prevention adviser; where there are several, one leads the service, and with sections each section and the service as a whole have at least one adviser (Welfare Act art. 37; the page says the same).",
+    "evidenceIds": ["e1", "e5", "e9", "e10"]
   },
   "conditions": [
     {
-      "text": "Without a committee and with fewer than twenty workers, the employer may itself act as prevention adviser; without a committee and with more than twenty workers, the adviser is always an employee under an employment contract.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Binding rule (Welfare Act art. 33 § 1): in undertakings with fewer than twenty workers the employer may itself act as prevention adviser; with twenty or more workers it may not. The page words this case as 'without a committee and with fewer than twenty workers'.",
+      "evidenceIds": ["e7", "e1", "e2"]
     },
     {
-      "text": "With several committees: one section per committee with at least one adviser each, plus one for the whole; the same adviser cannot lead two sections.",
-      "evidenceIds": ["e4", "e6"]
+      "text": "Guidance only (the page; not stated in art. 33): without a committee and with more than twenty workers the adviser is always an employee under an employment contract.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Where the internal service cannot itself perform all its tasks, the employer must additionally call on an accredited external service (Welfare Act art. 33 § 2).",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "With several committees: one section per committee with at least one adviser each, plus one for the whole; per the page the same adviser cannot lead two sections.",
+      "evidenceIds": ["e4", "e6", "e9"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "Threshold: twenty workers.",
-      "evidenceIds": ["e1", "e3"]
+      "text": "Threshold: fewer than twenty workers for the employer to be the adviser himself (art. 33 § 1, exclusive: twenty is excluded); the page's 'more than twenty' wording for the employee rule leaves exactly twenty to the Act.",
+      "evidenceIds": ["e7", "e1", "e3"]
     }
   ],
   "limitations": [
     "Research package rq-e40caebdcd077e015ced942730cc85d9 (fps-employment-internal-prevention-service-models). Passages p-c1417fed987003a33219b35c and p-57285b082a58b1d144fba215.",
-    "Source: FOD WASO web page 'Interne dienst voor preventie en bescherming op het werk' (archived snapshot, linking to the 2025 annual report and the accident record sheet). This is explanatory guidance, not law; it summarises Welfare Act arts. 34 to 37 and the Codex on well-being at work (book II, title 1), which were not read. Current force on 8 December 2026 not certified.",
-    "Exactly twenty workers is not addressed by the page's wording ('minder dan twintig', 'meer dan twintig'); check the Codex.",
-    "For Flie: a small company may record that the manager is its own prevention adviser.",
+    "Source: FOD WASO web page 'Interne dienst voor preventie en bescherming op het werk' (archived snapshot, linking to the 2025 annual report and the accident record sheet). This is explanatory guidance, not law; it summarises Welfare Act arts. 34 to 37 and the Codex on well-being at work (book II, title 1), which the page itself did not quote; Welfare Act arts. 33 and 37 (welfare-act-1996) were read for this record in the LR5 improvement, Codex book II was not. Current force on 8 December 2026 not certified.",
+    "LR5 improvement 2026-12-11: the boundary is settled by Welfare Act art. 33 § 1 ('minder dan twintig werknemers'): at exactly twenty workers the employer may not act as prevention adviser himself. The former limitation that exactly twenty was not addressed is withdrawn. Art. 39 lets the King set conditions for employers who act as their own adviser (after advice of the minister for small businesses); those Codex conditions were not checked for this record. The binding art. 33 duty is recorded in lk-dcc783de-45f0-4912-a0c7-4474467ac7a8.",
+    "For Flie: a small company (fewer than twenty workers) may record that the manager is its own prevention adviser.",
+    "LR5 improvement 2026-12-11: added the binding Welfare Act text (art. 33 §§ 1-2, art. 37) after two LR5 reviews; the page's statement that above twenty workers the adviser is always an employee under an employment contract is now marked as guidance only. The threshold and the section structure stay in one record because both summarise the same guidance passage on structure models; the binding threshold has its own record (lk-dcc783de-45f0-4912-a0c7-4474467ac7a8).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -108,14 +157,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the cited section of the FPS page on the internal prevention service; the proposition repeats its schema, marks it as guidance and not law, and concerns every private employer, including small construction companies."
-  }
+  "review": null
 }

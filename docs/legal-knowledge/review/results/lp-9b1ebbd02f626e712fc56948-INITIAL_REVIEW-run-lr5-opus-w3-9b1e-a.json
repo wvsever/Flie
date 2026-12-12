@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9b1ebbd02f626e712fc56948",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-9b1e-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:04:38Z",
+  "completedAt": "2026-12-12T00:06:23Z",
+  "assigned": [
+    "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+    "lk-6f23d02e-2a4d-448a-bce9-d528cb7a2e94",
+    "lk-741c8093-7f73-4583-96d9-440b2a1ad2eb",
+    "lk-9357915e-3c47-4b5c-9ea8-e5f901c5412e",
+    "lk-9d22705b-9ff7-4a9b-8035-08d743604ea1",
+    "lk-9eacbf37-6c75-425a-9e8a-568c3e0c7c62",
+    "lk-c2b19775-a2b0-4ad5-9765-d8a546c1e49a",
+    "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+    "lk-e8c41596-e1a3-43f1-85d7-db4dd23a41ee",
+    "lk-ff1d5e2d-b97b-40a0-bbb0-1d4ae7119ce7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+      "inputSha256": "bdf37c4aa393aa668671a955993656bc83ea0d83de47156e4ac85035efdf2845",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Article 133 punishes the listed conduct only where it is contrary to chapter 4 of the Act of 22 December 2009 (smoke-free enclosed places, protection of workers against tobacco smoke) and its implementing decrees. The record omits this qualifier; the scope of 'work rooms' and any exceptions (for example open-air workplaces) are governed by that Act, which is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Only where contrary to chapter 4 of the Act of 22 December 2009 and its implementing decrees; that Act (scope of work rooms, exceptions) is not archived and was not checked.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7743446fb593545aa5cde4f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f262073730eb160a05bb39",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 22 December 2009 on smoke-free enclosed places accessible to the public and protection of workers against tobacco smoke (chapter 4)"
+      ],
+      "attestation": {
+        "propositionSha256": "bdf37c4aa393aa668671a955993656bc83ea0d83de47156e4ac85035efdf2845",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers are employers under the Social Penal Code and provide work rooms, welfare facilities and collective transport to sites.",
+        "blind": true
+      },
+      "notes": "Accurate for items 1, 2, 3 and 5 and the level-4 aggravation; omitted items 4 and 6 to 8 are disclosed. Underlying Act of 22 December 2009 not archived."
+    },
+    {
+      "propositionId": "lk-6f23d02e-2a4d-448a-bce9-d528cb7a2e94",
+      "inputSha256": "4be4d86dc4c6d7df53355092de977ba2f355664aa80f25096ce163cec7c38990",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Item 1 punishes not designating an internal psychosocial adviser 'die voldoet aan de door de Koning bepaalde voorwaarden' (who meets the conditions set by the King); the action drops this qualifier, so designating an unqualified adviser is not visibly covered. The 50-worker boundary is not recorded under quantities and the 1 May 2016 insertion date (footnote 1) is absent from timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Action item 1: 'not designating within the internal service a psychosocial prevention adviser meeting the conditions set by the King'. Add quantity 'fewer than 50 workers (strict)' and timing 'inserted by the Act of 29 February 2016, in force 1 May 2016'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-437b3e0f7913457086cc1ae5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4be4d86dc4c6d7df53355092de977ba2f355664aa80f25096ce163cec7c38990",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer, including small construction companies, which must entrust the tasks to an external service if they have no internal adviser or fewer than 50 workers.",
+        "blind": true
+      },
+      "notes": "Penalty, actor and alternatives of § 1 are correct; § 2 is a separate offence and correctly out of scope."
+    },
+    {
+      "propositionId": "lk-741c8093-7f73-4583-96d9-440b2a1ad2eb",
+      "inputSha256": "8dc4e846e89aca87ce3b18b514b86f345dc97d9d20d05c9dba3976893233b2b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbf4c265174a5b973d1e0741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073c66597db8ee58018adff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc5364bbf258085d57dea5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5457fd1139901563bf8e1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8dc4e846e89aca87ce3b18b514b86f345dc97d9d20d05c9dba3976893233b2b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Procedural safeguard that applies to any inspected construction employer receiving such a written record.",
+        "blind": true
+      },
+      "notes": "Accurate summary of art. 53 §§ 1 to 3; the 14-day copy rule and its 22 June 2023 footnote are correctly placed. 'Among other things' signals the partial list of § 3."
+    },
+    {
+      "propositionId": "lk-9357915e-3c47-4b5c-9ea8-e5f901c5412e",
+      "inputSha256": "ab005c4ec4388c2404fa156fc0dedd45c3551bde3683cb2ccc77f0287f966810",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69093ae2b07ed73d4e653e98",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab005c4ec4388c2404fa156fc0dedd45c3551bde3683cb2ccc77f0287f966810",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers employing apprentices or other young workers on sites are within scope.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 137 including the per-worker multiplication of the fine; the definition of young worker sits in the Labour Act."
+    },
+    {
+      "propositionId": "lk-9d22705b-9ff7-4a9b-8035-08d743604ea1",
+      "inputSha256": "61928eed8369a04126e3924394dc23882845185e743115d78ea8b9104f3a315a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 44 lists five prohibitions; the action omits 1° second limb (granting access to all or some workers), 4° (applying certain production processes or storing certain hazardous products or waste) and 5° (incorrect risk-identification methods) without saying the list is partial. Item 4 is relevant to construction sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add the omitted limbs of art. 44, or state 'among other things' and list items 1° (access), 4° and 5° as not reproduced in limitations.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 46 2° (stop of work for which required organisational measures were not taken) is an alternative, separate power, not a condition limiting the powers in the action. Also the record describes a power ('mogen') under kind 'prohibition'; the schema has no power kind, so the modality should be clear in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e11", "e12"],
+          "proposedCorrection": "Move the art. 46 2° power into the action as an alternative ('or order work to stop where...'); keep only 'the stop lasts until the persons obliged have taken the measures' as a condition/timing note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65c7a678c089bffb5ac49ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257163f2b5ba0346376192f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61928eed8369a04126e3924394dc23882845185e743115d78ea8b9104f3a315a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites are workplaces under social-inspector supervision where such prohibitions and stop-work orders are issued.",
+        "blind": true
+      },
+      "notes": "Core powers and the health-or-safety trigger are correct; structure and coverage need tidying."
+    },
+    {
+      "propositionId": "lk-9eacbf37-6c75-425a-9e8a-568c3e0c7c62",
+      "inputSha256": "56e748588ba5380b5404c235062368001400990278967eec9bf4765bc94abfed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action omits obstruction of the exercise of the mandates of representatives (§ 1 1° b, § 2 5° and 6°, § 3 2°) and the condition that each paragraph applies only where the employer acts contrary to the named law or generally binding CAO (for § 3, a CAO under which a union delegation is set up).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e7"],
+          "proposedCorrection": "Add 'or obstructing the exercise of the representatives' mandates' and a condition: 'each paragraph applies only where the body exists under the cited law or generally binding CAO'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d4684e9b80107588b3edbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5e32ad8fd1000a7c83ec5fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34bb03a41042148bd8f2a319",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56e748588ba5380b5404c235062368001400990278967eec9bf4765bc94abfed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies with a works council, prevention committee or union delegation (PC 124 CAO) are within scope.",
+        "blind": true
+      },
+      "notes": "Level and bodies are correct; §§ 4 to 7 omission disclosed."
+    },
+    {
+      "propositionId": "lk-c2b19775-a2b0-4ad5-9765-d8a546c1e49a",
+      "inputSha256": "8f88bc430c3ae1f731d80f71df9efc70621d5cf8cfe3d72d211a6f9fadeae185",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffee88d255a6d55f8f7113ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8f88bc430c3ae1f731d80f71df9efc70621d5cf8cfe3d72d211a6f9fadeae185",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Products and substances used on construction sites can be sampled from the employer or holder.",
+        "blind": true
+      },
+      "notes": "Accurate: inspectors' sampling power with notice, holders' duty to provide packaging, King sets rules."
+    },
+    {
+      "propositionId": "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+      "inputSha256": "cff1edc1bf12813e4fb4e45e09a017600f4e9568d85bef98d8bda649213ec97b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The relevance note says 'the company must be able to give an inspector access'. Under the current text the inspector may obtain access to carriers reachable from the place (§ 1, second paragraph) and opposition leads to an obstruction report (§ 3); a positive employer duty to arrange access to carriers not reachable from the place is § 1/1, inserted by the Act of 15 January 2018 with entry into force 'onbepaald' (undetermined). The note should mark its statement as inference and say § 1/1 is not in force. Also the action omits 'even when the inspectors are not charged with supervising that legislation' in § 1 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "proposedCorrection": "Reword the note: 'Inference: data reachable through Flie from a workplace fall under § 1, second paragraph; opposing access is obstruction. Future § 1/1 (Act of 15 January 2018, entry into force undetermined) is not in force.' Add the 'even if not charged with supervising that legislation' qualifier to item 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35681305c467e604f8daf11a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2ff485519b63ef78f00539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3779ff0b0847d8ce87adb444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1a832ef249da3df31e7731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cff1edc1bf12813e4fb4e45e09a017600f4e9568d85bef98d8bda649213ec97b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites and offices are workplaces where inspectors can require production of time and site records, including those held in Flie.",
+        "blind": true
+      },
+      "notes": "Current § 1 and § 4 correctly stated; future version correctly kept apart."
+    },
+    {
+      "propositionId": "lk-e8c41596-e1a3-43f1-85d7-db4dd23a41ee",
+      "inputSha256": "0366beb856ec89fafc61537a38a4f2d8e539fbea17ec8697b3aadaca5245197a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Items 3° (no adapted measures when the worker invokes a danger confirmed by the occupational physician) and 6° (not informing workers of the evaluation results and general measures, moved into § 1 by the Act of 15 May 2024, in force 1 July 2024) are not named; the court's power to impose arts. 106 and 107 penalties is not mentioned. 'Flie must not record pregnancy' is a product choice, not a legal statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e7"],
+          "proposedCorrection": "Add items 3° and 6° (with the 1 July 2024 date for 6°), the arts. 106-107 power, and label the Flie note as a product decision.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-261793f92fcfcaaad56e05d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-504af23e2da9eb452140c1c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0366beb856ec89fafc61537a38a4f2d8e539fbea17ec8697b3aadaca5245197a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers employing female workers are subject to the Labour Act maternity protection rules penalised here.",
+        "blind": true
+      },
+      "notes": "Listed items and the level 4 aggravation are correct; 'among other things' hedges the omissions."
+    },
+    {
+      "propositionId": "lk-ff1d5e2d-b97b-40a0-bbb0-1d4ae7119ce7",
+      "inputSha256": "eeda8d1e2110c559790317cc929153a338abd518620ec2ffe2375100afc7de2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ea99bf8f3e237d7ff21a756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba9a872df0b1aa9bee0cbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc22699c0053c9b937fcfbc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eeda8d1e2110c559790317cc929153a338abd518620ec2ffe2375100afc7de2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer, including construction companies, that receives a formal psychosocial intervention request.",
+        "blind": true
+      },
+      "notes": "Selective listing is disclosed; level 4 correctly limited to 2° e). 'Not hearing the worker' refers to the worker facing individual measures (2° c), acceptable as summary."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

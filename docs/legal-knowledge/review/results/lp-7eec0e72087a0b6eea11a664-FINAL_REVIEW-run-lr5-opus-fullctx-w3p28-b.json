@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7eec0e72087a0b6eea11a664",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p28-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:13:30Z",
+  "completedAt": "2026-12-11T23:17:10Z",
+  "assigned": [
+    "lk-05d3cb71-2149-4869-a045-a379854792ff",
+    "lk-185e7a7d-4b30-4152-bc34-3c1c4ae2d242",
+    "lk-84ec16ed-c28b-4bca-ba2e-4292a90dd7dd",
+    "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+    "lk-2cf79844-0eec-47ec-98a7-6b4dfce819ad",
+    "lk-4c95dbe3-3d8f-4daf-ac14-94696b5f2e13",
+    "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05d3cb71-2149-4869-a045-a379854792ff",
+      "inputSha256": "21646b88b3ce96defeb2069761b08a044eee4745b07aa5162c5b1e1b67b61085",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no binding royal decree for CAO 164 is in the archive, so binding status is not verified. The archived NAR table of national collective agreements (nar-cao-table-2026-04, PDF page 62, CAO 164 row; a list, not law) records CAO 164 as made generally binding by royal decree of 7 April 2023 (Belgian Gazette 19 May 2023). Read with art. 32 of the Act of 5 December 1968 (the decree takes effect from the agreement's entry into force, at most one year before publication), that would give general binding force from 1 May 2023. The decree text itself is not archived, so the record's caution is defensible, but it should not say the archive holds nothing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e25"],
+          "proposedCorrection": "Replace the binding-status sentence: 'The archived NAR table of national agreements (nar-cao-table-2026-04, p. 62) lists CAO 164 as made generally binding by royal decree of 7 April 2023 (Gazette 19 May 2023); the decree text is not archived, so this is not verified against the decree. If confirmed, under art. 32 of the Act of 5 December 1968 it binds all employers and workers in its scope from 1 May 2023.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The art. 32 reading says the 1 September 2024 decree's general binding force reaches back only to 7 January 2024. That is right for general binding force, but it leaves out that from 1 September 2023 the PC 124 agreement of 26 June 2023 already bound member employers of the signing organisations (art. 19 of the 1968 Act). Its clauses on individual employment relations also bound other employers in PC 124 unless a written clause in the individual contract departed from them (art. 26). A reader could wrongly infer that EUR 0.24 per km still applied to non-member employers until 6 January 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e25"],
+          "proposedCorrection": "Add: 'Before the decree's effect, the 26 June 2023 agreement already applied from 1 September 2023 under arts. 19 and 26 of the Act of 5 December 1968 (members of the signing organisations, and other employers in PC 124 unless a written clause of the individual contract departs from it).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51a01b365c0ad7fefa9d0efd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34540cdb280ebc7f5f541afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe2c51b5c491b7cce8845f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171c714859019f6e855b33b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58fb1b8ebc9a2fb4c661819a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e670f7d2cff5ecc0865fa43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9fc6041e2dcecc04c906238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7cb9ad341cb7dc2755f78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0313fc13869b425e8170af06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18fc40941859168a257ac1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc2d4f4cd65052ff1ba1273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c9564fdbaa76405f6ba9323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73264091c900d1551d0133f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395fa474b54ce7bd07c581f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (Gazette 19 May 2023), named only in the NAR table; not archived",
+        "CAO 164 indexed per-km amounts for 2024 and later (not archived; the tax-exemption maxima in circular 2026/C/102 use another base and are not the CAO amount)",
+        "Any royal decree making the PC 124 agreement of 5 February 2026 (198496/CO/124) generally binding; not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "21646b88b3ce96defeb2069761b08a044eee4745b07aa5162c5b1e1b67b61085",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 workers who cycle to work get the sector bicycle allowance, which since 1 September 2023 refers to the CAO 164 art. 6 amount and from 1 October 2026 is EUR 0.32 or the higher CAO 164 amount; the record states this.",
+        "blind": true
+      },
+      "notes": "Checked against arts. 2-6 and 10 of CAO 164, PC 124 travel agreements of 2019, 26 June 2023 (binding decree of 1 September 2024) and 5 February 2026, and arts. 19, 26, 31 and 32 of the 1968 Act. Amounts, the 20 km cap, the bicycle definition, the suppletive rule and the art. 2, § 3 exclusion are correct. Two minor completeness points; no material error."
+    },
+    {
+      "propositionId": "lk-185e7a7d-4b30-4152-bc34-3c1c4ae2d242",
+      "inputSha256": "8598004dd874dc8b7f22185dc0b0c24037bedb1d5bdc7f83f9800baae3566a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation still describes the PC 124 sector bicycle allowance as EUR 0.24 per km under the 2019 travel agreement. That amount was replaced from 1 September 2023 by the CAO 164 art. 6 amount (PC 124 agreement of 26 June 2023, art. 4, made binding by royal decree of 1 September 2024). From 1 October 2026 it becomes EUR 0.32 or the higher CAO 164 amount (agreement of 5 February 2026, art. 6). The sister records lk-05d3cb71 and lk-dcf73e89 have already been corrected on this point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the parenthesis with: 'for PC 124 the sector travel agreement of 30 September 2019, art. 6 as amended, grants a bicycle allowance instead of travel refund and mobility allowance (EUR 0.24 until 31 August 2023; the CAO 164 art. 6 amount from 1 September 2023; EUR 0.32 or the higher CAO 164 amount from 1 October 2026; see lk-05d3cb71-2149-4869-a045-a379854792ff)'.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Binding status: the archived NAR table (nar-cao-table-2026-04, p. 62) lists CAO 164 as made generally binding by royal decree of 7 April 2023 (Gazette 19 May 2023). The decree text is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the NAR table lists a binding royal decree of 7 April 2023 (Gazette 19 May 2023), and that this is not verified against the decree text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34540cdb280ebc7f5f541afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffe2c51b5c491b7cce8845f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a95016d53f20fa502db7476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c73d2d0a401325fbb23764e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f933bd24bac775d61a25be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (Gazette 19 May 2023); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8598004dd874dc8b7f22185dc0b0c24037bedb1d5bdc7f83f9800baae3566a04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers outside a sector-specific bicycle regime would follow CAO 164 art. 8 for the monthly declaration on honour. For PC 124 the sector agreement's modalities apply (art. 2, § 2), and the record states this.",
+        "blind": true
+      },
+      "notes": "Arts. 7 and 8 are quoted and read correctly. Only the limitations need updating."
+    },
+    {
+      "propositionId": "lk-84ec16ed-c28b-4bca-ba2e-4292a90dd7dd",
+      "inputSha256": "e24d81d717ade956c3399af2c4e3be1926270f9465d028db2b451feb867c82ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Same stale note as in lk-185e7a7d: it names EUR 0.24 per km under the 2019 PC 124 travel agreement as the sector allowance. That amount was replaced from 1 September 2023 (PC 124 agreement of 26 June 2023, binding decree of 1 September 2024) and changes again from 1 October 2026 (agreement of 5 February 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the EUR 0.24 parenthesis with a pointer to the corrected PC 124 exception in lk-05d3cb71-2149-4869-a045-a379854792ff.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the archive does not show whether a royal decree made CAO 164 generally binding. The archived NAR table (nar-cao-table-2026-04, p. 62) lists a binding royal decree of 7 April 2023 (Gazette 19 May 2023). The decree text is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite the NAR table entry as unverified evidence of a binding decree of 7 April 2023 (Gazette 19 May 2023).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18fc40941859168a257ac1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc2d4f4cd65052ff1ba1273",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (Gazette 19 May 2023); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e24d81d717ade956c3399af2c4e3be1926270f9465d028db2b451feb867c82ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duration and entry into force of CAO 164 matter to any Belgian employer, including construction companies, that falls back on it.",
+        "blind": true
+      },
+      "notes": "Art. 10 is read correctly: indefinite period, in force 1 May 2023, six months' notice."
+    },
+    {
+      "propositionId": "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+      "inputSha256": "1e77c3ba097a9c59f02d4ef8329d8bd634c3f49a0c606f751f9c348615645b44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The timing entry says no binding decree is archived, so whether and from when CAO 164 is generally binding is unknown. The archived NAR table of national agreements (nar-cao-table-2026-04, PDF p. 62, CAO 164 row; INSTRUCTION, a list not law) states 'Algemeen verbindend verklaard bij KB van 7 april 2023 (BS van 19 mei 2023)'. Under art. 32 of the 1968 Act (already cited as e26), the decree would then take effect on 1 May 2023, the agreement's entry into force. The decree text is not archived, so this cannot be made a verified fact. The record should still report this archived evidence rather than an unqualified 'unknown'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e26"],
+          "proposedCorrection": "Timing: 'The NAR asked for a binding royal decree; the archived NAR table (nar-cao-table-2026-04, p. 62) lists it as made generally binding by royal decree of 7 April 2023 (Gazette 19 May 2023), which under art. 32 of the Act of 5 December 1968 would take effect from 1 May 2023. The decree text is not archived, so this is not verified against the decree.' Add the NAR table as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The art. 32 reading limits the PC 124 June 2023 agreement's general binding force to 7 January 2024 at the earliest. It omits that arts. 19 and 26 (already summarised in this record's actor) made the agreement apply from 1 September 2023 to member employers and, unless a written contrary clause exists, to other PC 124 employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e15", "e21", "e26"],
+          "proposedCorrection": "Add that before the decree's effect the 26 June 2023 agreement already applied from 1 September 2023 under arts. 19 and 26 of the 1968 Act.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a90d4ab4e9bc3242e4107db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b704bde073af81aeebdd30e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43175e73fc31502ffbe4bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3d8840d059340fdd4762a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1ba367ed4f3aa9dadf7941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c9564fdbaa76405f6ba9323",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73264091c900d1551d0133f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7cb9ad341cb7dc2755f78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0313fc13869b425e8170af06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18fc40941859168a257ac1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc2d4f4cd65052ff1ba1273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6820da51515252faf89b69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8462a02d0ef836167a2befdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd2d9e3842ad989d3b7346ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395fa474b54ce7bd07c581f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (Gazette 19 May 2023); not archived",
+        "Any royal decree making the PC 124 agreement of 5 February 2026 generally binding; not archived (deposit notice pc124-deposit-notice-2026-04-01 shows registration 198496/CO/124 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e77c3ba097a9c59f02d4ef8329d8bd634c3f49a0c606f751f9c348615645b44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record correctly makes CAO 164 suppletive to the PC 124 sector bicycle allowance, which construction employers of manual workers apply.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2 and 10 of CAO 164 and arts. 1, 19, 26, 31 and 32 of the 1968 Act were checked and are correctly summarised. The binding-status gap is a minor coverage point, because the decree text itself is not archived."
+    },
+    {
+      "propositionId": "lk-2cf79844-0eec-47ec-98a7-6b4dfce819ad",
+      "inputSha256": "274ad95a595e9b3c8bb8a488002c3f30980e0185517bce0009a6df0a329ca2b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df982aa52700cba24e8d4acb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0cb57ec6052497b7fa44e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42030bcb15be10057629cba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-570221e2ae9e46116c617b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e96ce6746c054e9321c8cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87e08f1213616fdda2974ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c87184a80ba11389543429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e07471d84f5cdf2657b6e287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e26fec89ff4f034a7919f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6c9939733605f84981d786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2a5fac5f75e30364fa878c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e25403a46848eefff1377d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c42e9ddcd3593e7de0b2380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45792e92a3a5979181a37ba8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b37ae64fa60f9d84ede1fa20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc8f33f4240d13ce158fdce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107d68eb2363a61a4aa2b5d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6112366562f3ee8733f520c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be91438f23c8d1fa263e288e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898ea5fba0968a5a2fc78028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07bbd872c96faeae45bce516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd9d78bb596ab27043a2022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af60c37b19c5bd0ac48987bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d3114bca0d74baaf949805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abea7509a58d40820fed0cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0b94d174dcc178b1b2f4a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "274ad95a595e9b3c8bb8a488002c3f30980e0185517bce0009a6df0a329ca2b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that grant eco-cheques through a company agreement, or to PC 200 white-collar staff, must follow the CAO 98 list; the 98/12 list governs from 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Compared the 98/12 list with the 98/11 coordinated list: Fairtrade and ASC added; fridges A-C (was A-D); dishwashers A (was A-C); washing machines A unchanged; washer-dryers A-C (was A). Decree date, publication, registration and entry into force match the Justel and Gazette sources. The art. 7 termination clause was verified in the coordinated text."
+    },
+    {
+      "propositionId": "lk-4c95dbe3-3d8f-4daf-ac14-94696b5f2e13",
+      "inputSha256": "7a9abcdc1438049ae67ff57220abae246e0678d24cccde0b8467c5878d052dfd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf548b4b8466329d4433128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0325a09598a7521f177c334c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76449a3798067eaa40976d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a223af9fdb541f796edc7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfff90b2af1812ffddc76f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce91947b877ffddd96046846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5467d87fb32be996214afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5886f6994629f85ded33c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ccd029996920cbad3327d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586aeeb93fece27620909009",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341a923af0fd8cf608887150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfce02d3fb30f09c2d7c0c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6874a2f1c7be700e57f7ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb071551c369ae0af1abc49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f6fc0fa8b6b25f1ef7f817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0f285dbe05bef0cf6ed745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3341965c1cb118b008acf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926c821dae659c6152e6c31c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa6783e725b8a85ec11c4a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4f1df8286b13d458fc8cfa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6bfb61da4b6a32d7f1ee80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba58bf9edc28d94a63e89c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099fa2cd2fb1d38ed95738e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4007d099463a71e141308a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78bd0146e62f2e5b7f60afc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6e112d967411fc054a14f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329d59733de197a87da3b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30b91749a4e601443abab079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec87aac8db70a1702e6515d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d78937227fd389374f7a8b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c817461f5d9f562cd611ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fdc94e2ecd497d7a3640df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b03c69589d5da75389bed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b89e84d9261eef6c534f668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ca24a0d5aee308b5ab8db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec08ae0a8e341f42ace8295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b580abee8b49c8279754b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4e374f69739b707e031544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00ba43d494087481825e7e35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bfbfc214a0bd4724bfa31bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a821084011ec46a41e6410",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba63ca8ba87eef5192a2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b851c0eba6efc98921ef842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de1a33250e2ad29345bc8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b3db3348407e4c3656c3d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d19feb0d5ffac103379c165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d412b7d5ee77f640d75d2b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-640c6611ae21b30ca9d0f347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4dba7f3c4eb500407e70e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38feeb012ece1c5ffd12c326",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b58962afe2f3c8648e38d42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39801ae455d5a3d3e7970e7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d95d8de8c154837fd79c9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7db2e6487c1f6fe0fbea0f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a72c68c258597ffc3a325072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e7137ad4b7debb013d3a52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387addab5ad0f1507e32e625",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce53c01e6a31e23dcf220e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418fdbf0a8c6a33da728fa84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c885cff4c687baf82e9301",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-848df57996a438754b2ac912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440328e1fe9e65e39d44fc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1498b677ceb930acab0a05f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79b8ae31c4163189bd011428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ece692ae53ccbed5feed3516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4239d03e7b615ff4bed59c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fd3eef2de1663bf6c6a96c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26d0e5390e141a63ce3e1972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e07471d84f5cdf2657b6e287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e26fec89ff4f034a7919f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aca41d850a24ab74d1ce55da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e96ce6746c054e9321c8cf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87e08f1213616fdda2974ddf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639bf1442b17d71fe1f5834f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f838152824b158e1801f9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7951e68d5925203bd4b7c35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5195610e57855aa4aa3f4587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a626208329011953d9970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d9287a0b6471a1e66c35aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6c9939733605f84981d786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2a5fac5f75e30364fa878c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b37ae64fa60f9d84ede1fa20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc8f33f4240d13ce158fdce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107d68eb2363a61a4aa2b5d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be91438f23c8d1fa263e288e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898ea5fba0968a5a2fc78028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07bbd872c96faeae45bce516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd9d78bb596ab27043a2022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af60c37b19c5bd0ac48987bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d3114bca0d74baaf949805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abea7509a58d40820fed0cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0b94d174dcc178b1b2f4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a9abcdc1438049ae67ff57220abae246e0678d24cccde0b8467c5878d052dfd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Eco-cheques granted by a construction employer are subject to the generally binding CAO 98 as amended, which binds all employers in its scope.",
+        "blind": true
+      },
+      "notes": "Checked each binding decree date and entry-into-force date against the archived Justel pages (98 to 98/12). Every decree published after its agreement took effect was published within one year of that date, consistent with art. 32 of the 1968 Act."
+    },
+    {
+      "propositionId": "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+      "inputSha256": "ab6befa0764595f884428791531085010f8385fe2483f17c7ec84fac1200afb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5195610e57855aa4aa3f4587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a626208329011953d9970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca01f3724b1f31c26668eb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09e8d20d1e90c7302fe01e7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d9287a0b6471a1e66c35aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931175570bd6c4dd2ebc1dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0325a09598a7521f177c334c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76449a3798067eaa40976d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a223af9fdb541f796edc7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfff90b2af1812ffddc76f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68455a30b6bdfe91ebc317c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a01a0aaed1e574c4e1986115",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361107f8289966be5798355a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc293823a1f946e1ed1a76ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25e2e943f07592df04ef24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2a2fac6a61a2609eb50fb84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab6befa0764595f884428791531085010f8385fe2483f17c7ec84fac1200afb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer that grants eco-cheques (company agreement, or PC 200 for white-collar staff) must apply at least the CAO 98 art. 6 pro rata and suspension rules. The record notes that PC 124 sector eco-cheques ended on 31 March 2026.",
+        "blind": true
+      },
+      "notes": "Art. 6 (art. 8 in the 2009 Gazette annex) and the 98bis amendments (arts. 2 and 3, for cheques issued from 1 January 2011) are read correctly, and the youth and senior holiday point is correctly attributed to the commentary. No later amendment of art. 6 was found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

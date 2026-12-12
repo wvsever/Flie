@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
   "kind": "deadline",
   "title": "Expert examinations of stores of dangerous gases (VLAREM II art. 5.17.3.1.8, version from 23 February 2017, and art. 5.17.3.3.8, version from 5 September 2016): the examinations the section prescribes are made by an environmental expert in the discipline of tanks for gases or dangerous substances and cover the EC declaration, certificates and instructions, compliance with the section and the permit, a leak test and the state of preservation and corrosion protection, ending with the certificate of art. 5.17.3.1.9; periodic examinations take place at least every five years from commissioning (six years for vacuum-insulated tanks) and after every important modification or repair, or sooner where the previous certificate says so; LPG tanks up to 13,000 l may have an external examination only; LPG tanks above 13,000 l have an internal examination at least every twenty years and an external one every five years; compressed-air tanks above 300 l always have an internal examination; the expert may change internal-examination intervals with reasons up to ten years (the permit up to twenty); cathodically protected buried tanks have the protection checked yearly by a soil-corrosion expert; safety valves of gas storage tanks are reset at least every ten years; fixed gas tanks follow these terms (art. 5.17.3.3.8), with vacuum-insulated tanks also checked by the operator's appointee at least every two years",
@@ -268,7 +268,8 @@
     "Read and not quoted: the internal examination at (re)commissioning and when it may be omitted (inert-gas filling at 100 mbar with a constructor's or expert's certificate), the alternative examination methods and their certificate, the ultrasonic check of buried tanks without cathodic protection, the pressure test at 1.25 or 1.43 times only where the expert deems it necessary, and art. 5.17.3.3.8 §§ 2, 4 and 6 on external safety valves and LPG-station check valves. The 'i' before 'maximumtermijn' is in the archived text.",
     "The royal decree of 21 October 1968 (art. 14.1) also sets a five-yearly examination of propane and butane stores by an approved body; its force in Flanders is unsettled (lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081). The two texts agree on five years; VLAREM II alone allows the external-only examination up to 13,000 l.",
     "For Flie: a depot or site gas tank record could hold the last expert certificate, its date and the next due date the expert states, with a reminder before it; the office types the dates. Flie computes no due date as law and must not claim that an examination is valid or that a store complies.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11 (Opus, run-lr5-opus-w1-dfc7-imp): split. Two blind Opus initial reviews (run-lr5-opus-w1-dfc7-a and -b) found this record bundled independently amendable rules with different actors, triggers and intervals; it also omitted the three-year safety-valve check for vacuum-insulated tanks and the internal-examination default for other gas tanks. Successors: lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da (examination content), lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa (internal examination by tank type), lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7 (expert's change of internal intervals), lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8 (buried tanks), lk-eebadd1d-c24b-4c03-ab25-849e8debb100 (safety devices and valves under 5°) and lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb (art. 5.17.3.3.8 § 3). The five/six-year periodicity of § 2 and the LPG rules up to and above 13,000 litres are already stated in lk-ddee66b7-4a51-492c-a506-62c2b523b05f, which was not created as a successor of this record, so no successor edge is claimed for it. This record keeps its text and history."
   ],
   "secondOpinions": [
     {
@@ -278,14 +279,17 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "79ad323eb11bacbb91550872c102cc25e7b826652b6e008485c53084efdba603",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Gas tank inspection provisions read; items 2 and 3 quoted; LPG tanks."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of VLAREM II arts. 5.17.3.1.8 and 5.17.3.3.8; two blind Opus initial reviews (run-lr5-opus-w1-dfc7-a and -b, 11 December 2026) found it bundled rules with different actors (gas-tank expert, soil-corrosion expert, operator's appointee), triggers and intervals. The periodicity of § 2 and the LPG rules are already in lk-ddee66b7-4a51-492c-a506-62c2b523b05f and are not duplicated. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+      "lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa",
+      "lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7",
+      "lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8",
+      "lk-eebadd1d-c24b-4c03-ab25-849e8debb100",
+      "lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb"
+    ]
   }
 }

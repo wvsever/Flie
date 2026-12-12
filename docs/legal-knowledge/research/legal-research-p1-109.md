@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-d40aef49ced39e97a68c6b72`
+Batch identity: `rb-652a202793de270c70800d98`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-fa8b9c8bb5c9728e97d0f69157a282e5
 
@@ -189,12 +189,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-a86ff808fcdc6ff0922b8b35`
 - `p-20419f3cfb8ca0d029fbb74a`
 
-## rq-476321e6d66b12ceb6e9cc4ef62da8a0
+## rq-0bca6f41d462426c8157d16020d61867
 
 - Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
 - Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 21
+- Passages: 14; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -202,6 +202,16 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ddb3931896ee7695dd1f8789`
 - `p-40e2d846ee610f518096dd92`
 - `p-03bac99082b0ea309e1f935b`
+- `p-a22dc422451de0fe105f0b84`
+- `p-32ff9fc92530080c33212d06`
+- `p-f704670783948d34d5d9fad5`
+- `p-e5ed8d5ef9f78e4254d5fef2`
+- `p-1b0120aaa7993027e032b54c`
+- `p-5aa3c5ea2473e1a7c055cd7f`
+- `p-82682ba9b2a5fb0b08504acf`
+- `p-d2a7156117dcfc971795955c`
+- `p-6870a100b643b04d67b6738f`
+- `p-dccf7d3f820af3c5d518f140`
 
 ## rq-33235e0179a22b9dd48b474f7e3417c3
 

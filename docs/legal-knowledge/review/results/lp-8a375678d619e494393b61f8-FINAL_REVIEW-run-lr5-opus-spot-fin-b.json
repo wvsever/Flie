@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8a375678d619e494393b61f8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9482a4cebb02d6742c9b876bf66853d383f0bb8",
+  "startedAt": "2026-12-11T18:14:57Z",
+  "completedAt": "2026-12-11T18:17:29Z",
+  "assigned": [
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+    "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+    "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "SELF_CONTAINED: the title says the 9.12% is due on '100% of the gross pay declared in the quarterly DmfA', but art. 4 § 1 of the deposited agreement (p-5e55bd029939f86d6572bca2) limits the base to the gross pay of the manual workers (ouvriers/arbeiders) and temporary agency workers on the DmfA, not white-collar employees' pay. The conditions state this correctly; only the title is broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Title: '... on 100% of the gross pay of manual workers and temporary agency workers declared in the quarterly DmfA ...'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian PC 124 construction employer files the quarterly DmfA for its manual workers and owes the fidelity contribution under the generally binding agreement of 12 September 2013 (RD 28 April 2014).",
+        "blind": true
+      },
+      "notes": "Rate 9.12% (9% + 0.12%) and the 100% DmfA base checked against the deposited agreement arts. 2 and 4 § 1 (Dutch and French), the student-contract exclusion of art. 1 § 1 and the generally binding RD of 28 April 2014 (art. 1). Amendment of 14 February 2019 touches only art. 1 §§ 2-3. Later amendments after 2019 not searched, as the record says."
+    },
+    {
+      "propositionId": "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+      "inputSha256": "15dbe94e80dae448771dda3dc1f029b6da3f22a1eefbd6e9831b23dadc8659ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e73b13cfd96eeeb6f8c4bba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57200b9ccafdb4d5dc6ab68c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ddcc05045f1f43fe4ef40f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db89496f98da9b83db858d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15dbe94e80dae448771dda3dc1f029b6da3f22a1eefbd6e9831b23dadc8659ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian PC 124 employer owing fidelity (and, if category A/B, bad-weather) contributions pays them to OPOC/PDOK under arts. 7-9 of the generally binding agreement of 12 September 2013.",
+        "blind": true
+      },
+      "notes": "Arts. 6-9 read in the deposited agreement: quarterly payment by the last day of the month after the quarter, transfer only, crediting date counts, 10% surcharge and social-security-rate interest from expiry of the art. 7 period; art. 9 20 working days for approved social secretariats. Foreign-employer exceptions match art. 1 § 2 as replaced and § 3 as added by the agreement of 14 February 2019 (in force 1 January 2019; RD 23 June 2019 art. 1 read). Entry into force 1 September 2013 per art. 24."
+    },
+    {
+      "propositionId": "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+      "inputSha256": "2ea717645e4e73e623c4334a7ede0c6117d6a6df3fed1f50fce96771e1abc701",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ea717645e4e73e623c4334a7ede0c6117d6a6df3fed1f50fce96771e1abc701",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns mainly foreign employers posting PC 124 workers to Belgian sites; a Belgian construction company itself files the DmfA and falls under art. 4 § 1 instead, which the record makes clear.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2 checked in the deposited agreement (registration before works start; special declaration by the last day of the month after each calendar quarter). Inferences on how the foreign-employer exclusions reach art. 4 § 2, and the unknown link between the art. 1 § 3 Limosa registration and the art. 4 § 2 registration, are labelled as such. Art. 5 (ex officio calculation when no declaration) not in the record; not needed for this deadline record."
+    },
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "SELF_CONTAINED / NEGATIVE_SCENARIO: the actor is 'the employer, towards its own employees who work at a workplace where cleaning and/or maintenance activities within the chapter are carried out', and the negative scenario makes location the trigger. Art. 23 (p-b4dba33c250c01ca9294a416, read in programme-act-2022-12-26) applies the chapter to employers that perform cleaning and/or maintenance activities as contractor or subcontractor (2°) and to employees who carry out tasks for those employers (1°). So the art. 37, first paragraph duty falls on the employer that itself performs art. 22, 2° activities, not on any employer whose staff happen to work at a building where another firm cleans or maintains. As written, a construction company renovating a building where a separate cleaning contractor works would wrongly appear bound. The limitation 'performs or engages' is also too broad for this employer duty: engaging a cleaning contractor does not make the client the employer-duty bearer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An employer that, as contractor or subcontractor, performs cleaning and/or maintenance activities within art. 22, 2° (art. 23, 2°), towards its employees who carry out those tasks for it (art. 23, 1°).' Add a condition citing art. 23 (p-b4dba33c250c01ca9294a416) and art. 22, 2° (p-c5fc14d2c5c093cce4712085), or a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 with its digest. Negative scenario: a construction company whose workers renovate a building where an unrelated firm performs the cleaning, and which itself performs no art. 22, 2° activity, is not bound by art. 37, first paragraph. In the scope limitation, replace 'performs or engages' with 'performs'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4757ca2ab640871041b1e6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "cleaning-attendance-royal-decree-2024 (art. 12 compatibility rule, cited only as a pointer; not reread)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it itself performs cleaning and/or maintenance activities within art. 22, 2° as contractor or subcontractor (art. 23, 2°).",
+        "blind": true
+      },
+      "notes": "Art. 37, first paragraph wording and the sanction line social-penal-code art. 137/3, 2° (level 3, fine multiplied by persons concerned; in force 1 January 2024) confirmed. Defect is the scope trigger in the actor and negative scenario."
+    },
+    {
+      "propositionId": "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+      "inputSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4757ca2ab640871041b1e6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "cleaning-attendance-royal-decree-2024 (art. 12 compatibility rule, cited only as a pointer; not reread)"
+      ],
+      "attestation": {
+        "propositionSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a Belgian construction company only where it is a contractor or subcontractor for cleaning and/or maintenance activities within art. 22, 2° (defined in art. 22, 5° and 6°) and engages a self-employed person or works in person.",
+        "blind": true
+      },
+      "notes": "Art. 37, second to fourth paragraphs rendered accurately, including the alternative (supply a means OR contractually provide another art. 24 § 1, 2° method). Sanction line art. 137/3, 1° confirmed to cover art. 37 second, third and fourth paragraphs, which justifies the non-split. 'Contractor' in the actor is the art. 22, 5° cleaning/maintenance contractor, so the scope is not overbroad."
+    },
+    {
+      "propositionId": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+      "inputSha256": "1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The negative scenario and the scope limitation ('performs or engages') treat the location as the trigger. Duties transferred by art. 39 are only those that rest on an employer under the chapter, i.e. an employer performing art. 22, 2° activities as contractor or subcontractor (art. 23, 2°). The action already carries this through 'under the chapter', so the defect is in the illustrative text only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Negative scenario: a construction company that uses temporary agency workers for renovation work in a building where an unrelated firm performs the cleaning is not concerned, because no presence-registration duty rests on an employer under the chapter for that work. Replace 'performs or engages' with 'performs'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["rsz-ciao-who (guidance cross-check, not reread; not relied on)"],
+      "attestation": {
+        "propositionSha256": "1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as user of agency workers only where the work is an art. 22, 2° cleaning/maintenance activity performed as contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Art. 39 and art. 19, first paragraph of the 1987 Act match. Unknowns (scope for non-agency provision of workers, sanction route for the user) are stated as limits. No sanction line for art. 39 in art. 137/3 confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.6,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

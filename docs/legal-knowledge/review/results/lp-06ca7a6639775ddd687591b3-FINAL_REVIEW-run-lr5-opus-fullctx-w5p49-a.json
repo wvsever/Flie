@@ -1,0 +1,701 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-06ca7a6639775ddd687591b3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p49-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:12:48Z",
+  "completedAt": "2026-12-12T00:16:29Z",
+  "assigned": [
+    "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+    "lk-864b7114-818c-4e3b-afd6-127fb496bb51",
+    "lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b",
+    "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+    "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8",
+    "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+    "lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a",
+    "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4",
+      "inputSha256": "6c7c7051130786eb47ca751ee09a965f475393c8a27d14c217c8e9ebc4561023",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the split of the 3.264% beyond the pension part (solidarity and management costs) was not read, but the cited art. 11 § 3 passages (p-1f8a014c2760647168a0b9fe, p-a24bb84b648cc0942eee5680) give it: 3.099% pension commitment, 0.125% solidarity, 0.040% management costs (and for § 2: 2.105%, 0.085%, 0.04%).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13", "e14"],
+          "proposedCorrection": "Replace the 'not read' statement with the art. 11 §§ 2 and 3 splits (2.105/0.085/0.04 and 3.099/0.125/0.040% of the reference salary, each raised by the factor 1.0368).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d14b29893114de825791bf1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20e05e9cb495fc4d3db1dc71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0f2e6063c52bce540eb86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3919dd0a8e22e4fa039d3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab0b838a214a797928c31556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bbd3a7c17c287176b6a4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f8a014c2760647168a0b9fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24bb84b648cc0942eee5680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3647d7327c7525892c4163f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063297d32076a83f64240b35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edca98aa201a71aacd95fb29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-294b97c21be2e9dfba9738c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c6a4dc6f2e490119210b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cec5043b1dace2500185e9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d789586b49dca879abe93e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-212644ae86c257db1a758f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39e9c653779cc2fff0a7bfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-047a6285a04879ef815737bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2 of 202739/CO/200 (exclusion rules), not in the extracted passages",
+        "FOD WASO agreement search for a binding royal decree (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c7c7051130786eb47ca751ee09a965f475393c8a27d14c217c8e9ebc4561023",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers that employ PC 124 manual workers and PC 200 white-collar staff in construction activity in the same technical business unit, unless excluded under art. 10.",
+        "blind": true
+      },
+      "notes": "All claims entailed by arts. 2 § 1, 10 § 1, 11 §§ 1-3 and 12 § 1; percentages, dates and replacement chain verified against the archived bilingual text. Binding-decree status correctly kept as limited."
+    },
+    {
+      "propositionId": "lk-864b7114-818c-4e3b-afd6-127fb496bb51",
+      "inputSha256": "f1566efad66d09684c0cb06ca9c4753f5b0c27c72c02410ecd13719ee9a00aef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81d17dedcd2e98d565409452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8443a25f3d7b1a6e4f200f9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22617f3cb9318807673f32d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13f24e07445079b4f54be21f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ac78a13242cb35493a79c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b7d34532a4caa2c08ab9533",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 10 April 2014 replacing art. 1 (not archived)"],
+      "attestation": {
+        "propositionSha256": "f1566efad66d09684c0cb06ca9c4753f5b0c27c72c02410ecd13719ee9a00aef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar staff of a Belgian construction company not covered by another joint committee fall under PC 200 as defined here.",
+        "blind": true
+      },
+      "notes": "Title block and consolidated art. 1 (as replaced by RD 10 April 2014) support competence and exclusions; art. 2 is transitional and does not change the rule."
+    },
+    {
+      "propositionId": "lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b",
+      "inputSha256": "2ae4e2b3b0d012a2aa1b4a8744c133f5077839e29556939983586d2f9e83995e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8e86bf24c49b52c1ad940b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9098e6d15470d9a07f7c461b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34f01c2983b667a71b5770ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f1a5019edeb954f863ac3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d262cb4fd3a57c35f66287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1066feb2731e0bd86a6cdd30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a406a298f12c668e35c8535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f5a23a7ef36d7bab26aea35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7327777f226fa5f3e3e02825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93f5dc2aefbf5869162d1f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 11 April 1985 inserting arts. 3bis and 3ter (not archived)",
+        "Act of 22 January 1985 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2ae4e2b3b0d012a2aa1b4a8744c133f5077839e29556939983586d2f9e83995e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer, including construction companies, using averaged or flexible working-time regimes or variable part-time schedules.",
+        "blind": true
+      },
+      "notes": "Art. 9quater and the RD of 18 January 1984 (arts. 1-5) verified against the archived Justel HTML; the decree's preamble cites art. 9bis § 3 (inserted by RD no. 225 of 1983), the provision later renumbered by the Act of 22 January 1985; no material effect. Exception of art. 3 last paragraph correct."
+    },
+    {
+      "propositionId": "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+      "inputSha256": "b58e062e50974f214aae216b6d8d947121767108c7919d094db45f89431d7072",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title and action present 'a presence registration system with data in the RSZ database' as a general substitute for the art. 160 document. Arts. 22 and 23 of the Programme Act of 26 December 2022 (programme-act-2022-12-26, p-c5fc14d2c5c093cce4712085, p-b4dba33c250c01ca9294a416) limit the chapter containing art. 24 to employers, contractors and subcontractors that carry out maintenance and/or cleaning activities ('onderhouds- en/of reinigingsactiviteiten', defined in art. 22, 2° by reference to the royal decree of 9 February 1971 and art. 30bis, § 7, of the Act of 27 June 1969) and to the workplaces where those activities are carried out. The 'aanwezigheidsregistratiesysteem in de zin van artikel 24, § 1, eerste lid' is therefore the electronic presence registration of that cleaning/maintenance regime; the record never says so. A construction company reading the title would take its Checkinatwork construction-site registrations (also held by the RSZ, under a different legal basis) as replacing the part-time deviation document, which art. 164, second paragraph, does not provide. The limitation that Checkinatwork qualification is 'not established' does not cure a title that states the broader rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Name the regime in title, action and condition: 'the electronic presence registration system for maintenance and/or cleaning activities of art. 24, § 1, first paragraph, of the Programme Act of 26 December 2022 (arts. 22-23 scope)'; add that construction-site registration under other provisions is not named by art. 164 and that, in any case, the art. 164 a) to d) conditions (start, end and breaks per day, recorded at the moment) must be met.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). For flexi-job workers on a variable schedule the art. 160 document and its substitutes are therefore not required at all; the record does not mention this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation (or link the record of the main obligation) noting that arts. 160-169 do not apply to flexi-job contracts with a variable schedule (art. 11, Act of 16 November 2015), where flexi-jobs are allowed for the company's joint committee.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "86ce6c7b83d885328531bf0385273eda82200c231992065d149a761da0e75520"
+      },
+      "unreadSources": [
+        "Act of 5 March 2017 amending arts. 157-171 (not archived)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b58e062e50974f214aae216b6d8d947121767108c7919d094db45f89431d7072",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers with part-time workers, but the art. 164 second-paragraph route depends on the cleaning/maintenance registration regime.",
+        "blind": true
+      },
+      "notes": "Arts. 164, 165 and 169 § 1 quotations verified; the art. 164 second-paragraph substitute is limited by the scope of the 2022 cleaning/maintenance registration chapter."
+    },
+    {
+      "propositionId": "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8",
+      "inputSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). For flexi-job workers on a variable schedule there is then no art. 160 document to fill in, so the first trigger (no entries in the art. 160-165 documents) cannot be read as reaching them; the record should flag this boundary (unresolved whether the second trigger still applies, as arts. 157-159 are not excluded).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: arts. 160-169 do not apply to flexi-job contracts with a variable schedule (art. 11, Act of 16 November 2015); how the first trigger applies to them is not established.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ae83724ad7d7243f275b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82d72bc070af6961511bbc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0715ae2ea2eb8027baabf75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6137ad9309fb4185da7f536e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107": "b58e062e50974f214aae216b6d8d947121767108c7919d094db45f89431d7072",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "86ce6c7b83d885328531bf0385273eda82200c231992065d149a761da0e75520",
+        "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5": "5caab3d17d3ecb666da26deca7ad136a89d36970db02f2e31b0d1f57028bad04"
+      },
+      "unreadSources": [
+        "Act of 5 March 2017 amending arts. 157-171 (not archived)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers with part-time workers.",
+        "blind": true
+      },
+      "notes": "Art. 22ter (1969 Act) and art. 171 (1989 Act) verified, both in force 16 April 2012; alternative triggers and rebuttable nature correct; guidance correctly kept as restatement only."
+    },
+    {
+      "propositionId": "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+      "inputSha256": "86ce6c7b83d885328531bf0385273eda82200c231992065d149a761da0e75520",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). The record states the art. 160 document duty for all 'employers who employ part-time workers' and lists as exceptions only the arts. 164, 165 and 169 § 1 substitutes, so a company would apply the deviation document, its art. 161 entries and the RD of 8 March 1990 signatures to flexi-job workers on variable schedules, for whom the statute disapplies the whole subsection (flexi-jobs have their own registration duty under art. 24 of that Act). Flexi-job employment now reaches construction employers (PC 124 flexi-job agreements of 16 July and 15 October 2026 are archived), so the omission is material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: arts. 160-169 of the Programme Act of 22 December 1989 do not apply to a flexi-job employment contract with a variable schedule (art. 11 of the Act of 16 November 2015, flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df); cite the original passage and link the flexi-job registration record if one exists.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16343b7e6194e6c086e5e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a7c869561d0b95a480134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64b9d6049c46ababd653dba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca67550e626910c94c4ec46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94dcb0b12bcec20116c7d896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af3efbb7c1b9bc6d7779620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e77bfa70ebf74c7b94565aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8add3f869fffaa15981b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1146873f26f6b47ed1d35209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107d533577602a7ecfda704c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98c8a2964647bc2ede0fc26c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed37cc2cfc2edc2f7ea55857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ff9e61e705c876178de8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c087fb2bcbde7a45a78364f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb28b60893a801687a8ef018",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ceb4151b5ad0114c7cb511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 March 2017 amending arts. 157-171 (not archived)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "86ce6c7b83d885328531bf0385273eda82200c231992065d149a761da0e75520",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers with part-time workers, except flexi-job workers on variable schedules.",
+        "blind": true
+      },
+      "notes": "Arts. 160, 161, 169 § 2 and RD 8 March 1990 art. 1 verified against the archived texts; the content and timing claims are correct, but a statutory exclusion in a linked act is missing."
+    },
+    {
+      "propositionId": "lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a",
+      "inputSha256": "e662e4cee8394559a1de559d4e58f9365c331d9810ef02a145c7293c704906ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). Arts. 167 and 168 sit in that subsection, so they do not apply to documents for flexi-job workers on variable schedules; the empty exceptions array omits this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. 11 of the Act of 16 November 2015 (flexi-job contracts with a variable schedule).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a95b38a3de62b64ae057c0c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc9791cbbe6012a7a7bcebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ceb4151b5ad0114c7cb511b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 March 2017 amending arts. 157-171 (not archived)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e662e4cee8394559a1de559d4e58f9365c331d9810ef02a145c7293c704906ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers that keep part-time control documents.",
+        "blind": true
+      },
+      "notes": "Arts. 167 and 168 verified verbatim; period boundaries and places correct; guidance simplification correctly marked."
+    },
+    {
+      "propositionId": "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5",
+      "inputSha256": "5caab3d17d3ecb666da26deca7ad136a89d36970db02f2e31b0d1f57028bad04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title ends 'unless a presence registration system with data in the RSZ database is used', which reads as an exception to the whole publication duty, including the written, dated seven-working-day notice for variable schedules. The operative texts (art. 157, second paragraph; art. 159, fourth paragraph) only disapply the duty to keep the contract copy or extract where the work rules can be consulted (art. 157, first paragraph) and the duty to keep the notice there and for one year (art. 159, third paragraph); the advance notice itself (art. 159, first and second paragraphs; Work Rules Act art. 6) always applies. In addition, Arts. 22 and 23 of the Programme Act of 26 December 2022 (programme-act-2022-12-26, p-c5fc14d2c5c093cce4712085, p-b4dba33c250c01ca9294a416) limit the chapter containing art. 24 to employers, contractors and subcontractors that carry out maintenance and/or cleaning activities ('onderhouds- en/of reinigingsactiviteiten', defined in art. 22, 2° by reference to the royal decree of 9 February 1971 and art. 30bis, § 7, of the Act of 27 June 1969) and to the workplaces where those activities are carried out. The 'aanwezigheidsregistratiesysteem in de zin van artikel 24, § 1, eerste lid' is therefore the electronic presence registration of that cleaning/maintenance regime; the record never says so. A construction company using Checkinatwork could wrongly conclude it is relieved of schedule publication.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e14", "e15"],
+          "proposedCorrection": "Rewrite the title so the exception covers only keeping the contract copy/extract and keeping the variable-schedule notice, and only for an undertaking applying the maintenance/cleaning electronic presence registration of art. 24, § 1, first paragraph, of the Programme Act of 26 December 2022 (scope arts. 22-23) with the data in the RSZ database; state that the advance written notice still applies; add the art. 22-23 scope to both exception entries.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fc8e1160c2896f9b32e7a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2214e8810700ba60336c21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcc93b11c789c17dbe682c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57d7855b9ae9b715355012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ecca9e0677d6d371398d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd21a5fa7a2ac37c79e743db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eda2cb0cd6dd4f0cd67202f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249f56800f0881ee0e68d495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ba637a7074793a6abef6637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aefbbaaee2308de6d372b663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa85b80f07ad349419c4bc99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 March 2017 amending arts. 157-171 (not archived)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5caab3d17d3ecb666da26deca7ad136a89d36970db02f2e31b0d1f57028bad04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers with part-time workers; the presence-registration exceptions depend on the cleaning/maintenance regime.",
+        "blind": true
+      },
+      "notes": "Arts. 157-159 and Work Rules Act art. 6 verified; body exceptions are correctly scoped to keeping duties but omit the cleaning/maintenance scope; the title overstates the exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

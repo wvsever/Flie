@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor de toepassing van deze paragraaf wordt onder nachtarbeid verstaan, de arbeid die hoofdzakelijk wordt verricht tussen 20 en 6 uur."
+    },
+    {
+      "id": "e8",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt aan de werkneemster evenwel het verlof bedoeld in artikel 39, eerste lid, toegekend vanaf de zevende week,"
+    },
+    {
+      "id": "e9",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-556855eba5bccfe33a59db75",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn van toepassing op de zwangere werkneemsters, van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand."
+    },
+    {
+      "id": "e10",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-556855eba5bccfe33a59db75",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de artikelen 42, 43, 43bis en 44 zijn van toepassing op de werkneemsters tijdens de lactatie, van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand."
+    },
+    {
+      "id": "e11",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "onder dezelfde voorwaarden als tevoren worden tewerkgesteld."
     }
   ],
   "actor": {
@@ -89,10 +129,24 @@
     {
       "text": "Night work here means work mainly performed between 20:00 and 06:00.",
       "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Art. 41bis: art. 43 applies to a pregnant employee once she has informed the employer of her condition, and to an employee during breastfeeding once she has informed the employer of her condition.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "By way of derogation from the suspension (second paragraph, 2°), the employee is granted the leave of art. 39, first paragraph (prenatal maternity leave) from the seventh week before the expected date of birth; from then on the absence is that leave, not a suspension under art. 43.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Once the period for which a measure applies has ended, the employee must be employed again under the same conditions as before, without prejudice to art. 43bis (§ 1, fourth paragraph).",
+      "evidenceIds": ["e11"]
+    }
+  ],
   "quantities": [
     {
       "text": "Eight weeks before birth; up to four weeks after leave.",
@@ -103,18 +157,10 @@
     "Research package rq-6c131cd231e8e49d1aa64435be367f3c. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
     "Generally binding collective agreements may give equal or stronger guarantees (§ 2, not quoted).",
-    "No executable rule; empty collections do not imply absence. Not legal advice."
+    "No executable rule; empty collections do not imply absence. Not legal advice.",
+    "LR5 improvement 2026-12-11: added the § 1, third-paragraph derogation (art. 39 leave from the seventh week before the expected birth instead of suspension, e8) and the art. 41bis condition that the employee has informed the employer (pregnancy or breastfeeding, e9 and e10). Not resolved here: whether the post-leave period of § 1, 2°, b) covers an employee who is not breastfeeding, since art. 41bis names only pregnant and breastfeeding employees. Added the return to work under the same conditions when the measure ends (§ 1, fourth paragraph, e11) as timing. The royal decree implementing § 1 (sixth paragraph) was not read. Negative scenario: a pregnant employee who has not informed the employer is not yet covered; work mainly done between 06:00 and 20:00 is not night work under this paragraph."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Labour Act art. 43 §§ 1-2; the periods without compulsory night work, the 20:00-06:00 definition and the transfer or suspension measures match. It applies to any employer of a pregnant or recently delivered worker, including site staff."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
