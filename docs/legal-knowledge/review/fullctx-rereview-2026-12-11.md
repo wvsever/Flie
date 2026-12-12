@@ -13,8 +13,9 @@ Status: in progress, one PR per wave. The two spot-checks of already-passed reco
 | 3 | 12 (Labour Act, agency-work agreements, cross-sector agreements 98 and 164, PC 124 working-time, travel, worker-category and student agreements) | 114 | 10 (8.8%) | 3 (lk-cec56ed6, lk-5faf7137, lk-2b2dca7a) | all 10 pass two blind re-reviews, one after a second correction; 114 of 114 factory-ready |
 | 4 | 11 (PC 124 rest days, travel, training and risk-group agreements, 2009–2011 working-conditions agreements, wage scales) | 95 | 4 (4.2%) | 0 | all 4 pass two blind re-reviews; 95 of 95 factory-ready |
 | 5 | 12 (PC 124 worker categories, PC 200 eco-cheques, part-time rules of the 1989 Programme Act, Programme Act 2026, public holidays, social security contributions, social documents, Social Penal Code) | 102 | 9 (8.8%) | 4 (lk-138d7efb, lk-2e2aca63, lk-f7c2908a, lk-62f2468a) | all 9 pass two blind re-reviews, two after a second correction; 102 of 102 factory-ready |
+| 6 | 12 (Temporary Work Act, Wage Protection Act, Work Rules Act, working-time definitions decree, withholding-exemption circulars, Recovery Code) | 104 | 6 (5.8%) | 2 (lk-0b8817b7, lk-84cae946) | all 6 pass two blind re-reviews, one after a second correction; 104 of 104 factory-ready |
 
-Running total after five waves: 37 of 537 records (6.9%, 95% Wilson interval 5.0% to 9.4%).
+Running total after six waves: 43 of 641 records (6.7%, 95% Wilson interval 5.0% to 8.9%).
 
 ## Wave 1 defects
 
@@ -82,4 +83,17 @@ Two of the four miss another provision of the same agreement; two misapply the t
 | lk-cbb0edbb (scope of the Social Security Act 1969) | EXCEPTIONS | Missed art. 2 § 1 and the 1969 decree's withdrawals (students up to 650 hours, apprentices, other groups) | Exceptions added |
 
 Five of the nine miss another provision of the same or a linked instrument, three miss a later amendment listed in an archived deposit notice, and one stated a scope too broadly. Three more records (lk-5e8a94ca, lk-6d162466, lk-bd81063a) were marked CORRECT for MINOR points only; they were fixed and re-reviewed. Changing lk-6ce41995 made two dependent records (lk-361c2a69, lk-649cc03b) stale, so they had a third pair of blind re-reviews and passed.
+
+## Wave 6 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-24ca045a (trial period, Temporary Work Act art. 5) | EXCEPTIONS | Applied the three-day trial period with no limit; without a timely written contract only open-ended rules apply (arts. 4 § 1 and 8 § 3), and art. 6 lets direct temporary-work contracts opt out | Two corrections: the first said a missing writing always removes the trial period, and both re-reviewers found the art. 8 § 3, second paragraph carve-out (electronic draft, start time, Dimona); the second passed |
+| lk-0b8817b7 (pay dates, Wage Protection Act art. 9) | EXCEPTIONS | Missed arts. 9bis, 9ter, 9quinquies and 9sexies and royal decree no. 213 art. 7, which move pay for hours with catch-up rest in construction | Exceptions added |
+| lk-5c2a9c8f (work-rules procedure, Work Rules Act art. 11) | EXCEPTIONS | Empty exceptions list; arts. 14, 12bis to 12ter/1 and 6/1 § 3, Labour Act arts. 20bis/1, 36 and 38, and the PC 124 adhesion route bypass art. 11 | Twelve exceptions added, matching the art. 12 record |
+| lk-af28442c (withholding exemption cap, team work) | AUTHORITY | Said the cap at the tax actually withheld rested only on a circular until 2027; the royal decree of 19 May 2022 makes it binding from 1 April 2022 | Binding source and correction-factor values added |
+| lk-84cae946 (procurement exclusion for tax and social debts, art. 68) | SCOPE | Applied the mandatory exclusion to every public contract; art. 92 leaves it out below EUR 30,000 | Scope limited, link to lk-c10cd665 |
+| lk-1fa9d88c (chain liability, Recovery Code art. 54 § 8) | EXCEPTIONS | Missed art. 54 § 7 (no tax liability where social liability already applied) and art. 58 (private natural-person principals) | Exceptions added, matching lk-e98271ec |
+
+Five of the six miss another provision of the same or a linked instrument, and one treats a binding royal decree as guidance. The trial-period record is the first in this re-review where an improver's correction introduced a new MAJOR error; earlier second rounds fixed incomplete corrections. Only the blind re-reviews caught it.
 
