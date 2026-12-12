@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d795a0a9368438e30446e4ad",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p80-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:39Z",
+  "completedAt": "2026-12-12T01:18:12Z",
+  "assigned": [
+    "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+    "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+    "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+    "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+    "lk-c8b88cce-5ca0-47d3-af0c-f76aff41e51b",
+    "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+    "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+      "inputSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The second alternative (giving the identification number of the declaration made under art. 30quinquies, § 8, of the Act of 27 June 1969) depends on art. 30quinquies, which was inserted by art. 201 of the Act of 15 May 2024 and is in force only from 1 January 2027 (Justel: 'Inwerkingtreding : 01-01-2027' / 'En vigueur : 01-01-2027'; art. 204). Between 1 July 2025 and 31 December 2026 no such declaration number exists, so in practice only the first alternative (start date plus list of contractors) can be used. The record presents both alternatives as available from 1 July 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add to timing or limitations: the declaration-number alternative presupposes art. 30quinquies, § 8, in force from 1 January 2027 at the latest (art. 204 of the Act of 15 May 2024; Justel footnote); before that only the start date and the list of contractors can be transmitted. Cite lk-97ef1089 for the declaration.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 35/6/8, § 7, of the Wage Protection Act (same section 1/2) states that 'Deze afdeling is niet van toepassing op de opdrachtgever die een natuurlijke persoon is en die werkzaamheden in de verhuissector uitsluitend voor privédoeleinden doet uitvoeren.' The record does not mention it. Read literally it excludes the private principal, not the contractor's own reporting duty, so the obligation is not clearly displaced, but whether the section-wide exclusion also removes the contractor's duty for contracts with a private client is a real reading question that a company doing house removals would face.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. 35/6/8, § 7 (passage p-e628128c617d74346879ad0d): section 1/2 does not apply to a natural-person principal having removals done exclusively for private purposes; whether that also removes the contractor's art. 35/6/10 report for such contracts is not settled by the text and is left open.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92fc923b77cb9205ac6074e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e526e8d563d670738f83f3db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429d90def1eff0312735332b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e24f991207596e4456d2af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act (Justel lists 35; not archived)",
+        "Royal decree of 22 January 2010 instituting the joint subcommittees for transport and logistics, art. 4/2 (removals scope; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it performs or orders removals activities within art. 4/2 of the royal decree of 22 January 2010; not to construction work as such.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Verified art. 35/6/10 against the Act of 15 May 2024 (art. 154) and the Justel Wage Protection Act (footnote in force 01-07-2025). Actor, alternatives, immediacy and five-year retention are correct. Two MINOR edits: the declaration-number alternative only exists from 1 January 2027, and the section-wide private-principal exclusion of art. 35/6/8 § 7 is not mentioned."
+    },
+    {
+      "propositionId": "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+      "inputSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-712d507d44e2c32ea78a1e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act (Justel lists 35; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it performs or orders removals activities within art. 4/2 of the royal decree of 22 January 2010; not to construction work as such.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Definitions 6° and 7° of art. 35/14 match the Justel text and art. 160 of the Act of 15 May 2024; footnote gives in force 01-07-2025, consistent with art. 179. Definitions apply to section 3 only, as stated. No amendment found."
+    },
+    {
+      "propositionId": "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+      "inputSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30quinquies, § 10, says the article does not apply to a natural-person principal having the activities done exclusively for private purposes. The record leaves exceptions empty and does not say how § 10 bears on the contractor's § 8 declaration. The § 8 data list itself expressly covers a principal who is a 'particulier, natuurlijk persoon', which indicates that the contractor still declares removals for private clients and that § 10 exempts only the principal. Stating this would give the record its negative/edge scenario and prevent a reader from treating § 10 as removing the declaration for private moves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a limitation: § 10 excludes the natural-person principal acting for private purposes from the article; § 8 nevertheless lists the identification data of a private natural-person principal, so the contractor's declaration appears to apply to private moves as well; the text does not say so expressly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 (modalities of the § 8 declaration, list of debtors, withholding arrangements; not archived)",
+        "Royal decree of 22 January 2010 instituting the joint subcommittees for transport and logistics, art. 4/2 (removals scope; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it performs or orders removals activities within art. 4/2 of the royal decree of 22 January 2010; not to construction work as such.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Checked art. 201 and art. 204 of the Act of 15 May 2024 and the NL and FR Justel texts of art. 30quinquies (future law, in force 01-01-2027). Chapter 13 (arts. 205-206) amends art. 30bis, not art. 30quinquies; the only other archived texts mentioning 30quinquies (programme act chamber documents) refer to Directive 2003/87/EC art. 30quinquies, unrelated. Claims correct; one MINOR on § 10."
+    },
+    {
+      "propositionId": "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+      "inputSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act (Justel lists 35; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it performs or orders removals activities within art. 4/2 of the royal decree of 22 January 2010; not to construction work as such.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Definitions 2°, 4°, 6° and 7° of art. 35/6/6 match the Justel text and the Act; in force 01-07-2025 per footnote and art. 179. Other definitions (1°, 3°, 5°) are outside this record's stated scope; no error."
+    },
+    {
+      "propositionId": "lk-c8b88cce-5ca0-47d3-af0c-f76aff41e51b",
+      "inputSha256": "47da005ff5c9851923df4dde376048320283fc99576977c0cd10e521ac2cde9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9193a8cf6c5a3f37123e4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act (Justel lists 35; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "47da005ff5c9851923df4dde376048320283fc99576977c0cd10e521ac2cde9e",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it performs or orders removals activities within art. 4/2 of the royal decree of 22 January 2010; not to construction work as such.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Art. 35/15 § 6 verified: contractor and (in)direct subcontractor variants, list contents, signed receipt, without delay. Conditions on listing under §§ 2, 4, 5 and the open question on the royal decrees are correctly bounded. Note: Justel places the heading 'Afdeling 3' before art. 35/9, apparently a consolidation layout slip; immaterial here."
+    },
+    {
+      "propositionId": "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+      "inputSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 (modalities of the § 8 declaration, list of debtors, withholding arrangements; not archived)",
+        "Royal decree of 22 January 2010 instituting the joint subcommittees for transport and logistics, art. 4/2 (removals scope; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is a principal under § 1, 2°, and a company performing removals is a contractor; applies from 1 January 2027 at the latest.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Paragraph numbering of § 2 (seventh and eighth paragraphs), § 4 test (declarations plus EUR 2,500), § 5 release by correct 35% withholding, § 5 deduction, § 6 cap and § 10 exclusion all match the NL Justel text of art. 30quinquies. Entry into force 1 January 2027 (art. 204; footnote). No amendment or derogation found in the linked archived texts."
+    },
+    {
+      "propositionId": "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd",
+      "inputSha256": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-009024116de38904bb74d406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2d2968d9c562b136a135df4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act (Justel lists 35; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 35/8 ff. apply to any contractor, intermediate contractor or principal, including construction companies, whose (sub)contractor employs illegally staying third-country nationals.",
+        "blind": true,
+        "policyVersion": "2.1.0"
+      },
+      "notes": "Art. 35/8 as replaced by art. 158 matches the Justel text (in force 01-07-2025). The follow-up summary of arts. 35/9 to 35/12 (written-statement release, knowledge-based liability, private-principal exclusion in 35/11 § 2, posting duty) matches the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}
