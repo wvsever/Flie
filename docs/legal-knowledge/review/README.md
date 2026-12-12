@@ -35,7 +35,7 @@ Follow the ordered tickets in the implementation plan. **Owner-directed stabiliz
 
 ## Follow-up findings
 
-- [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): in progress by wave; waves 1 to 5 found a MAJOR in 37 of 537 records (6.9%), all corrected and re-reviewed.
+- [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): in progress by wave; waves 1 to 6 found a MAJOR in 43 of 641 records (6.7%), all corrected and re-reviewed.
 
 - [Second spot-check of already-passed packages, 11 December 2026](passed-spot-check-2-2026-12-11.md): 3 of 184 more factory-ready records had a MAJOR defect (7 of 249, 2.8%, over both rounds, all P0); corrected and re-reviewed.
 

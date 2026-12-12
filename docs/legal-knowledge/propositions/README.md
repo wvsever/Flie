@@ -869,7 +869,7 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae](lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae.json) | Temporary Work Act art. 21: agencies may make agency workers available to users, and… | PROPOSED | ACTIVE |
 | [lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f](lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f.json) | Temporary Work Act art. 23 (from 9 April 2018): provisions of collective labour… | PROPOSED | ACTIVE |
 | [lk-1a8dd339-ff40-47c9-9824-77aeb099ac62](lk-1a8dd339-ff40-47c9-9824-77aeb099ac62.json) | Temporary Work Act art. 4: a contract for temporary work must be in writing by the start… | PROPOSED | ACTIVE |
-| [lk-24ca045a-49c6-4a52-8e8b-182f70caabc7](lk-24ca045a-49c6-4a52-8e8b-182f70caabc7.json) | Temporary Work Act art. 5: unless agreed otherwise, the first three working days are a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24ca045a-49c6-4a52-8e8b-182f70caabc7](lk-24ca045a-49c6-4a52-8e8b-182f70caabc7.json) | Temporary Work Act art. 5: for a temporary-work or agency contract recorded in writing by… | PROPOSED | ACTIVE |
 | [lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18](lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18.json) | Temporary Work Act art. 8: the temporary agency contract must be in writing (or… | REJECTED | ACTIVE |
 | [lk-e3535fea-65e8-49d5-842e-95019cfa7b82](lk-e3535fea-65e8-49d5-842e-95019cfa7b82.json) | Temporary Work Act art. 8bis: successive daily agency contracts at the same user are… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2](lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2.json) | Temporary Work Act art. 9: the agency contract must state the user, reason, duration… | REJECTED | ACTIVE |
@@ -893,7 +893,7 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905](lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905.json) | Wage Protection Act art. 4: wages in money (as opposed to in kind) are paid in legal… | PROPOSED | ACTIVE |
 | [lk-c20d2f0c-a3dc-4076-8657-4621c6776516](lk-c20d2f0c-a3dc-4076-8657-4621c6776516.json) | Wage Protection Act art. 5: wages are paid in scriptural money; cash payment only by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-569ee0e7-91c7-4100-8451-1561735bebb5](lk-569ee0e7-91c7-4100-8451-1561735bebb5.json) | Wage Protection Act art. 6: part of the wage may be paid in kind only where customary… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03](lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03.json) | Wage Protection Act art. 9: wages are paid at least twice a month at most 16 days apart… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03](lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03.json) | Wage Protection Act art. 9: wages are paid at least twice a month at most 16 days apart… | PROPOSED | ACTIVE |
 | [lk-ac0a9482-11ca-4091-ab88-76af187ee4b3](lk-ac0a9482-11ca-4091-ab88-76af187ee4b3.json) | Wage Protection Act art. 9bis: pay for hours above 40 a week is paid with the pay period… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b](lk-3ec0cb20-e8fb-409f-b77e-1c3ccc66437b.json) | Wage Protection Act art. 9quater: under flexible or averaged working-time regimes the… | PROPOSED | ACTIVE |
 | [lk-41d3e82c-e754-44c3-b43d-2d1fee09b066](lk-41d3e82c-e754-44c3-b43d-2d1fee09b066.json) | Wage Protection Act arts. 1, 1bis and 2: scope (workers, apprentices and persons paid… | RESEARCH_REVIEWED | ACTIVE |
@@ -915,7 +915,7 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-dc990591-30f9-409d-8015-ea42ce9b4218](lk-dc990591-30f9-409d-8015-ea42ce9b4218.json) | Without a written contract, witness evidence is admissible; transparency-directive… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4](lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4.json) | Wooden building products: woodworking committee for makers, but construction working… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d089d470-fc13-4907-9a6c-dc29d9598565](lk-d089d470-fc13-4907-9a6c-dc29d9598565.json) | Work bonus reduction of employee social security contributions split into parts A and B… | PROPOSED | ACTIVE |
-| [lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac](lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac.json) | Work Rules Act art. 11: with a works council, drafts of work rules are posted and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac](lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac.json) | Work Rules Act art. 11: with a works council, drafts of work rules are posted and… | PROPOSED | ACTIVE |
 | [lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0](lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0.json) | Work Rules Act art. 12: without a works council, draft work rules are posted with a… | PROPOSED | ACTIVE |
 | [lk-7adc52ab-5c89-44bd-9265-a70d04946de3](lk-7adc52ab-5c89-44bd-9265-a70d04946de3.json) | Work Rules Act art. 12quater: no dismissal for six months of a worker who entered… | PROPOSED | ACTIVE |
 | [lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6](lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6.json) | Work Rules Act art. 13: work rules and amendments are dated and signed by the employer… | PROPOSED | ACTIVE |
@@ -1011,13 +1011,13 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-88603477-78d9-4482-abd9-18294a907d8b](lk-88603477-78d9-4482-abd9-18294a907d8b.json) | Processing the construction team-work exemption in the withholding tax return (two… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b](lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b.json) | Programme Act of 30 May 2026 art. 142: replaced art. 15/1 § 4 of royal decree no. 38… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5e5dea03-dea9-439e-bda4-7d7273b4def7](lk-5e5dea03-dea9-439e-bda4-7d7273b4def7.json) | Proof of consultation: no copy or screenshot needed; the RSZ and FOD Financiën public… | PROPOSED | ACTIVE |
-| [lk-84cae946-c9b8-42c1-9ded-911c2b0151e8](lk-84cae946-c9b8-42c1-9ded-911c2b0151e8.json) | Public contracts, exclusion for unpaid taxes or social security contributions (Public… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-84cae946-c9b8-42c1-9ded-911c2b0151e8](lk-84cae946-c9b8-42c1-9ded-911c2b0151e8.json) | Public contracts of EUR 30,000 or more, exclusion for unpaid taxes or social security… | PROPOSED | ACTIVE |
 | [lk-1559ffd5-a45e-4195-b03e-a346a35ea557](lk-1559ffd5-a45e-4195-b03e-a346a35ea557.json) | Recognised temporary work agencies assimilated for the construction team-work exemption | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bf226084-6a40-4352-97fa-36af425ea03b](lk-bf226084-6a40-4352-97fa-36af425ea03b.json) | Recovery code article 53: 'fiscal and non-fiscal debts' and the payment-plan and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-be187f8f-cd5d-44ff-a8e1-e9a592b3c68a](lk-be187f8f-cd5d-44ff-a8e1-e9a592b3c68a.json) | Recovery code article 53: 'works' that trigger the tax joint liability and withholding… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4b37d436-5894-44bf-acd8-914b28fa1267](lk-4b37d436-5894-44bf-acd8-914b28fa1267.json) | Recovery code article 53: principal, contractor and subcontractor for the tax joint… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f7450113-cb4c-443b-9d7c-2c2876403ca5](lk-f7450113-cb4c-443b-9d7c-2c2876403ca5.json) | Recovery code article 54, § 7: no tax joint liability where social security chain… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa](lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa.json) | Recovery code article 54, § 8: stepped chain liability when a subcontractor does not pay… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa](lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa.json) | Recovery code article 54, § 8: stepped chain liability when a subcontractor does not pay… | PROPOSED | ACTIVE |
 | [lk-b8c62e17-d86d-4673-86d4-9ed69327d93c](lk-b8c62e17-d86d-4673-86d4-9ed69327d93c.json) | Recovery code article 54: joint liability for a (sub)contractor's tax debts, capped at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672](lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672.json) | Recovery code article 55, § 4: correct withholding releases the principal or contractor… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-72747e17-681b-444b-afae-a33dd8e23edc](lk-72747e17-681b-444b-afae-a33dd8e23edc.json) | Recovery code article 55, § 5: FPS Finance debt database and the debt certificate for… | RESEARCH_REVIEWED | ACTIVE |
