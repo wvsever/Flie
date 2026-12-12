@@ -4,9 +4,7 @@
   "kind": "prohibition",
   "title": "Archived VLAREM II: Hexachloroethane prohibition",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": [
-    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
-  ],
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
     {
       "id": "e1",
@@ -17,21 +15,32 @@
       "versionStart": "2012-03-31",
       "versionEnd": "",
       "quote": "Het gebruik van hexachloorethaan (HCE) is verboden bij de productie of de behandeling van non-ferrometalen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-6f775a7b1c80c98cd68b276e",
+      "versionId": "",
+      "versionStart": "2013-09-20",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in subru-briek 20.2 en rubriek 29 van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Non-ferrous metal production or treatment activities",
-    "evidenceIds": [
-      "e1"
-    ]
+    "text": "Operator of a covered non-ferrous metal production or treatment activity.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
     "text": "Do not use hexachloroethane.",
-    "evidenceIds": [
-      "e1"
-    ]
+    "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Chapter 5.29 applies to establishments in subrubric 20.2 or rubric 29; the specific prohibition concerns production or treatment of non-ferrous metals.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
