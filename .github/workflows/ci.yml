@@ -312,6 +312,9 @@ jobs:
       - name: Test legal review shared claim ledger
         run: python3 scripts/test-legal-factory-ledger.py
 
+      - name: Test remote legal factory execution
+        run: python3 scripts/test-legal-factory-remote.py
+
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
       - name: Test exclusive legal result publication
