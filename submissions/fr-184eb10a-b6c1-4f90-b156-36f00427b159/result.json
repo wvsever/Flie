@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a982cd672f642b6bc8320c80",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-007-20261212-0951"
+  },
+  "baseCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+  "startedAt": "2026-12-12T11:29:05Z",
+  "completedAt": "2026-12-12T11:29:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+    "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+    "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+    "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+      "inputSha256": "a8ae95a99906488824022c920500a55fb2b8622341229f0612eb5c0479a541a0",
+      "outputSha256": "da7ce5079815c3bfd35acb65c4fa47f9cf45cc990cea1d9581cdf98053753aa2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The six-month deadline depends on Article 38 applying, but the structured conditions capture only receipt of registration number. The limitation references the exemption without its operative scope.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+          "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Clarified that Article 39(2) is not a renewed grace period for Article 38(3) updates; the original update timing remains without delay.",
+          "resolutionEvidence": [
+            "p-687c240e00982f442c81be8f",
+            "p-f4a2eef3daa1605daeeef493"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ],
+      "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+    },
+    {
+      "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+      "inputSha256": "b958c245ab2c25d526864dbfe59374a1401196b35374a77052951ad55ea200d8",
+      "outputSha256": "586e72cea0f5e9f6dca576da89ed153f7f92d0063fbe326e8f836c1faec281b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 38(5) expressly exempts reporting under paragraphs 1–4 for specific uses below one tonne per year except where relying on Article 37(4)(c). This is only signposted, not structured or evidenced, and the omission may overstate reporting duties.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+          "resolutionEvidence": [
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ],
+      "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+    },
+    {
+      "propositionId": "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+      "inputSha256": "db1dca5ae43f7d20b412eb2c4593d547c360978d137b838517564c21d25115fc",
+      "outputSha256": "d8a8e3f1dd3f129d572118a98afb7ebdf3e0680812e64ff2732183abba92771a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The Article 38(3) update obligation is also within Article 38(5). A generic limitation is insufficient to encode the exception and its exception-to-exception.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+          "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Clarified that Article 39(2) is not a renewed grace period for Article 38(3) updates; the original update timing remains without delay.",
+          "resolutionEvidence": [
+            "p-687c240e00982f442c81be8f",
+            "p-f4a2eef3daa1605daeeef493"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ],
+      "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+    },
+    {
+      "propositionId": "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604",
+      "inputSha256": "08d113711a01c39f14946065d07870843002d1058585ca078e556d6c136957ca",
+      "outputSha256": "3d2291e99136833c3ed9d50852ea4d0dd6b213422d6a7a0191c896f736abba25",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 38(4) classification reporting is expressly subject to Article 38(5), including the exception-to-exception. The empty exceptions field omits this material applicability limit.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ],
+      "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "EVIDENCE",
+      "command": "Factory validate.propositions fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739",
+      "result": "PASS",
+      "detail": "All four candidates validated against archived evidence and schema; executor d6d9fa18af05978ecbda3c087d79506221d20627."
+    }
+  ],
+  "notes": "Resolves findings in lp-9546c0d3efac3f7da8de4f35 INITIAL_REVIEW, staged submission fr-a36511fd-37e4-4a2d-b1d6-324ff7cb69bb, and explicitly routed to IMPROVE in fr-759ab369-53a5-4e2e-90e5-2a7c3fd5e173. Findings bundle request could not read staged results from main; read the accepted staged result and prior context directly. No self-review."
+}
