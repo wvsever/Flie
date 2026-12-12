@@ -1,0 +1,734 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-56da1406-1c73-4827-9f62-720454197b0c",
+  "sessionId": "chatgpt-p1-011-20261212",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 6,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e2de6d1ef3f3f45c608f9caa",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-011-20261212"
+      },
+      "baseCommit": "e300e56432bd523a743966b8ba9924f344307209",
+      "startedAt": "2026-12-12T09:44:10Z",
+      "completedAt": "2026-12-12T09:47:02Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+        "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+        "lk-f8309631-9650-4389-a7f3-c58ea029d981"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+          "inputSha256": "a839adbb97aec9ec2fdcb17ebf8672421b378bd96c674c8de2111552253b7ff5",
+          "outputSha256": "1027a5e0f6458ef2366a0eeab29528df62b09b178fa58ba6534d8380e0f0496b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Decree threshold framework is insufficient to decide operative deadlines or threshold equality; the actual implementing order uses withdrawal-point cohorts and strict exceedances.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Preserved the enabling reference and added exact operative threshold and initial deadline evidence for general and specified public cohorts, explicitly bounded incomplete sizing and other cohorts.",
+              "resolutionEvidence": [
+                "p-3684105e16f48011aa3ed40a",
+                "p-715b52d951325de4ee08a2e6",
+                "p-35c601bef69a7465d227c02c"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Public-sector later exemption art. 6.7.10/1 uses materially different percentage formulations for eligibility and start.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "The revised reference explicitly leaves the later exemption unknown and prohibits deriving a compliance decision from the reference alone. The ambiguity is also documented separately in PR #262, not settled here.",
+              "resolutionEvidence": [
+                "p-fa40354d5502996fdc06b9ba"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3684105e16f48011aa3ed40a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-715b52d951325de4ee08a2e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35c601bef69a7465d227c02c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa40354d5502996fdc06b9ba",
+              "outcome": "BLOCKED",
+              "note": "Public later exemption interpretation remains unknown."
+            }
+          ],
+          "registerLinks": [
+            "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+          ],
+          "notes": "Targeted follow-up correction; no independent PASS or readiness assertion. Original advisory review is in PR #262."
+        },
+        {
+          "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+          "inputSha256": "b23a4e39c61fdb20501ed0f8999e03e858777a26b34de191ab86904c5c137dd9",
+          "outputSha256": "f7bbb1ab0be811b5d28251806f10d16a14539f846dd6de18aad4e255e7193d88",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The enabling statute alone omits the operative deferral grant, affected roof area, decision notification and work-start constraint.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added arts. 6.7.5 §1 and 6.7.10 §1: VEKA grant, partial/full affected area, notification start, works only after notification; retained statutory evidence and completion deadlines.",
+              "resolutionEvidence": [
+                "p-3684105e16f48011aa3ed40a",
+                "p-deda41d559a8b5b6a7f0934b",
+                "p-829ed911f692bebcb705ef0f"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Demolition without rebuilding and permit-appeal suspension are distinct from the ordinary approved deferral.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Named the separate §2 exemption and the suspension of specifically designated periods. Exact application/appeal consequences remain explicit limitations; do not compute an automatic extension.",
+              "resolutionEvidence": [
+                "p-deda41d559a8b5b6a7f0934b",
+                "p-24b2e2bc79c2d47c91312df3",
+                "p-829ed911f692bebcb705ef0f",
+                "p-94ef88f7259fac125f3fa6fb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3684105e16f48011aa3ed40a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deda41d559a8b5b6a7f0934b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-829ed911f692bebcb705ef0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24b2e2bc79c2d47c91312df3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-94ef88f7259fac125f3fa6fb",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "registerLinks": [
+            "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+          ],
+          "notes": "Targeted follow-up correction; no independent PASS or readiness assertion. Original advisory review is in PR #262."
+        },
+        {
+          "propositionId": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+          "inputSha256": "c5725691549c971c2370af3f5603dcc73ecec140301da1b256ed012bbb03938a",
+          "outputSha256": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The original exception reading omits the crossing prerequisite in the same paragraph; the result could be overgeneralized to work on private distribution networks.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added conditional crossing consent and prior consent before the corresponding public-domain or municipal-road procedure. Bounded actual legal classification and contractor role in limitations.",
+              "resolutionEvidence": [
+                "p-73c4159b553688da0b29791b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-676f6c7ad2801aa2cc389340",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73c4159b553688da0b29791b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "registerLinks": [
+            "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+          ],
+          "notes": "Targeted follow-up correction; no independent PASS or readiness assertion. Original advisory review is in PR #262."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "EVIDENCE",
+          "command": "remote validate.propositions fr-fb7260b9-3a7f-4f16-8534-5c0dbca1c074",
+          "result": "PASS",
+          "detail": "All three claimed corrected records passed the archived-evidence validator; the separately planned BACS record failed and is excluded."
+        },
+        {
+          "kind": "GRAPH",
+          "command": "remote validate.propositions fr-fb7260b9-3a7f-4f16-8534-5c0dbca1c074",
+          "result": "PASS",
+          "detail": "Per-record graph checks passed for all three claimed records; full corpus checks pending publication."
+        }
+      ],
+      "notes": "Existing proposition corrections only. No formal independent review and no executable rule. Remaining source/dependency limitations and public exemption ambiguity remain bounded."
+    },
+    "propositions": {
+      "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+        "kind": "reference",
+        "title": "Flemish rooftop PV statutory enabling power and consumption thresholds",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan de natuurlijke persoon of rechtspersoon die de eigenaar, erfpachter of opstalhouder van een gebouw is, verplichten om op een deel of het geheel van de dakoppervlakte fotovoltaïsche zonnepanelen te installeren."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan met betrekking tot die verplichting de nadere modaliteiten vastleggen met betrekking tot het te installeren vermogen, de technische vereisten en de randvoorwaarden met betrekking tot de termijn waarbinnen de plaatsing ervan gebeurt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in het eerste lid, is dan van toepassing op de eigenaar, erfpachter of opstalhouder van gebouwen met op jaarbasis een afgenomen brutohoeveelheid elektriciteit van meer dan 1 GWh."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Vanaf 1 januari 2026 geldt een drempel waarde van minimaal 100 MWh."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "In afwijking van het tweede lid is de verplichting, vermeld in het eerste lid, van toepassing op gebouwen van publieke organisaties met op jaarbasis een afgenomen brutohoeveelheid elektriciteit met een drempelwaarde van minimaal 500 MWh. Tussen 1 januari 2023 en 31 december 2025 kan de Vlaamse Regering deze drempel waarde verlagen naar minimaal 250 MWh."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Uiterlijk op 1 april 2026 worden fotovoltaïsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 1 GWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit pas vanaf het kalenderjaar 2023 meer dan 1 GWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 1 GWh overschrijdt, fotovoltaïsche zonnepanelen in dienst genomen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit vanaf het kalenderjaar 2026 meer dan 100 MWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 100 MWh overschrijdt, fotovoltaïsche zonnepanelen in dienst genomen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-35c601bef69a7465d227c02c",
+            "versionId": "1536390",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Uiterlijk op 1 april 2026 worden fotovoltaïsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 250 MWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
+          }
+        ],
+        "actor": {
+          "text": "Owner, emphyteutic lessee or building-right holder of a building within the statutory scope.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Article 7.7.3 §1 empowers the Flemish Government to impose rooftop PV installation obligations and set detailed modalities. It defines a general annual gross withdrawal above 1 GWh and a separate public-organisation threshold framework; the thresholds and deadlines actually used must be read with the implementing Energiebesluit.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The implementing order uses gross electricity withdrawal per withdrawal point (afnamepunt), not each building independently. General cohort: >1 GWh in 2021 or 2022, or first exceedance from 2023. Public-sector section has separate cohorts, including >250 MWh in 2021/22 and >100 MWh from 2026; check sole public-organisation ownership under art. 6.7.6 (existing lk-9934b851-0df1-4f09-87f4-30d6aff14bdf).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The stated initial deadline is 1 April 2026 for qualifying 2021/22 reference years. For a first general exceedance from 2023 or the public 100 MWh cohort from 2026, the initial deadline is 1 January of the fourth following calendar year, subject to applicable exceptions and deferrals.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Decree framework: general >1 GWh; public minimum threshold 500 MWh with power to lower to 250 MWh in 2023–2025, and minimum 100 MWh from 2026.",
+            "evidenceIds": [
+              "e3",
+              "e5",
+              "e4"
+            ]
+          },
+          {
+            "text": "Operative initial withdrawal tests are strict exceedances (>1 GWh generally; >250 MWh and >100 MWh for the specified public cohorts), not inclusive minimum tests.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "limitations": [
+          "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
+          "Enabling reference, not a complete operative compliance rule. Determine the applicable public/general section, earlier public 250 MWh cohorts, reference-year history, initial averaging and no-consumption caveat, later exemptions and restart conditions in arts. 6.7.5/1 and 6.7.10/1, roof-area changes, joint liability/insolvency, actual eligible renewable options, power and injection caps, and deferral conditions before computing a deadline or installation size. Article 6.7.10/1 §1 has materially different public-sector eligibility/start percentage formulations; keep that exemption interpretation unknown pending authoritative clarification. No automatic obligation for a contractor.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null
+      },
+      "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+        "kind": "exception",
+        "title": "Flemish rooftop PV statutory demolition and roof replacement deferral conditions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan uitzonderingen of een uitstel vaststellen voor de verplichting, vermeld in het eerste lid, voor gebouwen of delen van gebouwen, en kan daartoe de randvoorwaarden vastleggen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het uitstel kan nooit meer dan vijf jaar bedragen vanaf het ingaan van het uitstel."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "niet binnen drie jaar na het ingaan van het uitstel een omgevingsvergunning voor stedenbouwkundige handelingen met betrekking tot sloop kan voorleggen, voor zover een omgevingsvergunning voor sloop is vereist, of niet binnen twee jaar na het ingaan van het uitstel een door een aannemer getekende offerte voor de vervanging van het dak kan voorleggen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3684105e16f48011aa3ed40a",
+            "versionId": "1540854",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Het voormelde uitstel in geval van sloop van een gebouw of dakvervanging vervalt ook als binnen vijf jaar na het ingaan van het uitstel dat aan de aanvrager is toegekend, het gebouw niet is gesloopt of het dak niet is vervangen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het VEKA kan, na aanvraag van de eigenaar, opstalhouder of erfpachter, uitstel verlenen voor gebouwen die volledig of gedeeltelijk zullen worden gesloopt en heropgebouwd of waarvan het dak volledig of gedeeltelijk zal worden vervangen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel wordt verleend voor het geheel of een gedeelte van de horizontale dakoppervlakte van de gebouwen die volledig of gedeeltelijk worden gesloopt of waarvan het dak volledig of gedeeltelijk wordt vervangen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel gaat in vanaf de betekening van de beslissing en bedraagt vijf jaar."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De werken die het voorwerp uitmaken van de aanvraag tot uitstel, mogen pas worden aangevat na de betekening van de beslissing."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-deda41d559a8b5b6a7f0934b",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Een beroep bij een administratief rechtscollege over de omgevingsvergunning voor sloop, vermeld in het tweede lid, schorst de termijnen, vermeld in het eerste lid, vijfde zin, het tweede lid en het derde lid, als een omgevingsvergunning voor sloop vereist is."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het VEKA kan, na aanvraag van de eigenaar, opstalhouder of erfpachter, uitstel verlenen voor gebouwen die volledig of gedeeltelijk zullen worden gesloopt en heropgebouwd of waarvan het dak volledig of gedeeltelijk zal worden vervangen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Het uitstel gaat in vanaf de betekening van de beslissing en bedraagt vijf jaar."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De werken die het voorwerp uitmaken van de aanvraag tot uitstel, mogen pas worden aangevat na de betekening van de beslissing."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-829ed911f692bebcb705ef0f",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Een beroep bij een administratief rechtscollege over de omgevingsvergunning voor sloop, vermeld in het tweede lid, schorst de termijnen, vermeld in het eerste lid, vijfde zin, het tweede lid en het derde lid, als een omgevingsvergunning voor sloop vereist is."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-24b2e2bc79c2d47c91312df3",
+            "versionId": "1536387",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Bij een volledige of gedeeltelijke sloop van een gebouw zonder heropbouw zijn artikel 6.7.3 en 6.7.4 niet van toepassing op het gedeelte van het dakoppervlak dat niet wordt heropgebouwd."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-94ef88f7259fac125f3fa6fb",
+            "versionId": "1536395",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Bij een volledige of gedeeltelijke sloop van een gebouw zonder heropbouw zijn artikel 6.7.8 en 6.7.9 niet van toepassing op het gedeelte van het dakoppervlak dat niet wordt heropgebouwd."
+          }
+        ],
+        "actor": {
+          "text": "Owner, superficies holder or emphyteutic lessee applying to VEKA for the PV deferral; the contractor's signed offer is evidence, not proof that the contractor is the statutory applicant.",
+          "evidenceIds": [
+            "e5",
+            "e10",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "For approved total or partial demolition with rebuilding or roof replacement, VEKA may grant a five-year deferral of the PV obligation for the affected roof area. It lapses under the statutory evidence and completion conditions.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e10",
+            "e11",
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Apply to VEKA for planned demolition with rebuilding or roof replacement; the deferral is limited to the affected horizontal roof area. Works covered by the application may not start until the decision is notified.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "An appeal to an administrative court concerning the demolition permit, if required, suspends the periods expressly identified in §1 of the relevant implementing article. The exact effect on the statutory lapse condition must be checked before computing an extended completion date.",
+            "evidenceIds": [
+              "e9",
+              "e13"
+            ]
+          },
+          {
+            "text": "Demolition without rebuilding is a separate exemption/notification route under §2, not this approved deferral.",
+            "evidenceIds": [
+              "e14",
+              "e15"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Five years from notification of the deferral decision, subject to statutory lapse and the expressly stated suspension provisions.",
+            "evidenceIds": [
+              "e7",
+              "e11",
+              "e2",
+              "e9",
+              "e13"
+            ]
+          },
+          {
+            "text": "For demolition, required permit within three years; for roof replacement, contractor-signed offer within two years; demolition or replacement completed within five years, counted from commencement of the deferral.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e7",
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
+          "No automatic right to deferral: VEKA grant and notification are necessary. Check the applicable public/general regime (Energiebesluit arts. 6.7.5 and 6.7.10) and the separate notification requirements for demolition without rebuilding, other deferral grounds, the exact application deadline, and appeal effects; do not treat guidance as binding law. Neither a filed application nor an offer by itself authorizes starting work. This record does not decide the disputed public-sector consumption exemption in art. 6.7.10/1.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null
+      },
+      "lk-f8309631-9650-4389-a7f3-c58ea029d981": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+        "kind": "prohibition",
+        "title": "Flemish Energy Decree private distribution network prohibition and exceptions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-676f6c7ad2801aa2cc389340",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De aanleg en het beheer van een privédistributienet is principieel verboden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "privédistributienetten waarbij de distributie van elektriciteit of aardgas een inherent en ondergeschikt karakter heeft ten opzichte van het geheel van diensten die door de beheerder van het privédistributienet aan de achterliggende afnemer worden geleverd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "laadpunten voor voertuigen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Een privédistributienet kan een openbare weg, waterloop, treinspoor of ander openbaar domein alleen kruisen als hiertoe toestemming van de distributienetbeheerder verkregen is."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als door de aanleg van een privédistributienet het openbaar domein of een gemeenteweg moet worden doorkruist, zijn de procedure en de voorwaarden, vermeld in artikel 4.1.27 en artikel 4.1.28, van overeenkomstige toepassing. De procedure kan door de beheerder van het privédistributienet pas worden aangevat als de toelating van de distributienetbeheerder, vermeld in het tweede lid, verworven is."
+          }
+        ],
+        "actor": {
+          "text": "Operator proposing to construct or operate a private electricity or gas distribution network.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Article 4.7.1 prohibits private distribution network construction and operation in principle; exceptions cover networks where distribution is inherent and subordinate to the operator's total services, and vehicle charging points.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "If a permitted private distribution network crosses a public road, waterway, railway or other public domain, obtain distribution-network-operator consent. Where the public domain or a municipal road is crossed by its construction, follow the procedures and conditions of arts. 4.1.27 and 4.1.28 only after obtaining that consent.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 4.7.1 §2 permits construction and operation of private distribution networks where distribution is inherent and subordinate to the operator's total services to the downstream customer, and vehicle charging points. The permitted categories do not waive crossing conditions.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
+          "Do not equate every shared temporary construction-site supply with a permitted private distribution network. Establish network classification and check current implementing requirements.",
+          "Independent review required. No executable rule; empty collections do not imply absence.",
+          "Scope: a construction or electrical-installation company only where it actually undertakes construction or operation of a legally classified private distribution network. A temporary site connection, direct line, closed distribution network or ordinary customer installation is not classified by this proposition. The crossing consent record lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f remains rejected as a standalone construction-relevance claim; this amendment states the prerequisite of the permitted-network exception, not an independent authorization procedure. Check network classification, related articles 4.7.2–4.7.3 and the full applicable crossing procedures before relying on the exception. No general contractor duty inferred."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "e300e56432bd523a743966b8ba9924f344307209",
+  "createdAt": "2026-12-12T09:47:02Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
