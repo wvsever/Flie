@@ -1,0 +1,1265 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-401b7a9c-9e45-43e8-92ac-5f6a28d701e3",
+  "sessionId": "chatgpt-p1-005-20261212-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 10,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e500cb8af657bbd13fe1f77b",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-005-20261212-b"
+      },
+      "baseCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+      "startedAt": "2026-12-12T11:27:00Z",
+      "completedAt": "2026-12-12T11:32:57Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-f-gas-regulation-2024-573",
+          "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+        }
+      ],
+      "assigned": [
+        "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+        "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+        "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+        "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+          "inputSha256": "6a37c7bacfadf2f02fc516fd04716a3a300acf11ead602b456449d7fc94754d8",
+          "outputSha256": "b7b2b35561d985ee13de3902504bdab7877e03180e7401a575aba08a6c52b19c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. The frequency is a minimum, not a prohibition on earlier checking.",
+              "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 3 months or, where a leakage detection system is installed, at least every 6 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+              "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+              "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(8): implementing measures"
+            },
+            {
+              "passageId": "p-17ce83cbc9f52e6225dd42b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+          ],
+          "notes": "Corrected as proposed; previous formal review no longer binds the modified digest. Preserve historical review in Git and initial review result. Fresh independent review required."
+        },
+        {
+          "propositionId": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+          "inputSha256": "184611de15b528cf21f695e39d7904c5dc1f60efe9ad71019800a9a5eb5bf863",
+          "outputSha256": "fd08da04d7befd1646ceddfba5d248ff849f78045611cbdc5f36eb5615d02c49",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 7(2)(b) retains a copy of the records under Article 7(1). Article 7(1) applies to operators of equipment required to be checked under Article 5(1), not every F-gas service. The title and actor are broad and the conditions array omits that explicit prerequisite, while the database exception is correctly recorded. The distinction affects whether a service event triggers this specific EU five-year retention duty.",
+              "proposedCorrection": "Add exact Article 7(1) introductory evidence from p-aedb66dee82941a2b87665ca; restrict actor/conditions to a service undertaking carrying out Article 7(1)(e) activities for operators of equipment requiring Article 5(1) leak checks. Retain the five-year minimum and competent-authority database exception. Negative scenario: this particular Article 7(2)(b) obligation does not follow solely from servicing equipment excluded from Article 5(1); check other retention obligations independently.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The existing equipment-register proposition lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f establishes what Article 7(1) records are. The servicing-copy duty depends on that distinct record and the Article 5 trigger.",
+              "proposedCorrection": "Review and link the register and trigger propositions using evidence-backed DEPENDS_ON relationships where appropriate; preserve the distinction between operator record keeping and service-provider copy retention.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aedb66dee82941a2b87665ca",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Article 7(1) scope, fields and database exception in paragraph 2"
+            },
+            {
+              "passageId": "p-b74e06c07974f48e5ea039e4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Article 7(2)(b) five-year copy retention and separate access-on-request provision"
+            },
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(1) trigger and exemptions"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Equipment categories"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(5) mobile transition and check frequencies"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+          ],
+          "notes": "Corrected as proposed; previous formal review no longer binds the modified digest. Preserve historical review in Git and initial review result. Fresh independent review required."
+        },
+        {
+          "propositionId": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+          "inputSha256": "a03ac82480a1c38d22ca92cc4c0206ddab0c78801accfaaec1290328f6b95c7b",
+          "outputSha256": "cdc44b97e9065236ae48e28f35ef4a5294b3ab334d4cdc38d3e91cab2f229a3d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. The frequency is a minimum, not a prohibition on earlier checking.",
+              "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 6 months or, where a leakage detection system is installed, at least every 12 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+              "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+              "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(8): implementing measures"
+            },
+            {
+              "passageId": "p-17ce83cbc9f52e6225dd42b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+          ],
+          "notes": "Corrected as proposed; previous formal review no longer binds the modified digest. Preserve historical review in Git and initial review result. Fresh independent review required."
+        },
+        {
+          "propositionId": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+          "inputSha256": "aa5a7f1cccf643de4dfc1ed044928f40384520fe4c88796768ea6cb46f5b606d",
+          "outputSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. ",
+              "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 12 months or, where a leakage detection system is installed, at least every 24 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+              "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+              "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Corrected claim, explicit scope/transition or dependency, and archived evidence as specified. Candidate passed remote validation. No independent review of the revised digest is claimed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 5(8): implementing measures"
+            },
+            {
+              "passageId": "p-17ce83cbc9f52e6225dd42b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+          ],
+          "notes": "Corrected as proposed; previous formal review no longer binds the modified digest. Preserve historical review in Git and initial review result. Fresh independent review required."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.propositions fr-469b2a1c-5f8e-4d61-8c3a-7b09e2d4f615",
+          "result": "PASS",
+          "detail": "All 4 candidate revisions passed schema, archived evidence and per-record graph checks against d6d9fa18af05978ecbda3c087d79506221d20627; full publication checks still required."
+        }
+      ],
+      "notes": "Implementation of accepted findings in PR #267; publication and final independent review remain separate. No runtime rule or review approval."
+    },
+    "propositions": {
+      "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+        "kind": "deadline",
+        "title": "F-gas leak check interval for lowest covered tier",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij apparatuur die minder dan 50 ton CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of minder dan 10 kg van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ten minste om de twaalf maanden, of, wanneer in zulke apparatuur een lekkagedetectiesysteem is geïnstalleerd, ten minste om de vierentwintig maanden;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-6975987d39b50a9d12797e28",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Exploitanten en fabrikanten van apparatuur die 5 ton of meer CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 1 kg of meer van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen, die niet in schuimen zijn opgenomen, zorgen ervoor dat de apparatuur op lekkage wordt gecontroleerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tot 12 maart 2027 zijn de leden 1 en 6 niet van toepassing op exploitanten van mobiele apparatuur uit hoofde van lid 3, punten b) en c)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De controles op lekken zoals bedoeld in lid 1 worden uitgevoerd met de volgende frequentie:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aan de verplichtingen van lid 1 voor mobiele klimaatregelingsapparatuur en warmtepompen, zoals bedoeld in lid 3, punt c), wordt geacht te zijn voldaan indien de mobiele klimaatregelingsapparatuur en de warmtepompen onderworpen worden aan een regelmatige keuringsregeling die lekcontroles omvat."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "er worden inspecties uitgevoerd volgens een regime dat voldoet aan ISO-norm 14520- of EN 15004, en"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de brandbeveiligingsapparatuur wordt zo vaak als uit hoofde van lid 6 vereist is, geïnspecteerd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "klimaatregelingsapparatuur en warmtepompen in zware voertuigen, bestelwagens, niet voor de weg bestemde mobiele machines die worden gebruikt voor landbouw-, mijnbouw- en bouwactiviteiten, treinen, metro’s, trams en vliegtuigen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in de punten a) tot en met e) van lid 2 en in de punten a) en b) van dit lid genoemde apparatuur worden de controles verricht door natuurlijke personen die gecertificeerd zijn overeenkomstig artikel 10."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in lid 3, punt c), genoemde mobiele apparatuur worden de controles verricht door natuurlijke personen die houder zijn van minimaal een opleidingsattest overeenkomstig artikel 10, lid 1, tweede alinea."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "koeleenheden van lichte koelvoertuigen, van gekoelde intermodale containers met inbegrip van reefers, en van gekoelde treinwagons;"
+          }
+        ],
+        "actor": {
+          "text": "Operators and manufacturers of equipment subject to Article 5(1), within the applicable equipment and actor scope of Article 5(2)–(5).",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Ensure that leak checks are carried out at least every 12 months, or at least every 24 months if a leakage detection system is installed.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Below 50 tonnes CO2-equivalent Annex I or below 10 kg Annex II section 1. Article 5(1) must require checks; assess the equipment categories in Article 5(2) and (3), threshold and exemptions before using the interval.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "The operator or manufacturer ensures checks; the checks themselves are performed by the certified natural persons for equipment covered by Article 5(3), final subparagraph, or by natural persons with at least the training attestation for Article 5(3)(c) equipment, as Article 5(4) specifies.",
+            "evidenceIds": [
+              "e3",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Until 12 March 2027, Article 5(1) and (6) do not apply to operators of the mobile equipment in Article 5(3)(b) and (c), including qualifying air-conditioning and heat pumps in vans and non-road construction machinery. This operator derogation does not automatically exempt manufacturers.",
+            "evidenceIds": [
+              "e4",
+              "e9",
+              "e12"
+            ]
+          },
+          {
+            "text": "Article 5(7) deems the Article 5(1) duty satisfied for covered fire-protection equipment if the inspection regime complies with ISO 14520 or EN 15004 and the Article 5(6) frequency is met; for Article 5(3)(c) mobile air conditioning and heat pumps, a regular inspection regime including leak checks satisfies Article 5(1).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At least every 12 months, or at least every 24 months with an installed leakage detection system, subject to the operator transition in Article 5(5).",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 5(1) includes special exemptions for labelled hermetically sealed equipment and electrical switchgear; check full original criteria, not only the linked trigger summary. Equipment subject to mandatory detector installation under Article 6 cannot omit it merely because Article 5(6) lists an interval without a detector.",
+          "Check gas annex classification, mixtures, equipment type, actor, current EU implementing measures and Belgian regional requirements. Research proposition, not an executable compliance rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ],
+            "note": "Article 5(6) frequency applies only to checks required by Article 5(1); assess the Article 5 trigger and full exemptions, including the operator transition, before use."
+          }
+        ]
+      },
+      "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+        "kind": "deadline",
+        "title": "F-gas leak check interval for middle covered tier",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij apparatuur die 50 ton CO2-equivalent of meer, maar minder dan 500 ton CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 10 kg of meer, maar minder dan 100 kg van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ten minste om de zes maanden of, wanneer in zulke apparatuur een lekkagedetectiesysteem is geïnstalleerd, ten minste om de twaalf maanden;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-6975987d39b50a9d12797e28",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Exploitanten en fabrikanten van apparatuur die 5 ton of meer CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 1 kg of meer van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen, die niet in schuimen zijn opgenomen, zorgen ervoor dat de apparatuur op lekkage wordt gecontroleerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tot 12 maart 2027 zijn de leden 1 en 6 niet van toepassing op exploitanten van mobiele apparatuur uit hoofde van lid 3, punten b) en c)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De controles op lekken zoals bedoeld in lid 1 worden uitgevoerd met de volgende frequentie:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aan de verplichtingen van lid 1 voor mobiele klimaatregelingsapparatuur en warmtepompen, zoals bedoeld in lid 3, punt c), wordt geacht te zijn voldaan indien de mobiele klimaatregelingsapparatuur en de warmtepompen onderworpen worden aan een regelmatige keuringsregeling die lekcontroles omvat."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "er worden inspecties uitgevoerd volgens een regime dat voldoet aan ISO-norm 14520- of EN 15004, en"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de brandbeveiligingsapparatuur wordt zo vaak als uit hoofde van lid 6 vereist is, geïnspecteerd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "klimaatregelingsapparatuur en warmtepompen in zware voertuigen, bestelwagens, niet voor de weg bestemde mobiele machines die worden gebruikt voor landbouw-, mijnbouw- en bouwactiviteiten, treinen, metro’s, trams en vliegtuigen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in de punten a) tot en met e) van lid 2 en in de punten a) en b) van dit lid genoemde apparatuur worden de controles verricht door natuurlijke personen die gecertificeerd zijn overeenkomstig artikel 10."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in lid 3, punt c), genoemde mobiele apparatuur worden de controles verricht door natuurlijke personen die houder zijn van minimaal een opleidingsattest overeenkomstig artikel 10, lid 1, tweede alinea."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "koeleenheden van lichte koelvoertuigen, van gekoelde intermodale containers met inbegrip van reefers, en van gekoelde treinwagons;"
+          }
+        ],
+        "actor": {
+          "text": "Operators and manufacturers of equipment subject to Article 5(1), within the applicable equipment and actor scope of Article 5(2)–(5).",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Ensure that leak checks are carried out at least every 6 months, or at least every 12 months if a leakage detection system is installed.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "50 to below 500 tonnes CO2-equivalent Annex I or 10 to below 100 kg Annex II section 1. Article 5(1) must require checks; assess the equipment categories in Article 5(2) and (3), threshold and exemptions before using the interval.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "The operator or manufacturer ensures checks; the checks themselves are performed by the certified natural persons for equipment covered by Article 5(3), final subparagraph, or by natural persons with at least the training attestation for Article 5(3)(c) equipment, as Article 5(4) specifies.",
+            "evidenceIds": [
+              "e3",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Until 12 March 2027, Article 5(1) and (6) do not apply to operators of the mobile equipment in Article 5(3)(b) and (c), including qualifying air-conditioning and heat pumps in vans and non-road construction machinery. This operator derogation does not automatically exempt manufacturers.",
+            "evidenceIds": [
+              "e4",
+              "e9",
+              "e12"
+            ]
+          },
+          {
+            "text": "Article 5(7) deems the Article 5(1) duty satisfied for covered fire-protection equipment if the inspection regime complies with ISO 14520 or EN 15004 and the Article 5(6) frequency is met; for Article 5(3)(c) mobile air conditioning and heat pumps, a regular inspection regime including leak checks satisfies Article 5(1).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At least every 6 months, or at least every 12 months with an installed leakage detection system, subject to the operator transition in Article 5(5).",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 5(1) includes special exemptions for labelled hermetically sealed equipment and electrical switchgear; check full original criteria, not only the linked trigger summary. Equipment subject to mandatory detector installation under Article 6 cannot omit it merely because Article 5(6) lists an interval without a detector.",
+          "Check gas annex classification, mixtures, equipment type, actor, current EU implementing measures and Belgian regional requirements. Research proposition, not an executable compliance rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ],
+            "note": "Article 5(6) frequency applies only to checks required by Article 5(1); assess the Article 5 trigger and full exemptions, including the operator transition, before use."
+          }
+        ]
+      },
+      "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+        "kind": "deadline",
+        "title": "F-gas leak check interval for highest covered tier",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij apparatuur die 500 ton CO2-equivalent of meer van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 100 kg of meer van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ten minste om de drie maanden of, wanneer in zulke apparatuur een lekkagedetectiesysteem is geïnstalleerd, ten minste om de zes maanden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-6975987d39b50a9d12797e28",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Exploitanten en fabrikanten van apparatuur die 5 ton of meer CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 1 kg of meer van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen, die niet in schuimen zijn opgenomen, zorgen ervoor dat de apparatuur op lekkage wordt gecontroleerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tot 12 maart 2027 zijn de leden 1 en 6 niet van toepassing op exploitanten van mobiele apparatuur uit hoofde van lid 3, punten b) en c)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De controles op lekken zoals bedoeld in lid 1 worden uitgevoerd met de volgende frequentie:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aan de verplichtingen van lid 1 voor mobiele klimaatregelingsapparatuur en warmtepompen, zoals bedoeld in lid 3, punt c), wordt geacht te zijn voldaan indien de mobiele klimaatregelingsapparatuur en de warmtepompen onderworpen worden aan een regelmatige keuringsregeling die lekcontroles omvat."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "er worden inspecties uitgevoerd volgens een regime dat voldoet aan ISO-norm 14520- of EN 15004, en"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de brandbeveiligingsapparatuur wordt zo vaak als uit hoofde van lid 6 vereist is, geïnspecteerd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "klimaatregelingsapparatuur en warmtepompen in zware voertuigen, bestelwagens, niet voor de weg bestemde mobiele machines die worden gebruikt voor landbouw-, mijnbouw- en bouwactiviteiten, treinen, metro’s, trams en vliegtuigen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in de punten a) tot en met e) van lid 2 en in de punten a) en b) van dit lid genoemde apparatuur worden de controles verricht door natuurlijke personen die gecertificeerd zijn overeenkomstig artikel 10."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-4ca3b8d70386e4cece29d0cb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wat betreft de in lid 3, punt c), genoemde mobiele apparatuur worden de controles verricht door natuurlijke personen die houder zijn van minimaal een opleidingsattest overeenkomstig artikel 10, lid 1, tweede alinea."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-d7c1328bc6c06cbbe632c931",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "koeleenheden van lichte koelvoertuigen, van gekoelde intermodale containers met inbegrip van reefers, en van gekoelde treinwagons;"
+          }
+        ],
+        "actor": {
+          "text": "Operators and manufacturers of equipment subject to Article 5(1), within the applicable equipment and actor scope of Article 5(2)–(5).",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Ensure that leak checks are carried out at least every 3 months, or at least every 6 months if a leakage detection system is installed.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "At least 500 tonnes CO2-equivalent Annex I or at least 100 kg Annex II section 1. Article 5(1) must require checks; assess the equipment categories in Article 5(2) and (3), threshold and exemptions before using the interval.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "The operator or manufacturer ensures checks; the checks themselves are performed by the certified natural persons for equipment covered by Article 5(3), final subparagraph, or by natural persons with at least the training attestation for Article 5(3)(c) equipment, as Article 5(4) specifies.",
+            "evidenceIds": [
+              "e3",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Until 12 March 2027, Article 5(1) and (6) do not apply to operators of the mobile equipment in Article 5(3)(b) and (c), including qualifying air-conditioning and heat pumps in vans and non-road construction machinery. This operator derogation does not automatically exempt manufacturers.",
+            "evidenceIds": [
+              "e4",
+              "e9",
+              "e12"
+            ]
+          },
+          {
+            "text": "Article 5(7) deems the Article 5(1) duty satisfied for covered fire-protection equipment if the inspection regime complies with ISO 14520 or EN 15004 and the Article 5(6) frequency is met; for Article 5(3)(c) mobile air conditioning and heat pumps, a regular inspection regime including leak checks satisfies Article 5(1).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At least every 3 months, or at least every 6 months with an installed leakage detection system, subject to the operator transition in Article 5(5).",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 5(1) includes special exemptions for labelled hermetically sealed equipment and electrical switchgear; check full original criteria, not only the linked trigger summary. Equipment subject to mandatory detector installation under Article 6 cannot omit it merely because Article 5(6) lists an interval without a detector.",
+          "Check gas annex classification, mixtures, equipment type, actor, current EU implementing measures and Belgian regional requirements. Research proposition, not an executable compliance rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ],
+            "note": "Article 5(6) frequency applies only to checks required by Article 5(1); assess the Article 5 trigger and full exemptions, including the operator transition, before use."
+          }
+        ]
+      },
+      "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+        "kind": "obligation",
+        "title": "F-gas servicing undertaking retention of records for equipment requiring Article 5(1) leak checks",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-b74e06c07974f48e5ea039e4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ondernemingen die de in lid 1, punt e), bedoelde activiteiten voor exploitanten uitvoeren, bewaren gedurende ten minste vijf jaar een kopie van de in lid 1 bedoelde gegevens."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-aedb66dee82941a2b87665ca",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tenzij de in lid 1 bedoelde gegevens in een door de bevoegde autoriteiten opgezette databank worden opgenomen, gelden de volgende regels:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-f-gas-regulation-2024-573",
+            "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+            "passageId": "p-aedb66dee82941a2b87665ca",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Exploitanten van apparatuur die op grond van artikel 5, lid 1, op lekken moet worden gecontroleerd, houden voor elke daaronder vallende apparatuur een register bij met daarin de volgende gegevens:"
+          }
+        ],
+        "actor": {
+          "text": "Undertaking conducting Article 7(1)(e) activities for operators of equipment required to undergo Article 5(1) leak checks.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Keep a copy of the Article 7(1) equipment records for at least five years, subject to the competent-authority database exception.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Equipment is subject to Article 5(1) leak checks and the undertaking carries out Article 7(1)(e) activities for its operator.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The rule does not apply where the Article 7(1) records are entered in a database set up by the competent authorities.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "At least five years.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "This particular retention obligation does not follow solely from servicing equipment outside Article 5(1). Assess other recordkeeping requirements separately; verify whether the Article 7(1) records are actually entered in a competent-authority database. Belgian regional enforcement and any other retention duties are not settled here.",
+          "Research proposition, not an executable compliance rule."
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Article 7(2)(b) retains a copy of the register records defined by Article 7(1). Distinguish the service undertaking from the operator."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Article 7(1) applies to equipment required to undergo Article 5(1) leak checks."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+  "createdAt": "2026-12-12T11:32:57Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
