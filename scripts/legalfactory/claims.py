@@ -166,6 +166,16 @@ class Ledger:
         self.now = now
         self.last_fence = None
         self.last_expired = []
+        self.request_id = None  # remote request ID stored in history entries, so a replayed request is recognised
+
+    def find_request(self, request_id):
+        """(claim, last history entry) of the transitions a remote request made, or (None, None)."""
+        found = None, None
+        for claim in self.load()["claims"]:
+            for entry in claim["history"]:
+                if entry.get("requestId") == request_id:
+                    found = claim, entry
+        return found
 
     # storage -------------------------------------------------------------------------------------------
     def load(self):
@@ -188,10 +198,12 @@ class Ledger:
         return self.backend.transaction(apply, message)
 
     # helpers -------------------------------------------------------------------------------------------
-    @staticmethod
-    def _step(claim, to, now, actor, reason, commit=None):
-        claim["history"].append({"at": _stamp(now), "actor": actor, "from": claim["state"], "to": to,
-                                 "reason": reason, "baseCommit": commit or claim.get("baseCommit")})
+    def _step(self, claim, to, now, actor, reason, commit=None):
+        entry = {"at": _stamp(now), "actor": actor, "from": claim["state"], "to": to,
+                 "reason": reason, "baseCommit": commit or claim.get("baseCommit")}
+        if self.request_id and actor != "ledger":
+            entry["requestId"] = self.request_id
+        claim["history"].append(entry)
         claim["state"] = to
 
     def _reap(self, data, now):
@@ -255,8 +267,11 @@ class Ledger:
                      "claimedAt": _stamp(now), "heartbeatAt": _stamp(now),
                      "expiresAt": _stamp(now + datetime.timedelta(seconds=ttl)), "attempt": attempt,
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
-            claim["history"].append({"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
-                                     "reason": f"claimed as {role}", "baseCommit": base_commit})
+            entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
+                     "reason": f"claimed as {role}", "baseCommit": base_commit}
+            if self.request_id:
+                entry["requestId"] = self.request_id
+            claim["history"].append(entry)
             data["claims"].append(claim)
             return True
 
@@ -298,10 +313,16 @@ class Ledger:
     def release(self, package_id, session, reason="released", base_revision=None, fence=None):
         return self.transition(package_id, session, "QUEUED", reason, base_revision, fence)
 
+    ADVANCE = {"CLAIMED": {"REVIEWER": "REVIEWING", "IMPROVER": "IMPROVING"},
+               "REVIEWING": {"REVIEWER": "READY"}, "IMPROVING": {"IMPROVER": "AWAITING_REVIEW"},
+               "AWAITING_REVIEW": {"REVIEWER": "READY", "IMPROVER": "READY"}}
+
     def complete(self, package_id, session, current_digests, blocked=(), base_revision=None, reason="completed",
-                 fence=None):
+                 fence=None, advance=False):
         """current_digests: {id: digest now}. blocked: member IDs that stay blocked (recorded, not completed).
-        A changed or missing digest marks the claim STALE and raises StaleError."""
+        A changed or missing digest marks the claim STALE and raises StaleError. advance: first step the claim
+        through the allowed states to READY in the same transaction (each step is recorded); used by the remote
+        interface, whose sessions do not report intermediate states."""
         blocked = sorted(set(blocked))
 
         def change(data, now):
@@ -311,6 +332,9 @@ class Ledger:
             if set(blocked) - set(members):
                 raise ConflictError("blocked IDs must be members of the package")
             end = "BLOCKED" if not set(members) - set(blocked) else "COMPLETE"
+            # advancing records the session's own report that its work is done; readiness stays with protocol.evaluate
+            while advance and end == "COMPLETE" and claim["state"] in self.ADVANCE:
+                self._step(claim, self.ADVANCE[claim["state"]][claim["role"]], now, session, "advanced for completion")
             if end not in ALLOWED[claim["state"]]:  # complete is a transition like any other: ALLOWED applies
                 raise ConflictError(f"{claim['state']} cannot become {end}")
             changed = sorted(i for i, d in members.items() if current_digests.get(i) != d)
