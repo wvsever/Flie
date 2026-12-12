@@ -15,11 +15,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer een arbeidsmiddel niet bestemd is voor het hijsen of heffen van werknemers en er een mogelijkheid tot verwarring bestaat, moet een passende signalering op zichtbare wijze worden aangebracht."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-9e4c19e5733ef047dccdbf49",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover de bepalingen bedoeld in het eerste lid niet of slechts ten dele van toepassing zijn moeten de arbeidsmiddelen die ter beschikking van de werknemers zijn gesteld in de onderneming of inrichting voldoen aan de algemene minimumvoorschriften bedoeld in de bijlage IV.2-2, aan de bepalingen van het ARAB die er op van toepassing zijn en aan de specifieke minimumvoorschriften die er op van toepassing zijn bedoeld in titel 3, hoofdstuk I en titel 4, hoofdstuk I van dit boek."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-a0dbedf713bfc60f880283a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in deze bijlage genoemde algemene minimumvoorschriften en de specifieke minimumvoorschriften bedoeld in boek IV, titel 3, hoofdstuk I en titel 4, hoofdstuk I zijn van toepassing met inachtneming van de voorschriften van artikel IV.2-12 en wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat."
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-a0dbedf713bfc60f880283a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderstaande algemene minimumvoorschriften en de specifieke minimumvoorschriften bedoeld in boek IV, titel 3, hoofdstuk I en titel 4, hoofdstuk I, voor zover van toepassing op arbeidsmiddelen die in gebruik zijn, vergen niet noodzakelijkerwijs dezelfde maatregelen als de essenti"
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-598c73bea55d29eda00e9247",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever neemt de nodige maatregelen om ervoor te zorgen dat de arbeidsmiddelen door een adequaat onderhoud in zodanige staat worden gehouden dat zij tijdens de gehele gebruiksduur voldoen aan de toepasselijke bepalingen."
     }
   ],
   "actor": {
-    "text": "Employer providing equipment for lifting loads to its workers (Code book IV title 4, chapter I).",
-    "evidenceIds": ["e1"]
+    "text": "Employer making load-lifting equipment available to its workers. Reading: art. IV.4-2, third paragraph and art. IV.2-12 are worded as requirements on the equipment and do not name the duty-holder; art. IV.2-13 makes the employer take the measures needed to keep work equipment, through adequate maintenance, compliant with the applicable provisions throughout its use.",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
   "action": {
     "text": "Puts up suitable signs visibly on work equipment that is not intended for lifting workers.",
@@ -29,6 +69,18 @@
     {
       "text": "Applies only where the work equipment is not intended for lifting workers and there is a possibility of confusion.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Binds as a specific minimum requirement of book IV title 4 chapter I only in so far as the rules adopted to implement the EU directives applicable to the equipment (art. IV.2-12, first paragraph) do not apply or apply only partly (art. IV.2-12, second paragraph: 'Voor zover de bepalingen bedoeld in het eerste lid niet of slechts ten dele van toepassing zijn').",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Applies only where the corresponding hazard exists for the equipment concerned (annex IV.2-2, point 1: 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat').",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "For equipment already in use, the requirement does not necessarily call for the same measures as the essential requirements that apply to new equipment (annex IV.2-2, point 1: 'vergen niet noodzakelijkerwijs dezelfde maatregelen als de essentiële eisen die van toepassing zijn op nieuwe arbeidsmiddelen').",
+      "evidenceIds": ["e4"]
     }
   ],
   "exceptions": [],
@@ -41,6 +93,7 @@
     "Unlike arts. IV.4-1 and IV.4-3, the article is not limited to fixed-installed equipment.",
     "Relevance to Flie: equipment-side duty; Flie could at most hold an optional office checklist, not on worker screens by default.",
     "LR5 improvement 2026-12-12: split from the compound record lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295, which two blind Opus final reviews (run-lr5-opus-w3-finF6-a and -b) found joined duties with different triggers (fixed-installed equipment in arts. IV.4-1 and IV.4-3, machines, accessories and signage in art. IV.4-2) and recorded the signage duty as a condition. This record holds the art. IV.4-2, third paragraph, signage duty only.",
+    "LR5 improvement 2026-12-12: added the scope conditions of art. IV.2-12, second paragraph (p-9e4c19e5733ef047dccdbf49), and annex IV.2-2, point 1 (p-a0dbedf713bfc60f880283a6): subsidiarity to the rules transposing the product directives, the corresponding hazard, and equipment already in use; based the actor on art. IV.2-13 (p-598c73bea55d29eda00e9247). Found missing by a blind Opus final review (run-lr5-opus-w3-fin2G2-a). Which product directives and implementing decrees apply to a given item (for example the machinery rules) and how far they cover this point was not researched; those decrees were not read.",
     "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "relationships": [
@@ -49,6 +102,12 @@
       "target": "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295",
       "evidenceIds": ["e1"],
       "note": "Atomic successor: the art. IV.4-2, third paragraph, signage duty."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7",
+      "evidenceIds": ["e2"],
+      "note": "Art. IV.2-12, second paragraph, recorded in the target, makes the specific minimum requirements of book IV title 4 chapter I apply only in so far as the directive-implementing rules do not apply or apply only partly."
     }
   ],
   "review": null

@@ -57,7 +57,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "in huis gevalideerde methoden: dit zijn methoden die geheel of gedeeltelijk zelf ontworpen of aangepast zijn"
+      "quote": "in huis gevalideerde methoden: dit zijn methoden die geheel of gedeeltelijk zelf ontworpen of aangepast zijn en waarvoor aangetoond is dat zij voldoen aan voor de gebruikte techniek relevante eisen."
     },
     {
       "id": "e6",
@@ -78,6 +78,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<KB 2026-05-25/09, art. 2, 034; Inwerkingtreding : 13-06-2026>"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ccc508d59411d40ac3c8ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De metingen die verricht worden in het kader van de beoordeling van de blootstelling aan chemische agentia op het werk moeten, voldoen aan de eisen gesteld in de artikelen VI.1-50 tot VI.1-58."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-16157e435ada219dd264b671",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij de keuze van een meetmethode worden de technische regels bedoeld in bijlage VI.1-1, B, 1 nageleefd."
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-86aed881f92d52ad031b329a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "NBN EN 45544-1 tot en met NBN EN 45544-4 Directe meting met elektrische apparatuur"
     }
   ],
   "actor": {
@@ -86,12 +116,12 @@
   },
   "action": {
     "text": "When carrying out the measurements, preferably use, in this order: (1) reference methods (whose use a regulation prescribes); (2) standardised methods published by national or international standardisation institutes or bodies; (3) methods published by bodies specialised in occupational hygiene; (4) in-house validated methods (wholly or partly self-designed or adapted, shown to meet the requirements relevant to the technique). In so far as they are relevant to the measurements or analyses, use the listed European standards (NBN EN 481, NBN EN 13205-1 to -6, NBN EN 482, NBN EN 689, NBN EN ISO 23320, NBN EN ISO 22065, NBN EN ISO 17621, NBN EN ISO 13137, NBN EN 1540, NBN EN 45544-1 to -4).",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e10"]
   },
   "conditions": [
     {
-      "text": "Only for measurements of chemical agents carried out against the limit values of annex VI.1-1 (reading from the annex heading; the part B text itself only says 'bij het uitvoeren van de metingen').",
-      "evidenceIds": ["e1"]
+      "text": "Applies to measurements carried out in the assessment of exposure to chemical agents at work: art. VI.1-49 makes those measurements meet arts. VI.1-50 to VI.1-58, and art. VI.1-50 requires the technical rules of 'bijlage VI.1-1, B, 1' to be followed when choosing a measurement method.",
+      "evidenceIds": ["e8", "e9", "e1"]
     }
   ],
   "exceptions": [],
@@ -109,6 +139,7 @@
     "The standards list is quoted from the archived table; the extraction does not show the table's layout, so the numbers in the action are read from the flattened text.",
     "Parts A (limit-value table), C (use of pumps) and D (measurement report) of annex VI.1-1 are not covered by this record.",
     "LR5 improvement 2026-12-12: split from the compound record lk-4708d252-dc6d-4d32-8617-fff3523b0bef, which a blind final review (run-lr5-opus-w3-finF7-b) found joined part B (choice of measurement method), part D (content of the measurement report) and two confidence-limit rules, one of which binds the supervising official rather than the employer; this record states one of them. The original keeps its text and history.",
+    "LR5 improvement 2026-12-12: based the scope condition on arts. VI.1-49 (p-0ccc508d59411d40ac3c8ec4) and VI.1-50 (p-16157e435ada219dd264b671) instead of the annex heading, extended e5 to the validation clause and cited the NBN EN 45544 entry from p-86aed881f92d52ad031b329a, as two blind Opus final reviews (run-lr5-opus-w3-fin2G2-a and -b) proposed. Art. VI.1-50 refers to 'B, 1', but part B of the archived annex is not divided into numbered sections (its items 1 to 4 are the ranked methods), so the exact reach of the reference is unclear; this record reads it as covering part B.",
     "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "relationships": [
