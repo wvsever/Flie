@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a379293f-ffd8-4649-b5c4-3ed21dca312f",
   "kind": "obligation",
-  "title": "Fall-arrest PPE: only a full-body harness may be used in a fall-arrest system; safety belts and sit harnesses only for work positioning; the harness is connected to a sufficiently strong anchor so that the fall height is as small as possible, with clearance below set from the manufacturer's instructions; synthetic-fibre harnesses, ropes and straps may not be used in atmospheres above 70 degrees C unless made for higher temperatures (Codex art. IX.2-25)",
+  "title": "Fall-arrest PPE: only a full-body harness may be used in a fall-arrest system; safety belts and sit harnesses only for work positioning; the harness is connected to a sufficiently strong and stable anchor so that the fall height is as small as possible, with clearance below set from the manufacturer's instructions; belts, harnesses, ropes and straps are made of synthetic fibres and may not be used in atmospheres above 70 degrees C, unless the PPE is specifically intended for higher temperatures (Codex art. IX.2-25)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -85,33 +85,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de harnasgordels moeten, gewoonlijk via een buigzame vanglijn met beperkte lengte, verbonden worden met hetzij een verankeringspunt, hetzij een bevestigingssysteem dat vastgehecht is aan"
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-8ba9bd9a845325f62f9e11db",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de veiligheidsgordels of harnassen, evenals de touwen en de singels zijn vervaardigd uit synthetische vezels."
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-470e9596c02fe07d0ae70c60",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "waakt de werkgever erover dat de werknemers dit PBM daadwerkelijk en juist gebruiken"
     }
   ],
   "actor": {
-    "text": "Employer providing and workers using PPE against falls.",
-    "evidenceIds": ["e1"]
+    "text": "The employer that makes PPE against falls available (art. IX.2-25 sets the conditions the PPE must meet; under art. IX.2-17 the employer sees to it that workers actually and correctly use PPE made available). Workers are the users.",
+    "evidenceIds": ["e1", "e10"]
   },
   "action": {
-    "text": "Use only a full-body harness in a fall-arrest system; belts and sit harnesses only for work positioning; connect the harness, usually via a flexible limited-length lanyard, to an anchor or anchoring system so the fall height is minimal; set the minimum clearance below the user from the manufacturer's instructions; use sufficiently strong and stable anchors.",
-    "evidenceIds": ["e1", "e2", "e8", "e3", "e4", "e5"]
+    "text": "Use only a full-body harness in a fall-arrest system; belts and sit harnesses only for work positioning; connect the harness, usually via a flexible limited-length lanyard, to an anchor or anchoring system so the fall height is minimal; set the minimum clearance below the user from the manufacturer's instructions; use sufficiently strong and stable anchors; ensure belts, harnesses, ropes and straps are made of synthetic fibres and are not used in atmospheres above 70 degrees C.",
+    "evidenceIds": ["e1", "e2", "e8", "e3", "e4", "e5", "e9", "e6"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "The temperature ban does not apply to PPE specifically intended for use at higher temperatures.",
+      "text": "Point 7 as a whole (the synthetic-fibre requirement and the 70 degrees C ban) does not apply to PPE specifically intended for use at higher temperatures ('de bepalingen van dit punt').",
       "evidenceIds": ["e7"]
     }
   ],
   "timing": [],
   "quantities": [
     {
-      "text": "Synthetic-fibre belts, harnesses, ropes and straps are banned in atmospheres whose temperature exceeds 70 degrees C (the quote stops before the replacement character for the degree sign).",
+      "text": "Belts, harnesses, ropes and straps of point 7 are banned in atmospheres whose temperature exceeds ('overschrijdt') 70 degrees C; 70 degrees C itself is not above the limit (the quote stops before the replacement character for the degree sign).",
       "evidenceIds": ["e6"]
     }
   ],
   "limitations": [
     "Research package rq-5640b5c0df8caecf7323564ac99f7029. Passages cited: p-8ba9bd9a845325f62f9e11db.",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
+    "Actor context: art. IX.2-17 (p-470e9596c02fe07d0ae70c60). Worker duties to use PPE come from art. IX.2-22 and are not part of this record.",
+    "LR5 improvement 2026-12-12: two blind Opus initial reviews (run-lr5-opus-w4-c10d-a and -b) found that point 7 was misread: it first requires belts, harnesses, ropes and straps to be made of synthetic fibres, and its exception covers the whole point, not only the temperature ban. The synthetic-fibre requirement was added with a quote, the exception was widened to point 7 as a whole, the 70 degrees C ban was added to the action and the actor was corrected to the employer with art. IX.2-17.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -122,14 +144,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "71202189beb4557b48aeb4d6479140d94d878f10026e84c4b3aac4a92d7630e0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Codex art. IX.2-25 was read in full and supports each of the seven conditions for fall-arrest equipment, including the exception for equipment made for higher temperatures; it applies to any employer whose workers work at height."
-  }
+  "review": null
 }

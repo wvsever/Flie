@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56b9c8c5fece950b10717332",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5fin3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bc8bff43fdd525078556c1fb5d5fb80cec850e38",
+  "startedAt": "2026-12-12T00:38:57Z",
+  "completedAt": "2026-12-12T00:41:47Z",
+  "assigned": [
+    "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+    "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+      "inputSha256": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 19, second paragraph, of the Act of 24 July 1987 (temporary-work-act-1987) makes the user responsible for applying arts. 157 to 169 of the Programme Act of 22 December 1989 to agency workers during the placement, so for part-time agency workers it is the user company that may use the art. 164/165 substitutes. The sibling records lk-6ce41995 and lk-f7c2908a already name the user; this record names only 'Employers who employ part-time workers'. Not material because the art. 160 duty record carries it, but worth aligning.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Extend the actor to: 'Employers of part-time workers; for temporary agency workers during the placement, the user company (Act of 24 July 1987, art. 19, second paragraph)', citing temporary-work-act-1987 p-fc06f506f0299ed63b7d6473.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-6c7148898fa1096b613572df", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639"
+      },
+      "unreadSources": [
+        "Act of 5 March 2017 (amending arts. 164 and 169; not archived, relied on Justel annotations)",
+        "Act of 5 November 2023 (amending art. 22, 2°, Programme Act of 26 December 2022; not archived)",
+        "Consolidations of the Programme Act of 22 December 1989 after 30 December 2022 (archive is updated to that date)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 164, 165 and 169 § 1 apply to any employer of part-time workers, including Belgian construction companies; the second-paragraph substitute is correctly limited to the maintenance/cleaning registration of arts. 22 to 24 of the Programme Act of 26 December 2022.",
+        "blind": true
+      },
+      "notes": "Correction verified: art. 164, second paragraph, and art. 169 § 1 match the archived text (W 2022-12-26 arts. 45-46, in force 1 January 2024; chapter in force by art. 48 at the latest 1 January 2024); art. 22, 2°, and art. 23 scope correctly stated; art. 47 PA 2022 confirms construction-site registration (welfare act ch. V s. 4) is a separate regime. Flexi-job art. 11 checked: it disapplies subsection 2 (arts. 160-169) for variable schedules only, as recorded. Checked attendance-register RD 1994 art. 14bis (horticulture, not relevant), RD 8 March 1990, flexi art. 24, programme acts 2025 and 2026 (no amendment of arts. 157-171 found). All dependency digests recomputed and match."
+    },
+    {
+      "propositionId": "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8",
+      "inputSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Flexi-jobs: art. 11 of the Act of 16 November 2015 disapplies arts. 160 to 169 (subsection 2) for a flexi-job contract with a variable schedule, so the first trigger's documents are not required for those workers, while art. 171 (section 3) and art. 22ter remain textually applicable; art. 25 of the same Act sets a separate rebuttable full-time presumption for the quarter when a flexi-job worker is found at work without the art. 24 registration. The record reaches this only indirectly through lk-6ce41995. With flexi-jobs now opened to construction, a short limitation would prevent misapplying the trigger to such workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation: 'Flexi-jobs: art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df) disapplies arts. 160 to 169 for a variable-schedule flexi-job contract, so the first trigger's documents are not required for those workers; art. 25 of that Act (p-9b96ff2f69c83fbd92f7cd9d) sets a separate presumption tied to the art. 24 registration. How art. 171 and art. 22ter apply to such workers is not established.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95ae83724ad7d7243f275b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82d72bc070af6961511bbc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0715ae2ea2eb8027baabf75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-6137ad9309fb4185da7f536e", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639",
+        "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5": "09fa22948dacf17af9793c33ac493c42e0fe8c6743dcd1f6b488950176a31057"
+      },
+      "unreadSources": [
+        "Acts of 29 March 2012 and 5 March 2017 (inserting/amending art. 22ter and art. 171; not archived, relied on Justel annotations)",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)",
+        "Consolidations of the Programme Act of 22 December 1989 after 30 December 2022"
+      ],
+      "attestation": {
+        "propositionSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 22ter of the Act of 27 June 1969 and art. 171 of the Programme Act of 22 December 1989 apply to every employer of part-time workers under the employee social security scheme, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Both alternative triggers, the rebuttal and the 2012/2017 dates match the archived texts of art. 22ter and art. 171 (art. 171 sits in section 3, outside the subsection disapplied by flexi art. 11). Guidance is labelled as INSTRUCTION and not stated as law. No later amendment of art. 22ter or art. 171 found in archived 2023-2026 instruments. All dependency digests recomputed and match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run once by the orchestrator at bc8bff43fdd525078556c1fb5d5fb80cec850e38 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at bc8bff43fdd525078556c1fb5d5fb80cec850e38 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 40 }
+}

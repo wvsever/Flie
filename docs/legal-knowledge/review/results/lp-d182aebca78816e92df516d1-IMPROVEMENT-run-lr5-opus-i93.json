@@ -1,0 +1,1280 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d182aebca78816e92df516d1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i93",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e3bcc6939a21c815b26c7da564d1febc76080a3b",
+  "startedAt": "2026-12-11T09:19:08Z",
+  "completedAt": "2026-12-11T09:26:35Z",
+  "assigned": [
+    "lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6",
+    "lk-69437b11-c9a4-4873-8291-5d6a6b940e2f",
+    "lk-6d1eb976-47c2-4487-90ed-9c6029844387",
+    "lk-6efe058e-ee2b-4a8a-980c-2b784465b959",
+    "lk-78eac199-9704-47d1-b092-3ffc201ce312",
+    "lk-7fe2e361-380a-41c6-acb6-0602f6459294",
+    "lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f",
+    "lk-99edbac4-62e1-47e8-894f-c93a9328aa33",
+    "lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8",
+    "lk-a3c9531a-f6f1-4f5f-9f23-dcccc3b9f362",
+    "lk-a55fcf40-d233-499e-b897-16f38378f7e1",
+    "lk-a5663e1e-d5b6-4cff-9dea-b06e870511a7",
+    "lk-ad13d54f-21bf-4522-8020-cecfd08d380e",
+    "lk-ae1a0087-f6ee-4f2f-a0e1-3b91bfc8b765",
+    "lk-ae2bd6ae-5a10-48a7-99de-e0feec2c9b80",
+    "lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681",
+    "lk-b0359b09-0c1d-498d-8475-8036f02a1a57",
+    "lk-b2b28f6c-66dd-4ec8-a73c-0edced40ec29",
+    "lk-b3f692bb-47d6-4585-8a61-9e3d38dbeac5",
+    "lk-c4a31f43-af74-4637-996c-a7a5572ca6df"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6",
+      "inputSha256": "6c275e67de42fbd21131ef07638d950d87b3d6936b331c392c4a59dafdace842",
+      "outputSha256": "8133348e2bbc6b6152752d3906c87552c80af12f3b76b5bc110a4cd37030ecb6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-93bdd46d-c7ea-4698-9d95-fd075790dfaf",
+        "lk-8bbe4614-a722-427e-b476-ca6842222e8c"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Combines the entry obligation (RD 19 art. 4 § 1, 'procède à la révision') and the exit entitlement (art. 6 § 1, 'peut exercer son droit à déduction par voie de révision') under kind 'obligation'; two triggers, two modalities and two independently amendable articles. The text does distinguish must and may, so not misleading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Consider splitting into an entry-revision obligation (art. 4) and an exit-revision entitlement (art. 6), each with its own timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-93bdd46d-c7ea-4698-9d95-fd075790dfaf (mandatory revision on entry, art. 4) and lk-8bbe4614-a722-427e-b476-ca6842222e8c (optional deduction by revision on exit, art. 6); the original keeps its text with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-0ec2d1ee093a5bb4aabaca61", "p-c26ed4ae00b39bb169dce113"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Timing is empty although the same articles set it: art. 4 § 3 (revision in the periodic return for the last month before the change, p-57c6b5103bd6faf10055fc39) and art. 6 § 3 (revision of unused goods before the end of the third calendar year after the tax became chargeable; of capital goods before the end of the third calendar year after the change, p-85b534265e488859d1d215a0). Art. 6 § 2 also makes the exit revision subject to an inventory and a list of capital goods (p-09420b714085cd3c15e25d21); art. 4 § 2 bases the entry amount on the same documents.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 4 § 3 and art. 6 § 3 deadlines to timing and the art. 4 § 2 / art. 6 § 2 inventory requirement to conditions, citing those passages.",
+          "resolutionNote": "Timing of art. 4 § 3 added to the entry successor and both art. 6 § 3 deadlines to the exit successor; the art. 4 § 2 basis and the art. 6 § 2 condition are recorded as conditions, all quoted verbatim.",
+          "resolutionEvidence": [
+            "p-57c6b5103bd6faf10055fc39",
+            "p-85b534265e488859d1d215a0",
+            "p-0eaec7aadc958b2549b1ccb9",
+            "p-09420b714085cd3c15e25d21"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] RD 19 (2024) art. 6 § 2 makes the exit revision subject to ('est subordonnée à') keeping an inventory of unused goods and services and a list of still usable capital goods, each detailing the invoice or import document date and number, the taxed base and the amount revised; art. 4 § 2 bases the entry repayment on the same inventory and list. Both paragraphs are in the immediately adjacent context passages (p-0eaec7aadc958b2549b1ccb9, p-09420b714085cd3c15e25d21) and are not recorded, so the exit right to deduct is stated without its prerequisite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add a condition: on exit the revision is subject to an inventory of unused goods and services and a list of still usable capital goods with the detailed mentions of art. 6 § 2; on entry the amount repaid is computed from the inventory and list of art. 4 § 2. Cite the two context passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in the archived text: art. 6 § 2 makes the exit revision 'subordonnée à la tenue d'un inventaire ... et d'un relevé' with the detailed mentions; art. 4 § 2 computes the entry repayment on the same documents. Added verbatim as conditions of the exit successor lk-8bbe4614 (e7-e9) and the entry successor lk-93bdd46d (e6-e8).",
+          "resolutionEvidence": ["p-09420b714085cd3c15e25d21", "p-0eaec7aadc958b2549b1ccb9"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Timing is empty although the decree fixes when each revision is made: on entry, in the periodic return for the last month before the change of regime (art. 4 § 3); on exit, the revision for goods and services in a return filed before the end of the third calendar year after the year in which the tax became chargeable, and for capital goods before the end of the third calendar year after the year of the change (art. 6 § 3). The exit deadlines bound the right to deduct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing entries for art. 4 § 3 and art. 6 § 3 (both paragraphs, with their distinct starting years), citing the corresponding passages of the archived collection.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 4 § 3 (return for the last month before the change) added to lk-93bdd46d timing (e9-e10); art. 6 § 3 first paragraph (third calendar year after chargeability, goods and services) and second paragraph (third calendar year after the change, capital goods) added to lk-8bbe4614 timing (e10-e14).",
+          "resolutionEvidence": ["p-57c6b5103bd6faf10055fc39", "p-85b534265e488859d1d215a0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00dac75f1624c9be75cba1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2d1ee093a5bb4aabaca61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eaec7aadc958b2549b1ccb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe090a5d81134fceca139677",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26ed4ae00b39bb169dce113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09420b714085cd3c15e25d21",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: split into entry (art. 4) and exit (art. 6) successors with the inventory conditions and deadlines added verbatim; original kept with lifecycle SPLIT and review null."
+    },
+    {
+      "propositionId": "lk-69437b11-c9a4-4873-8291-5d6a6b940e2f",
+      "inputSha256": "975eb70d8f77d8a57cd400df3dbad8eb56e2d29891af0a73f80ce1346dcba00a",
+      "outputSha256": "800f26c3c07b9a89cb297a4af0e19e4c95d8aa629f81da447ac2256ee99a9fef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 14 § 3 of RD 1 (context passage p-565de93bd89afcff39512b01) exempts taxable persons under the flat-rate scheme of VAT Code art. 56 from keeping the receipts journal; exceptions is empty. The later paragraph (p-e8afb582c96ff75211830508/p-d543198a6886aaa1056a9c27) also extends the on-site retention to the electronic cash register, which must stay electronically accessible at the establishment.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 14 § 3 flat-rate exemption to exceptions and mention that an electronic cash register must also remain accessible at the establishment for the same period.",
+          "resolutionNote": "Added the art. 14 § 3 flat-rate dispensation as an exception and the on-site electronic accessibility of an electronic cash register to timing.",
+          "resolutionEvidence": [
+            "p-565de93bd89afcff39512b01",
+            "p-e8afb582c96ff75211830508",
+            "p-d543198a6886aaa1056a9c27"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Exceptions are empty although art. 14 § 3 (context passage p-565de93bd89afcff39512b01) dispenses taxable persons under the flat-rate scheme of VAT Code art. 56 from keeping the receipts journal; the paper-ticket requirement for operations under arts. 21bis § 1 and 22 in the same paragraph is also not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 14 § 3 dispensation as an exception and, optionally, the paper-ticket rule for operations subject to the registered-cash-system or receipt obligations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 14 § 3 dispensation as an exception and the paper-ticket rule for operations under VAT Code arts. 21bis § 1 and 22 as a condition.",
+          "resolutionEvidence": ["p-565de93bd89afcff39512b01", "p-63ff3c1f9d60238358300545"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbbbf1fa1ae63b9dbcd2b28d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ff3c1f9d60238358300545",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483639f49b010b8e0712d79b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8afb582c96ff75211830508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d543198a6886aaa1056a9c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-565de93bd89afcff39512b01",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-6d1eb976-47c2-4487-90ed-9c6029844387",
+      "inputSha256": "0e17cfd0d478a7f1a8b792504943e3822702552093d0c5ca9d8baf1d450af0c9",
+      "outputSha256": "33d7ad27a70f1c7eec672f3b18a23394ce9e03f45a54e45c7be00e9e3df7328d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The collection stops at 14 February 2026. The archived Act of 10 February 2026 (vat-act-2026-02-10, published 20 February 2026, in force 2 March 2026; art. 16, 1° from publication) amends VAT Code art. 56ter § 1: it inserts a paragraph reducing the threshold pro rata for an activity started during the year and turns the former fourth paragraph (cited by RD 19 art. 3 § 1 as 'alinéa 4') into a fifth paragraph requiring prior notification. The substance of the proposition holds, but the RD's cross-reference is now to the renumbered paragraph and the 'conditions of art. 56ter § 1' include the pro rata threshold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the condition, note that since the Act of 10 February 2026 (art. 16) art. 56ter § 1 has a pro rata threshold for a start during the year and that the RD's reference to the fourth paragraph corresponds to the new fifth paragraph; keep the limitation that the collection predates the Act.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Checked in the archived Act of 10 February 2026 (vat-act-2026-02-10, LEGISLATION) art. 16: 1° inserts the pro rata paragraph, 2° says 'het vierde lid, dat het vijfde lid wordt, wordt vervangen' by the prior-notification rule. Added a condition quoting both and noting the decree still cites the fourth paragraph; entry-into-force dates are referred to lk-b8197c50 in a limitation.",
+          "resolutionEvidence": ["p-6bce7ad427c991fd006443ab", "p-8bd2777ad890a4792ee54968"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e6a946659578270413a03c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e98813bd167c4d8b7d2fe68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22147075ed2c329a684fff45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked.",
+        "Whether royal decree no. 19 art. 3 was amended after the Act of 10 February 2026 was not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-6efe058e-ee2b-4a8a-980c-2b784465b959",
+      "inputSha256": "c5717c5addade7e3147af59fe98339e3cb41118ccb9fa4098be963104787ca59",
+      "outputSha256": "00af25126c04fe0c404787f1be81cbb6db7d7db9bb3dc537b306a8066b918e6a",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "successorIds": ["lk-411b106a-aa8e-4a5d-92b1-9a417f899964"],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Compound record: definition of the prorata (art. 12), exclusions (art. 13), notification (art. 14), annual communication and calculation sheet (art. 15), capital-goods revision (art. 16) and the ten per cent dispensation and waiver (art. 17) are independently amendable rules with different triggers. Its own limitation states that arts. 12-16 are already recorded from the LEGISLATION source vat-royal-decree-3 in lk-4ddd6b35-a1f8-476a-807a-9ad0401b0d7a, lk-e756d723-a00b-47e0-bbfa-98e99aca33d9 and lk-9f1b2fae-9c5f-4a53-9ba0-5ea424a96a00 (verified to exist and to cite vat-royal-decree-3), so this record duplicates them from a weaker secondary source; only art. 17 is new.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e6", "e11", "e12"],
+          "proposedCorrection": "Narrow this proposition to RD 3 art. 17 (dispensation from revision under arts. 15-16 when the proratas differ by less than ten per cent, not for a prorata estimated from forecasts; waiver for at least five consecutive years notified in the calculation sheet, citing p-13ef5fc4b9b18ea93bfe19d9 and p-0fc589c935fbfd436368cb3d) and refer to the three existing records for arts. 12-16 instead of restating them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified that arts. 12-16 as stated here match the LEGISLATION text vat-royal-decree-3 recorded in lk-4ddd6b35 (arts. 12-13), lk-e756d723 (art. 14, incl. art. 18bis ending notice) and lk-9f1b2fae (arts. 15-16, incl. the art. 15 second paragraph). Because a split would duplicate those records, the original is SUPERSEDED by one narrowed successor lk-411b106a-aa8e-4a5d-92b1-9a417f899964 for art. 17 (dispensation, its exception, the waiver with calculation-sheet notice, and the art. 18 ministerial derogation power), quoting both the French collection and the Dutch LEGISLATION text, with an EXCEPTION_TO edge to lk-9f1b2fae. The original keeps all evidence.",
+          "resolutionEvidence": [
+            "p-13ef5fc4b9b18ea93bfe19d9",
+            "p-0fc589c935fbfd436368cb3d",
+            "p-a41eaf4cdcb3eafe9491d056",
+            "p-c516ceee66aee5d783a96545",
+            "p-b07af960c3392cd5c77418c7",
+            "p-def6ad8cdfdaa49ee81d8424",
+            "p-fbf508876d0d8471419a933e",
+            "p-9c5229b2dca3cb476f6c131a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f2] The provisional prorata timing omits the derogation of art. 15, second paragraph (on a start or change of activity it is communicated with the return for the quarter of the start or change, or one of the two first months after it for monthly filers). The art. 17 § 2 waiver condition also requires that the waiver be notified in the calculation sheet, which the condition text leaves out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "If the restated articles are kept, add the art. 15, second paragraph derogation and the calculation-sheet notification of the waiver.",
+          "resolutionNote": "The art. 15 second-paragraph start-year rule is stated in lk-9f1b2fae (its e6) and no longer restated; the calculation-sheet notification of the waiver is in successor lk-411b106a (e4, e11).",
+          "resolutionEvidence": ["p-b07af960c3392cd5c77418c7", "p-0fc589c935fbfd436368cb3d"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Two details of the cited articles are missing: the waiver of the ten per cent dispensation must be made known to the administration in the calculation sheet of art. 15 (art. 17 § 2), and in the year the activity starts or changes the provisional prorata is communicated with the return for the quarter of the start or change, or one of the two months following it (art. 15, second paragraph); the title's 'each year with the return for the first quarter' omits that variant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e6"],
+          "proposedCorrection": "Add 'notified in the art. 15 calculation sheet' to the waiver condition and the art. 15, second paragraph start-year rule to timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the A finding: waiver notification added in lk-411b106a; start-year rule covered by lk-9f1b2fae.",
+          "resolutionEvidence": [
+            "p-0fc589c935fbfd436368cb3d",
+            "p-c516ceee66aee5d783a96545",
+            "p-b07af960c3392cd5c77418c7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The record repeats arts. 12-16 already recorded from the LEGISLATION-grade source in lk-4ddd6b35, lk-e756d723 and lk-9f1b2fae and bundles definition, notification, communication, revision and the art. 17 dispensation; the limitation says only art. 17 is new.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Consider narrowing this proposition to art. 17 (dispensation and waiver) with relationship edges to the three existing records, or record the duplication as an explicit relation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Narrowed to art. 17 in successor lk-411b106a, which supersedes this record; the duplication with lk-4ddd6b35, lk-e756d723 and lk-9f1b2fae is recorded in the lifecycle reason and limitations.",
+          "resolutionEvidence": ["p-13ef5fc4b9b18ea93bfe19d9", "p-a41eaf4cdcb3eafe9491d056"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9049b27ec05a1dd9ed91d81b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d9ac7c5e1f3d157a5cdd15b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6821e6b0396a2251592e78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2136d7ca2e1825adea46fed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc70177c8cef0e09c26708b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66fd54f7b32f6f1da4c05480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18b1657e19e28e1543deaec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b866766bed6e679103446bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1d8b1b1ae07aefa32c4e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919c51fa1c92eb134966ce91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13ef5fc4b9b18ea93bfe19d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc589c935fbfd436368cb3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcba80b05aeef0890e7dda7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: superseded by a narrowed art. 17 successor; arts. 12-16 verified equivalent to lk-4ddd6b35, lk-e756d723 and lk-9f1b2fae (LEGISLATION source). A SPLIT needs at least two successors and a second one would duplicate those records, so SUPERSEDED was used."
+    },
+    {
+      "propositionId": "lk-78eac199-9704-47d1-b092-3ffc201ce312",
+      "inputSha256": "160954ed6b929f2f722fb212b310e7634a02c49472a1f7ae07dc2ca23b9bc417",
+      "outputSha256": "160954ed6b929f2f722fb212b310e7634a02c49472a1f7ae07dc2ca23b9bc417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0bf7078373d3121bf4b2005f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46dfd358a1d9b350e8b227c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f959b8f830f471b00556f85d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-7fe2e361-380a-41c6-acb6-0602f6459294",
+      "inputSha256": "03d029274e7956cbc812ef89223d65f84be9a9dc7f482318c5ad317cd6b5c2b4",
+      "outputSha256": "a535e3833fadfb84c75c24d2d2a6214d9849964efa1e5577dfb9241c825fe897",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 26 (cited passage) adds that the request counts as filed only when all information required by arts. 24 and 25 is supplied; this matters for the 30 September deadline and is not stated. The declaration of no supplies in the refund state also allows transport services (a) and the special schemes of Title XII ch. 6 sections 3-4 (c), of which only (b) is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e2"],
+          "proposedCorrection": "Add that the request is deemed filed only once complete (art. 26, first paragraph) and list exceptions (a) and (c) next to (b).",
+          "resolutionNote": "Added the art. 26 completeness rule to timing and declaration exceptions a) and c) of art. 24 § 1, 5° as conditions; title updated.",
+          "resolutionEvidence": ["p-12d6d30b908428003e3b87e6", "p-ef7fbf6fbe1d5058932d35ad"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Art. 26 adds that the request is deemed filed only when all information required by arts. 24 and 25 has been provided; this qualifies the 30 September deadline and is not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add to timing: the request counts as filed only once all art. 24-25 information is supplied.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added to timing: the request is deemed filed only when all art. 24-25 information is supplied.",
+          "resolutionEvidence": ["p-12d6d30b908428003e3b87e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3e5e72a534e504408369ca3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef7fbf6fbe1d5058932d35ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df178aa3cc6d02df6466c781",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84cd1cefd1136adc75d1bd9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b262611129653015ab70138",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d6d30b908428003e3b87e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01853b242ff41ebf18ada3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5926104346b8216e3283793b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f",
+      "inputSha256": "c8d6c2ae50323aaad9e715508f169d5be1f5979d5467189b176c70c8163b440b",
+      "outputSha256": "c8d6c2ae50323aaad9e715508f169d5be1f5979d5467189b176c70c8163b440b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d62301eff0c3b72fe1bbbf7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926ec19f939e8d7d607f8755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d077c922aba9d9755e9b4838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734546405ce9600e54e180c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-886aa7a529549d362c631375",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-99edbac4-62e1-47e8-894f-c93a9328aa33",
+      "inputSha256": "eeb7dcb1350e8e7a35c3c87844a3fa937c09d272bc69c1ce840cb4ec7a375aff",
+      "outputSha256": "42ca8a47945938b7a74fbdff7e49b48bfa3fe990e2807320e0e798e4ca65683f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Art. 1 § 3, second paragraph (in cited passage p-a10b5b6735402d17bda51f67) also requires the members' listings within three months when a VAT unit as a whole starts making only art. 44 exempt supplies without deduction right or loses taxable status; only the individual and ceasing-member cases are recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the VAT-unit case to timing and the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the VAT-unit case of art. 1 § 3, second paragraph, to timing and title.",
+          "resolutionEvidence": ["p-a10b5b6735402d17bda51f67"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b38349fb1e5e3c75fad3c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a10b5b6735402d17bda51f67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8dbb3b51254e1e73b4dc75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-933a0baf6e2c9b11b0c72d87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17c7f5aef5ac2e98f4c50ad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac5f886d2114156d8364118a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8a581b0476774a2be1b8c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616a65b6f976ce6a738d4c43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3820e3de9af52566c7a96c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-187e2c6f98c855544256f744",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8",
+      "inputSha256": "8db1c399c1b74dfb4f73ab7c6541f523ff7e498b5c1df8b1a0bc3bf326189538",
+      "outputSha256": "8db1c399c1b74dfb4f73ab7c6541f523ff7e498b5c1df8b1a0bc3bf326189538",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f49c5899f49f06861f56c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bddad07d235ca6a7cb96cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578c4e604b1d1f2e3b211bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f390e4c5995c09737bb206b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680066fde90e2ee5cf1adb99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2c19031979aec54c1e49c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80acf6e4d4edb91939e84532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-663bd22d9201a436ebe0c775",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e235c663bf2c6532ecb2c5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-293343abd95003a9fa6da9fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-a3c9531a-f6f1-4f5f-9f23-dcccc3b9f362",
+      "inputSha256": "f4e845b959b508c1e920459288e7577b886d8048dccf310e2a4142be5c782f07",
+      "outputSha256": "074d681d88f1ada5c12ff2e4bd21ec2703bc599f25ccf0116054d7b06cd1464f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 15 § 4, third paragraph (cited passage) lets the separate entry for goods above EUR 500 be replaced by a global daily entry when the supporting documents state the nature of the goods sold; § 4 also requires entries per rate. The title states the separate entry as absolute.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the global-daily-entry alternative of art. 15 § 4, third paragraph, as an exception.",
+          "resolutionNote": "Added the global-daily-entry alternative of art. 15 § 4, third paragraph, as an exception; title qualified.",
+          "resolutionEvidence": ["p-722da58b90fc79a8fcf8dd74"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 15 § 4, third paragraph allows the separate entry for goods above EUR 500 to be replaced by a global daily entry when the supporting documents state the nature of the goods sold; § 4 also requires receipts to be recorded per rate (with a ministerial derogation). Neither is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the global-daily-entry alternative as an exception and the per-rate recording rule as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the global-daily-entry exception and the per-rate rule with the ministerial derogation as a condition.",
+          "resolutionEvidence": ["p-722da58b90fc79a8fcf8dd74"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20b7901263eb5300fb10baaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8b6db284a904adddad75ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8f59c2d84faff3b2361d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-144ed38296a072e99966473b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53fd94ef5541285442385a47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-722da58b90fc79a8fcf8dd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de83694f0fa12237cd8aa2a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-a55fcf40-d233-499e-b897-16f38378f7e1",
+      "inputSha256": "064a55819585232db385d19b3d87b1ac3b39675b3e928b9c0aaa57ce27ce9a23",
+      "outputSha256": "4666748d708618431c0a123251a8ed92db2f29494a8038466c9966214bc87bb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The cited passage p-bf58c95e76004ac465b08951 also gives non-filing EUR 3,000 per listing and the lower late-filing tiers (up to 3 months: nil listing EUR 50, other EUR 25 per customer, min EUR 75, max EUR 1,500; up to 9 months: nil listing EUR 150, other EUR 75 per customer, min EUR 225, max EUR 2,250). The quantity for the 9-month tier gives only its minimum and maximum without the per-customer rate. Amounts were checked against the PDF layout extraction and are correctly aligned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e10", "e11"],
+          "proposedCorrection": "Add non-filing EUR 3,000 and both late-filing tiers with their per-customer amounts and bounds.",
+          "resolutionNote": "Added non-filing EUR 3,000 and the up-to-3-month and up-to-9-month tiers with per-customer amounts and bounds, quoted from the extracted lines.",
+          "resolutionEvidence": ["p-bf58c95e76004ac465b08951", "p-27495ce1cd8f9cfedce4e55e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] The cited passage p-bf58c95e76004ac465b08951 also contains 'A. Non-dépôt 3.000 EUR par liste' and the up-to-3-month and up-to-9-month late tiers (nil listing EUR 50 / EUR 150; other listing EUR 25 or EUR 75 per customer with minimum and maximum), but the quantities record only part of the 9-month tier; a reader may think non-filing is not fined.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Add the non-filing fine (EUR 3,000 per listing) and both late-filing tiers, citing p-bf58c95e76004ac465b08951.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as the A finding.",
+          "resolutionEvidence": ["p-bf58c95e76004ac465b08951", "p-27495ce1cd8f9cfedce4e55e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-156703b218d5747d00fabb28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf58c95e76004ac465b08951",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27495ce1cd8f9cfedce4e55e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23858374abc1962b82b72d7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-a5663e1e-d5b6-4cff-9dea-b06e870511a7",
+      "inputSha256": "712d47d4558930d2c27483ebb623363ac7aab3dd4b9c546339c3c1faf1d1a906",
+      "outputSha256": "712d47d4558930d2c27483ebb623363ac7aab3dd4b9c546339c3c1faf1d1a906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1d26290804d93f6727e87b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05bcadac666584c0a4a40630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2751ae5641d558e23cf9830e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe66730fd0af7b74db8cb88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb8f8964263d3191a50cf0e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-ad13d54f-21bf-4522-8020-cecfd08d380e",
+      "inputSha256": "34cf4555d2c85b444cc0449fad8b4d2d81535870a7017c65a872434d891be621",
+      "outputSha256": "34cf4555d2c85b444cc0449fad8b4d2d81535870a7017c65a872434d891be621",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45d1b0f74cc66202ce60c73c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98cbd67b3fde659582ef7fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d37cf1bd8bde23b707a6c930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52e55df1d7f6824558e2de61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a898c4b72e645f463a8586e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8fb6fddcce0bbc4f89040b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57701bb9e32be04ea684252f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1582a0b752cf074d28c633e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-ae1a0087-f6ee-4f2f-a0e1-3b91bfc8b765",
+      "inputSha256": "f373f4f19b3834e6e13a774d89ee89cf1e3b187c01d528dada146c0b8b354c25",
+      "outputSha256": "f373f4f19b3834e6e13a774d89ee89cf1e3b187c01d528dada146c0b8b354c25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36bcb768e578a0a1872ca877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83d1750e2b2cd5df2bee4707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56fe009f53243df727ab8517",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21322ac1b8a1a7ae397945fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-609b535de5fe9c1030654d8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d22d214535ec3afbd9f8624c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11d875105a4c87c159752bb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-841b9503ad022da7d393a8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5899e618853237f61a31ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fac7463bce81f3c010b7c7eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279f497ff9391795468044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43e77550d19e867f0b3aea1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-ae2bd6ae-5a10-48a7-99de-e0feec2c9b80",
+      "inputSha256": "d694504fd6a335d94abb35048cd484491b7ad1c37f822f9fc45b6a3322d4c2f1",
+      "outputSha256": "d694504fd6a335d94abb35048cd484491b7ad1c37f822f9fc45b6a3322d4c2f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6959de7b7d423e3b36ddac47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c558476cebd12ed42f8ce441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e6611ce1a4471fa0b251fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356fc8a60f945f949721fe48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53065ea051cf19f98fa5b77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681",
+      "inputSha256": "d9aea46f3ce01c24c7c71e4147b99e05f79df437284ede0e1359a63cb9692154",
+      "outputSha256": "49b22d24095d66d219c7774e217b43a9a5f04f1dbcc40f7af2c2ffb19570cfc7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] RD 15 art. 14 § 2 (context passage p-a39d4832e58bf3afb3c5614c) derogates from § 1: for immovable works completing a building acquired with VAT, the expertise request is filed by the art. 1 official together with the request on the unfinished building. Exceptions is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 14 § 2 derogation to exceptions.",
+          "resolutionNote": "Added the art. 14 § 2 derogation as an exception.",
+          "resolutionEvidence": ["p-a39d4832e58bf3afb3c5614c"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 14 § 2 (context passage p-a39d4832e58bf3afb3c5614c) derogates from § 1: for works completing a building acquired with VAT, the request is made by the official of art. 1 together with the expertise of the unfinished building. Not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 14 § 2 derogation as an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 14 § 2 derogation as an exception.",
+          "resolutionEvidence": ["p-a39d4832e58bf3afb3c5614c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f0afa0903e42dd7193f21b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cb47d7be0d6079d982f379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39d4832e58bf3afb3c5614c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fa86dc23d3f5d8fa1721c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d84d07348b269d31734bb4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e109bf8e8f2f14e6227cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719881b53eecd15d789c9c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc16a8a9818fd26a4f44f971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-549b1b31f2b7d58e2803c1e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ad66ddceb784b5d27cbce1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-b0359b09-0c1d-498d-8475-8036f02a1a57",
+      "inputSha256": "de8094a0d028dc63aada38981ef4ed364c266a93750a6495d596d8b87f49bd7c",
+      "outputSha256": "a77120455a4cd7f4def54824cd2873b840e4615a4d79b398dd7e6c06a70d86c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title speaks of an occasional seller of a 'new building', but art. 1 RD 14 refers to operations under VAT Code art. 8 or art. 44 § 3, 1°, a) or b), third indent, whose scope (new buildings or the optional taxation of other buildings) was not read; the decree's heading also still cites the 'second indent'. 'New' is therefore unverified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'new building' by 'a building (operation under VAT Code art. 8 or art. 44 § 3, 1°, a) or b), third indent)' and keep the limitation that those Code articles were not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now names the operations of art. 1 (VAT Code art. 8 or art. 44 § 3, 1°, a) or b), third indent) instead of 'new building'; limitation added that the Code articles were not read.",
+          "resolutionEvidence": ["p-1a4ead069a026d0273f14e08"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d309f92922becc147baf14d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4ead069a026d0273f14e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97fc90bc33dede10851de471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-425d154bd25a568aae4bc71b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195396a029e75dc5ff5bcbcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7004de46774f91931a718dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60bf91e08965d9541e065e9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4987e055e89668a0f219879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee1ed69f974c9307bff7088",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    },
+    {
+      "propositionId": "lk-b2b28f6c-66dd-4ec8-a73c-0edced40ec29",
+      "inputSha256": "6abce0bac493a8bfd73cb09d3a36fe922b67943a54dd9d00a7bd2554bb4f8106",
+      "outputSha256": "6abce0bac493a8bfd73cb09d3a36fe922b67943a54dd9d00a7bd2554bb4f8106",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7da88ede51fe167636aec589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-255d4ddb29b77465a890d61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb79836f1b103af5f0c631e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86efa6224332982415dfaf06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277b80c76b455d3d6f5d4ec9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcdc49c8de793f4b067a797d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ca823133735c4ec07991b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf2a9fbe3fb8a6307033e73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-b3f692bb-47d6-4585-8a61-9e3d38dbeac5",
+      "inputSha256": "0ba7c54619ec599deaae0cf774f88256bcd4d70a9969f1b17e1863c83d044ec4",
+      "outputSha256": "0ba7c54619ec599deaae0cf774f88256bcd4d70a9969f1b17e1863c83d044ec4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de5f6849b888be2d58f68b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa8ab428529402b7f5f8c299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abfce7c59e4454e5bda6bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4726a9a1291493ce98611e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaafa831ba8a8344d6634189",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: no findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c4a31f43-af74-4637-996c-a7a5572ca6df",
+      "inputSha256": "dac057a023aac353bec9c036592a1048b80696a9998c94f80e63bf2630eebe2d",
+      "outputSha256": "02a2364dfa49f6b54563bb35198d06fb63240cc8c5940e1c9361041c648a1d87",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 14 of RD 1 (text from 10 January 2026) derogates from § 2 in §§ 3-6, which the record omits: § 3 flat-rate (art. 56) taxable persons need no receipts journal (p-565de93bd89afcff39512b01); § 4 taxable persons under the small-enterprise exemption scheme of VAT Code art. 56ter need not keep the purchase and sales registers if they keep invoices in an unbroken numbered series and keep the § 5 register (p-80b8aeb073ed214964a87d6d); § 5 taxable persons with only art. 44 exempt operations and those under the agricultural scheme keep only a single register (p-49d6fa5738b14ffad7f298e9); § 6 non-taxable legal persons keep that register. The title and action ('taxable persons keep ... at least a purchase register, a sales register ...') overstate who is bound; a small construction company under the exemption scheme is a realistic case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add the §§ 3-5 derogations to exceptions (citing the three passages) and limit the title to taxable persons other than those covered by them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in the archived text (text from 10 January 2026). Added §§ 3, 4 and 5 verbatim as exceptions and qualified the title. § 6 (non-taxable legal persons) is outside this record's actor (taxable persons) and is noted in a limitation, not as an exception.",
+          "resolutionEvidence": [
+            "p-565de93bd89afcff39512b01",
+            "p-80b8aeb073ed214964a87d6d",
+            "p-49d6fa5738b14ffad7f298e9",
+            "p-20b7901263eb5300fb10baaa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record states that taxable persons keep at least a purchase register, a sales register and a receipts journal, with only the arts. 8 and 8bis exclusion. Art. 14 §§ 3-5 of the same text (from 10 January 2026) derogate: flat-rate taxpayers (Code art. 56) are dispensed from the journal (§ 3); small-enterprise scheme taxpayers (Code art. 56ter) are dispensed from the purchase and sales registers when they keep invoices in an unbroken numbered series and the § 5 register (§ 4); taxpayers making only art. 44 exempt supplies without deduction and those under the agricultural scheme keep only the § 5 register (§ 5). The § 4 dispensation is directly relevant to small construction companies using the exemption scheme, so the blanket statement overstates the obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Add exceptions for art. 14 §§ 3, 4 and 5 (and § 6 for non-taxable legal persons if kept in scope), citing the corresponding passages, and qualify the title ('unless a dispensation of §§ 3-5 applies').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as the A finding: §§ 3-5 added as exceptions (e7-e13), title qualified; § 6 noted as out of scope.",
+          "resolutionEvidence": [
+            "p-565de93bd89afcff39512b01",
+            "p-80b8aeb073ed214964a87d6d",
+            "p-49d6fa5738b14ffad7f298e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2261853efaba55d4d8a53076",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0cfdf7e2abf3c7031513aef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5d5d6400a175e6f923d49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbbbf1fa1ae63b9dbcd2b28d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ff3c1f9d60238358300545",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VAT royal decrees not archived; only the unofficial FisconetPlus coordination (to 14 February 2026) was read; later amendments not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-11: minor findings fixed from the archived text; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

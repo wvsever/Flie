@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
   "kind": "financial",
-  "title": "PC 124 team leader and foreman pay: team leader at least 10% above own category (or above the highest-qualified team member), foreman category IV + 20%; hourly scale as published on the sheet",
+  "title": "PC 124 team leader pay: at least 10% above the wage of his own category (or of the highest-qualified team member); the posting sheet's euro amounts are guidance and its team leader (IV) amount is below that minimum",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -285,6 +285,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Ploegbaas heeft recht op een uurloon dat ten minste 10% hoger ligt dan datgene wat overeenkomt"
+    },
+    {
+      "id": "e29",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
+      "passageId": "p-96fb8e07d1421538dc84a3f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Cat. III 21,254 €"
+    },
+    {
+      "id": "e30",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
+      "passageId": "p-96fb8e07d1421538dc84a3f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Chef d'équipe (IV) (Cat. IV + 10%) 24,790 €"
+    },
+    {
+      "id": "e31",
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "sourceSha256": "a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca",
+      "passageId": "p-4962b864d41cbe12267d8ccc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moins 20 p.c. le salaire de l’ouvrier de la catégorie IV. 20 pct. hoger ligt dan het loon van de arbeider van de categorie IV."
     }
   ],
   "actor": {
@@ -314,8 +344,16 @@
   ],
   "quantities": [
     {
-      "text": "Scale shown (40-hour week, last update 01/10/2026): cat. IA EUR 19.680, cat. IV EUR 22.561, team leader (III) EUR 23.379 (cat. III + 10%), foreman EUR 27.003 (cat. IV + 20%); the full scale also lists cat. I, II, IIA, III and team leader (IV).",
-      "evidenceIds": ["e4", "e7", "e8", "e9", "e10", "e16"]
+      "text": "Binding minimum (art. 14 of agreement 123570): the team leader's hourly wage is at least 1.10 x the wage of his own category, and in a team of workers with different qualifications at least 1.10 x the conventional wage of the highest-qualified worker. The category wages in force (for example after the indexation of 1 October 2026) are not set by an archived binding instrument, so the minimum in euro is unknown here.",
+      "evidenceIds": ["e1", "e2", "e5", "e14", "e22", "e28"]
+    },
+    {
+      "text": "Guidance only (FPS posting sheet, 40-hour week, last update 01/10/2026; it never sets the value): cat. IA EUR 19.680, cat. III EUR 21.254, cat. IV EUR 22.561, team leader (III) EUR 23.379 (= 1.10 x 21.254), team leader (IV) EUR 24.790. On the sheet's own cat. IV figure, art. 14 requires at least 1.10 x 22.561 = EUR 24.817, so the sheet's team leader (IV) amount is EUR 0.027 below the binding minimum and conflicts with it; the binding percentage rule prevails; recorded as documentation only in Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 65.",
+      "evidenceIds": ["e4", "e7", "e8", "e10", "e29", "e30"]
+    },
+    {
+      "text": "Context, a separate rule (foreman, art. 13, recorded in lk-97bd6450-8ae7-420f-bd35-e9bff2754e74 and not part of this proposition): at least 20% above the category IV wage. The sheet's foreman amount EUR 27.003 is below 1.20 x 22.561 = EUR 27.073 on the sheet's own cat. IV figure and conflicts with art. 13 in the same way (same register row 65).",
+      "evidenceIds": ["e9", "e10", "e16", "e31"]
     }
   ],
   "limitations": [
@@ -326,18 +364,11 @@
     "Text update 2026-12-08: checked against the deposited text of agreement 123570/CO/124 (pc124-cao-2014-06-12-worker-categories). Art. 15 settles the start date (1 July 2014); art. 14 confirms the team-leader definition and the two 10% rules, and art. 13 the foreman's 20% above category IV. Still open: the royal decree declaring 123570 binding is not in the copy; the archived 2019 amendment (pc124-cao-2019-09-30-worker-categories-amendment) changes art. 5 only; for the 2020 and 2022 amendments see the second text update. The hourly amounts come from the sheet only.",
     "Text update 2026-12-08 (second): the 2020 and 2022 amending agreements are now archived and were read. Neither touches the subject of this proposition: The agreement of 9 January 2020 (157427/CO/124, pc124-cao-2020-01-09-worker-categories-amendment) replaces only the last indent of art. 5 (category IA, workers hired after an individual vocational training), and the agreement of 20 January 2022 (172483/CO/124, pc124-cao-2022-01-20-worker-categories-amendment) replaces only the asbestos indent of art. 6 and adds art. 11bis. Arts. 13, 14 and 15 of 123570 are unchanged by the 2019, 2020 and 2022 amendments; no claim changed. Still open: the binding royal decrees are not in the copies; amendments after 2022 were not searched for.",
     "Update 2026-12-09: the royal decree of 10 April 2015 is now archived as pc124-worker-categories-cao-binding-2015-04-10 (Gazette of 29 April 2015, Dutch and French in two columns) and was read. It settles the point left open in the text updates of 8 December ('the binding royal decree is not in the copy'): agreement 123570 is generally binding from 1 July 2014, and the Gazette annex contains art. 14 (team leader, 10%) and art. 13 (foreman, 20% above category IV) as read here. A timing entry with quotes from the decree and art. 32 of the Act of 5 December 1968 was added. The effective dates are this reader's application of art. 32 to the dates in the decrees, for the reviewer to confirm. The decrees binding the amendments of 9 January 2020 and 20 January 2022 are archived as pc124-worker-categories-amendment-cao-binding-2020-06-22 and pc124-worker-categories-amendment-cao-binding-2022-10-14; neither amendment touches the subject of this proposition. Still open: the royal decree binding the amendment of 30 September 2019 (155214; 6 March 2020 according to the posting sheet) is not archived; amendments after 2022 were not searched for.",
-    "Update 2026-12-10: the Dutch posting sheet (fps-employment-posting-sheet-pc124-nl, passage p-c3ae467862c992d21a3236fe) is now archived and was read. Under the heading 'CAO van 12 juni 2014 (123570) K.B. 10/04/2015 - B.S. 29/04/2015' it says 'Deze CAO treedt in werking op 1 juli 2014', as the English sheet and art. 15 of the agreement do, which confirms that the French sheet's 1 January 2009 is an error of that version only; the team-leader rules and the hourly amounts read the same. The royal decree of 6 March 2020 binding the amendment of 30 September 2019 (155214) is now archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (Gazette of 13 May 2020) and was read: its art. 3 only adds an indent to art. 5 (category IA), so it does not touch arts. 13 to 15; the point left open on 9 December is settled. Still open: amendments after 2022 were not searched for."
+    "Update 2026-12-10: the Dutch posting sheet (fps-employment-posting-sheet-pc124-nl, passage p-c3ae467862c992d21a3236fe) is now archived and was read. Under the heading 'CAO van 12 juni 2014 (123570) K.B. 10/04/2015 - B.S. 29/04/2015' it says 'Deze CAO treedt in werking op 1 juli 2014', as the English sheet and art. 15 of the agreement do, which confirms that the French sheet's 1 January 2009 is an error of that version only; the team-leader rules and the hourly amounts read the same. The royal decree of 6 March 2020 binding the amendment of 30 September 2019 (155214) is now archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (Gazette of 13 May 2020) and was read: its art. 3 only adds an indent to art. 5 (category IA), so it does not touch arts. 13 to 15; the point left open on 9 December is settled. Still open: amendments after 2022 were not searched for.",
+    "LR5 improvement 2026-12-11: quantities restated: the binding art. 14 percentage rule is the value, the posting-sheet amounts are guidance only; on the sheet's own cat. IV figure (EUR 22.561) its team leader (IV) amount (EUR 24.790 < 24.817) and foreman amount (EUR 27.003 < 27.073) fall below the binding minima of arts. 14 and 13, which prevail; the category wage in force stays unknown (no archived binding wage instrument). The foreman rule was removed from the title and kept only as context, since it is recorded in lk-97bd6450.",
+    "LR5 improvement 2026-12-11 (second): the conflict between the posting sheet's team leader (IV) and foreman amounts and the binding percentages of arts. 14 and 13 of agreement 123570 is now recorded once, as documentation only, in Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 65 (docs/open-questions-details.md), under D-047877e9-2593-41f5-8123-bc55b8264a28; the binding percentage governs and guidance never sets the value. No claim changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "adfe676b6cc33aaa265537f74a2bb3871cdb065f29a2c29237fad56e2769d21c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the NL sheet passage with the team-leader rule, the hourly scale (same amounts as cited) and 'Deze CAO treedt in werking op 1 juli 2014' for 123570, confirming EN and art. 15; read the 155214 binding decree (6 March 2020), which touches art. 5 only. Art. 32 application to the 2015 decree confirmed. PC 124 pay."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

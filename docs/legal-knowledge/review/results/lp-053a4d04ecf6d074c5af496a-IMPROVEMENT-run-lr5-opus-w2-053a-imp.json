@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-053a4d04ecf6d074c5af496a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-053a-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bf99e6e9b2190360af7122ed3ffb5c71af45da7",
+  "startedAt": "2026-12-11T23:04:15Z",
+  "completedAt": "2026-12-11T23:15:11Z",
+  "assigned": [
+    "lk-59417f1c-0828-45a3-924e-d98a9bf1d468",
+    "lk-8b0159bb-0596-4ddf-a20c-7eb2dc38bf74",
+    "lk-981b0c8e-6d72-4e95-ae19-c053ca2d0b1e",
+    "lk-9ec7fb1b-645a-48fd-b96b-6a0ac22b1ddf",
+    "lk-a3a32f25-6f30-49d3-b7d6-ce511f63225a",
+    "lk-d42d995e-eed3-4c09-b92e-700d2dc5a2c8",
+    "lk-dae08f54-571d-4a42-8892-524f066133cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-59417f1c-0828-45a3-924e-d98a9bf1d468",
+      "inputSha256": "6537b1a3fddbf1bdbb1e8ef656803ccea8d2ed259ee4a0fab45b9b08aca4229f",
+      "outputSha256": "59acda489769b9081af6237e117cab7eb37afd02333a81f23dcb2da09850c9b1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The FAQ says company managers (zaakvoerders) are not subject to the basic safety training unless they work on site together with their workers. The binding text, RD 25 January 2001 art. 50sexies (in force 15 April 2023), makes self-employed persons and employers who themselves carry out a professional activity on the site follow the training and extends the art. 50bis § 2 presumptions to self-employed persons, without any condition that they work together with their own workers. A manager who is self-employed and works on site alone, or only with other firms, is covered by the decree but exempted by the FAQ reading. The limitation saying the FAQ reading 'matches' art. 50sexies overstates the agreement. Presented as an exception, the FAQ position could lead a company to treat working managers as exempt when the decree does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Keep the FAQ statement as guidance, but add the art. 50sexies text (royal-decree-2001-01-25, passage p-b9ec8569322046c04afae798) and state that the decree covers self-employed persons and employers who themselves work on site without the 'together with their workers' condition; replace 'matches' with a note that the FAQ is narrower than the decree and the decree prevails; do not present the manager exemption as an exception to the binding duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 50sexies (no 'together with their workers' condition). Split: the manager answer is now lk-749f0707-563a-4005-9fdd-a1fcc17fc3c6, stated as the FAQ's reading only, with the decree text as the default (D-047877e9); not presented as an exception in law. The 'matches' limitation is withdrawn in the original.",
+          "resolutionEvidence": ["p-b9ec8569322046c04afae798", "p-7165c091619bc5cce97aaafc"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] 'Foreigners prove experience in the same way' leaves out art. 50septies: employers and self-employed persons established in another EU member state are outside arts. 50bis §§ 1-3 and 50sexies when they show comparable home-state basic safety training conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a limitation that, under art. 50septies of the decree, EU-established employers and self-employed persons who show comparable home-state conditions are not subject to the Belgian training and experience rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 50septies added as an exception with its text in lk-303d9f7e-4fe6-489e-bb0f-d0916f3f13b0.",
+          "resolutionEvidence": ["p-7aa60028a47ea8f1f503c0e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The record combines how self-employed persons and working partners prove experience with the manager exemption. These are independently amendable FAQ answers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Consider splitting the manager answer into its own record, linked to the art. 50sexies proposition.",
+          "resolutionNote": "Split into lk-303d9f7e-4fe6-489e-bb0f-d0916f3f13b0 (proof of experience) and lk-749f0707-563a-4005-9fdd-a1fcc17fc3c6 (managers).",
+          "resolutionEvidence": ["p-5233d09e7237b77d13f7fcd4", "p-7165c091619bc5cce97aaafc"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The FAQ's manager reading ('not subject unless they work on site together with their workers') is narrower than the binding text. Royal decree 25 January 2001 art. 50sexies (inserted by RD 7 April 2023, in force 15 April 2023) makes self-employed persons and employers 'die zelf een beroepsactiviteit op de bouwplaats uitoefenen' follow the basic safety training, with no condition that they work together with their own workers; a company manager is ordinarily self-employed. A manager who works on site alone is therefore within art. 50sexies although the FAQ (and this record) would exclude him. The limitation 'the FAQ's reading for managers matches that condition' is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State the exception as the FAQ's reading only, add that art. 50sexies binds self-employed persons and employers who themselves carry out a professional activity on the site regardless of whether their workers are present, record the narrower FAQ condition as a guidance/law divergence (instrument in force is the default, per D-047877e9), and delete the 'matches that condition' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a-f1: lk-749f0707-563a-4005-9fdd-a1fcc17fc3c6 states the FAQ manager reading as guidance narrower than art. 50sexies, the decree as default, and leaves whether a given manager is a self-employed person or employer unknown.",
+          "resolutionEvidence": ["p-b9ec8569322046c04afae798", "p-7165c091619bc5cce97aaafc"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Two independently amendable answers with different actors are bundled: (a) how self-employed persons, working partners and foreigners prove the five-years-in-ten experience (KBO/RSVZ registration plus quotes, contracts, invoices); (b) whether company managers are subject to the training at all. The kind 'exception' fits (b) only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e8"],
+          "proposedCorrection": "Split into one record on means of proof of experience for self-employed persons and working partners (art. 50sexies second paragraph applying art. 50bis §2 2°) and one record on the manager question carrying finding f1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-303d9f7e-4fe6-489e-bb0f-d0916f3f13b0 (kind reference, proof of experience under art. 50bis § 2, 2° via art. 50sexies, DEPENDS_ON lk-79448326) and lk-749f0707-563a-4005-9fdd-a1fcc17fc3c6 (managers); the original keeps lifecycle SPLIT.",
+          "resolutionEvidence": ["p-5233d09e7237b77d13f7fcd4", "p-919cede66e6cf5a677f21423"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] The actor includes foreign contractors ('Belgian or foreign') but omits art. 50septies: employers and self-employed persons established in another EU member state are outside arts. 50bis §1-3 and 50sexies when they show comparable home-state basic safety training conditions, so the Belgian experience proof may not be needed at all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add art. 50septies as a cross-referenced exception for EU-established employers and self-employed persons.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 50septies (EU-established employers and self-employed persons) added as an exception in lk-303d9f7e-4fe6-489e-bb0f-d0916f3f13b0.",
+          "resolutionEvidence": ["p-7aa60028a47ea8f1f503c0e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5233d09e7237b77d13f7fcd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7165c091619bc5cce97aaafc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-303d9f7e-4fe6-489e-bb0f-d0916f3f13b0",
+        "lk-749f0707-563a-4005-9fdd-a1fcc17fc3c6"
+      ],
+      "notes": "Split; review set to null; original kept as SPLIT with successor edges."
+    },
+    {
+      "propositionId": "lk-8b0159bb-0596-4ddf-a20c-7eb2dc38bf74",
+      "inputSha256": "6754ac34f5e4944cc7a1dd1a0be0ec92ab1a0f23f010c2e03b13906836d3f4a4",
+      "outputSha256": "6126e6c0b28cf26365a2cad1a32f511ed1cd6e6182a3c4b79cd003aec0e87750",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins three independent FAQ answers with different actors and consequences: (a) the training format (physical, or partly online with contact hours; PC 124 requires physical training); (b) what joint committees may set by CAO (the five art. 50bis objectives and at least 8 hours); (c) the repetition rhythm (art. 50bis § 3, second paragraph, and toolbox meetings). Each can change on its own, for example the PC 124 refresher CAO changes (c) but not (a) or (b).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Split into three records: format, CAO programme minimums (8 hours and five objectives, linked to art. 50bis § 1 and art. 50quinquies), and repetition, each with its own actor.",
+          "resolutionNote": "Split into lk-40e852fb-3f89-4a62-9f56-722102ebfaff (format) and lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa (repetition). The CAO-programme answer restates arts. 50bis § 1 and 50quinquies, already in lk-79448326 and lk-b7ccb7bb, so no successor duplicates it (recorded in the lifecycle reason).",
+          "resolutionEvidence": [
+            "p-f9c63edca8bf0522ed2c58ea",
+            "p-d8594a10ac16e820cd511150",
+            "p-b2a40388aa5d26d62593c74e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] The timing says there is no fixed rhythm for repetition. For PC 124 workers, the main audience, the CAO of 19 March 2026 (deposit 199090) adds arts. 11/1 to 11/3: a refresher every 10 years from 1 April 2026, with the first one due by 31 December 2035 for workers who joined the sector before 1 April 2026. This appears only in limitations, so the timing claim read alone misleads.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Qualify the timing claim: 'outside sector rules; for PC 124 workers see the 10-yearly refresher of the CAO of 19 March 2026'.",
+          "resolutionNote": "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa carries the PC 124 ten-yearly refresher as an exception and timing, with DEPENDS_ON lk-f9fe26b9.",
+          "resolutionEvidence": ["p-5493d6dd668d969204b44ab9", "p-9e1d23ab0625e152f92765f6"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] The cited passage opens with art. 50quater: the training must be followed with organisers that apply a quality-assurance system. The record leaves this out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 50quater quality-assurance condition to the format record after the split.",
+          "resolutionNote": "Art. 50quater quality-assurance condition added to lk-40e852fb-3f89-4a62-9f56-722102ebfaff from the decree and the FAQ.",
+          "resolutionEvidence": ["p-33cb258f1f8e074dfe7b2d65", "p-f9c63edca8bf0522ed2c58ea"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing claim says a company that regularly trains its workers 'need not repeat the basic module as such', without qualification. For PC 124 (the core audience) the CAO of 19 March 2026 (199090/CO/124), made generally binding by the royal decree of 3 September 2026 (Gazette 28 September 2026), inserts art. 11/1 in the CAO of 12 May 2022: from 1 April 2026 PC 124 workers must follow a refresher of the basic safety training every 10 years from the date on their certificate, and those who entered the sector before 1 April 2026 by 31 December 2035 at the latest. The limitation mentions the CAO but the operative claim omits it and the binding royal decree is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Add a condition/exception to the repetition claim: for PC 124 workers a ten-yearly refresher is mandatory under CAO 19 March 2026 art. 11/1 (generally binding by RD 3 September 2026), first refresher 10 years after the certificate date or by 31 December 2035 for sector entrants before 1 April 2026; link lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209 as a dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: CAO 19 March 2026 art. 11/1 (refresher every 10 years from 1 April 2026; 31 December 2035 for art. 6 workers who entered before 1 April 2026), kept in force by art. 50ter. lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa states it as an exception to the FAQ's 'no fixed rhythm' and depends on lk-f9fe26b9 and lk-46b2da9b; the generally binding decree of 3 September 2026 is named in a limitation.",
+          "resolutionEvidence": [
+            "p-38c8db9108822a7fc4463fa5",
+            "p-5493d6dd668d969204b44ab9",
+            "p-9e1d23ab0625e152f92765f6",
+            "p-17981b81b30bf843149fd866"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Three independently amendable answers with different actors are bundled: training format (physical/online), content of CAO programmes in other joint committees (actor: joint committees), and periodic repetition (actor: employer, art. 50bis §3 second paragraph). The repetition rule is the one most likely to change (see f1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) format of the training, (b) CAO programmes in other joint committees (five objectives, at least 8 hours), (c) repetition with the PC 124 refresher exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a-f1.",
+          "resolutionEvidence": ["p-f9c63edca8bf0522ed2c58ea", "p-d8594a10ac16e820cd511150"]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] 'In joint committee 124 the training must be physical' rests on the FAQ alone; the archived PC 124 CAOs of 12 May 2022, 14 September 2023 and 19 March 2026 contain no physical-attendance requirement (it may stem from a Constructiv management committee decision under art. 11 of the 2022 CAO, not archived). The FAQ also immediately says partial online training is possible, so whether that applies within PC 124 is ambiguous.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Mark the PC 124 physical requirement as stated by the FAQ without an identified binding source, and flag the ambiguity with the partial-online sentence.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Text search of the archived PC 124 basic safety agreements found no physical-attendance requirement; lk-40e852fb-3f89-4a62-9f56-722102ebfaff states the PC 124 requirement as the FAQ's, with its source unidentified and the online-option ambiguity left unknown.",
+          "resolutionEvidence": ["p-f9c63edca8bf0522ed2c58ea"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1a001ed672470a87c056fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-40e852fb-3f89-4a62-9f56-722102ebfaff",
+        "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa"
+      ],
+      "notes": "Split; review set to null; original kept as SPLIT with successor edges."
+    },
+    {
+      "propositionId": "lk-981b0c8e-6d72-4e95-ae19-c053ca2d0b1e",
+      "inputSha256": "7dfba696bdc6370f482dd31319869075a60322b65216104fae423e08e8e0d3e9",
+      "outputSha256": "1224e34cf8fec524f4c2b0e0a2c0727f321e798ffa363b8dacfeeecd9d3c3406",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding text is Codex art. VI.3-9: the employer in whose establishment works are carried out hands a copy of the relevant part of the inventory, against acknowledgement of receipt, to the employer of the outside workers. The record (following the FAQ's 'u') says the copy goes to the outside worker. Art. VI.3-10 § 1 (as replaced by RD 12 February 2023 and amended by RD 19 December 2025) puts the duty to identify suspected asbestos before starting, and to request the relevant parts of the inventory, on the employer of the outside undertaking. It forbids that employer to start until those parts are made available. The record's timing claim has no actor and is placed after the self-employed answer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Cite Codex arts. VI.3-9 and VI.3-10 (wellbeing-at-work-code-2017). The host employer gives the outside employer the relevant inventory part against receipt. The outside employer identifies suspected asbestos before starting, requests the relevant parts when working for an employer, and may not start until they are made available. Keep the FAQ's worker-level phrasing as guidance only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified Codex arts. VI.3-9 and VI.3-10. lk-ca079678-5525-4483-8b07-d46ae1adc00c states VI.3-9 (copy of the relevant inventory part to the outside workers' employer against receipt), keeping the FAQ's worker-level phrasing as guidance; the outside employer's identify/request/no-start duties stay in the existing lk-c00e6613, to which lk-a585201b-fd68-4e71-9a52-7bec74379e87 links.",
+          "resolutionEvidence": ["p-ee18b609d0dc6794fa4f4603", "p-2d82f22ddfead13acfa39e12"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record combines at least three duties with different actors: the tradesperson's duty to check for asbestos; the host employer's duty to hand over the inventory and information (VI.3-9, plus information to self-employed persons); and the outside employer's ban on starting work (VI.3-10 § 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Split by actor: host employer (inventory and information), outside employer (identify, request, no start), and tradesperson (check material).",
+          "resolutionNote": "Split by actor: host employer lk-ca079678-5525-4483-8b07-d46ae1adc00c; tradesperson check (FAQ) lk-a585201b-fd68-4e71-9a52-7bec74379e87; outside employer already recorded in lk-c00e6613 (no duplicate).",
+          "resolutionEvidence": [
+            "p-ee18b609d0dc6794fa4f4603",
+            "p-2d82f22ddfead13acfa39e12",
+            "p-15775ccd20faffdcf69643af"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f3] The limitation says the Codex titles were not read, but the consolidated Codex is archived. Art. VI.3-10 § 2 adds a stop-work and notification duty when material not listed in the inventory is found, and the record omits it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Reference art. VI.3-10 § 2 (report to the client, stop work in affected zones, resume only after analysis and updates).",
+          "resolutionNote": "The 'Codex not read' statement is withdrawn; art. VI.3-10 § 2 (stop work on unlisted material) is recorded in lk-c00e6613 and referenced from lk-ca079678-5525-4483-8b07-d46ae1adc00c.",
+          "resolutionEvidence": ["p-2d82f22ddfead13acfa39e12"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Two duties with different duty-holders and triggers are bundled: the tradesperson's/contractor's duty to ascertain whether material contains asbestos before working on it, and the host employer's duty to hand outside workers the relevant inventory parts and inform self-employed persons, with a no-start rule. These come from different Codex provisions and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) identification of asbestos before works and (b) host employer's inventory/information duty towards outside workers and self-employed persons, with the no-start rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a-f2.",
+          "resolutionEvidence": ["p-15775ccd20faffdcf69643af", "p-a7d0cc0dfef8d6f3972b62e3"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The record puts the duty to ascertain asbestos on individual tradespeople including employees. The FAQ's informal 'u' wording is addressed to the reader, but its own later answer (p-a7d0cc0dfef8d6f3972b62e3) places the identification duty before works on the employer ('Een werkgever die ... komt uitvoeren treft, vooraleer de werken aan te vangen, alle nodige maatregelen om de materialen te identificeren'); title 3 binds employers (and, per the FAQ, listed/approved removers). For Flie the duty-holder is the construction company, not its worker.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the identification duty for the employer (and the self-employed tradesperson for himself), not for employees personally; note that an employee's own duties follow the Welfare Act worker obligations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "lk-a585201b-fd68-4e71-9a52-7bec74379e87 names the employer of the outside undertaking as the Codex duty-holder (VI.3-10 § 1) and keeps the FAQ's tradesperson wording as guidance; an employee's own duties and coverage of a self-employed tradesperson are left unknown.",
+          "resolutionEvidence": ["p-2d82f22ddfead13acfa39e12", "p-a7d0cc0dfef8d6f3972b62e3"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] 'Always' omits the FAQ's own proportionality: for buildings built after 2001, a correct statement of the construction year normally suffices to show no asbestos materials were used, and the inventory excludes hard-to-reach parts that cannot cause exposure.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the post-2001 construction-year proportionality as a limitation on the identification claim.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The FAQ's post-2001 construction-year sentence is in its inventory answer, not this one; lk-a585201b-fd68-4e71-9a52-7bec74379e87 records that whether it limits an outside employer's identification steps is not stated (unknown).",
+          "resolutionEvidence": ["p-a7d0cc0dfef8d6f3972b62e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-ca079678-5525-4483-8b07-d46ae1adc00c",
+        "lk-a585201b-fd68-4e71-9a52-7bec74379e87"
+      ],
+      "notes": "Split; review set to null; original kept as SPLIT with successor edges."
+    },
+    {
+      "propositionId": "lk-9ec7fb1b-645a-48fd-b96b-6a0ac22b1ddf",
+      "inputSha256": "3b25b5f704f678ebbad01faa59af5e565a21b77f1c773bd00bf958c02e48af95",
+      "outputSha256": "34c39fab213aa1c77cb07d09d778a226ca18f0975624ff91404cb635faa7afea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action ('The remover asks the client') and the kind 'obligation' read as a duty. The FAQ calls it 'een goede eerste stap', a good first step.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase the action as recommended practice, for example 'is advised to ask'.",
+          "resolutionNote": "Action and title now state recommended practice ('een goede eerste stap'); kind changed from obligation to reference.",
+          "resolutionEvidence": ["e1", "p-b14af07954ba181225daf47c"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] 'A safety coordinator must be appointed' names no appointing party. Under RD 25 January 2001, the client appoints the execution coordinator (art. 15), with the exclusions of art. 4 § 2 and Annex V. The limitation mentions only the single-contractor exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name the client (opdrachtgever) as the appointing party and point to the RD 2001 coordination records for the exclusions.",
+          "resolutionNote": "Limitation names the appointing parties under the royal decree of 25 January 2001 by reference to lk-e5d9eab7, lk-1e5f8344 and lk-c287f070.",
+          "resolutionEvidence": ["e3", "p-b14af07954ba181225daf47c"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The coordinator claim ('a safety coordinator must be appointed') has no duty-holder and restates a different instrument through the FAQ. Under RD 25 January 2001 the appointment duty lies on the client or the construction managements (arts. 4bis, 4decies, 5, 15), except where it is certain only one contractor will work (art. 4bis/5) and outside the decree's scope (art. 2 §2, e.g. works by one contractor in a client establishment where the client employs workers). Bundling this into a self-employed remover's record without actor or exceptions misattributes it; it is a separate rule with existing P1-059 propositions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Remove the coordinator appointment from the operative claims (or state it only as context) and add dependency edges to the P1-059 propositions on arts. 4bis, 4decies, 5 and 15 RD 25 January 2001, naming the client/construction management as duty-holder.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The coordinator appointment is no longer an operative claim: the condition now says only that the remover may be informed by an appointed coordinator, and who appoints and the exceptions are left to the RD 2001 records named in the limitation. No dependency edge was added because no claim of this record rests on the appointment rule.",
+          "resolutionEvidence": ["e3", "e4", "p-b14af07954ba181225daf47c"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Kind 'obligation' and title 'should ask' overstate the FAQ, which calls asking the client 'a good first step' and says the remover 'kan' ask or may be informed by another party on site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Phrase the question to the client as recommended practice (one of two ways to learn whether workers will follow), not a duty.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as a-f1.",
+          "resolutionEvidence": ["e1", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place; review set to null."
+    },
+    {
+      "propositionId": "lk-a3a32f25-6f30-49d3-b7d6-ce511f63225a",
+      "inputSha256": "b2cf48097a2e7103e4207c97cd5c98852004f683c3e00f43f59b65cddb7ce57e",
+      "outputSha256": "84ef2532b5ace90eabb4c939c330514bc07ebed34b6d6bdb201dc7588c54a82a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines the duties of four actors: the subcontractor ensuring its workers are trained; the contractor's verification and exclusion under Welfare Act art. 29; execution management and foreign-language workers; and the safety coordinator's plan content, site visits and reporting. Each has its own trigger and consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e9"],
+          "proposedCorrection": "Split into separate records for the subcontractor, the contractor and execution management (art. 29), and the safety coordinator.",
+          "resolutionNote": "Split: contractor and execution management lk-f56552ca-f161-4618-8860-0bf92d5fadec; safety coordinator lk-558aff61-01b4-4970-9911-78e702367965. Each subcontractor's own training duty restates art. 50bis § 1 (lk-79448326), so no successor duplicates it.",
+          "resolutionEvidence": [
+            "p-42bc7747c7a34cff8d201b53",
+            "p-3bec5926abdb9587a6974dd5",
+            "p-7165c091619bc5cce97aaafc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] 'The same applies to foreign contractors and subcontractors' leaves out the qualification in the cited FAQ passage p-7165c091619bc5cce97aaafc: compliance with Belgian rules 'or equivalent rules in the home country'. It also leaves out the binding exemption of RD 2001 art. 50septies for EU-established employers and self-employed persons who meet comparable home-state conditions. Without these, a contractor could be told to exclude an EU subcontractor that lawfully meets home-state requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the home-state equivalence from the FAQ and the art. 50septies exemption (royal-decree-2001-01-25, passage p-7aa60028a47ea8f1f503c0e7) as an exception for EU-established firms.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-f56552ca-f161-4618-8860-0bf92d5fadec adds the FAQ's home-country equivalence and the art. 50septies exemption (DEPENDS_ON lk-b7ccb7bb).",
+          "resolutionEvidence": ["p-7165c091619bc5cce97aaafc", "p-7aa60028a47ea8f1f503c0e7"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f3] Welfare Act art. 29 is archived (welfare-act-1996). Its 1° requires excluding a contractor, subcontractor or self-employed person 'of whom they can know' that it does not comply. That is a knowledge standard, not the free-standing verification duty the FAQ describes. 2° and 3° add contract clauses and self-remedy after formal notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Quote art. 29 1° and mark the 'must check' wording as the FAQ's reading.",
+          "resolutionNote": "Art. 29, 1° quoted in lk-f56552ca-f161-4618-8860-0bf92d5fadec with its 'of whom they can know' standard; the active check is labelled the FAQ's reading.",
+          "resolutionEvidence": ["p-8aed54635b7f81528392c265"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] At least four actors and duties are bundled: subcontractor's own training duty (art. 50bis), the hiring contractor's/execution management's exclusion duty (Welfare Act art. 29), inspection level, and the safety coordinator's plan/visit/reporting role. Each has a distinct actor and source and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into (a) subcontractor training duty, (b) contractor/execution management exclusion under Welfare Act art. 29 1° (including foreign subcontractors and language), (c) safety coordinator's role.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a-f1.",
+          "resolutionEvidence": ["p-42bc7747c7a34cff8d201b53", "p-7165c091619bc5cce97aaafc"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record states as a legal duty that the contractor 'must check under Welfare Act art. 29' compliance. Art. 29 (archived welfare-act-1996, read) requires the execution management, contractor or subcontractor to exclude a contractor, subcontractor or self-employed person 'van wie zij kunnen weten' that he does not comply (1°), to conclude a contract with safety clauses (2°) and to take measures after formal notice (3°). It does not literally impose a verification duty; 'nagaan' is the FAQ's interpretation. The record also omits 2° and 3°, and the limitation says art. 29 was not read although it is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e8"],
+          "proposedCorrection": "Cite Welfare Act art. 29 1° with its knowledge standard ('of whom they can know'), present the active check as the FAQ's reading, add the contract-clause and formal-notice duties (2°, 3°) or link their propositions, and drop the 'not read' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "lk-f56552ca-f161-4618-8860-0bf92d5fadec cites art. 29, 1° with the knowledge standard, presents 'nagaan' as the FAQ's reading, notes 2° and 3° in a limitation, links lk-bc2a72d8, and the 'not read' limitation is withdrawn.",
+          "resolutionEvidence": ["p-8aed54635b7f81528392c265", "p-42bc7747c7a34cff8d201b53"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42bc7747c7a34cff8d201b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bec5926abdb9587a6974dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7165c091619bc5cce97aaafc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aed54635b7f81528392c265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-f56552ca-f161-4618-8860-0bf92d5fadec",
+        "lk-558aff61-01b4-4970-9911-78e702367965"
+      ],
+      "notes": "Split; review set to null; original kept as SPLIT with successor edges."
+    },
+    {
+      "propositionId": "lk-d42d995e-eed3-4c09-b92e-700d2dc5a2c8",
+      "inputSha256": "53a438993a801409aaa388ce9ce46349c3d404c2617eb48ce6eab52401d2f528",
+      "outputSha256": "2c45f514d91f1171a7061a3b40ad5fc2802ebaf66a9b38b1cb4b913e98a2ba01",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines four independent answers: the simple-handling training and refresher; foreign firms' workers and the acceptance of equivalent training; validity of earlier trainings after RD 19 December 2025; and internal training under art. VI.3-37 for exposed workers who do not remove asbestos. The actors and legal bases differ (VI.3-67/68 for removers, VI.3-37 for exposed workers).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for the removal training (VI.3-67/68), foreign workers, transitional validity, and the training of exposed non-removers (VI.3-37).",
+          "resolutionNote": "Split into lk-39234023-6c2a-4829-8a1f-05079a5b747e (foreign training), lk-d6ae76dd-84ac-4350-b771-04433513f8d4 (earlier trainings) and lk-37e05099-5ccf-4cee-a993-812a10e64afe (VI.3-37). The simple-handling training answer is covered by lk-cc437424 and lk-706395b9, so no successor duplicates it.",
+          "resolutionEvidence": ["p-b14af07954ba181225daf47c", "p-f7c58fa66ea5eba14fffd84c"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The Codex as amended by RD 19 December 2025 (in force 22 December 2025) is archived and was not used. Art. VI.3-68 § 1 sets the simple-handling basic training at a minimum of 8 hours ('ten minste'), not exactly 8. Art. VI.3-68 § 2 sets the yearly refresher at a minimum of 8 hours with a respiratory-protection module. Art. VI.3-68 § 3 requires half of each to be practical exercises in simulated conditions. Art. VI.3-67 § 2 requires an external organiser on the official list. Art. VI.3-67 § 1 says a worker who missed the yearly refresher may no longer do the work until the basic training is followed again. The record leaves out these binding conditions, including the lapse consequence that matters most for qualification tracking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Cite Codex arts. VI.3-67 and VI.3-68 (wellbeing-at-work-code-2017): basic training of at least 8 hours for simple handling only (32 hours otherwise), yearly refresher of at least 8 hours, a listed external organiser, half practical, and the lapse rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified arts. VI.3-67 and VI.3-68: at least 8 hours, yearly refresher of at least 8 hours, listed external organiser, half practical, lapse rule. These are already in lk-cc437424 and lk-706395b9; the original's SPLIT limitation corrects the 'exactly 8 hours' reading and points there instead of duplicating.",
+          "resolutionEvidence": ["p-68cf8520ac43b9878181fc89", "p-f1e7ccc80eaf0f65cf67934e"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f3] No transitional provision on earlier trainings was found in the archived RD 19 December 2025 (art. 64: in force 22 December 2025). Their continued validity rests on the FAQ only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that the continued validity of earlier trainings is the administration's position, with no transitional article found in the decree.",
+          "resolutionNote": "lk-d6ae76dd-84ac-4350-b771-04433513f8d4 states that continued validity is the administration's position and that a text search of the archived decree found no transitional provision.",
+          "resolutionEvidence": ["p-f7c58fa66ea5eba14fffd84c", "p-045c78685d1a0fd3205db4b9"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The binding text is archived (RD 19 December 2025, in force 22 December 2025, art. 32 replacing arts. VI.3-67 to VI.3-72) but not used. It adds material conditions the record omits: the basic training is at least 8 hours (not exactly 8) for workers doing only simple handling (VI.3-68); the yearly refresher lasts at least 8 hours with a module on respiratory protection and half of training is practical (VI.3-68 §2-3); training must be given by an external organiser on the FPS list (VI.3-67 §2); and a worker who missed the yearly refresher may not do the works until he has again followed the basic training (VI.3-67 §1). The limitation that the 8-hour figure only 'appears in the question' is superseded by the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite VI.3-67 and VI.3-68 as amended by RD 19 December 2025; state minimum 8 hours basic and at least 8 hours yearly refresher, external listed organiser, and the lapse consequence (no removal work until the basic training is redone); keep FAQ-only items (foreign training, validity of earlier trainings) labelled as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a-f2.",
+          "resolutionEvidence": ["p-68cf8520ac43b9878181fc89", "p-f1e7ccc80eaf0f65cf67934e"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Bundles distinct rules: simple-handling removal training (VI.3-67/68), foreign training equivalence, transitional validity of earlier trainings (FAQ only; no transitional provision found in the RD), organiser premises/practical training, and the general training of exposed non-removers (VI.3-37, which requires training before first possible exposure and yearly, with prior advice of the occupational physician and the Committee, omitted here).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split removal-worker training, foreign-training equivalence, transitional validity, and VI.3-37 training of exposed non-removers (adding before-first-exposure and yearly timing).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a-f1; lk-37e05099-5ccf-4cee-a993-812a10e64afe adds the VI.3-37 timing (before first possible exposure, yearly, when needs arise) and the prior advice of the occupational physician and Committee. The foreign-equivalence rule was also found in Codex annex VI.4-2 (annex III of the decree) and is cited in lk-39234023-6c2a-4829-8a1f-05079a5b747e.",
+          "resolutionEvidence": ["p-c91c062c823529c83049891d", "p-eb4f1fcba6a4ab327cac71d9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c062c823529c83049891d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb4f1fcba6a4ab327cac71d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-39234023-6c2a-4829-8a1f-05079a5b747e",
+        "lk-d6ae76dd-84ac-4350-b771-04433513f8d4",
+        "lk-37e05099-5ccf-4cee-a993-812a10e64afe"
+      ],
+      "notes": "Split; review set to null; original kept as SPLIT with successor edges."
+    },
+    {
+      "propositionId": "lk-dae08f54-571d-4a42-8892-524f066133cd",
+      "inputSha256": "2c65e39d20447db1765c801718513c08fa34c979f0d75d56e0f9ebc964fd0290",
+      "outputSha256": "d28f4f11bdeebc330e8ef4c665c3163b3596fc4569868233c79f3fb53c02240e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The fit-test and fit-check sentence is binding. It appears verbatim in Codex art. VI.3-38 (as amended by RD 19 December 2025, art. 20) and in art. VI.3-47 (art. 25), both in force since 22 December 2025. The record calls it guidance only and says the Codex was not read. Only the Singh Thattha position is administrative guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Codex arts. VI.3-38 and VI.3-47 for the fit-test duty, and keep the Singh Thattha refusal as the inspectorate's guidance position, not an exception.",
+          "resolutionNote": "Evidence from Codex art. VI.3-47 added; the duty is stated as binding from 22 December 2025, and the Singh Thattha refusal is a guidance condition, not an exception.",
+          "resolutionEvidence": ["p-14f4b0da4c8305b041c2f895", "p-8136b1120603cd08b80ac256"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The yearly fit test and pre-use fit check duty is binding law, not only guidance: RD 19 December 2025 (in force 22 December 2025) art. 25 replaces Codex art. VI.3-47 with 'De werkgever zorgt ervoor dat de ademhalingstoestellen individueel aangepast zijn, en gaat na of ze goed aansluiten, met name door het nauwgezet uitvoeren van de gepaste jaarlijkse fit tests, evenals de gepaste fit checks voor elk gebruik', and art. 20 adds the same sentence to the preceding article's §3 g). The title '(guidance, not law)' and the limitation that the decree was not read misstate the legal status of the main claim. Only the refusal of the Singh Thattha technique is the inspectorate's position.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from asbestos-codex-amendment-royal-decree-2025-12-19 art. 25 (Codex VI.3-47), state the fit-test duty as binding from 22 December 2025, and keep only the Singh Thattha refusal labelled as an administrative position (not an exception in law).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a-f1; title no longer says 'guidance, not law' for the fit-test duty; the VI.3-38 § 3 counterpart is referenced (lk-52fbd6c4); the 'Codex not read' statement is removed.",
+          "resolutionEvidence": ["p-14f4b0da4c8305b041c2f895", "p-045c78685d1a0fd3205db4b9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f4b0da4c8305b041c2f895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w2/stage-imp/run-lr5-opus-w2-053a-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

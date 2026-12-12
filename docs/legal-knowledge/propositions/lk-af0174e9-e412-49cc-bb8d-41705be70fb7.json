@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
   "kind": "obligation",
-  "title": "Labour Act art. 42: when a maternity risk is found, the employer adapts working conditions, transfers the employee, or suspends the contract; immediately for prohibited exposures; costs borne by the employer",
+  "title": "Labour Act art. 42: once a pregnant or breastfeeding employee has informed the employer, and a maternity risk is found under art. 41 or confirmed by the occupational physician, the employer adapts working conditions, transfers the employee, or suspends the contract; immediately for prohibited exposures; costs borne by the employer",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-f8914123-76ae-408a-ad42-755998d8c635",
@@ -88,11 +88,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "worden voorgesteld door de arbeidsgeneesheer of door een andere geneesheer in de ondernemingen waarin geen beroep op een arbeidsgeneesheer moet worden gedaan. De kosten zijn ten laste van de werkgever."
+    },
+    {
+      "id": "e9",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-556855eba5bccfe33a59db75",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de artikelen 42, 43 en 44 zijn van toepassing op de zwangere werkneemsters, van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand."
+    },
+    {
+      "id": "e10",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-556855eba5bccfe33a59db75",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de artikelen 42, 43, 43bis en 44 zijn van toepassing op de werkneemsters tijdens de lactatie, van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand."
+    },
+    {
+      "id": "e11",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-18982cf9c145b3edc33bfa04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer er met toepassing van artikel 41 een risico is vastgesteld"
+    },
+    {
+      "id": "e12",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-18982cf9c145b3edc33bfa04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt eveneens toegepast wanneer de werkneemster een gevaar of aandoening aanvoert die met haar toestand verband houdt en aan het verrichten van arbeid kan te wijten zijn, op voorwaarde dat de arbeidsgeneesheer tot wie zij zich richt een risico bedoeld in dit artikel vaststelt."
     }
   ],
   "actor": {
-    "text": "Employer where an art. 41 evaluation identified a risk for a pregnant or breastfeeding employee.",
-    "evidenceIds": ["e1"]
+    "text": "Employer of a pregnant or breastfeeding employee who has informed it of her condition, where a risk within the meaning of art. 42 is established (see conditions).",
+    "evidenceIds": ["e1", "e9", "e10"]
   },
   "action": {
     "text": "Takes one measure in order: temporary adaptation of conditions or risk-related hours; if not possible, other compatible work; if transfer is not possible, suspension of the employment contract.",
@@ -100,8 +140,20 @@
   },
   "conditions": [
     {
-      "text": "For risks on the King's list where all exposure is prohibited, one measure must be applied immediately; measures are proposed by the occupational physician (or another physician) at the employer's cost.",
-      "evidenceIds": ["e5", "e8"]
+      "text": "Prerequisite (art. 41bis): art. 42 applies to a pregnant employee, and to an employee during breastfeeding (lactation), only once she has informed her employer of her condition.",
+      "evidenceIds": ["e9", "e10"]
+    },
+    {
+      "text": "Trigger, either of two alternatives suffices: (a) a risk has been established under the art. 41 evaluation; OR (b) the employee invokes a danger or ailment that is linked to her condition and may be due to the work, provided the occupational physician she consults establishes a risk within the meaning of art. 42.",
+      "evidenceIds": ["e11", "e12"]
+    },
+    {
+      "text": "For risks on the King's list where all exposure is prohibited, one of the measures must be applied immediately.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The measures are proposed by the occupational physician (or, in undertakings not required to use an occupational physician, by another physician); the costs are borne by the employer.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [],
@@ -115,19 +167,12 @@
   "limitations": [
     "Research package rq-6c131cd231e8e49d1aa64435be367f3c. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
-    "A measure also applies when the employee reports a danger and the occupational physician confirms a risk (not quoted). Pregnancy and medical data are sensitive; Flie should at most record a neutral \"work restriction\" without reasons.",
+    "Pregnancy and medical data are sensitive; Flie should at most record a neutral \"work restriction\" without reasons.",
+    "Art. 42, § 3 leaves the conditions and detailed rules for applying the measures, and for the employee contesting the physician's declaration of unfitness, to the King; those implementing rules (Code on well-being at work, Book X, Title 5) were not read for this record.",
+    "LR5 improvement 2026-12-10: added the art. 41bis prerequisite (the employee has informed the employer of her pregnancy or breastfeeding, p-556855eba5bccfe33a59db75) and stated the two alternative triggers of art. 42, § 1 (art. 41 risk OR worker-invoked danger confirmed by the occupational physician, third paragraph, now quoted); split the immediate-application rule and the § 2 physician/cost rule into separate conditions.",
     "No executable rule; empty collections do not imply absence. Not legal advice."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "331e93b571bbe8ee32280880a1d9ecb86e5626b69d562c86ae6fc3b036b09d59",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Labour Act art. 42 (after a risk found under art. 41 the employer adapts conditions, else other suitable work, else suspension; immediately for prohibited exposures; measures proposed by the occupational physician at the employer's cost; return under the same conditions). It applies to construction employers and fits the fitness and restriction scope; Flie records at most a neutral restriction."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d20da9cd9a30e50c7f3c6bae",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p11-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:44:21Z",
+  "completedAt": "2026-12-11T22:46:49Z",
+  "assigned": [
+    "lk-267d0d16-dedc-4950-9b47-60cf7e3e4257",
+    "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+    "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422",
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+    "lk-33499f3f-cf77-478a-965e-f6251b246055",
+    "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+    "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+    "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-267d0d16-dedc-4950-9b47-60cf7e3e4257",
+      "inputSha256": "e1d62715fe792555ff9c163a6061310c85ac57cc6f52460923dfe607ae785b76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd32149e6d41c206bf808a2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1d62715fe792555ff9c163a6061310c85ac57cc6f52460923dfe607ae785b76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 37/12 verified verbatim (in force 29-04-2019). Applies to any release from work during notice agreed by both parties, whoever gave notice; no derogation found in the full context (37/11, 37/13, 39ter read). Non-triggering scenario: employee keeps working during notice, or release imposed without agreement is outside the literal wording."
+    },
+    {
+      "propositionId": "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+      "inputSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "explanation": "The record names withholding from wages as a way to fund the deposit (e3) but not the linked limit in the Wage Protection Act of 12 April 1965, art. 23: a deposit (5°) may be deducted from wages, but all deductions under that article together may not exceed one fifth of the cash wage due at each payment, after tax and social security deductions. A payroll implementation could otherwise withhold the whole deposit at once.",
+          "proposedCorrection": "Add to limitations: 'Withholding of the deposit from wages is subject to art. 23 of the Wage Protection Act of 12 April 1965: total deductions at most one fifth of the net cash wage per payment (exceptions for fraud or voluntary departure apply only to the art. 18 indemnities).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94cb15ee6fa1a523e8d43bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc1327a56c258ea13bdc39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba0eb4520ceea1dc8d2f0ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5878d45efb81396e09377eca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 23 and 23bis verified. Cap, 15-day deposit, name and purpose and CAO basis correct. Wage Protection Act art. 23 (deductions of the deposit allowed but all deductions together capped at one fifth of net cash wage per payment) read in the archive and not mentioned."
+    },
+    {
+      "propositionId": "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+      "inputSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NAR CAO no. 45 of 19 December 1989 (leave for compelling reasons) - not archived; pay and qualifying events not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 30bis verified (version from 10-11-2022). Ten-day minimum, five-day care leave counted against it, certificate without medical reason, prior notice and protection period are correct. Decree-law 1944 art. 7 zg (benefit for care leave) and RD 2001 arts. 37/46 read; no conflict."
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Two derogations from the art. 40 para 1 indemnity are not stated. (1) Art. 40 para 2, fourth paragraph (same cited passage): a party that ends the contract within the first-half/six-month window without urgent reason and without observing the notice owes an indemnity equal to the notice pay (or the remaining part of it), not the para 1 remaining-term indemnity. (2) Art. 37/9: for a fixed-term contract under three months (or specific work normally under three months), the employer may end it without indemnity on incapacity for illness or accident lasting more than seven days once the art. 40 para 2 notice window has passed. As written, the record would lead an employer to compute a higher indemnity than owed in these cases.",
+          "proposedCorrection": "Add exceptions: 'Within the art. 40 para 2 window, ending without notice costs an indemnity equal to the notice pay or its remaining part (art. 40 para 2, fourth paragraph).' and 'Contracts under three months: on incapacity over seven days, after the art. 40 para 2 window, the employer may end the contract without indemnity (art. 37/9).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 40 verified. Core rule and cap correct. Unified Status Act art. 113 (window only for contracts from 1-1-2014) read: no current impact. See MINOR finding on art. 40 para 2 fourth paragraph and art. 37/9."
+    },
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "Art. 30ter para 1, fourth paragraph: each increase of the additional weeks applies only to requests made under para 3 from the date that increase takes effect and only if the leave starts on or after that date. The record gives the 2019-2027 steps without this rule; with the five-week step starting 1 January 2027, a leave notified or starting in 2026 keeps four extra weeks. Also not stated: the one-month notice may be shortened by agreement (para 3).",
+          "proposedCorrection": "Add to quantities or timing: 'Each step applies only to requests made from its entry into force and leave starting on or after that date (art. 30ter para 1, fourth paragraph); the notice period can be shortened by agreement.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 30ter paras 1-5 verified. Durations, notice, protection, six-month and three-month lump sums correct. See MINOR finding on the transitional rule for the additional weeks, relevant now that the 1 January 2027 step is weeks away."
+    },
+    {
+      "propositionId": "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+      "inputSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 32 verified verbatim; art. 33 (employer's death does not end the contract) and art. 57 read. Reference record, correctly bounded by its limitation."
+    },
+    {
+      "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+      "inputSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4cd7c04021223aecd74b5524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e900bc22f5372b9d493768e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08ecacc5661819c036aa87de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Indexed art. 69 amounts after 1 January 2016 (Belgian Official Gazette notices) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Arts. 13 and 69 verified. Judicial Code art. 1676 para 5 (pre-dispute arbitration agreements for labour-court disputes void unless a law provides otherwise) read in the archive and is consistent. Indexed amount after 2016 not archived; the record says so."
+    },
+    {
+      "propositionId": "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+      "inputSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97304b50e9d72a9b5122165e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 3bis verified (current text). The replacement by the Act of 15 January 2018 art. 11 (qualified signature or other signature ensuring identity, consent and integrity) has undetermined entry into force per the Justel title note at the 15-06-2026 update; the record flags this, and the in-force text is the one stated."
+    },
+    {
+      "propositionId": "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+      "inputSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 1 verified verbatim including the associative-work exclusion (in force 1-1-2021). Construction werklieden and bedienden are covered."
+    },
+    {
+      "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "inputSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1be18e32f2bae2305d5db04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 governs the employment contracts of the manual workers and white-collar employees of a Belgian construction company (art. 1), so the provision applies to it.",
+        "blind": true
+      },
+      "notes": "Art. 41 verified. Arts. 37/6, 119.11, Outplacement Act art. 11/6 and CAO 82 art. 11 (outplacement hours counted against art. 41 time) read; consistent with the record, no material derogation for construction workers."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

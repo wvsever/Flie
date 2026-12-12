@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
   "kind": "financial",
-  "title": "RSZ royal decree 1969 art. 34bis: a PC 124 construction employer with no contributions in K-4 and/or K-2 pays EUR 700 a month from the third manual worker, and one paying percentage advances pays an extra EUR 700 a month per additional worker from the third when its manual workforce grows by at least three between K-4 and K",
+  "title": "RSZ royal decree 1969 art. 34bis: a PC 124 construction employer with no contributions in K-4 and/or K-2 pays an advance of EUR 700 by the 5th of each month from the third manual worker employed at the end of the second-to-last month for whom the art. 34 EUR 450 is not due (the text does not say per worker); one paying percentage advances pays an extra EUR 700 a month per additional manual worker from the third when its manual workforce grows by at least three between K-4 and K",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -75,6 +75,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het bedrag van 700,00 euro, bedoeld bij het vorige lid, aanpassen, zonder daarin verder te gaan dan wat de indexeringsregels toestaan."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-8f327d75a41e1d939a376f21",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[2 van de voorlaatste maand en voor dewelke de som van 450 euro]2, bedoeld in artikel 34, tweede lid, niet verschuldigd is."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-8f327d75a41e1d939a376f21",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<KB 2013-03-20/06, art. 2, 158; Inwerkingtreding : 01-04-2013>"
     }
   ],
   "actor": {
@@ -82,13 +102,13 @@
     "evidenceIds": ["e5"]
   },
   "action": {
-    "text": "Pays a flat monthly advance of EUR 700 by the 5th of each month per manual worker from the third, in the two situations of art. 34bis.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Para. 1: pays an advance of EUR 700 by the 5th of each month, from the third manual worker it employs at the end of the second-to-last month for whom the EUR 450 of art. 34, second paragraph, is not due; the text names one amount ('een voorschot van 700,00 euro') and, unlike para. 2, does not say it is due per worker. Para. 2: on top of its percentage advances, pays a monthly flat-rate advance of EUR 700 per additional manual worker, from the third.",
+    "evidenceIds": ["e1", "e8", "e2"]
   },
   "conditions": [
     {
-      "text": "Para. 1: no contributions were due for K-4 and/or K-2.",
-      "evidenceIds": ["e1"]
+      "text": "Para. 1: no contributions were due for K-4 and/or K-2; the manual workers counted are those employed at the end of the second-to-last month for whom the EUR 450 of art. 34, second paragraph, is not due.",
+      "evidenceIds": ["e1", "e8"]
     },
     {
       "text": "Para. 2: the employer owes percentage advances under art. 34 and its manual workforce grew by at least three workers between K-4 and K.",
@@ -103,14 +123,14 @@
   ],
   "timing": [
     {
-      "text": "In force since 1 January 2010; the Minister may adapt the amount by 30 June each year, within indexation, for the following year.",
-      "evidenceIds": ["e6", "e7"]
+      "text": "In force since 1 January 2010; the count at the end of the second-to-last month and the EUR 450 qualifier of para. 1 in their current wording since 1 April 2013; the Minister may adapt the amount by 30 June each year, within indexation, for the following year.",
+      "evidenceIds": ["e6", "e9", "e7"]
     }
   ],
   "quantities": [
     {
-      "text": "EUR 700 per month per manual worker from the third; growth of at least three workers.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Para. 1: EUR 700 a month from the third manual worker counted (one amount; not stated to be per worker). Para. 2: EUR 700 a month per additional manual worker from the third; growth of at least three workers between K-4 and K.",
+      "evidenceIds": ["e1", "e8", "e2"]
     }
   ],
   "limitations": [
@@ -118,16 +138,8 @@
     "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security for employees (Belgian Official Gazette 5 December 1969, in force 1 January 1970), archived Justel consolidated Dutch text with updates to 17 July 2026 (title passage p-31eb33aa4714c070f7f2c9a4). It is legislation (royal decree) and binding; amounts cited are those in the consolidated text and may since have been indexed or changed by later royal decrees not checked here.",
     "The archived HTML renders the degree and paragraph signs and some accented letters as U+FFFD, and keeps Justel amendment markers such as [9 ... ]9 inline; quotes avoid those characters or keep them exactly as extracted.",
     "For Flie: headcount of manual workers per quarter is visible in Flie, but the advance is calculated by RSZ; context only.",
+    "LR5 improvement 2026-12-11: title, action, conditions, timing and quantities corrected: only para. 2 says 'per bijkomende arbeider'; para. 1 says 'een voorschot van 700,00 euro ... vanaf de derde arbeider' and counts the manual workers employed at the end of the second-to-last month for whom the art. 34 EUR 450 is not due. Para. 1 is stated as the text reads; whether RSZ applies it as one amount or per worker was not checked against RSZ instructions, which are not archived (unknown).",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "ec3b72020ac6deb0d2b08ee8eafb418f3323f720709b313582abcefa08279379",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: it matches the royal decree of 28 November 1969."
-  }
+  "review": null
 }

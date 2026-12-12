@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-727ed687c14cdd960c9b825d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-727e-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "695323e949197306892facd99573884b0eedc07b",
+  "startedAt": "2026-12-10T22:04:11Z",
+  "completedAt": "2026-12-10T22:06:52Z",
+  "assigned": [
+    "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+    "lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0",
+    "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+    "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+    "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+    "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+    "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+    "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+    "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+    "lk-d8754177-9107-4a75-923f-1a5f9580bb7b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+      "inputSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition also names the amending agreement of 14 February 2019 (151.099) and the royal decrees of 28 April 2014 and 23 June 2019, but its only evidence e8 quotes just 'CCT du 12 septembre 2013 (117.345),'. The rest is in the same passage p-ff2699cf7b10db63bdb7535b and is not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Extend e8 (or add quotes) to 'modifiée par la CCT du 14 février 2019 (151.099)' and the two A.R. references in p-ff2699cf7b10db63bdb7535b.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say the authentic agreement text was not used, but it is archived: pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps art. 2 (p-1fb56fdf832ee502b54b5b18) states the global contribution of 9.12%, 9% for fidelity stamps and 0.12% for management costs, and pc124-cao-2019-02-14-stamps art. 2 (p-66e26472dc0a3b144dce0a0c) gives the EU-employer comparable-benefit exclusion; made binding by pc124-stamps-cao-binding-2014-04-28 and pc124-stamps-cao-binding-2019-06-23. The guidance agrees with them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add evidence from the archived 2013 agreement art. 2 for the 9.12% split and replace the 'not the authentic agreement text' limitation with a note that the sheet matches the archived binding text.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds foreign employers posting construction workers in PC 124; relevant to a Belgian construction company that takes on posted subcontractor staff.",
+        "blind": true
+      },
+      "notes": "Guidance matches the binding agreement of 12 September 2013, art. 2 (9.12% = 9% + 0.12%) and art. 1 § 2 as replaced on 14 February 2019 (EU-established employer, comparable benefits). Only MINOR evidence points."
+    },
+    {
+      "propositionId": "lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0",
+      "inputSha256": "d013a527cd3bf5e265cc27b3dd35e5a51dc830b94266b68922f870012081918e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-951be539ae8cb7fcb2d451af",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d013a527cd3bf5e265cc27b3dd35e5a51dc830b94266b68922f870012081918e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employer obligation under a generally binding sector agreement; historical (2009-2010) and correctly flagged as not current law.",
+        "blind": true
+      },
+      "notes": "Art. 34 quoted exactly; art. 35 and art. 1 § 2 confirm the fixed 2009-2010 term. Art. 33 is context only."
+    },
+    {
+      "propositionId": "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+      "inputSha256": "b7d5ae91035d3a97655028d4f72afc0392891cfaed6d6fe50c2241f62329c66b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d1f6863374733b672906076",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70892b4281a5390678168990",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b7d5ae91035d3a97655028d4f72afc0392891cfaed6d6fe50c2241f62329c66b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company tendering for classic-sector public works is a candidate or tenderer under art. 62 of the royal decree of 18 April 2017.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 62 §§ 1-3 and 5 and art. 4 § 3. The 'last expired calendar quarter' wording is the 2018 amendment (KB 15 April 2018, in force 28 April 2018), consistent with the claim. § 3 third/fourth subparagraphs and § 4 are disclosed as not stated. Title is long but describes one article's single exclusion test."
+    },
+    {
+      "propositionId": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "inputSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns foreign employers posting workers in PC 124, relevant to a Belgian construction company that uses posted subcontractor staff.",
+        "blind": true
+      },
+      "notes": "EN and FR section 3 agree. The sheet's reference to art. 5 § 1, second subparagraph, of the Act of 5 March 2002 was not verified against the archived posting-act-2002 text; the proposition already flags this as a limitation."
+    },
+    {
+      "propositionId": "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+      "inputSha256": "105b76dd658122beeabcc72dee22d2b15622fd930657ad617c060cc6799ae3f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the interaction with Limosa registration is not explained. The archived agreement of 14 February 2019 art. 3 (pc124-cao-2019-02-14-stamps p-1687a4f55f54c881ed9763ce) adds art. 1 § 3: a foreign employer is bound to register with the collecting body of art. 6 and satisfies that automatically through the Limosa declaration. The title's 'register with OPOC before work starts' should note that for foreign employers a Limosa declaration fulfils the registration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or exception citing pc124-cao-2019-02-14-stamps art. 3 (new art. 1 § 3): foreign employers meet the registration duty through the Limosa declaration (construction as nature of services, comparable-bonus question answered); and cite the 2013 agreement art. 4 § 2 as the binding text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9028d8bb747903c5ec59c85",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "105b76dd658122beeabcc72dee22d2b15622fd930657ad617c060cc6799ae3f4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an employer in PC 124 not subject to DmfA, typically a foreign posting employer; relevant to Belgian companies using posted subcontractors.",
+        "blind": true
+      },
+      "notes": "Guidance matches the archived binding agreement of 12 September 2013 art. 4 § 2 (p-68b84edbd3256fabbaeca251) word for word, including registration before the start of works and filing by the last day of the month after each quarter."
+    },
+    {
+      "propositionId": "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+      "inputSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds foreign employers posting construction workers in PC 124; relevant to a Belgian construction company that receives posted subcontractor staff.",
+        "blind": true
+      },
+      "notes": "Matches the guidance and the archived agreement of 14 February 2019 arts. 2-3 (new art. 1 §§ 2-3 of the 2013 agreement). Registration and exemption are closely linked; combining them is acceptable."
+    },
+    {
+      "propositionId": "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+      "inputSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The exception says the FR text adds 'further obligations in a sentence that continues beyond the passage', but the next passage p-8ae13b3f96f9d3f73b50f4b6 (shown in the bundle) completes it: the foreign employer remains bound by the general Belgian legal provisions guaranteeing a full guaranteed daily wage when a working day is interrupted by bad weather. The same sentence is in the binding agreement of 14 February 2019 art. 2 (p-7e97273d9b6875796b1c1dc1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Replace the vague clause with: 'the foreign employer remains bound by the general Belgian legal provisions guaranteeing a full guaranteed daily wage when the working day is interrupted by bad weather', citing FR p-8ae13b3f96f9d3f73b50f4b6.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the comparable-bonus test for foreign employers posting construction workers in PC 124; relevant to Belgian companies using posted subcontractors.",
+        "blind": true
+      },
+      "notes": "EN and FR art. 1 § 2 match the archived binding agreement of 14 February 2019 art. 2 (as corrected by its erratum). One MINOR completeness point."
+    },
+    {
+      "propositionId": "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+      "inputSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1f1a3b53cef952a953d6d721",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e66c9dddfbcc0d09d85398a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7392e5363e176679151c7bd9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Procedure for foreign employers posting construction workers in PC 124 who claim a comparable bonus; relevant to Belgian companies using posted subcontractors.",
+        "blind": true
+      },
+      "notes": "EN and FR art. 1 § 3 and section 5 support every claim; consistent with the archived agreement of 14 February 2019 art. 3."
+    },
+    {
+      "propositionId": "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+      "inputSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The FR sheet art. 13 says the 31 October date applies 's'il s'agit du timbre intempéries', contradicting the EN sheet (fidelity stamps). The proposition relies on EN without noting this. The archived binding agreement of 12 September 2013 art. 11 and 13 (pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps p-d308309ef2168880dca3d9fc, p-1ef41c6bbcd5b0a7d417d581) settle it: year of service 1 July-30 June and 31 October for fidelity stamps; 1 January-31 December and 29 April for bad-weather stamps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a limitation recording the FR sheet's error and cite the binding 2013 agreement art. 11, 2nd para., 1° and art. 13, 1° as the authority for 31 October and the 1 July-30 June year.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a80187879340e4f37f259bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cab724112ff4b9f6383dffd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83469488be2b25600f816b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b798d609ef5ad0706c7a016a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766ebb8aa0e562f021158495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0c15cf66661c4311f5db9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duty of foreign employers posting PC 124 workers to hand over fidelity stamp documents; relevant to Belgian companies using posted subcontractors.",
+        "blind": true
+      },
+      "notes": "EN arts. 11, 13, 14 support the 31 October date for fidelity stamps. The FR sheet art. 13 (p-b798d609ef5ad0706c7a016a) wrongly attaches 31 October to 'timbre intempéries'; the archived 2013 agreement art. 13 (p-1ef41c6bbcd5b0a7d417d581) gives 31 October for fidelity stamps and 29 April for bad-weather stamps, confirming the EN reading."
+    },
+    {
+      "propositionId": "lk-d8754177-9107-4a75-923f-1a5f9580bb7b",
+      "inputSha256": "bd83e7a65f245cb2fe28d46bf9a0fba50eb6c3b6e9087356ce59aa433b5f69b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-70892b4281a5390678168990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526e5aa7836de52d1d487c02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd83e7a65f245cb2fe28d46bf9a0fba50eb6c3b6e9087356ce59aa433b5f69b1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company tendering for classic-sector public works is a candidate or tenderer under art. 63 of the royal decree of 18 April 2017.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 63 §§ 1-5, art. 4 § 3 and art. 92 of the Act (below EUR 30,000). Reading of § 5 as 'only if the contract documents say which' is reasonable."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

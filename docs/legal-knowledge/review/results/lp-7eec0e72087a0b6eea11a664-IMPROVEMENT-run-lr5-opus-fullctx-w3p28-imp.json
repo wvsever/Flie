@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7eec0e72087a0b6eea11a664",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p28-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:30:23Z",
+  "assigned": [
+    "lk-05d3cb71-2149-4869-a045-a379854792ff",
+    "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05d3cb71-2149-4869-a045-a379854792ff",
+      "inputSha256": "21646b88b3ce96defeb2069761b08a044eee4745b07aa5162c5b1e1b67b61085",
+      "outputSha256": "62ddca33ae723143f2ce4b71248c76734880d5b15816e51bfebf2956de10d214",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation says no binding royal decree for CAO 164 is in the archive, so binding status is not verified. The archived NAR table of national collective agreements (nar-cao-table-2026-04, PDF page 62, CAO 164 row; a list, not law) records CAO 164 as made generally binding by royal decree of 7 April 2023 (Belgian Gazette 19 May 2023). Read with art. 32 of the Act of 5 December 1968 (the decree takes effect from the agreement's entry into force, at most one year before publication), that would give general binding force from 1 May 2023. The decree text itself is not archived, so the record's caution is defensible, but it should not say the archive holds nothing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e25"],
+          "proposedCorrection": "Replace the binding-status sentence: 'The archived NAR table of national agreements (nar-cao-table-2026-04, p. 62) lists CAO 164 as made generally binding by royal decree of 7 April 2023 (Gazette 19 May 2023); the decree text is not archived, so this is not verified against the decree. If confirmed, under art. 32 of the Act of 5 December 1968 it binds all employers and workers in its scope from 1 May 2023.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation 0 now says the decree text is not archived but the NAR table records a binding royal decree of 7 April 2023 (Gazette 19 May 2023); a new timing entry gives that record, with art. 32 giving effect from 1 May 2023, not verified against the decree.",
+          "resolutionEvidence": ["e35", "e36", "e10", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f2] The art. 32 reading says the 1 September 2024 decree's general binding force reaches back only to 7 January 2024. That is right for general binding force, but it leaves out that from 1 September 2023 the PC 124 agreement of 26 June 2023 already bound member employers of the signing organisations (art. 19 of the 1968 Act). Its clauses on individual employment relations also bound other employers in PC 124 unless a written clause in the individual contract departed from them (art. 26). A reader could wrongly infer that EUR 0.24 per km still applied to non-member employers until 6 January 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e20", "e25"],
+          "proposedCorrection": "Add: 'Before the decree's effect, the 26 June 2023 agreement already applied from 1 September 2023 under arts. 19 and 26 of the Act of 5 December 1968 (members of the signing organisations, and other employers in PC 124 unless a written clause of the individual contract departs from it).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception 2 now says the art. 32 limit does not remove the force the 26 June 2023 agreement had from 1 September 2023 under art. 19, and under art. 26 from 15 days after its own deposit notice; that notice is not archived, so the art. 26 start date stays unknown (the proposed 'from 1 September 2023 under art. 26' was not adopted).",
+          "resolutionEvidence": ["e20", "e26", "e27", "e28", "e29", "e30"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus a f1] The exception says that, because no binding royal decree is archived for the PC 124 agreement of 5 February 2026, 'its binding status is unknown'. That misses archived context that settles binding force without a decree: the Gazette deposit notice of 1 April 2026 (pc124-deposit-notice-2026-04-01) lists agreement 198496/CO/124 (concluded 5 Feb 2026, deposited 26 Feb 2026, registered 12 Mar 2026, amending 156421 on travel costs, for manual workers). Under art. 19 of the Act of 5 December 1968 it binds the signatory organisations' member employers and all their workers, and under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations bind every other PC 124 employer and worker in its scope 15 days after that art. 25 notice (from about 16 April 2026), unless the individual employment contract contains a contrary written clause. So the EUR 0.32 rate from 1 October 2026 is binding on PC 124 employers in the ordinary case. 'Unknown' could lead a construction employer to treat the 2026 rate as optional. The same applies to the 2023 agreement for the period before the decree's retroactive reach (7 January 2024): it is art. 26 that applies there, not just the decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21", "e22", "e23", "e24", "e25"],
+          "proposedCorrection": "Replace 'No royal decree making the 5 February 2026 agreement generally binding is archived, so its binding status is unknown' with: 'No royal decree making it generally binding is archived; it was deposited and announced in the Gazette of 1 April 2026 (pc124-deposit-notice-2026-04-01, 198496/CO/124), so it binds member employers of the signatory organisations (Act of 5 December 1968, art. 19) and, under art. 26, the other PC 124 employers and manual workers from 15 days after that notice unless the individual contract contains a contrary written clause.' Cite collective-agreements-act-1968 p-384076158ee5caffb9ca3388 and p-a697d61c3b1144682431b98f and the deposit notice. Add to the art. 32 sentence that the decree's retroactivity limit does not remove art. 19/26 binding force for 1 September 2023 to 6 January 2024 (the 2023 notice is not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the archived Gazette notice of 1 April 2026 lists 198496/CO/1240000 (PC 124, concluded 05/02/2026, deposited 26/02/2026, registered 12/03/2026, manual workers, amending 156421 on travel costs); art. 26 (p-a697d61c3b1144682431b98f) binds other employers in the committee and scope from 15 days after the art. 25 notice unless a written contrary clause. Exception 2 now states art. 19/26 force and that the EUR 0.32 rate binds PC 124 employers of manual workers from 1 October 2026 (individual-relations reading stated); only art. 31 general binding stays unverified. The 2023 art. 19/26 point is added (2023 notice not archived).",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "p-83cc8f26ed3a0eb4a76c103f",
+            "p-a697d61c3b1144682431b98f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfe90c14dd0bc08166ad85e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af8b63a82e21d27574bbec81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (not archived)",
+        "Gazette deposit notice for the PC 124 agreement of 26 June 2023 (not archived)",
+        "Any royal decree making PC 124 agreement 198496 of 5 February 2026 generally binding (not archived)"
+      ],
+      "notes": "Binding force of the 5 February 2026 PC 124 agreement corrected from 'unknown' to arts. 19/26 force via the archived 1 April 2026 deposit notice; NAR table record of the CAO 164 binding decree reported as unverified; art. 26 fifteen-day start added."
+    },
+    {
+      "propositionId": "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+      "inputSha256": "1e77c3ba097a9c59f02d4ef8329d8bd634c3f49a0c606f751f9c348615645b44",
+      "outputSha256": "42075af5a83861818e992b21718ade6e5ed3736a341c9796305b946a157cfd41",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f1] The timing entry says no binding decree is archived, so whether and from when CAO 164 is generally binding is unknown. The archived NAR table of national agreements (nar-cao-table-2026-04, PDF p. 62, CAO 164 row; INSTRUCTION, a list not law) states 'Algemeen verbindend verklaard bij KB van 7 april 2023 (BS van 19 mei 2023)'. Under art. 32 of the 1968 Act (already cited as e26), the decree would then take effect on 1 May 2023, the agreement's entry into force. The decree text is not archived, so this cannot be made a verified fact. The record should still report this archived evidence rather than an unqualified 'unknown'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e26"],
+          "proposedCorrection": "Timing: 'The NAR asked for a binding royal decree; the archived NAR table (nar-cao-table-2026-04, p. 62) lists it as made generally binding by royal decree of 7 April 2023 (Gazette 19 May 2023), which under art. 32 of the Act of 5 December 1968 would take effect from 1 May 2023. The decree text is not archived, so this is not verified against the decree.' Add the NAR table as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing 1 rewritten: the NAR table (INSTRUCTION, list) records a binding decree of 7 April 2023 (Gazette 19 May 2023), effect from 1 May 2023 under art. 32 if confirmed; decree text not archived, so not verified. NAR table added as evidence; limitation 0 aligned.",
+          "resolutionEvidence": ["e34", "e35", "e10", "e11", "e26"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f2] The art. 32 reading limits the PC 124 June 2023 agreement's general binding force to 7 January 2024 at the earliest. It omits that arts. 19 and 26 (already summarised in this record's actor) made the agreement apply from 1 September 2023 to member employers and, unless a written contrary clause exists, to other PC 124 employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e15", "e21", "e26"],
+          "proposedCorrection": "Add that before the decree's effect the 26 June 2023 agreement already applied from 1 September 2023 under arts. 19 and 26 of the 1968 Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception 2 now records art. 19 force from 1 September 2023 for the 2023 agreement and art. 26 force from 15 days after its deposit notice, which is not archived (start date unknown).",
+          "resolutionEvidence": ["e21", "e13", "e14", "e29", "e15", "e27", "e28"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus a f1] The exception states that the PC 124 agreement of 5 February 2026 has unknown binding status because no binding decree is archived. Yet this record's own actor applies arts. 19 and 26 of the Act of 5 December 1968 to CAO 164, and the archived Gazette deposit notice of 1 April 2026 (pc124-deposit-notice-2026-04-01) lists 198496/CO/124 (PC 124 travel-cost amendment, manual workers, deposited 26 Feb 2026, registered 12 Mar 2026). So it binds member employers of the signatory organisations (art. 19) and, from 15 days after the notice, the other PC 124 employers and manual workers unless a written contrary clause is in the individual contract (art. 26). Calling the binding status 'unknown' misstates the legal force of the EUR 0.32 rate from 1 October 2026 for construction employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15", "e22", "e23", "e24", "e25"],
+          "proposedCorrection": "Replace 'No royal decree making the 5 February 2026 agreement generally binding is archived, so its binding status is unknown' with a statement that no binding decree is archived, but the agreement was deposited and announced in the Gazette of 1 April 2026 (pc124-deposit-notice-2026-04-01), so it binds under art. 19 and, from 15 days after that notice, under art. 26 unless a contrary written clause exists. Cite the deposit notice. Note that the 2023 agreement's art. 19/26 force does not depend on the decree's retroactivity limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified as for lk-05d3cb71 f1: Gazette notice of 1 April 2026 (p-83cc8f26ed3a0eb4a76c103f) lists 198496/CO/1240000; arts. 19, 25 and 26 applied. Exception 2 now states the EUR 0.32 rate binds PC 124 employers of manual workers from 1 October 2026 under arts. 19 and 26 unless a written contrary clause; general binding force unverified; 2023 agreement art. 19/26 point added.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "p-83cc8f26ed3a0eb4a76c103f",
+            "p-a697d61c3b1144682431b98f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 26, second paragraph: the binding effect on non-bound employers applies only 15 days after the art. 25 Gazette notice. The actor states the art. 26 effect without this timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add 'from fifteen days after the Gazette notice under art. 25' to the art. 26 clause of the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now says art. 26 applies from fifteen days after the Gazette notice of deposit (arts. 25 and 26).",
+          "resolutionEvidence": ["e27", "e28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfe90c14dd0bc08166ad85e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af8b63a82e21d27574bbec81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 April 2023 making NAR CAO 164 generally binding (not archived)",
+        "Gazette deposit notice for the PC 124 agreement of 26 June 2023 (not archived)",
+        "Any royal decree making PC 124 agreement 198496 of 5 February 2026 generally binding (not archived)"
+      ],
+      "notes": "Binding force of the 5 February 2026 PC 124 agreement corrected from 'unknown' to arts. 19/26 force via the archived 1 April 2026 deposit notice; NAR table record of the CAO 164 binding decree reported as unverified; art. 26 fifteen-day start added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

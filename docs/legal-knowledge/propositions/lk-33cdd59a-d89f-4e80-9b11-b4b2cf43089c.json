@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-33cdd59a-d89f-4e80-9b11-b4b2cf43089c",
   "kind": "obligation",
   "title": "VLAREL art. 34, §§ 1 to 5, 9 and 10 (wording from 26 November 2022): every recognised person, including the technicians and companies recognised by right, works to a good quality standard with an objective and independent attitude, applies the codes of good practice in force in Flanders, holds civil-liability insurance including professional liability for the use of the recognition, delivers signed certificates and reports that are clear enough to check compliance, reports changes in identification data, loss of a condition or final stop of use to the competent authority without delay, submits each year by 31 May proof of payment of the supervision fee, and, if a natural person, shows a valid identity document at the client's request",
@@ -126,7 +126,8 @@
     "Art. 34, §§ 6-8 (confidentiality, public staff, cooperation with periodic evaluations) and the general procedure belong to part B of this research.",
     "In Flie, an expiry date for such an insurance policy could be stored as company data; Flie cannot confirm cover.",
     "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3…), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
+    "LR5 improvement 2026-12-11: split into five successors: §§ 1, 2 and 4 (quality, codes, documents); § 3 (insurance, with the training-centre derogation); § 5 (both subparagraphs); § 9 (fee proof, with the art. 54/1, §§ 2 to 4 and 6 limits); § 10 (identity document). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
   ],
   "secondOpinions": [
     {
@@ -136,14 +137,16 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "17d71848ee8d3a7283280f152fa49b4b23ba32156999a847974ec27445bec3d6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREL art. 34, §§ 1 to 5, 9 and 10 (wording from 26 November 2022) was read in full; the use requirements for every recognised person match the quotes. It bears on a company or technician holding a recognition, such as a heating, refrigeration or drilling company."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Two blind Opus initial reviews of package lp-50b3572888de8c9d364813c2 (run-lr5-opus-w1-50b3-a and -b, 11 December 2026) found a compound record joining seven independently amendable use requirements of art. 34 with different triggers (event, yearly 31 May, client request) and actor subsets (natural persons only for § 10), and omitting the § 3 training-centre derogation and the art. 54/1 fee limits that bound § 9. Original text kept unchanged.",
+    "successorIds": [
+      "lk-c8566d8a-c7d6-4052-915a-83315553e405",
+      "lk-ae0a783b-a186-4ad5-80b3-32e713583175",
+      "lk-2019bcaf-0cd9-4cf8-bc30-0fdf8097a00d",
+      "lk-3e88c220-be60-46c0-9677-27acf17e9432",
+      "lk-8fb778a2-75c7-4a07-b550-feb30149509e"
+    ]
   }
 }

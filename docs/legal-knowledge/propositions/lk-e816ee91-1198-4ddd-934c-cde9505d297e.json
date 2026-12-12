@@ -78,6 +78,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "zijn de door de minister aangestelde ambtenaren bevoegd om de inbreuken op dit Wetboek op te sporen en vast te stellen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-6b30019cc0a51031a266bf91",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze ambtenaren kunnen de in deze titel bepaalde bevoegdheden uitsluitend uitoefenen ter opsporing en vaststelling van inbreuken op de bepalingen van"
+    },
+    {
+      "id": "e9",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-6b30019cc0a51031a266bf91",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitzondering van de bepalingen opgenomen in Boek IV en de uitvoeringsbesluiten ervan."
     }
   ],
   "actor": {
@@ -85,11 +105,16 @@
     "evidenceIds": ["e7", "e1"]
   },
   "action": {
-    "text": "Provides on first request the information, documents, records, books and data files that the officials consider necessary, whatever the medium or storage location, lets them copy or take them against a receipt, and presents electronic data in a readable and intelligible form in the form they request.",
+    "text": "Inferred correlative duty, not worded as such in art. XV.3, 5°: the article grants the officials the power to have supplied to them on first request the information, documents, records, books and data files they consider necessary, whatever the medium or storage location, to copy or take them against a receipt, and to have electronic data presented in a readable and intelligible form in the form they request; the undertaking is therefore expected to provide them.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The officials may exercise these powers only to detect and record infringements of the Code, its implementing decrees, the laws and EU regulations for which Book XV provides sanctions, excluding the provisions of Book IV (competition) and its implementing decrees.",
+      "evidenceIds": ["e8", "e9"]
+    }
+  ],
   "timing": [
     {
       "text": "The officials may set a deadline for supplying the data; it must be reasonable in relation to the size of the request.",
@@ -103,6 +128,7 @@
     "The extracted text replaces accented characters, degree signs and the section sign with a replacement character; quotes are cut to avoid those characters, so some quotes stop mid-sentence. Read the original article before relying on the wording.",
     "Social inspection powers under the Social Criminal Code are separate and were not read. The penalty for obstructing these officials was not located in this batch.",
     "For Flie: a company should be able to export its records (time, work orders, invoices-related data) in a readable form on request, including data held by a cloud provider; this is an interpretation of 'ongeacht ... de locatie van opslag'.",
+    "LR5 improvement 2026-12-11: the action now states that the undertaking's duty is inferred from the officials' power in art. XV.3, 5° (the cited text words a power, not a duty of the undertaking, and the penalty for obstruction was not located); added the Book IV exclusion of art. XV.2 § 1 (e8, e9). Kind 'obligation' kept for the inferred correlative duty.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -113,14 +139,5 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "35eab8e9745f687f25984b29e69a1ba4bbb51d09a7183808a67d1479c8e3a709",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. XV.2 and art. XV.3, 1° to 5° in full; the inspectors' power to demand documents and data wherever stored, in readable form and within a reasonable deadline, matches. It applies to a company under inspection by the economic inspectorate, including for data it holds in Flie."
-  }
+  "review": null
 }

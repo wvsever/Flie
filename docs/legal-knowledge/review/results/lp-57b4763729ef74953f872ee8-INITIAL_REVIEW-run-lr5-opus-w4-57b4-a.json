@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-57b4763729ef74953f872ee8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-57b4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:26:15Z",
+  "completedAt": "2026-12-12T01:29:31Z",
+  "assigned": [
+    "lk-bb53e316-73bf-4550-b803-712aa45005dd",
+    "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31",
+    "lk-bf3fd75c-3772-4f8b-af68-53882a81127f",
+    "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf",
+    "lk-c0bb03ff-abac-488a-af0a-1bb9cc094fdd",
+    "lk-c1c082dd-057d-4e74-8c2b-4fd6668a8290",
+    "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f",
+    "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+    "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+    "lk-c693de58-596b-4922-aa40-268d7b0cbaf1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bb53e316-73bf-4550-b803-712aa45005dd",
+      "inputSha256": "c99a15160e2c16311d09c5080c1484b3037089a5a3885103611b046aa19293f0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles the duty to draw up the written five-year plan (art. I.2-8, trigger: running the dynamic risk management system) with the separate duty in art. I.2-10, third paragraph, to submit the written plan for the Committee's prior advice at every change or adaptation (trigger: each change). These have different triggers and can be amended separately. Art. I.2-10 also contains further duties that are left out (involving the hierarchical line and prevention services; consulting the Committee).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Split into (a) an I.2-8 record: the employer draws up the written five-year global prevention plan with the § 1 contents, plus the § 1/1 rule for group C/D employers; and (b) an I.2-10 record: involve the hierarchical line and prevention services, consult the Committee, and submit the written plan for prior advice at each change or adaptation. Link both with successor edges and keep the annual action plan (I.2-9/I.2-10 fourth and fifth paragraphs) in its own record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The five-year period is recorded only as the plan's term. The renewal duty is in art. I.2-12, last paragraph: based on the evaluation, the employer draws up a new global prevention plan at least once every five years. That article is not cited, and its evaluation inputs (including the external service's policy advice where applicable) are missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add a timing claim citing art. I.2-12: a new global prevention plan is drawn up at least once every five years, taking account of the evaluation listed there, or link the existing I.2-12 proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "'FPS Employment may publish model plans' (art. I.2-8 § 2) is an option for the authority. It sets no condition on the employer's duty and does not belong under conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the § 2 statement to limitations as context (models may be offered and are not binding).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74f98f713ffc024c54ecc825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed318a9d5176aa2b5bbddcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54442d87d40fd2e12b8d83cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f35528d4fc493630fc20167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fc67eed0a3aa60eeebd906a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c99a15160e2c16311d09c5080c1484b3037089a5a3885103611b046aa19293f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 2 of the Code applies to every employer under the Welfare Act, so a Belgian construction employer must draw up the global prevention plan; the art. X.6-5 exemption covers only domestic-worker employers (art. X.6-1).",
+        "blind": true
+      },
+      "notes": "Text of I.2-8 is quoted and read correctly, but two duties with different triggers are bundled, and the five-year renewal in I.2-12 is missing."
+    },
+    {
+      "propositionId": "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31",
+      "inputSha256": "e5c7b71e65779f68e4f01e3ed6c9dc0defa65bb7bc192b56870e3818eabc6e72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.1-13, last paragraph, lets an employer that needs ergonomics or occupational-hygiene competence under its global prevention plan also use other persons in its undertaking who are outside the internal service, provided they have the expertise of art. II.3-30 § 1, first paragraph, 3° and 4° and the necessary time and means. This is a material alternative to the record's binary choice between the internal and the external service, and the record leaves it out. The opening reservation 'without prejudice to the provisions on the department for medical supervision' (see art. II.1-12 § 2) is also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9", "e10"],
+          "proposedCorrection": "Add: for the ergonomics (3°) and occupational-hygiene (4°) competences the plan requires, the employer may also use other persons in its undertaking outside the internal service who have the expertise of art. II.3-30 § 1, first paragraph, 3° and 4° and the necessary time and means. Add the reservation for the medical-supervision department (art. II.1-12).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Work-safety and occupational-medicine competences may never be exercised by one and the same person' is an absolute prohibition. It is not an exception to the employer's choice. The record also leaves out the duty to act on the Committee's advice under art. II.7-19.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Move the incompatibility to a prohibition claim (condition or separate limb) and add 'the employer follows up the Committee's advice in accordance with art. II.7-19'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f223529a82a2cbd71e8105e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7760fe753f4aa51ed582eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e5c7b71e65779f68e4f01e3ed6c9dc0defa65bb7bc192b56870e3818eabc6e72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. II.1-13 governs the internal prevention service, which every employer under the Welfare Act, including a construction company, must have.",
+        "blind": true
+      },
+      "notes": "Core claims are entailed. The last paragraph's alternative for ergonomics and hygiene and the follow-up of the Committee's advice are missing."
+    },
+    {
+      "propositionId": "lk-bf3fd75c-3772-4f8b-af68-53882a81127f",
+      "inputSha256": "837810ae3aee5bc6e33a87b923cd1d946cd5b3f01a12629dad5ef01461915191",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. VI.2-1, the title-wide scope article, excludes cases where workers are exposed only to ionising radiation. It applies the title to annex VI.2-3 agents only where the risk analysis shows a carcinogenic, mutagenic, reprotoxic or endocrine-disrupting effect for the workers (the wording as amended by the royal decree of 25 May 2026, in force 13 June 2026). Neither limb is recorded. The record's 'where the risk analysis shows a risk' covers the second limb in practice, so the omission is minor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition citing art. VI.2-1: the title does not apply where workers are exposed only to ionising radiation, and for annex VI.2-3 agents it applies only where the risk analysis shows such an effect.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c007f4ad41551c69d32ec042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc1dd5ffd87e4997d176178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04bc041080345d7a888945",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annex VI.1-1 (limit values; not read per record)"
+      ],
+      "attestation": {
+        "propositionSha256": "837810ae3aee5bc6e33a87b923cd1d946cd5b3f01a12629dad5ef01461915191",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 2 applies to construction work where workers are or may be exposed to carcinogenic, mutagenic, reprotoxic or endocrine-disrupting agents, for example respirable crystalline silica or asbestos (art. VI.2-1, with VI.3-3).",
+        "blind": true
+      },
+      "notes": "The hierarchy and the wording gap in point 2° are stated accurately. One scope limb of art. VI.2-1 is worth adding."
+    },
+    {
+      "propositionId": "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf",
+      "inputSha256": "b5e9dc3a72dd30e8c74464edd877315690377224203817b88f1fad73d61c7ea2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. VI.3-10 § 1 (before the works start: identify suspected asbestos, request the inventory parts when the client is an employer, do not start until they are provided, apply the title at the slightest doubt) and § 2 (discovery during the works of suspected asbestos not in the inventory: notify the client, stop work, mark off the zones, deny access, do not resume until the listed steps are done) have different triggers and consequences. The record places the whole § 2 regime under 'conditions' and 'timing' of a § 1 action, and the § 2 duties are not in the action at all.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a § 1 record (pre-start identification, inventory request and start prohibition) and a § 2 record (on discovery of uninventoried suspected asbestos: notify the client at once, stop work in all possibly affected or contaminated zones, mark them off under book III title 6, deny access to unauthorised persons, no resumption until the material is analysed, the inventory and management programme are updated, the work plan (arts. VI.3-43, VI.3-51) is adapted if needed and adequate protective measures are taken; at the slightest doubt apply the title). Link to the client-side duty of art. VI.3-9 to hand over the relevant inventory part against receipt.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b5e9dc3a72dd30e8c74464edd877315690377224203817b88f1fad73d61c7ea2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out maintenance, repair, removal or demolition works for clients are the outside companies addressed by art. VI.3-10.",
+        "blind": true
+      },
+      "notes": "The quotes and reading of art. VI.3-10 as amended in 2023 and 2025 are accurate. §§ 1 and 2 are distinct duties with distinct triggers."
+    },
+    {
+      "propositionId": "lk-c0bb03ff-abac-488a-af0a-1bb9cc094fdd",
+      "inputSha256": "ae00e2636aecf50f93537b6d6170ce25265de1f717918d1f7cf5ca5ccc89bbbd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.5-48, the next article, makes working with fire or an open flame in the stores subject to prior written authorisation from the employer or its appointee. The fire ban of art. III.5-47 is therefore not absolute for hot work: authorised fire work is a regulated case. The record presents an unconditional ban and leaves exceptions empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add, citing art. III.5-48 (p-9abb0769c0e9a9bf5c95fd11): work with fire or an open flame in the stores requires the prior written authorisation of the employer or its appointee.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record is a 'prohibition' whose action is the fire and smoking ban. Under 'conditions' it carries independent employer obligations: placing the pictogram at the store or zone entrance (art. III.5-47) and on doors and tanks (art. III.5-62), careful handling of containers (art. III.5-13), and preventing spills with clean-up means on hand (art. III.5-57). These have different actors, triggers and articles. They are not prerequisites of the ban.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Keep the III.5-47/48 ban (with authorised fire work) as one record. Move the signage duties (III.5-47 second and third paragraphs, III.5-62) and the handling and spill duties (III.5-13, III.5-57) into separate obligation records with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The scope condition leaves out the exclusion of dispensers such as petrol and diesel pumps (art. III.5-1, 6°). It also leaves out the definition in art. III.5-2 § 1, 1°: 'storage' means keeping liquids in quantities exceeding daily (24-hour) consumption. That definition decides whether a site fuel supply is a store at all.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the 6° exclusion and the 24-hour daily-consumption definition of storage (art. III.5-2 § 1, 1° and 2°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73d1ef725d60213e19dbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40a1c51089fc3f3037d127e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9abb0769c0e9a9bf5c95fd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd00da0417691aaa817b842a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9321faa13fd9792eee8da33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341d4ce397b6137aefbea001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ac7d3ce789b3a752e2dfb00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae00e2636aecf50f93537b6d6170ce25265de1f717918d1f7cf5ca5ccc89bbbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 5 applies to a construction company's stores of flammable or combustible liquids (for example fuel kept on a yard) above the art. III.5-1 quantities and beyond one day's consumption.",
+        "blind": true
+      },
+      "notes": "The ban is quoted correctly. The written-authorisation regime for fire work is missing, and the obligations on signs, spills and handling are folded into the conditions of a prohibition."
+    },
+    {
+      "propositionId": "lk-c1c082dd-057d-4e74-8c2b-4fd6668a8290",
+      "inputSha256": "7d32d16e7bf3a45a88c7480ab3cad981b43ef0fb5ce9b5772b81bf2175fc1872",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. III.5-58 (entry into an underground reservoir or tank: written authorisation and entry measures 1° to 7°) and art. III.5-59 (works or repairs on such reservoirs or tanks: cleaning, a procedure endorsed by the prevention adviser heading the internal service or its department, permanent ventilation) have different triggers. Works or repairs can take place without anyone entering, and art. III.5-59 applies 'without prejudice to' III.5-58. The record places III.5-59 as a condition of the entry authorisation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Split into an entry record (III.5-58) and a works/repairs record (III.5-59) linked by a dependency edge. Put the III.5-1 scope in each as a condition, not only in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-341d4ce397b6137aefbea001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ac7d3ce789b3a752e2dfb00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-450a0bb334e89a0eef815639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-518ad8f01d97c593b0f33d87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ARAB art. 53 (referred to in art. III.5-58, 2°; not read)",
+        "wellbeing-at-work-code-2017 book VI title 1 chapter X exposure limits (not read per record)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d32d16e7bf3a45a88c7480ab3cad981b43ef0fb5ce9b5772b81bf2175fc1872",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company whose workers enter, inspect or repair underground reservoirs or tanks of flammable liquids within book III title 5 (art. III.5-1).",
+        "blind": true
+      },
+      "notes": "Entry measures (III.5-58) and the work/repair regime (III.5-59) are read correctly but are distinct duties."
+    },
+    {
+      "propositionId": "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f",
+      "inputSha256": "6fb304aa5a22e213966a0bb7a969fe67c6de9814fb342c87a02bb8065a77a64c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action leaves out that rubric III data are not intended for the insurer(s) or the body paying the fee (art. 94quater, 3°, c) of the Act). It also leaves out several methodology items of the annex: the full examination of the victim's workstation, the severity estimate per 100,000 workers with its method, guidance for a wider investigation, the separate list of causal factors probably present elsewhere, the motivated structured analysis technique (rubric XI), listing all recipients (rubric XIII) and the closing clause with signature (rubric XIV).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add the rubric III restriction regarding insurers and fee payers, and either list the omitted methodology items or state in limitations that the action is a selection.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b754d48c2aa852b8571177",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590d811bb7f959bea4015f85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c4dcb1394b6e86249d2113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9fe4d88a0d065c5d71d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0792e1ebd0bf8b133f3d053e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095414f025812e544cda3f0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["welfare-act-1996 arts. 94ter to 94quinquies (not read per record)"],
+      "attestation": {
+        "propositionSha256": "6fb304aa5a22e213966a0bb7a969fe67c6de9814fb342c87a02bb8065a77a64c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the external expert who investigates a serious work accident at an employer (art. I.6-10), including a construction employer; the company is a subject of and recipient of the report, not the duty bearer.",
+        "blind": true
+      },
+      "notes": "The actor (the expert), the content requirements and the non-disclosure clause are entailed by annex I.6-4 as replaced in 2024."
+    },
+    {
+      "propositionId": "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+      "inputSha256": "68a609a241786739fbbb4b3052c6f63844cef6c846eb0149bb158583d6572fc8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. IV.2-12 makes the annex subsidiary. Work equipment must first comply with the decrees transposing the EU directives that apply to it (for example machinery rules), and only where those do not apply or apply only partly must it meet the general minimum requirements of annex IV.2-2, the applicable ARAB provisions and the specific requirements. The record says only 'apply with art. IV.2-12', and the title presents the annex as the baseline for all work equipment in use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e9"],
+          "proposedCorrection": "State the art. IV.2-12 hierarchy explicitly as a scope condition: the annex applies to the extent that the product-directive decrees applicable to the equipment do not apply or apply only partly, and only where the corresponding hazard exists. Link the existing IV.2-12 propositions.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title claims points 3.1 to 3.19. The action leaves out points 3.5 to 3.7 (falling or ejected objects, extraction of gas and dust, stability, bursting parts), 3.9 and 3.10 (lighting, hot and cold parts), 3.11 (warning signals per book III title 6), 3.12 (no use for unsuitable operations), 3.13 (maintenance while switched off, and the express prohibitions on cleaning, repairing, tightening or lubricating moving parts), 3.16 to 3.19 (safe access, fire, explosion and electricity). It also leaves out the qualifications in 3.2 (no restart rule where there is no risk, automatic cycles excluded) and 3.3 (power to the drive cut on stopping). Some of the omitted items are prohibitions that matter on construction sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Either narrow the title and action to the points actually covered (3.1 to 3.4, 3.8, 3.14, 3.15) and create records for the rest (at least 3.12 and 3.13), or add the missing points with their own evidence. Add the 3.2 restart exceptions as exceptions.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68a609a241786739fbbb4b3052c6f63844cef6c846eb0149bb158583d6572fc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies provide work equipment to workers, so annex IV.2-2 applies to them, but only in the subsidiary way that art. IV.2-12 sets.",
+        "blind": true
+      },
+      "notes": "The quotes are correct. The subsidiary scope of art. IV.2-12 and many of the points 3.1 to 3.19 claimed in the title are missing."
+    },
+    {
+      "propositionId": "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+      "inputSha256": "08127ed3eb0bbe13009983b6cfcc0b75b34715b54ff1db90560404be6cb678dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the chemical-agent rows (annex VI.1-4) are outside the passages read, but they are in the cited passage p-172152fac90cce88f534aa68: poisoning, skin-disease and inhalation agents every 24 months with interim acts at X + 3/6/9/12 or 6/12 months; other chemical agents under art. VI.1-37 every 24 months. The next passage, p-9e961403f7e787b53f217d27, has rows that matter in construction: manual handling of loads and ergonomic load (36 months under age 45, 24 months from 45), artificial optical radiation (24 months), micro-trauma from metal or glass particles and glass wool (24 months), psychosocial risks (24 months), night and shift work, and infrasound or ultrasound (60 months). The minimum interim additional medical acts (for example X + 12 months for safety functions, vibration, cold, heat and outdoor work) are also not recorded, although the action refers to them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e10"],
+          "proposedCorrection": "Correct the limitation. Add the chemical-agent rows, the manual-handling and ergonomic-load rows with the age 45 split, and the other rows of p-9e961403f7e787b53f217d27 that matter in construction, or state clearly that the record is a selection. Add the interim additional-act intervals as quantities.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-152c44d500d1e55349e29c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d91a586090a13282ae8e79e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172152fac90cce88f534aa68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e961403f7e787b53f217d27",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08127ed3eb0bbe13009983b6cfcc0b75b34715b54ff1db90560404be6cb678dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers are commonly under periodic health surveillance for safety functions, noise, vibration, outdoor work, CMR agents including asbestos and manual handling, so annex I.4-5 applies.",
+        "blind": true
+      },
+      "notes": "The values that are recorded are accurate. The limitation wrongly says the chemical-agent rows are outside the cited passages, and construction-relevant rows and the interim acts are missing."
+    },
+    {
+      "propositionId": "lk-c693de58-596b-4922-aa40-268d7b0cbaf1",
+      "inputSha256": "76071aa18510b425273093dd631a5b68b64997346a3b4dcd8844c86c111968f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. III.6-6 § 1 lays down how safety and health signage is carried out (permanent signboards and the like; occasional light, acoustic, verbal and hand signals). It does not require every employer to provide every listed kind of sign. The action reads it as an unconditional duty to provide all of them. When signage is required follows from the risk analysis and annex III.6-1, which cannot be read in the archive (images only), so the trigger is unknown and must not be filled in.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Restate the action: where safety and health signage is used at work, it must take the forms of art. III.6-6 § 1 and comply with the annexes, and it must be effective, respecting the general principles of annex III.6-1 point 3 (art. III.6-7). Record the trigger for when signage is needed as unknown (annex III.6-1 not readable).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Several items are left out. Art. III.6-6 § 2 lets the Minister, on the advice of the general directorate TWW, authorise alternative measures with the same level of protection for annexes III.6-6, III.6-7, III.6-8 point 2 and III.6-9 point 3 (mentioned in limitations but not modelled). Art. III.6-8 gives a free choice between equally effective means. Signage on containers and pipes (art. III.6-6 § 1, 1°, c and art. III.6-10) is missing from the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the § 2 ministerial derogation and the III.6-8 free choice as exceptions, and add the containers-and-pipes limb (1°, c) to the action.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe04fc1f0fa84e69984aecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdbe2186828903c869c44d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac494fe8d0e6b08f8928002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028db1ac14d96cf552e5a978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f87d777e759b9c9103ea2ba8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cffb2c58a61e24ae232b6f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2561141adc597c026d5a5b21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annexes III.6-1 to III.6-9 (archived only as images: 'Beeld niet opgenomen')"
+      ],
+      "attestation": {
+        "propositionSha256": "76071aa18510b425273093dd631a5b68b64997346a3b4dcd8844c86c111968f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 6 applies to construction workplaces (the record finds no exclusion for construction sites), but its annexes are archived only as images.",
+        "blind": true
+      },
+      "notes": "The scope exclusions and the forms of signs are entailed. The action overstates an unconditional duty to provide every kind of sign, and the ministerial derogation and the container/pipe signage are left out."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-76ef23662bdeb739e8048013",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n71-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "34eceff9bf1d5ca3444f905f71b24dd488da4142",
+  "startedAt": "2026-12-11T07:06:52Z",
+  "completedAt": "2026-12-11T07:10:16Z",
+  "assigned": [
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+    "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+    "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+    "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+    "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+    "lk-ab893221-553c-472a-8697-85318077aa24",
+    "lk-adfcfe59-cdef-4122-a768-9e101f422f08"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "064efad61a2c73368a868358d73bc03d1403204aef9f453456e8498b2e1997ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The art. 12 procedure itself is rendered correctly (paragraph count, 15-day register, 4 days, 30 days, 8th/15th day, 75 % rule and the lighter rule added to the 11th paragraph by art. 4 of the Act of 18 May 2026, in force 1 June 2026 under its art. 27 as part of section 1). But exceptions is empty and the Flie limitation states that a change of standard working hours in the work rules is not in force until this procedure ends 'except temporary changes under art. 14'. The same Act contains further statutory derogations from arts. 11 and 12 under which work-rules changes take effect without this procedure: art. 12bis (CAO under NAR CAO 46 on night work, inserted from deposit), art. 12ter (§ 1 CAO introducing flexible schedules under Labour Act art. 20bis, inserted from deposit; § 3 employer adapts after deposit of a joint-committee CAO; § 4 a joint-committee CAO may lay down its own procedure), art. 12ter/1 (CAO extending the reference periods of Labour Act art. 26bis / Act of 3 July 1978 art. 11bis, inserted from deposit) and art. 6/1 § 3 (company CAO on flexitime). Labour Act art. 26bis § 2bis also lets the King derogate from arts. 11 and 12 (the PC 124 adhesion-act route only covers that). For a PC 124 employer, sector working-time CAOs make these routes directly relevant, so the Flie note overstates when a working-hours change can take effect.",
+          "proposedCorrection": "Add exceptions citing arts. 12bis, 12ter §§ 1, 3, 4, 12ter/1 and 6/1 § 3 of the Work Rules Act (and the art. 26bis § 2bis delegation of the Labour Act) as routes that derogate from art. 12, and rewrite the Flie limitation: 'a change of the working hours in the work rules made under art. 12 takes effect only when this procedure ends; temporary changes under art. 14 and changes inserted from the deposit of a collective agreement under arts. 6/1 § 3, 12bis, 12ter or 12ter/1 follow their own rules.'"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "explanation": "The condition that workers may send signed observations to the official within the same 15 days rests only on e4 ('Hun naam mag niet medegedeeld ...'); the sentence that grants the right ('Gedurende dezelfde termijn van vijftien dagen kunnen de werknemers ... toezenden aan de ambtenaar') is in the same passage but not quoted.",
+          "proposedCorrection": "Add a quote of the fourth paragraph of art. 12 ('Gedurende dezelfde termijn van vijftien dagen kunnen de werknemers of hun afgevaardigden ... hun opmerkingen ook bij een behoorlijk ondertekend schrijven toezenden aan de ambtenaar') and cite it in conditions[0]."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "064efad61a2c73368a868358d73bc03d1403204aef9f453456e8498b2e1997ca",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it. Art. 12 applies where no works council exists, typical for small construction firms.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Procedure, timing and 2026 lighter-majority rule verified against art. 12 (Justel to 1 June 2026) and the archived Act of 18 May 2026 (arts. 4 and 27; section 1 = arts. 2-4). Not PASS: statutory derogations from art. 12 missing and the Flie note overgeneralises."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "ebceb6c483e259c201912825700ca7a406417993ae61f351fc7087f2551fdf99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "The title promises art. 6 § 1, 2° to 20°, but the action (worded 'among others') omits 5° (rights and duties of supervisory staff), 7° (appeal against penalties), 14° (doctors for work-accident victims), 17° (electronic archiving provider) and, in 4° a), the time limit for appealing a dismissal. Each is in the cited passages; the omission is not misleading because of 'among others' but the list is not complete.",
+          "proposedCorrection": "Either add 5°, 7°, 14°, 17° and the dismissal-appeal period of 4° a) to the action, or retitle as 'selected mandatory contents of art. 6 § 1, 2° to 20°'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ebceb6c483e259c201912825700ca7a406417993ae61f351fc7087f2551fdf99",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Each listed item matches art. 6 § 1, 2° to 20° in the Justel text; footnote dates [4] 10 Nov 2022, [6] 1 Jan 2024, [7] 1 Jan 2026 verified; arts. 7, 8 and 9 correctly placed. 20° refers to Wellbeing Code art. I.4-71/2, not checked here."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "382628c6008fe8bd8255f2a642d0f87006df863562f08ebcfb27adbab30de2a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "382628c6008fe8bd8255f2a642d0f87006df863562f08ebcfb27adbab30de2a5",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it. The protection only arises where the art. 12 register is used (no works council).",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 12quater matches the Justel text: six months from entry, reasons unrelated to the observations proven by the employer, lump sum of six months' pay on top of termination indemnities. The cross-referenced Labour Act art. 20bis § 1 and art. 26bis § 1, third paragraph, still exist in the archived Labour Act (text to 1 June 2026) and still allow work-rules use (20bis by work rules; 26bis extension 'bij ontstentenis, door het arbeidsreglement'); reading them as Labour Act provisions is a sound inference."
+    },
+    {
+      "propositionId": "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+      "inputSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it. Relevant only if the company applies flexitime under Labour Act art. 20ter.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 6/1 §§ 1 to 3 verified word for word; inserted by the Act of 5 March 2017 with effect from 1 February 2017 per Justel. Labour Act art. 20ter exists in the archived Labour Act."
+    },
+    {
+      "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "inputSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ff3396d430c1d2b7d62871b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad2e9a4d83318daac06f839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 4 verified, including the 2010 insertion in force 1 July 2011. The fifth paragraph (individual derogation not available for persons whose status is unilaterally set by the authorities) is public-sector only and immaterial here. Art. 5 is placed under exceptions though it is a permission; harmless."
+    },
+    {
+      "propositionId": "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+      "inputSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it. Relevant only for full-time workers in an alternating-week regime under Labour Act art. 20quater.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 6/2 verified (Act of 3 October 2022, in force 20 November 2022). It still derogates from art. 6 § 1, 1°, first paragraph, which the Act of 18 May 2026 (art. 2) replaced from 1 June 2026; art. 6/2 itself was not amended by that Act. Labour Act art. 20quater exists in the archived Labour Act."
+    },
+    {
+      "propositionId": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "inputSha256": "39b308f6c58553f10886077fc96c74fafd8cadfeb0b53f1dcc0022e011afece8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The repeal of the Act of 26 January 1951 by royal decree no. 5, art. 28, 1°, is correct, but timing is empty: royal decree no. 5 entered into force on 1 January 1981 under art. 28 of the royal decree of 8 August 1980 (passage after p-6ca1a3c2c354e1c67e6105f7), and art. 27, 1°, of that 1980 decree also repealed the royal decree of 12 November 1952, the implementing decree of the 1951 Act to which art. 20 points. The proposition says the 1951 Act was repealed but not that its implementing decree was, so the title still reads as a live duty.",
+          "proposedCorrection": "Add timing: '1951 Act repealed with effect from 1 January 1981 (royal decree of 8 August 1980, art. 28, bringing royal decree no. 5 into force)'; add to conditions that the royal decree of 12 November 1952 implementing the 1951 Act was repealed by art. 27, 1°, of the royal decree of 8 August 1980 (p-57894018f1b8f2749a9ebef5); qualify the title as a spent reference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b539033fb1c01142218d726c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638e420579de95affb304683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec69824dbb5009ec0310eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)",
+        "Act of 26 January 1951 on simplifying social documents (not archived; repealed)"
+      ],
+      "attestation": {
+        "propositionSha256": "39b308f6c58553f10886077fc96c74fafd8cadfeb0b53f1dcc0022e011afece8",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 20 and art. 1, second paragraph, verified. The 2026-12-09 Justel re-captures of both royal decrees are textually identical to the cited archives (RD no. 5 text to 11 July 2022, RD 1980 text to 29 July 2019)."
+    },
+    {
+      "propositionId": "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+      "inputSha256": "6b3f69b248ca37108f3686327189e126a0459f791cb6a83db9f2b17050b2945b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "Art. 14, 1° only covers a temporary change 'ingevolge een afwijking van de bij de wetgeving op de arbeidsduur vastgelegde algemene arbeidsregeling'. The action states this, but the title and the Flie limitation ('a temporary change of a site's daily start or end time that departs from the work rules needs this ... notice') drop the condition and can be read as allowing any temporary schedule change with 24 hours' notice.",
+          "proposedCorrection": "Title: '... temporary changes of working-day start and end or breaks following a derogation permitted by working-time legislation need ...'; add the same qualifier to the Flie limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6b3f69b248ca37108f3686327189e126a0459f791cb6a83db9f2b17050b2945b",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 14, 1°, 2° a) to v) and 3° verified (3° in force 1 January 2024). Art. 14bis (7-day notice for alternative schedules under Labour Act art. 20bis) is a separate rule, not covered here."
+    },
+    {
+      "propositionId": "lk-ab893221-553c-472a-8697-85318077aa24",
+      "inputSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329cf198c26aa16203ec8405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-958c1015e01558683561458a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6ddc46e9f1c1d0e452be0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)",
+        "Royal decree fixing the entry into force of chapter V of the Act of 26 July 1996 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Art. 15 verified. The 'onbepaald' annotation concerns only the last sentence replaced by art. 41 of the Act of 26 July 1996; arts. 42 and 51 of that archived Act are quoted correctly (chapter V at the latest 1 May 1997, arts. 37-41 six months later); the derived 1 November 1997 is labelled as a calculation. The 1996 text says 'artikel 1bis' of the 1978 Act where Justel's art. 15 reads '11bis' (apparent clerical error); immaterial."
+    },
+    {
+      "propositionId": "lk-adfcfe59-cdef-4122-a768-9e101f422f08",
+      "inputSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f3e9fbde22c39b71a4c6862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a39baf9545433d47210edc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic wording of the Act of 8 April 1965 and any amendment after the Justel update of 1 June 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer and its workers (art. 1), including a Belgian construction company in PC 124; the public-sector and excluded categories of art. 2 do not concern it.",
+        "blind": true,
+        "policyVersion": "2.0.0"
+      },
+      "notes": "Arts. 16 and 17 verified word for word. Art. 18 (daily fines capped at one fifth of daily pay) and art. 19 are adjacent rules not in scope."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

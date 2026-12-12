@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b",
   "kind": "threshold",
-  "title": "Central heating appliances decree, art. 4 (from 1 October 2019): a liquid-fuel central heating appliance is in good working order when no fuel trace or soot shows on the smoke-test filter, no unintended condensation occurs in the flue, and at operating temperature the smoke index is at most 1 (Bacharach), CO at most 150 mg/kWh and combustion efficiency (Hi) at least 90 %; safe working order for type B requires flue draught of at least -5 Pa for natural draught and boiler-room vents sized per kW, for type C sound flue parts and ventilation per good practice",
+  "title": "Central heating appliances decree, art. 4 (from 1 October 2019): a liquid-fuel central heating appliance is in good working order when no fuel trace or soot shows on the smoke-test filter, no unintended condensation occurs in the flue, and at operating temperature the smoke index is at most 1 (Bacharach), CO at most 150 mg/kWh and combustion efficiency (Hi) at least 90 %; safe working order for type B requires sufficiently low flue pressure, literally 'een druk van minstens -5 Pa' for natural draught (sign convention not stated) and boiler-room vents sized per kW, for type C sound flue parts and ventilation per good practice",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -138,14 +138,24 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "De emissiegrenswaarde voor het CO-gehalte in de rookgassen (zie artikel 4) is bepaald in massa per kilowatt-uur (mg/kWh) uitgaande van een zuurstofgehalte in de rookgassen van 0 volumepercent."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-710f9ce088fbe0488e3d5d0a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "in het rookgasafvoerkanaal steeds voldoende lage druk heerst voor een vlotte afvoer van de rookgassen"
     }
   ],
   "actor": {
-    "text": "The technician assessing a liquid-fuel central heating appliance during inspection or maintenance (and the user, who must keep it in good and safe working order under art. 8).",
+    "text": "None: art. 4 is a deeming definition ('wordt geacht') of good and safe working order, addressed to no one. It is used by the technician who assesses a liquid-fuel central heating appliance during inspection or maintenance, and by the user, who must keep the appliance in good and safe working order under art. 8.",
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Treats a liquid-fuel appliance as in good working order only if it is set so that the smoke-test filter shows no fuel, sooty or clotted particles, there is no unintended flue condensation and the table values are met; and as in safe working order if the flue and ventilation conditions for its connection type are met.",
+    "text": "Defines when a liquid-fuel appliance is deemed in good working order (set so that the smoke-test filter shows no fuel, sooty or clotted particles, there is no unintended flue condensation and the table values are met) and in safe working order (the flue and ventilation conditions for its connection type are met).",
     "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
   },
   "conditions": [
@@ -154,8 +164,8 @@
       "evidenceIds": ["e7", "e13"]
     },
     {
-      "text": "Type B (open) appliance: flue placed per good practice with sufficient draught, at least -5 Pa under normal weather for natural draught; boiler-room ventilation below 70 kW at least 3 cm²/kW low and 1 cm²/kW high, each at least 50 cm²; at 70 kW or more at least 150 cm² per 17.5 kW; unless good practice sets other values.",
-      "evidenceIds": ["e8", "e9", "e10"]
+      "text": "Type B (open) appliance: flue placed per good practice and always working, with sufficiently low pressure in the flue for smooth evacuation of the flue gases; for natural draught the text adds 'een druk van minstens -5 Pa' under normal weather. Read with 'voldoende lage druk', this points to an underpressure of at least 5 Pa (a measured flue pressure of -5 Pa or lower), but the text states no sign convention and read literally as arithmetic 'at least -5 Pa' would also admit 0 Pa or overpressure; both readings are recorded and neither is settled here. Boiler-room ventilation below 70 kW at least 3 cm²/kW low and 1 cm²/kW high, each at least 50 cm²; at 70 kW or more at least 150 cm² per 17.5 kW; unless good practice sets other values.",
+      "evidenceIds": ["e8", "e9", "e10", "e14"]
     },
     {
       "text": "Type C (closed) appliance: flue parts placed per good practice, working and tight; boiler-room ventilation per good practice.",
@@ -171,15 +181,16 @@
   ],
   "quantities": [
     {
-      "text": "Smoke index max. 1 (Bacharach); CO max. 150 mg/kWh; combustion efficiency (Hi) min. 90 %; draught min. -5 Pa (natural draught); vents 3 and 1 cm²/kW (min. 50 cm²) below 70 kW, 150 cm² per 17.5 kW from 70 kW.",
-      "evidenceIds": ["e6", "e8", "e9", "e10"]
+      "text": "Smoke index max. 1 (Bacharach); CO max. 150 mg/kWh; combustion efficiency (Hi) min. 90 %; natural-draught flue pressure 'minstens -5 Pa' (wording kept literally: in context an underpressure of at least 5 Pa, i.e. -5 Pa or lower, but not stated as such); vents 3 and 1 cm²/kW (min. 50 cm²) below 70 kW, 150 cm² per 17.5 kW from 70 kW.",
+      "evidenceIds": ["e6", "e8", "e9", "e10", "e14"]
     }
   ],
   "limitations": [
     "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 4 and annex II from 1 October 2019. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
     "'Code van goede praktijk' (art. 2, 25°) includes Belgian and Flemish law, NBN and European standards and federation rules, which were not read; they may set other ventilation values that take precedence under the wording 'als er geen andere waarden bepaald zijn'.",
-    "A Flie form may compare entered measurements with these values for display only; the technician's assessment, not Flie's, determines the certificate.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "A Flie form may compare entered measurements with these values for display only; the technician's assessment, not Flie's, determines the certificate. Do not implement a '>= -5 Pa' comparison for the draught value: the direction of the comparison is not stated in the text and is left to the technician.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-11: the draught value is now quoted literally ('een druk van minstens -5 Pa') with the surrounding requirement of 'voldoende lage druk', and both readings (contextual underpressure of at least 5 Pa versus literal arithmetic) are recorded without choosing; the actor is now stated as none, because art. 4 is a deeming definition used by the technician and the user."
   ],
   "secondOpinions": [
     {
@@ -189,14 +200,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "27117ab2af61a4d1e63ed8097b843ebc1d68d5c6fa3293ad95035d8d660e1c00",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 4 and annex II, point 3 of the central heating decree (versions from 1 October 2019, no later version saved) were read in full; the smoke index, CO and efficiency values, the -5 Pa draught and the vent sizes are quoted exactly. It applies to a heating company that inspects or maintains liquid-fuel appliances."
-  }
+  "review": null
 }

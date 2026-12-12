@@ -95,6 +95,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "La demande d'expertise désigne les biens ou les services à expertiser et indique, conformément aux articles\n3 et 16, l'époque à laquelle les experts doivent se placer pour faire leur estimation."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-a39d4832e58bf3afb3c5614c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Par dérogation au paragraphe 1er, lorsque des travaux immobiliers sont relatifs à l’achèvement d’un"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-a39d4832e58bf3afb3c5614c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ces travaux est introduite par le fonctionnaire indiqué à l’article 1er, en même temps que la demande"
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-a39d4832e58bf3afb3c5614c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "d’expertise relative au bien inachevé."
     }
   ],
   "actor": {
@@ -119,7 +149,12 @@
       "evidenceIds": ["e7"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "By derogation from art. 14 § 1, where the immovable works complete a building (VAT Code art. 1 § 9, 1°) acquired with payment of VAT, the expertise request for those works is filed by the official of art. 1 together with the expertise request for the unfinished building (art. 14 § 2).",
+      "evidenceIds": ["e10", "e11", "e12"]
+    }
+  ],
   "timing": [
     {
       "text": "Notification within two years from the notification of the cadastral income of the building to which the works relate.",
@@ -136,6 +171,7 @@
     "Source: FPS Finance FisconetPlus collection of the VAT royal decrees ('Textes actuels, collection au 31.03.2026', updated to the royal decree of 14 February 2026), archived as a third-party PDF copy. It is a SECONDARY source: an unofficial coordination ('coordination officieuse'), not the Belgian Official Gazette, extracted with gaps. The text is royal decree no. 15 of 3 June 1970 organising the expertise of VAT Code art. 59, § 2; arts. 16-17 apply from 1 January 1971 and art. 20 is marked as amended from 1 January 2011. Force on 8 December 2026 was not certified and amendments after 14 February 2026 were not checked.",
     "VAT Code arts. 19, § 2, 36, § 1, b) and 59, § 2 (when the normal value is the minimum taxable amount for works on buildings) are not archived in this collection and were not read; this proposition records only the procedure. Costs and the one-month court challenge (arts. 12-13) are recorded in the companion proposition on the building-transfer expertise.",
     "For Flie: a construction company's prices for works on a new building may later be compared with normal value at the client's side. Keeping work orders, hours and materials per site helps the company explain its price; Flie must not present this as a valuation.",
+    "LR5 improvement 2026-12-11: added the art. 14 § 2 derogation as an exception (review lp-d182aebca78816e92df516d1); art. 1 of the decree (which official) was not restated.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -146,14 +182,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "d9aea46f3ce01c24c7c71e4147b99e05f79df437284ede0e1359a63cb9692154",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 15 arts. 14 to 18 and 20; the two-year notification period, the valuation date of 1 January of the year of occupation and the counter-request are quoted as written, and they concern the valuation of immovable works a contractor supplies on a new building. Not legal advice."
-  }
+  "review": null
 }
