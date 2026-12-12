@@ -1,0 +1,137 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-12T08:06:37Z",
+  "executorCommit": "e081cb775f4187ab6b4e5b217070f49e505c2fde",
+  "requestCommit": "25c531279b15934b8e0ac97c5850033d4e39b0c3",
+  "runAttempt": "1",
+  "runId": "48950294158",
+  "startedAt": "2026-12-12T08:05:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 324491,
+   "path": "responses/fr-53d95e67-7f84-463d-9d8f-9f58f37f76b3/metrics.json",
+   "sha256": "9526d598848442133ae0f82308e0263ef94a11ebd78159c2ddf2fa9ca0e13ba3"
+  },
+  {
+   "bytes": 9196,
+   "path": "responses/fr-53d95e67-7f84-463d-9d8f-9f58f37f76b3/metrics.md",
+   "sha256": "e45ae9b1c00ba391b110fbe9db0da638365b912905ecd2a85d8af53a2fb1c89c"
+  }
+ ],
+ "operation": "metrics.report",
+ "requestId": "fr-53d95e67-7f84-463d-9d8f-9f58f37f76b3",
+ "requestSha256": "03ef038e66960a2a7954b741c686408914aaa4e6f325aa5c3e0b8e54e562c8a4",
+ "result": {
+  "baseCommit": "e081cb775f4187ab6b4e5b217070f49e505c2fde",
+  "claims": {
+   "membersBlocked": 0,
+   "membersCompleted": 0,
+   "revision": 0,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 0,
+    "CLAIMED": 0,
+    "COMPLETE": 0,
+    "IMPROVING": 0,
+    "QUEUED": 0,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  },
+  "overall": {
+   "PROPOSED": 2090,
+   "REJECTED": 1209,
+   "RESEARCH_REVIEWED": 3462,
+   "audits": {
+    "audited": 294,
+    "withMaterialFindings": 1
+   },
+   "blocked": 0,
+   "factoryReady": 2179,
+   "finalDigestReviewed": 2218,
+   "findingsByCode": {
+    "ACTOR": 316,
+    "ATOMICITY": 930,
+    "AUTHORITY": 507,
+    "CONDITIONS": 708,
+    "COVERAGE": 1055,
+    "CURRENCY": 1013,
+    "EVIDENCE": 557,
+    "EXCEPTIONS": 1187,
+    "GRAPH": 498,
+    "LOGIC": 368,
+    "MODALITY": 227,
+    "QUANTITY": 354,
+    "RELEVANCE": 58,
+    "SCOPE": 902,
+    "TIME": 653
+   },
+   "findingsByResolution": {
+    "BOUNDED": 476,
+    "DISMISSED": 31,
+    "OPEN": 5704,
+    "RESOLVED": 3122
+   },
+   "findingsByRootCause": {
+    "COMPOUND": 898,
+    "EXTRACTION": 172,
+    "GUIDANCE_AS_LAW": 263,
+    "MISREAD_TEXT": 451,
+    "MISSING_CONTEXT": 3398,
+    "OTHER": 892,
+    "OVERGENERALISED": 593,
+    "STALE_NOTE": 796,
+    "STALE_VERSION": 331,
+    "TRANSLATION": 137
+   },
+   "findingsBySeverity": {
+    "CRITICAL": 16,
+    "INFO": 710,
+    "MAJOR": 2084,
+    "MINOR": 6523
+   },
+   "improvements": {
+    "CORRECT": 1045,
+    "MERGE": 2,
+    "SPLIT": 137,
+    "SUPERSEDE": 7
+   },
+   "legacySecondOpinionIds": 3583,
+   "legacySecondOpinions": 4508,
+   "materialDefects": {
+    "bounded": 38,
+    "detected": 2100,
+    "dismissed": 5,
+    "open": 1014,
+    "resolved": 1043
+   },
+   "openMaterialFindings": 30,
+   "p0DualFamilyAgreement": 62,
+   "passageDispositions": {
+    "BLOCKED": 4,
+    "CONTEXT_ONLY": 62815,
+    "DUPLICATE": 84,
+    "NO_RELEVANT_CLAIM": 1703,
+    "YIELDED_CLAIMS": 44536
+   },
+   "pending": 4415,
+   "recheckQueue": 112,
+   "reviewerAgreement": {
+    "agree": 2974,
+    "comparable": 3354,
+    "disagree": 380
+   },
+   "stale": 112,
+   "total": 6761,
+   "unresolvedConflicts": 0
+  },
+  "stagedSubmissions": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-live-check",
+ "status": "OK"
+}
