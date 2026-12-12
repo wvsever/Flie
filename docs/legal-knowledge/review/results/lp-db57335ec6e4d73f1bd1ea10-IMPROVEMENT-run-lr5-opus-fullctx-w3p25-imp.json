@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db57335ec6e4d73f1bd1ea10",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:30:29Z",
+  "assigned": [
+    "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+    "lk-bc90678a-e18c-43b6-a186-198a98bc976c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+      "inputSha256": "d587021b074cc4d9ac62778561c01bcaba6c8a2377ac04a75951518c913a77fc",
+      "outputSha256": "7be36bb8b71a48532883d92801ba1f289b2e9b20e2eefed77a9d2660ec974c3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Actor 'Employees (and their employers)' and title 'with listed exceptions' ignore the scope exclusions of arts. 3 (§§ 1 and 3) and 3bis for chapter III, section 6, and the 12-hour rest for young workers under art. 34ter (section 3).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the actor to employees covered by chapter III, section 6; add the art. 3, § 1 and § 3 and art. 3bis exclusions; add the 12-hour rule for young workers under art. 34ter and link that record; keep the title from implying the listed derogations are the only exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive: art. 3, § 1 excludes chapter III, sections 1, 2 and 4 to 7 for public-sector staff, family undertakings and fishing crews; § 3 excludes sections 2 and 4 to 7 for designated managerial or confidential posts, domestic workers and commercial representatives; arts. 3bis, 3ter and 3quater exclude homeworkers, physicians and related trainees, and air-transport flying crew; art. 38ter sits before section 7 and is covered; art. 34ter (section 3, young workers) requires twelve consecutive hours. Actor and title narrowed; added quoted exceptions e10 to e21 with links to lk-a7056964, lk-72064e21 and lk-d42723d8; review set to null.",
+          "resolutionEvidence": [
+            "p-a4d828ee38eeebc38b66f114",
+            "p-652c3ddbd48a1e971a078a4a",
+            "p-f7e82da32a5c0b51abd959f6",
+            "p-f1b8c62efd02123abf4c32cf",
+            "p-051d7c6f27c4f5134aa12dda",
+            "p-8dd885806e7bf645e3bb084c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 38ter, § 3, third paragraph also lets a generally binding collective agreement extend the two-week transport period if the break is extended in proportion; omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the extension by generally binding collective agreement to the transport exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added e9 quoting the extension and stated it in the transport exception and quantities.",
+          "resolutionEvidence": ["p-8dd885806e7bf645e3bb084c"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Actor reads 'Employees' without limits; arts. 3 (§§ 1, 3) and 3bis categories are outside section 6; young workers have 12 hours under art. 34ter (lk-d42723d8-a053-4efa-a1dd-b5f4099ef4ca), not linked. Optionally note the CAO extension of the transport period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a scope note on the art. 3 and 3bis exclusions and the art. 34ter 12-hour rule (link lk-d42723d8-a053-4efa-a1dd-b5f4099ef4ca); optionally the transport-period extension.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as f1 and f2.",
+          "resolutionEvidence": [
+            "p-a4d828ee38eeebc38b66f114",
+            "p-652c3ddbd48a1e971a078a4a",
+            "p-051d7c6f27c4f5134aa12dda"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Text left out of art. 38ter, § 1 by Justel ('De werknemers (...)'): not shown in the archived consolidation",
+        "Royal decrees designating managerial or confidential posts (art. 3, § 3, 1°) and any decrees extending the rules to homeworkers or flying crew: not read"
+      ],
+      "notes": "No relationships added: the art. 3 to 3quater and art. 34ter records are named in the exception text; an EXCEPTION_TO edge belongs on those records, which were not assigned."
+    },
+    {
+      "propositionId": "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+      "inputSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
+      "outputSha256": "a6dcff1730caf526c9adb7702da585a4475d00157b40d5ca8e8af0c45f7ce500",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 43, § 1, third paragraph: where the contract is suspended because transfer to day work is not possible, the art. 39, first paragraph leave is granted from the seventh week before the expected birth; omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the third-paragraph rule as an exception to the suspension measure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added exception quoting the third paragraph (e8).",
+          "resolutionEvidence": ["p-9bdf5f20376c001a03a4afce"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 43, § 1, third paragraph derogates from the suspension: from the seventh week before the expected birth the employee is granted the art. 39, first paragraph leave, not a suspension. The record states the suspension without qualification; the absence kind matters (royal decree of 10 June 2001, art. 31 treats art. 43, § 1, second paragraph, 2° as complete removal from work).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add an exception quoting § 1, third paragraph; consider adding the return under the same conditions (fourth paragraph) and the art. 41bis condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive (p-9bdf5f20376c001a03a4afce): 'In afwijking van het tweede lid, 2°, wordt aan de werkneemster evenwel het verlof bedoeld in artikel 39, eerste lid, toegekend vanaf de zevende week, vóór de vermoedelijke datum van de bevalling.' Added it as an exception (e8), added the return under the same conditions without prejudice to art. 43bis as timing (e11) and the art. 41bis information condition (e9, e10); RD 10 June 2001 art. 31 (p-d55ee9a89590e3a251763476) confirms the suspension is a distinct absence kind. Review set to null.",
+          "resolutionEvidence": [
+            "p-9bdf5f20376c001a03a4afce",
+            "p-556855eba5bccfe33a59db75",
+            "p-d55ee9a89590e3a251763476"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 41bis makes art. 43 apply to pregnant employees only once they have informed the employer, and to breastfeeding employees once informed; no such condition in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 41bis condition (p-556855eba5bccfe33a59db75).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the condition with e9 and e10; the open point whether § 1, 2°, b) covers a non-breastfeeding employee after leave is recorded as a limitation.",
+          "resolutionEvidence": ["p-556855eba5bccfe33a59db75"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5afdba6443e432595376d7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55ee9a89590e3a251763476",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree implementing art. 43, § 1 (sixth paragraph): not read",
+        "Generally binding collective agreements under art. 43, § 2: not identified"
+      ],
+      "notes": "No relationships added; art. 41bis and art. 39 records were not assigned."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6345 propositions; warnings only, none for these records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6345 records, 270 edges: 0 errors, 3 warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

@@ -1,0 +1,1194 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-78288077d165eb92de15b1fb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r91-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d12e937295ccac4ae2bcdfa7403348f5d2e1f115",
+  "startedAt": "2026-12-11T09:18:28Z",
+  "completedAt": "2026-12-11T09:23:20Z",
+  "assigned": [
+    "lk-021841b3-b280-41bf-a585-b52795f6cd1c",
+    "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+    "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+    "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
+    "lk-3792370f-a909-479b-944b-48d70475cc11",
+    "lk-43e04a97-80d2-4ce0-a63f-981089368d3d",
+    "lk-45ca6d64-1443-413f-ac06-ab595710e50f",
+    "lk-467375d1-175f-4cc0-9fea-47d63305fafe",
+    "lk-5970deb0-8c50-45eb-970c-e31fb844a358",
+    "lk-66318f97-845b-478e-9716-8f81ca702d6b",
+    "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+    "lk-a2b90934-7f67-4fc1-af51-888404f3636d",
+    "lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a",
+    "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+    "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+    "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+    "lk-da3600f2-ff39-4367-9f84-ff56ec639f55",
+    "lk-f990fcd3-792d-464e-ae84-a90b68652361",
+    "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-021841b3-b280-41bf-a585-b52795f6cd1c",
+      "inputSha256": "e78e5084e28ef5929cd4d91bc0a25be7176ed4e120d191202d1dd73f0a142cfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 8/1, § 2, first paragraph of royal decree no. 4 sets the ordinary deadline for the entry on the provision account by reference to § 1, second paragraph (end of the third month after the return period, second month for a monthly return, p-c4337ef2f081b42d527246a2); the timing only states the late-filing derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the ordinary deadline (by the end of the third month, or second month for a monthly return, after the period of the return) before the late-filing derogation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4337ef2f081b42d527246a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697099ea72d620cd21348b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da6128bd231d7bf2961e829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96e874b8eadae16714a28cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8530d164426dfbb498f373c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f390e4c5995c09737bb206b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680066fde90e2ee5cf1adb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2c19031979aec54c1e49c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d68259426c10f09300c470ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a6d03e3df3ddd22512fbca9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 83bis (provision account), not archived",
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "e78e5084e28ef5929cd4d91bc0a25be7176ed4e120d191202d1dd73f0a142cfb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Art. 8/1 §§ 1 to 3 of royal decree no. 4 and art. 2 of royal decree no. 10 match the quotes; text marked from 10.01.2026. Title compound but coherent."
+    },
+    {
+      "propositionId": "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+      "inputSha256": "d5d187e64e7f5b421d3157938dd3a55d4e07624c0962878f517a9c4e582bbedf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f64f791b73d7098f91e37e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a188ce5641f9866f023146a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2428f0edff55728a43f562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2155df82c96cc6c66329206",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c556d50e3e3e8ddfbb290de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8c4ad337125be5a0cf0861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e15c94525a8e2f85026b45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dcf479a63bfc06b9638b523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12d6a8ccbb8932b0bdee247",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27fedc935397f5f955433953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa002979271ad281f5ccb8f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "d5d187e64e7f5b421d3157938dd3a55d4e07624c0962878f517a9c4e582bbedf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "French statements of rubrics XXXI § 1, 5°, XXXII § 1, 4° and XXXIII § 1, 3° and the three discharge clauses match the collection; rubric XXXI § 4, 3° insertion (2025) does not touch § 1."
+    },
+    {
+      "propositionId": "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "inputSha256": "d6f38d72c76d8ec6152ac5f11d353fb0dc82afff6637bcfa8ce31cfc68124e09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "d6f38d72c76d8ec6152ac5f11d353fb0dc82afff6637bcfa8ce31cfc68124e09",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Arts. 128 to 131 checked; art. 129 § 1 default (KB 12 August 2024, in force 1 January 2025) and the documents-only art. 130/131 regimes correctly stated. SPLIT_FROM edge to lk-db8e4ea4 consistent."
+    },
+    {
+      "propositionId": "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
+      "inputSha256": "72b106d5e1eb5c96c0bbef2781b26fea66de8f845c6b3b279c45c99a3097789a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2 of royal decree no. 44 (p-239950245ecfc6e5d2eb2460, same collection) doubles the highest fine for the offence, up to EUR 5,000 per offence, when the offence was committed to evade tax. The proposition states the fixed amounts as the fines and its exceptions array is empty; no other proposition covers art. 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "missingSource": "vat-royal-decrees-fisconet-collection-2026-02 p-239950245ecfc6e5d2eb2460 (royal decree no. 44, art. 2)",
+          "proposedCorrection": "Add an exception quoting art. 2: where the offence is committed with intent to evade tax, the highest fine for that offence is doubled, without exceeding EUR 5,000 per offence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Whether the first, second or later-offence amount applies depends on art. 3 of royal decree no. 44 (p-c781c491d2c86732a5934a00): the same offences are counted over the four years before the offence, and offences are first offences when the same offences were not penalised before they were committed. The proposition relies only on the three-month note after point C and says its reach is unclear, without the general rule of art. 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "missingSource": "vat-royal-decrees-fisconet-collection-2026-02 p-c781c491d2c86732a5934a00 (royal decree no. 44, art. 3)",
+          "proposedCorrection": "Add a condition quoting art. 3 (four-year look-back; first offence where the same offences were not penalised before), keeping the note that the three-month rule follows point C in the layout.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abdb2b10be22d9bb27f515b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865fdc76b862ff1e0005fc5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d76ec42f90ae4afa0fa803dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaf329525e79de63276bc217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af90157d5ae36b4dadd0b468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 70 § 4, not read",
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "72b106d5e1eb5c96c0bbef2781b26fea66de8f845c6b3b279c45c99a3097789a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Section 2, I, A and B amounts match the table as extracted (cells matched by order). Blocking: arts. 2 and 3 of the decree omitted."
+    },
+    {
+      "propositionId": "lk-3792370f-a909-479b-944b-48d70475cc11",
+      "inputSha256": "60221a0db1815edca501fc5c7612b01667f86553b0b206d97f4c7fe9ebe45e9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked",
+        "Transitional provisions of the royal decree of 4 September 2023 (application to contracts by publication date), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "60221a0db1815edca501fc5c7612b01667f86553b0b206d97f4c7fe9ebe45e9c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 25 §§ 1, 5, 6 and 7 (wording from 1 November 2023) quoted correctly; SPLIT_FROM edge to lk-ca8b333f consistent."
+    },
+    {
+      "propositionId": "lk-43e04a97-80d2-4ce0-a63f-981089368d3d",
+      "inputSha256": "65b297b4aab4e3e84023ceb234fc5691b9aa06cf13517fe0f7d5ae2d0fba2974",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-462a347aad2c7a07d37d9e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8fb6fddcce0bbc4f89040b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57701bb9e32be04ea684252f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1582a0b752cf074d28c633e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9d050d29f3391b0788c148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f1a631815d1c80ac57ede95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9ce2a9904e7b2c86e1eb955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e578e0140336ebd75296f2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "65b297b4aab4e3e84023ceb234fc5691b9aa06cf13517fe0f7d5ae2d0fba2974",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Art. 20 §§ 1 to 4 of royal decree no. 1 match; supplier invoice duty recorded as a condition naming a different actor, acceptable. § 4 replaced from 1 January 2024."
+    },
+    {
+      "propositionId": "lk-45ca6d64-1443-413f-ac06-ab595710e50f",
+      "inputSha256": "1b9f1024cb4e72c6217d9ff3aaa2d0519705137cbb4bde220f42844baa77b88c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Checked against the archived PDF (pdftotext, pages 270 to 273): page 271 carries the reference '(7)' on the section 1, V bracket but prints no footnote (7); the only footnote (7) is on page 272 and defines purely accidental irregularities. Page 272 also carries '(8)' on section 2, VIII.3 A (purely accidental), while the only footnote (8) (page 273) is 'any part of a month counts as a whole month'. So the limitation that rows IV and V carry their own proration footnotes '(6) and (7)' is not supported for (7), and the statement that each footnote belongs to the row carrying its number does not hold for VIII.3 A. The claims made remain correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e11", "e25"],
+          "proposedCorrection": "Correct the limitation: footnote (6) prorates the bracket of row IV; row V's '(7)' has no matching footnote on its page and VIII.3 A's '(8)' points to a footnote of different content, so the collection's footnote numbering is defective there and must be checked against the Official Gazette.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15387cb978e9a2b12f4737b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8446b361cfd7ac1bf5692f18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aed784be6c26742620b539a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-803816bdec16f120903b421d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a374df273fd7aa9555b38cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-501897cbb966b801002afb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74857d56a998bfd2a23c7928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336e14cd1c27672f9da0a7f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfbc923c71b6c584a0ee47b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29c210928f98ecef4b95afcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20535769e6925dcdc335c0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2e8902b75118ed211a5d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f0f5f7e29f31473e797138b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked",
+        "Official Gazette text of the annex tables of royal decree no. 41 (footnote numbering), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1b9f1024cb4e72c6217d9ff3aaa2d0519705137cbb4bde220f42844baa77b88c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Art. 1 of royal decree no. 41 and the intent-to-evade exclusion quoted correctly; footnotes (8) and (9) tied to VIII.4 and VIII.5."
+    },
+    {
+      "propositionId": "lk-467375d1-175f-4cc0-9fea-47d63305fafe",
+      "inputSha256": "15988ab4b4c7a57c92c32baaa04ff3160cfa447a9947872ef88611a8444862e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and timing state that before 10 January 2026 the art. 23 and art. 25 registers themselves had to be kept. The earlier art. 27 is not archived (the limitation says it is unknown), and the cited report to the King (e22, p-df74c2e043eb546b29bc2102) says the earlier art. 27 already exempted taxable persons whose accounts contained the particulars from keeping those registers ('ervan ontheven zijn die registers te houden'); art. 3 of the 2025 decree generalised that rule. The historical claim is unsupported and contradicted by the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e16", "e17"],
+          "proposedCorrection": "Replace the historical sentence by: before 10 January 2026 the registers had to be kept unless, under the earlier art. 27 (not archived; described in the report to the King), the taxable person's accounts contained the particulars; the earlier wording is not archived and is not restated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-857d9035fc6f7b8c06cc3b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c46781f0dd15d9b93b18f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd49523df0d1ef0e31ee10f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f9104bac955b49e705bd2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb2bff9aec8b13a4ea26af5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a4f1e77f9e3e7eebb5039c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f69faf6baaa818d5210054e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3784ea142dc01d7ccf34825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7144b1c0ed730e28fbf950c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f0ba2be4604956a9054811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb42d93ca227057560c12eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf7078373d3121bf4b2005f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a46dfd358a1d9b350e8b227c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb7be748a4ceac5c885e6743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f034268f20c0d40a31a520",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20dd20111a9ba9d767e35ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6574a147cbc0c2d78947867c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a95f95d8c2e9065d30d211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1806d8d4486f191da8e1c44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a06f49aa4eded6979b51d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30443adcd3e7263ffa111c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48445c5e7dbca5a043e5a67a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8f8e40e8e126ddab7493e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df74c2e043eb546b29bc2102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f631e7e630a8f337d9768e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Text of art. 27 of royal decree no. 1 before 10 January 2026, not archived",
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "15988ab4b4c7a57c92c32baaa04ff3160cfa447a9947872ef88611a8444862e5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Current rule (art. 27 as replaced by art. 3 of the royal decree of 17 December 2025, in force 10 January 2026) correctly stated from the authentic Dutch text."
+    },
+    {
+      "propositionId": "lk-5970deb0-8c50-45eb-970c-e31fb844a358",
+      "inputSha256": "1814662d57aa54d9c54ea407227379e091ae3b570866d8f02ca81a91b9812c9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1, § 1 of royal decree no. 3 refers to operations 'visées par l'article 45, § 1er, 1° à 5°, du Code', which include exempt operations giving a right to deduct (for example exports), not only taxed operations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Say 'operations listed in VAT Code art. 45, § 1, 1° to 5° (taxed operations and certain exempt operations)' instead of 'taxed operations'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33af4cdb25d29eee1e0042de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f85ebb6efacf6e7bc01abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e09a83dcaafffd42d0f9b007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e4f3d1d4c271a114447a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c3a5a796689cd9026f09878",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa08a188776839a7f779458",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code arts. 45, 46 and 48, not read",
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "1814662d57aa54d9c54ea407227379e091ae3b570866d8f02ca81a91b9812c9a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Arts. 1 and 2 of royal decree no. 3 match; no amendment of these articles noted after 2014."
+    },
+    {
+      "propositionId": "lk-66318f97-845b-478e-9716-8f81ca702d6b",
+      "inputSha256": "9664a1ae2736e61342145694bd9ae25404d39d9ac6f26edcfb623ac1646bc9da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-157954c2570bf7362cb8c394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2484cedf85c6b1a6179cdfe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5df1251f64f46e69926c0df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d1e8faf48f6f521fa730b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97fcf4ae03df7b85b8f3bd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a6a2987e00dbc988653489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "vat-royal-decrees-fisconet-collection-2026-02 is a SECONDARY unofficial FisconetPlus coordination (updated to the royal decree of 14 February 2026); Official Gazette text and amendments after February 2026 not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "9664a1ae2736e61342145694bd9ae25404d39d9ac6f26edcfb623ac1646bc9da",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The VAT rule applies to a Belgian construction company as a taxable person; the cited text was read in the archived (secondary) collection.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 1 particulars quoted match; title states the list is partial."
+    },
+    {
+      "propositionId": "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+      "inputSha256": "fa63ede22f260520ab9c3608b67eb3788b5ef16a9d32dea8f07267b2c64b12cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41f2bf16a3e4570b3e7360b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "fa63ede22f260520ab9c3608b67eb3788b5ef16a9d32dea8f07267b2c64b12cc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 32 quoted correctly; SPLIT_FROM edge consistent."
+    },
+    {
+      "propositionId": "lk-a2b90934-7f67-4fc1-af51-888404f3636d",
+      "inputSha256": "490165dc0b94f5453f8f052deca3e5af8a3c8dfdc863385625f1d69484811a5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "490165dc0b94f5453f8f052deca3e5af8a3c8dfdc863385625f1d69484811a5f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Arts. 33 (wording from 1 November 2023) and 93 match; arts. 144 and 158 not claimed."
+    },
+    {
+      "propositionId": "lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a",
+      "inputSha256": "7b9392f2a3868de86bccd8d8cbb5cd45a9b23031174081ef479c7d9017feb05d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aef06986aff477f7ce7eae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df32bc6a18320ae6dde16114",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "7b9392f2a3868de86bccd8d8cbb5cd45a9b23031174081ef479c7d9017feb05d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 27 §§ 1 and 2 match."
+    },
+    {
+      "propositionId": "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+      "inputSha256": "13c67865de787be75fb56df8d7e9758a97a49f4b028781f791d4400061a103b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f79552fbb2617c75076d886c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "13c67865de787be75fb56df8d7e9758a97a49f4b028781f791d4400061a103b1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 127 and art. 9 §§ 2 and 3/1 (wording from 1 January 2025) match; art. 6 § 4 (art. 127 not applicable to public enterprises under title 3) covered by the general scope limitation."
+    },
+    {
+      "propositionId": "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+      "inputSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf"
+      },
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 38/12 (2018 wording), 38/14 and 38/16 match; art. 9 § 1, 3° makes 38/12 non-derogable. DEPENDS_ON digest matches the bundle."
+    },
+    {
+      "propositionId": "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+      "inputSha256": "b226383f2b91aa52dd9538308a5ccd4ffd3737c657fb5553206bd9c9b6efc6e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aef06986aff477f7ce7eae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df32bc6a18320ae6dde16114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f2bf16a3e4570b3e7360b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c98377efcde7b8b373d0af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ca50529d8587c67a20483a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bdf5587920e0a6def7a45ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "b226383f2b91aa52dd9538308a5ccd4ffd3737c657fb5553206bd9c9b6efc6e9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Historical SPLIT record: claims match arts. 25, 27, 29, 32, 33, 33/1 and 93; lifecycle names the six successors, each with a SPLIT_FROM edge back."
+    },
+    {
+      "propositionId": "lk-da3600f2-ff39-4367-9f84-ff56ec639f55",
+      "inputSha256": "e5471686e7a933e1aa4d9e06211fa7166722daeb98bf2024e07f4d8262601470",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c98377efcde7b8b373d0af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "e5471686e7a933e1aa4d9e06211fa7166722daeb98bf2024e07f4d8262601470",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 33/1 (inserted from 1 November 2023) matches; an authority duty."
+    },
+    {
+      "propositionId": "lk-f990fcd3-792d-464e-ae84-a90b68652361",
+      "inputSha256": "7aee295a0f178bb7c37a68df0dcffb73a0c390785d97c4a3c08ccad2720a308d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df32bc6a18320ae6dde16114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ca50529d8587c67a20483a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bdf5587920e0a6def7a45ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "7aee295a0f178bb7c37a68df0dcffb73a0c390785d97c4a3c08ccad2720a308d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 29 matches."
+    },
+    {
+      "propositionId": "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+      "inputSha256": "537283f52497efba1d72e7d907c82d23f03b04aa037ba5bf4410951d14e4deb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 80 § 1 does not oblige the contractor to confirm an oral order; it assimilates an oral order to a written one when the contractor reports it within forty-eight hours and the authority does not refute it within three working days. The action text 'the contractor confirms an oral order within forty-eight hours' reads as a duty; the title states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Phrase as: an oral order counts as written if the contractor reports it within forty-eight hours ... and the authority does not refute it within three working days.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f190eb72d80ea79be0ab48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540d0a114aa137d300373925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1438607b771a8319af2876aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624b78c01a1364db6aa80839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973f649afb8c43b451c4f6d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 14 January 2013 updated to 16 September 2024 (with amendments in force 1 January 2025); amendments after that date not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "537283f52497efba1d72e7d907c82d23f03b04aa037ba5bf4410951d14e4deb5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it performs a public contract within the decree's scope (art. 5 and 6).",
+        "blind": true
+      },
+      "notes": "Art. 80 §§ 1 to 5 match the operative text; the report to the King is used only for history."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0; no errors, only lifecycle warnings on records outside the package; 6279 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "first full run: 6279 records, 206 edges, 0 errors, 3 warnings (unresolved references outside the package), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "notes": "Claim fence 529. Blind: no results, research-results or pilot folders opened; no git history commands. Collection footnotes in royal decree no. 41 checked against the archived PDF with pdftotext. No open-question register entries are cited by these propositions."
+}

@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3fa9152731b628ed4b7be0a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-3fa9-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e05704246af81070dd72b84d8437580940791deb",
+  "startedAt": "2026-12-10T23:41:43Z",
+  "completedAt": "2026-12-10T23:47:01Z",
+  "assigned": [
+    "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+    "lk-2375598e-871e-4bff-9d72-627d3a613591",
+    "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+    "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+    "lk-79bdd972-b103-424d-9f7f-8ff6df0160b6",
+    "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+    "lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62",
+    "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+    "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+    "lk-e98271ec-97f0-479c-a613-8a82f1a326f9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+      "inputSha256": "52695d9f7b24ce30ea4d92810076d1283517107e7c065bb31f871566fb293233",
+      "outputSha256": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title and action state, without attribution, that arts. 54 and 55 WMGI apply to \"debts arising from 1 January 2020\". The cited page says \"fiscale en niet-fiscale schuldvorderingen die ontstaan vanaf 1 januari 2020\" (claims of the State), and circular-2024-c-88 p-0e84475b42870701e04c209e gives a different official reading (WMGI not applicable where an enforceable title existed before 1.01.2020, art. 138 Act of 13.04.2019, not archived). The limitations already record both readings and the claims/debts correction, but the title and action were not adjusted. Practical effect for a construction company in 2026 is small because the debt status is read from the database with evidential value (recovery-code-art-55 § 5, p-2bba2ae34f1f7d38f95a79c2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword title and action as attributed guidance: \"According to FOD Financiën, arts. 54 and 55 WMGI apply to fiscal and non-fiscal claims (schuldvorderingen) arising from 1 January 2020\"; add that circular 2024/C/88 instead excludes claims with an enforceable title before 1.01.2020 and that the statutory transitional rule (art. 138 Act of 13.04.2019) is not archived.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title, action and timing now attribute the 1 January 2020 test to the FOD page and speak of claims ('schuldvorderingen'); circular 2024/C/88's enforceable-title test is added as evidence e4; art. 138 of the Act of 13 April 2019 is stated as not archived.",
+          "resolutionEvidence": ["p-d7d838e7c02ce790e2544281", "p-0e84475b42870701e04c209e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action states as fact the FOD page's reading that arts. 54 and 55 WMGI apply to claims 'die ontstaan vanaf 1 januari 2020'. Circular 2024/C/88 (p-0e84475b42870701e04c209e) gives a different transitional test, citing art. 138 of the Act of 13 April 2019: the WMGI does not apply where an enforceable title already existed before 1 January 2020, and art. 54 § 4 (p-f0ba965b5ddf336a82b0af03) covers debts existing at the conclusion of the contract 'ongeacht hun datum van vestiging'. The limitations record this, but the action reads as settled law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Attribute the date test in the action to the FOD Financiën page ('according to the FOD page') and keep the transitional rule (art. 138 Act of 13.04.2019, not archived) as unverified.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same edit: the action states the date test as the FOD page's reading, with the circular's differing reading and the unarchived art. 138.",
+          "resolutionEvidence": ["p-d7d838e7c02ce790e2544281", "p-0e84475b42870701e04c209e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c3fd352d27f06f7df8e8f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d838e7c02ce790e2544281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b50ed69d921c8af6751f898",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 13 April 2019, art. 138 (WMGI transitional rule)",
+        "Act of 13 April 2019, art. 138 (transitional rule)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: Date test attributed to the FOD page; circular's enforceable-title test added; art. 138 unarchived.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+      "inputSha256": "4688166e9bffd0a7d6b26eb418f813e254e5a11d7e08fd36ce4421c93d48008d",
+      "outputSha256": "400ed4445acb13df6e1d14114a360138394441e7f52aa981927e9d9f1d7f4ab1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The actor and obligation cover all \"principals\" without the statutory exclusion of art. 58 WMGI (recovery-code-art-58: arts. 54 and 55 do not apply to a natural-person principal in so far as works are carried out for purely private purposes). The limitations point to arts. 53 to 55 but not art. 58, and the exceptions array lists only the agricultural exclusion; the FOD construction page (fod-withholding-construction p-0b50ed69d921c8af6751f898) also states the private-person exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add exception: \"Arts. 54 and 55 WMGI do not apply to a natural-person principal in so far as the works are carried out for purely private purposes (art. 58 WMGI)\", with evidence from recovery-code-art-58.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added: arts. 54 and 55 WMGI do not apply to a natural-person principal in so far as he has the works carried out for purely private purposes (art. 58 WMGI, evidence e8); the FOD construction page states the same.",
+          "resolutionEvidence": ["p-54dfe4105857b24085801843", "p-0b50ed69d921c8af6751f898"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] \"Must check whether contractors have debts\" is the page's wording; the statute (recovery-code-art-55 §§ 1, 2, 5) imposes the withholding where the co-contractor has debts at the time of payment and makes the public database available with evidential value, but does not itself state a separate duty to check. The condition also omits \"at the moment of payment\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Mark the checking step as the guidance's practical instruction, and state the condition as \"the co-contractor has fiscal and non-fiscal debts at the moment of payment (as shown by the public database)\".",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action labels the checking step as the page's practical instruction and states the statutory basis (art. 55 §§ 1 and 5: debts at the moment of payment; database with evidential value); condition now says 'at the moment of payment'.",
+          "resolutionEvidence": ["p-0092b24d6492a5a0f04cfbbd", "p-2bba2ae34f1f7d38f95a79c2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Only the agricultural exclusion is listed. Art. 58 WMGI (recovery-code-art-58, p-54dfe4105857b24085801843) states that arts. 54 and 55 do not apply to a natural-person principal having works carried out for purely private purposes; the actor 'principals' is otherwise unqualified. The exclusion never benefits a construction company acting as principal or contractor, so it does not change the company's duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 58 WMGI exclusion of natural-person principals acting for purely private purposes, cited from recovery-code-art-58.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 58 WMGI exception added with evidence from recovery-code-art-58.",
+          "resolutionEvidence": ["p-54dfe4105857b24085801843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d275ac1bae4cd3b1dfdf15d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3016ab7e89cad74bd79a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39168b501d50d68e112c51c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59fec9d82d85eaa7892ee225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b369cdfc92fec052536787f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68feaa3cde47573efd4cb06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Art. 58 WMGI exception added; checking step labelled as guidance; condition at the moment of payment.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "inputSha256": "036cce2d351540265c32a294fc3418e893b1675d66f73dff494aede8bf8283e1",
+      "outputSha256": "db165a3c06f0ce8b3c21cc7f542fb72fe1d9de96649472aeadc80b36926c0e85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 15/1, § 7 of royal decree no. 38 (royal-decree-38-1967 p-d12402609870d65fa559f543, the passage right after the cited § 6) excludes the natural-person principal who has the works carried out exclusively for private purposes. The proposition reads § 6 directly in its quantity claim, yet the actor (\"principals and contractors in the construction and cleaning sectors\") and the empty exceptions array present the withholding as applying to every principal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add exception: \"Does not apply to a natural-person principal who has the works carried out exclusively for private purposes (art. 15/1, § 7, royal decree no. 38)\", with evidence from p-d12402609870d65fa559f543.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added from art. 15/1, § 7, of royal decree no. 38 (natural-person principal having the works carried out exclusively for private purposes), evidence e12 and e16.",
+          "resolutionEvidence": ["p-d12402609870d65fa559f543"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] The condition follows the report (\"indien blijkt dat ... schulden heeft\"); § 6 requires that the social debts were established at the moment of payment on the basis of the public database. The action also says \"invoice amount\" whereas § 6 says the amount owed excluding VAT (stated correctly only in quantities[1]).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the condition as in § 6 (\"social debts established at the moment of payment on the basis of the publicly accessible database\") and align the action with \"15% of the amount owed excluding VAT\".",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Condition restated from § 6 (social debts established at the moment of payment on the basis of the public database of § 4); action and title now say 15% of the amount owed excluding VAT.",
+          "resolutionEvidence": ["p-b318df032fa7a5a808cf9e5c"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f3] The second timing entry records that the Council of State advice made no remark; it is not a timing claim. The start of the RSVZ withholding remains open (register conflict 4 of Q-e694eb3e; art. 3 of the decree, p-f0991cc899676379ce52ffa8, ties entry into force to Title 5 chapter 1 of the Programme Act of 22.12.2023, which is not archived).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the advice remark to limitations and keep timing to \"at payment\"; state the start date as unknown pending conflict 4.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The advice remark is no longer a stand-alone timing claim: timing now states the start date of the RSVZ withholding as unknown (conflict 4 of Q-e694eb3e, not settled), with the advice's lack of any date as context.",
+          "resolutionEvidence": ["p-f42a146fc079ef5174cdaa99", "p-d1fd1bc5f33efbce48d7361d"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition 'the contractor or subcontractor has debts under the self-employed social status' is the report's summary and is broader than art. 15/1. Under § 6 (p-b318df032fa7a5a808cf9e5c) the duty arises only where, at the moment of payment, the public database referred to in § 4 shows the co-contractor as having social debts; under § 4 (p-128cadafd96d426933a3f9ca) a contractor is listed only after RSVZ notified it and it neither paid nor agreed a payment plan within fifteen calendar days; and § 1 (p-598ed73ca5f65638c93131da) excludes from 'social debts' amounts totalling no more than EUR 558.55 (indexed yearly), amounts not yet due, amounts under a correctly respected payment plan, and amounts of a debtor who already has a debt under arts. 30bis or 30ter of the Act of 27 June 1969 and art. 55 WMGI. As stated, the condition would trigger withholding the statute does not require.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the condition with art. 15/1 § 6 and § 4: the co-contractor is shown as a debtor of social debts in the public database at the moment of payment (listing after notification and 15 calendar days without payment or payment plan); cite § 1, 5° and its second paragraph for what counts as social debts, including the EUR 558.55 indexed floor and the exclusion where a debt under arts. 30bis/30ter or art. 55 WMGI already exists.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions replaced by the statutory ones: listing in the public database at the moment of payment (§ 6); listing only after notice and fifteen calendar days without payment or payment plan, removal when no debts remain (§ 4); and the § 1, 5°, second-paragraph exclusions from 'social debts' (EUR 558.55 indexed floor, amounts not yet due, correctly respected payment plan, existing debt under arts. 30bis/30ter or art. 55 WMGI). Actor limited to the works of § 1.",
+          "resolutionEvidence": [
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-128cadafd96d426933a3f9ca",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-598ed73ca5f65638c93131da"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 15/1 § 7 (p-d12402609870d65fa559f543, in the bundle) excludes a natural-person principal having the works carried out purely for private purposes; exceptions is empty. Does not affect a construction company as payer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the § 7 exception with royal-decree-38-1967 p-d12402609870d65fa559f543 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 7 exception added.",
+          "resolutionEvidence": ["p-d12402609870d65fa559f543"]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f3] Quantity 0 and the title say 15% of the 'invoice amount due', while quantity 1 and § 6 say 15% of the amount owed excluding VAT. The two quantity claims are inconsistent on the VAT basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Mark quantity 0 as the report's wording, or drop it, and state the base as the amount owed excluding VAT in the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Quantity 0 now marked as the report's wording, pointing to the VAT-exclusive base of § 6; title states the base excluding VAT.",
+          "resolutionEvidence": ["p-6103db8a5140ebf49e5a18b8", "p-b318df032fa7a5a808cf9e5c"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f4] The archived consolidated art. 15/1 carries the note '(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>' and '(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>' for the amended §§ 4 to 6 (p-d1fd1bc5f33efbce48d7361d). The proposition says the start date is unfound without citing this Justel annotation; under D-047877e9 an annotation is not itself the instrument, but it should be recorded with conflict 4, as should the 2026 amendment of the database wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation quoting the Justel insertion note (in force 01-07-2024) and the Act of 30 May 2026 art. 142 amendment (in force 11-06-2026), and link them to conflict 4 of Q-e694eb3e without settling it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both Justel annotations quoted (evidence e14, e15) in a timing entry and a limitation, recorded as evidence for conflict 4 of Q-e694eb3e without settling it; under D-047877e9 an annotation is not an instrument. The pre-11 June 2026 wording of §§ 4 to 6 and the Act of 30 May 2026 are stated as not archived.",
+          "resolutionEvidence": ["p-d1fd1bc5f33efbce48d7361d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f992c62a2b92c740ee55c643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecee34de15814329a7994ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-181609fd1262ce9958ac057a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-672c8645bcf0dc854d00719b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f42a146fc079ef5174cdaa99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-461586df1deccabf0f24ccc9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act of 22 December 2023, title 5, chapter 1 (entry into force of art. 15/1)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: Art. 15/1 §§ 1, 4, 6 and 7 conditions and exception; VAT-exclusive base; start date unknown (conflict 4 of Q-e694eb3e left open).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+      "inputSha256": "c55674ccd3a1d09fdd62a2a192159de1144e8e3c5d12811a235b8b5e41a37317",
+      "outputSha256": "f4c2400084701972c37a95fa526d87b1803b6e6428dc99b6fafd60b261b6df17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 53bis/5 is inserted by art. 2 of the royal decree of 17.07.2024 into the general regulation (royal decree of 19.12.1967), not into royal decree no. 38; the actor text cites \"art. 53bis/5\" without the instrument. The report to the King (p-6103db8a5140ebf49e5a18b8) wrongly says \"artikel 53bis/4\"; the normative text says 53bis/5. conditions[1] is background (DPA advice), not a condition.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Write \"art. 53bis/5 of the royal decree of 19 December 1967 (general regulation), inserted by the royal decree of 17 July 2024\"; note the report's 53bis/4 slip; move the DPA background to limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now names art. 53bis/5 of the royal decree of 19 December 1967 (general regulation), restored by art. 2 of the royal decree of 17 July 2024; a limitation records the report's '53bis/4' slip. The DPA background stays as a condition already labelled SECONDARY and not law, since it carries evidence e4 to e6.",
+          "resolutionEvidence": [
+            "p-443122627e71cf3172e5c7c5",
+            "p-b9d6773462014da9695788aa",
+            "p-6103db8a5140ebf49e5a18b8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ec21b06fe5f3fd655e0a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74c44234cc9d2c4ca5141a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63a94b85a4fd3b9b39b2dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f278c9966f292b5c90a2b93c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Actor names the 1967 general regulation as the instrument of art. 53bis/5.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-79bdd972-b103-424d-9f7f-8ff6df0160b6",
+      "inputSha256": "f33846d62e59b91a4d22764c219f65df8e05439f8fd40df05b226db272f1d905",
+      "outputSha256": "f33846d62e59b91a4d22764c219f65df8e05439f8fd40df05b226db272f1d905",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+      "inputSha256": "b38c36e1de4aa828ab309a9995637a4371def413efe5e306c2c4293e2bac5bdd",
+      "outputSha256": "110f61e47db322b817f2d5fb30b103d44a2099ec7fdb6aa338456168a5c9cbde",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The quantity states \"EUR 7,143.00 excluding VAT\" as the threshold; recovery-code-art-55 § 5 (p-2bba2ae34f1f7d38f95a79c2) says \"het bedrag van de factuur ... hoger is dan of gelijk aan 7.143 euro\" without a VAT basis, and the action's \"automatically for invoices below EUR 7,143\" is the administration's reading (§ 3 limits withholding to the debt without threshold). The limitations already record both points; the quantity and action should carry the attribution.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Prefix the quantity and action with \"per the circular\" and add \"(statute: invoice amount >= EUR 7,143, VAT basis not stated)\".",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action and quantity now say 'Per the circular' and add the statutory wording of art. 55, § 5 (invoice amount equal to or above EUR 7,143, VAT basis not stated) as evidence e5.",
+          "resolutionEvidence": ["p-08230f7577f315106dd1df5a", "p-2bba2ae34f1f7d38f95a79c2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Circular-only threshold rules labelled as guidance beside the statutory wording.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62",
+      "inputSha256": "5cbeeb0f27e371bce742ab4a82ee09db8df34942fb4c8c5719fcf294f46c5ebe",
+      "outputSha256": "5cbeeb0f27e371bce742ab4a82ee09db8df34942fb4c8c5719fcf294f46c5ebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+      "inputSha256": "2d474c8b58d2a78312631136794467c9a53e6be118ec99c97d436071e9d727b4",
+      "outputSha256": "b1a0bd75cb24203d804d039bfe32c4af8b67ad7d2bc259440fb172af7ce7d22b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The actor covers every principal paying the price of works, but art. 58 WMGI (recovery-code-art-58) excludes from arts. 54 and 55 the natural-person principal in so far as the works are carried out for purely private purposes; the cited circular passage (p-6e3d77bd0e34d342f6fbe6e4) states the same exclusion in the joint-liability paragraph just before the quoted withholding rule. The exceptions array is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: \"Not applicable to a natural-person principal in so far as the works are carried out for purely private purposes (art. 58 WMGI)\", with evidence from recovery-code-art-58 and circular p-6e3d77bd0e34d342f6fbe6e4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added from art. 58 WMGI (evidence e5), with the circular's statement of the same exclusion in its joint-liability paragraph (evidence e6).",
+          "resolutionEvidence": ["p-54dfe4105857b24085801843", "p-6e3d77bd0e34d342f6fbe6e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] conditions[1] (the database lets the payer check the obligation) is not a prerequisite; by § 5 the database has evidential value. Works are those of art. 53, first paragraph, 1° (not stated).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the database statement to limitations or a note and restrict the actor to payments for works within art. 53, first paragraph, 1° WMGI.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Exceptions is empty; art. 58 WMGI (recovery-code-art-58, p-54dfe4105857b24085801843) disapplies art. 55 for a natural-person principal having works done for purely private purposes. The circular mentions this exclusion only under joint liability. It never benefits a construction company as payer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 58 WMGI exclusion as an exception, cited from recovery-code-art-58.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 58 WMGI exception added.",
+          "resolutionEvidence": ["p-54dfe4105857b24085801843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Art. 58 WMGI exception added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+      "inputSha256": "2a1f0492a28a2c35b2fe516645276d7bbc333ba84c363e23b5493853e15008c4",
+      "outputSha256": "0c589f86b5ebf9a49e7da133b25104f67a3cd5f6f575d3c370c3f867710a55fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The proposition bundles the payment route, the communication duty, a sanction example and the status of direct debit on 1.02.2025. conditions[0] is a sanction (fine of EUR 50 to 1,250 under art. 84 WMGI per the circular), not a prerequisite, and exceptions[0] is a dated status, not an exception to the payment rule; the rule's own reservation (\"behalve indien de andere fiscale of niet-fiscale bepalingen hier anders over beschikken\") is reduced to \"as a rule\".",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the fine to a consequence or a separate proposition, move the direct-debit status to limitations dated 1.02.2025, and state the reservation for other fiscal provisions as an exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: WMGI arts. 15 to 15/2 and 84 are not archived, so separate law-based propositions are not supported. A dated limitation records that conditions[0] is the circular's fine example (art. 84 WMGI per the circular), exceptions[0] a status on 1.02.2025, and 'as a rule' the circular's reservation for other fiscal provisions.",
+          "resolutionEvidence": [
+            "p-2d3fe1afccd2b7157a348e03",
+            "p-b5fe00181dcba254b3b80b76",
+            "p-bf09dcbef8f6d0cbfc4c9197"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d16b8466e6f22d1f21a8b972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf09dcbef8f6d0cbfc4c9197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5fe00181dcba254b3b80b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec9e3d73822eb870615ac46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8131525375e21e3b25595c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a66afa5ff75d12cb5fc96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55f03d994f878d8f689f7b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["WMGI arts. 15 to 15/2", "WMGI arts. 15 to 15/2 and 84"],
+      "notes": "LR5 improvement 2026-12-10: Atomicity bounded by a limitation; no split.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+      "inputSha256": "b1c5a28155b07e5ab61e03d045afbc6eb18fde552b9d4b7bd20e273cace3b35c",
+      "outputSha256": "1e9034cbf39a59f31e5b3344fbffd4e26c527f310e3928a17740453e26a0d2e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 54, § 8 WMGI (recovery-code-art-54 p-db38d9a6a5ee242177fc6071) triggers the cascade only when the sums claimed from the subcontractor under its own joint liability (§§ 1 and 2) were not or not fully paid. The only condition given is that the subcontractor failed to withhold; the non-payment trigger, which makes the liability subsidiary, is missing, so the condition overstates when the upstream contractor becomes liable. Also, art. 58 WMGI excludes the private natural-person principal from art. 54, which affects the last link (\"lastly the principal\").",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add condition: \"The subcontractor has not (fully) paid the joint-liability amount claimed from it under art. 54 §§ 1 and 2\"; add exception for a natural-person principal having works done for purely private purposes (art. 58 WMGI).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 0 now states the statutory trigger of art. 54, § 8 (sums claimed from the subcontractor under §§ 1 and 2 not or not fully paid, evidence e4); the failure to withhold is kept as the circular's description in condition 1; action restated accordingly; art. 58 WMGI exception added for a private natural-person principal at the end of the cascade (evidence e5).",
+          "resolutionEvidence": ["p-db38d9a6a5ee242177fc6071", "p-54dfe4105857b24085801843"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 54 § 8 (p-db38d9a6a5ee242177fc6071) triggers the cascade when the sums claimed from a subcontractor under joint liability (§§ 1 and 2) were not or not fully paid; the subcontractor's failure to withhold is the circular's explanation of why that subcontractor was liable, not the statutory trigger. 'Subsidiary' in the title implies non-payment, so the defect is not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition that the sums claimed from the subcontractor under art. 54 §§ 1-2 WMGI were not or not fully paid, citing recovery-code-art-54 § 8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same edit: art. 54, § 8 non-payment condition added.",
+          "resolutionEvidence": ["p-db38d9a6a5ee242177fc6071"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Art. 54 § 8 non-payment trigger and art. 58 exclusion for the last link.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

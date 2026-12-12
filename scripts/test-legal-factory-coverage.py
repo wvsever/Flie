@@ -18,6 +18,12 @@ _spec.loader.exec_module(tlf)
 _gspec = importlib.util.spec_from_file_location("tlfg", HERE / "test-legal-factory-graph.py")
 gt = importlib.util.module_from_spec(_gspec)
 _gspec.loader.exec_module(gt)
+_fspec = importlib.util.spec_from_file_location("legal_factory_cli", HERE / "legal-factory.py")
+FACTORY = importlib.util.module_from_spec(_fspec)
+_fspec.loader.exec_module(FACTORY)
+_pspec = importlib.util.spec_from_file_location("legal_review_package", HERE / "legal-review-package.py")
+PACKAGE = importlib.util.module_from_spec(_pspec)
+_pspec.loader.exec_module(PACKAGE)
 pid, tprop, item, result, package_for = tlf.pid, tlf.prop, tlf.item, tlf.result, tlf.package_for
 
 
@@ -370,10 +376,11 @@ class RunLog(unittest.TestCase):
                    toolUses=4, durationMs=300000)
         self.assertIs(runs.validate_run(full), full)
         runs.validate_run(run(2))  # measurements are optional
+        runs.validate_run(run(3, family="GPT-6.2", role="IMPROVER"))  # no GPT gate review
 
     def test_invalid_records(self):
         bad = [run(1, source="estimate"), run(1, inputTokens=-1), run(1, inputTokens=1.5), run(1, inputTokens=True),
-               run(1, role="AUDITOR"), run(1, family="GPT"), run(1, extra=1), run(1, packageId="lp-1"),
+               run(1, role="AUDITOR"), run(1, family="GPT"), run(1, family="GPT-6.2"), run(1, extra=1), run(1, packageId="lp-1"),
                run(1, startedAt="yesterday"), run(1, inputTokens=10, outputTokens=5, cacheReadTokens=1,
                                                    cacheWriteTokens=1, totalTokens=5), {"runId": "run-0001"}]
         for record in bad:
@@ -405,6 +412,134 @@ class RunLog(unittest.TestCase):
         self.assertTrue(s["allRunsHaveTotalTokens"])
         self.assertEqual(sorted(s["byFamily"]), ["Fable", "Opus"])
         self.assertEqual(len(s["byPackage"]), 2)
+
+
+    def test_variant_and_records(self):
+        runs.validate_run(run(1, variant="lean-1", records=20))
+        for bad in (run(1, variant="Lean"), run(1, variant="standard"), run(1, variant=""), run(1, records=0),
+                    run(1, records=True), run(1, records=2.5)):
+            with self.assertRaises(runs.RunError, msg=str(bad)):
+                runs.validate_run(bad)
+        s = runs.summarize([run(1, totalTokens=200, records=10), run(2, totalTokens=300, records=20, variant="lean-1"),
+                            run(3, totalTokens=100, variant="lean-1"), run(4, totalTokens=90, records=3, role="IMPROVER")])
+        self.assertEqual(sorted(s["byVariant"]), ["lean-1", "standard"])
+        self.assertEqual(s["byVariant"]["standard"]["REVIEWER"]["tokensPerRecord"], 20)
+        self.assertEqual(s["byVariant"]["standard"]["IMPROVER"]["tokensPerRecord"], 30)
+        lean = s["byVariant"]["lean-1"]["REVIEWER"]
+        self.assertEqual((lean["tokensPerRecord"], lean["recordsRecorded"], lean["totalTokens"]), (15, 1, 400))
+        self.assertEqual(runs.summarize([run(1, totalTokens=5)])["byVariant"]["standard"]["REVIEWER"]["tokensPerRecord"],
+                         "unknown")
+
+
+class RunLogFromUsage(unittest.TestCase):
+    IDS = {"runId": "run-0009", "packageId": package_for(1), "role": "REVIEWER", "family": "Opus", "slot": "A"}
+
+    def test_agent_usage_block_gives_only_the_total(self):
+        r = runs.record_from_usage("done\n<usage>subagent_tokens: 36760\ntool_uses: 3\nduration_ms: 4527</usage>",
+                                   model="claude-opus-5-5", **self.IDS)
+        self.assertEqual((r["totalTokens"], r["toolUses"], r["durationMs"], r["slot"]), (36760, 3, 4527, "A"))
+        self.assertNotIn("inputTokens", r)  # the split stays unknown, never zero
+        r = runs.record_from_usage("<usage>total_tokens: 5\n</usage>", model="m", **self.IDS)
+        self.assertEqual(r["totalTokens"], 5)
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage("<usage>tool_uses: 3</usage>", model="m", **self.IDS)
+
+    def test_cli_result_uses_model_usage_including_subagents(self):
+        report = {"type": "result", "duration_ms": 900, "usage": {"input_tokens": 1, "output_tokens": 1,
+                  "cache_read_input_tokens": 1, "cache_creation_input_tokens": 1},
+                  "modelUsage": {"claude-opus-5-5": {"inputTokens": 10, "outputTokens": 20, "cacheReadInputTokens": 300,
+                                                     "cacheCreationInputTokens": 40, "costUSD": 1.5}}}
+        r = runs.record_from_usage(json.dumps(report), **self.IDS)
+        self.assertEqual({k: r[k] for k in ("model", "inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens",
+                                            "totalTokens", "durationMs", "source")},
+                         {"model": "claude-opus-5-5", "inputTokens": 10, "outputTokens": 20, "cacheReadTokens": 300,
+                          "cacheWriteTokens": 40, "totalTokens": 370, "durationMs": 900, "source": "orchestrator"})
+        report["modelUsage"]["claude-haiku-5-5"] = dict(report["modelUsage"]["claude-opus-5-5"])
+        with self.assertRaises(runs.RunError):  # two models: the caller must say which one the run was
+            runs.record_from_usage(json.dumps(report), **self.IDS)
+        self.assertEqual(runs.record_from_usage(json.dumps(report), model="claude-opus-5-5", **self.IDS)["totalTokens"], 740)
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage(json.dumps(report), model="claude-sonnet-5-5", **self.IDS)
+
+    def test_api_message_and_missing_part(self):
+        usage = {"input_tokens": 3, "output_tokens": 4, "cache_read_input_tokens": 5, "cache_creation_input_tokens": 6}
+        r = runs.record_from_usage(json.dumps({"model": "m-1", "usage": usage}), **self.IDS)
+        self.assertEqual((r["model"], r["totalTokens"]), ("m-1", 18))
+        del usage["cache_creation_input_tokens"]
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage(json.dumps({"model": "m-1", "usage": usage}), **self.IDS)
+
+    def test_transcript_counts_each_message_once(self):
+        def line(mid, out, tools=0):
+            content = [{"type": "tool_use", "id": f"t{i}"} for i in range(tools)]
+            return json.dumps({"type": "assistant", "message": {"id": mid, "role": "assistant", "model": "m-2",
+                               "content": content, "usage": {"input_tokens": 2, "output_tokens": out,
+                                                             "cache_read_input_tokens": 100,
+                                                             "cache_creation_input_tokens": 10}}})
+        text = "\n".join([json.dumps({"type": "user", "message": {"role": "user", "content": "x"}}),
+                          line("a", 1), line("a", 7, tools=1), line("b", 3, tools=2)])
+        r = runs.record_from_usage(text, **self.IDS)
+        self.assertEqual((r["inputTokens"], r["outputTokens"], r["cacheReadTokens"], r["cacheWriteTokens"],
+                          r["totalTokens"], r["toolUses"], r["model"]), (4, 10, 200, 20, 234, 3, "m-2"))
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage("not a report", model="m", **self.IDS)
+
+    def test_append_refuses_duplicates_and_keeps_lines(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = pathlib.Path(d) / "lr5.jsonl"
+            log.write_text(json.dumps(run(1)))  # no trailing newline
+            record = runs.record_from_usage("<usage>total_tokens: 9</usage>", model="m", **self.IDS)
+            runs.append_run(log, record)
+            loaded, errors = runs.load_runs(d)
+            self.assertEqual(([r["runId"] for r in loaded], errors), (["run-0001", "run-0009"], []))
+            with self.assertRaises(runs.RunError):
+                runs.append_run(log, record)
+
+    def test_slot(self):
+        runs.validate_run(run(1, slot="FIN-A"))
+        for bad in ("", "a b", "-A", "X" * 17, 1):
+            with self.assertRaises(runs.RunError):
+                runs.validate_run(run(1, slot=bad))
+        s = runs.summarize([run(1, slot="A", totalTokens=5), run(2, slot="B", totalTokens=7), run(3, totalTokens=1)])
+        self.assertEqual({k: v["totalTokens"] for k, v in s["bySlot"].items()}, {"A": 5, "B": 7})
+
+
+class Precheck(unittest.TestCase):
+    def test_entries_record_what_the_commands_returned(self):
+        calls = []
+
+        def fake(argv):
+            calls.append(argv)
+            return 0 if "graph" in argv else 1
+
+        entries = FACTORY.precheck_entries(run=fake, commit="c" * 40)
+        self.assertEqual([e["kind"] for e in entries], ["EVIDENCE", "GRAPH"])
+        self.assertEqual([e["result"] for e in entries], ["FAIL", "PASS"])
+        self.assertIn("--blind", entries[0]["command"])
+        self.assertIn("c" * 40, entries[1]["detail"])
+        self.assertEqual(len(calls), 2)
+
+
+class BundleHelpers(unittest.TestCase):
+    def test_lean_drops_empty_values_and_hashes_only(self):
+        value = {"a": "", "b": [], "c": {}, "d": None, "e": 0, "f": False, "evidence": [
+            {"id": "e1", "sourceSha256": "x" * 64, "versionId": "", "quote": "q"}], "g": {"h": ""}}
+        self.assertEqual(PACKAGE.lean_value(value), {"e": 0, "f": False, "evidence": [{"id": "e1", "quote": "q"}]})
+
+    def test_with_findings_keeps_only_flagged_ids_at_current_digest(self):
+        a, b, c = (f"lk-{n}" for n in "abc")
+        digests = {a: "1" * 64, b: "2" * 64, c: "3" * 64}
+        result = {"phase": "INITIAL_REVIEW", "items": [
+            {"propositionId": a, "inputSha256": "1" * 64, "findings": [{"severity": "MINOR"}]},
+            {"propositionId": b, "inputSha256": "9" * 64, "findings": [{"severity": "MAJOR"}]},
+            {"propositionId": c, "inputSha256": "3" * 64, "findings": []}], "blocked": []}
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "r.json"
+            path.write_text(json.dumps(result))
+            self.assertEqual(PACKAGE.select_with_findings([a, b, c], [path], digests), ([a], [b, c]))
+            path.write_text(json.dumps(dict(result, phase="IMPROVEMENT")))
+            with self.assertRaises(SystemExit):
+                PACKAGE.select_with_findings([a], [path], digests)
 
 
 class MetricsExtras(unittest.TestCase):

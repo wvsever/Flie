@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a17d37432162b5d0e53abc8f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p70-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:50:30Z",
+  "completedAt": "2026-12-12T00:52:30Z",
+  "assigned": [
+    "lk-4b37d436-5894-44bf-acd8-914b28fa1267",
+    "lk-be187f8f-cd5d-44ff-a8e1-e9a592b3c68a",
+    "lk-bf226084-6a40-4352-97fa-36af425ea03b",
+    "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+    "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+    "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+    "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+    "lk-f7450113-cb4c-443b-9d7c-2c2876403ca5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4b37d436-5894-44bf-acd8-914b28fa1267",
+      "inputSha256": "828249bcd247e57f5897b60dd4547f26d57f960f8d29a17dffb695401b98ff06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "Definitions 2° to 4° and the third-paragraph assimilation match the archived art. 53 text.",
+      "attestation": {
+        "propositionSha256": "828249bcd247e57f5897b60dd4547f26d57f960f8d29a17dffb695401b98ff06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-be187f8f-cd5d-44ff-a8e1-e9a592b3c68a",
+      "inputSha256": "4668dfd09377968cda401c9633fbd6e030e4de2f664e82d9e503f39eb9305dc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efde5a5d86f4272bc982dfee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "Definition 1° 'works', 33 excluded green activities and amendment date (Act 20.12.2021, in force 07.01.2022) verified.",
+      "attestation": {
+        "propositionSha256": "4668dfd09377968cda401c9633fbd6e030e4de2f664e82d9e503f39eb9305dc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bf226084-6a40-4352-97fa-36af425ea03b",
+      "inputSha256": "793fb472f421682837f270f462436dc4cab7fcc675cd2ed0dd2868534e8ad42b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 59 (recovery-code-art-59) states that arts. 54 to 58 remain applicable in judicial reorganisation, bankruptcy or any other concurrence of creditors and on assignment, garnishment, pledge, giving in payment or the art. 1798 Civil Code direct action. Without it, the reorganisation carve-out could be read as disapplying the scheme for a co-contractor in reorganisation; only the suspended debts are excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation: the carve-out excludes only debts in suspension during the suspension period; arts. 54 to 58 otherwise keep applying in reorganisation, bankruptcy and the other situations of art. 59."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "Definition and carve-outs match art. 53, first paragraph, 5° and second paragraph.",
+      "attestation": {
+        "propositionSha256": "793fb472f421682837f270f462436dc4cab7fcc675cd2ed0dd2868534e8ad42b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+      "inputSha256": "30b51159c38e8ea1cdde3bcda0a5398969132f90dc2a70f6739ec5fac6497713",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor 'Principals, contractors and subcontractors that do not apply the tax withholding' omits the art. 58 exclusion (arts. 54 and 55 do not apply to a natural-person principal for purely private purposes), which the cited FAQ itself notes (p-7e97c5d518e9031e741e504a). Not material for a construction company acting as principal or contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 58 (recovery-code-art-58, p-54dfe4105857b24085801843) as an exception for a natural-person principal acting for purely private purposes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1142618fc5f8ec7f8ab0642e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b55a2e2c2d639a2d1ab69421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356c3025394cc8e9456234bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1b19126d574efa3707e54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5998899fe58a59894274c8f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c321c4a3656fc2aa98f03ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1155ca601a8191ea7a48d4f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ba965b5ddf336a82b0af03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d22328da3ac76e998785adc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Income tax code art. 354 and the royal decree on reductions of the art. 393 § 2 fine (not archived)"
+      ],
+      "notes": "Fine (art. 393 § 2 ITC: amount doubled) and joint liability verified against law; guidance labelled.",
+      "attestation": {
+        "propositionSha256": "30b51159c38e8ea1cdde3bcda0a5398969132f90dc2a70f6739ec5fac6497713",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+      "inputSha256": "5e4fd2ca01eee499c36336f0df80a7a177dfe4c8554051849519ef95707ad825",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty and no limitation names the two exclusions that bound this chain liability. Art. 54 § 7 (p-2972ee5f2782dd611601d0cd), which immediately precedes § 8, disapplies 'de in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer' where the social joint liability of art. 30bis § 3 or 30ter § 2 of the Act of 27 June 1969 was already applied to the same principal or contractor; on its wording it covers the § 8 liability. Art. 58 (recovery-code-art-58, p-54dfe4105857b24085801843) makes arts. 54 and 55 inapplicable to a natural-person principal in so far as the works are for purely private purposes, so such a principal is not the last link. The record states that the principal and every contractor 'are jointly and severally liable' without these limits; a contractor held liable under § 8 would not see the § 7 defence. The sibling circular record lk-e98271ec already carries both exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: (1) art. 54 § 7 (p-2972ee5f2782dd611601d0cd): no liability under art. 54 for a principal or contractor against whom the art. 30bis § 3 or 30ter § 2 social joint liability was already applied; (2) art. 58 (p-54dfe4105857b24085801843): arts. 54 and 55 do not apply to a natural-person principal having the works carried out for purely private purposes, so the cascade does not reach such a principal. Keep the note that the meaning of 'applied' in § 7 is unresolved.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "§ 8 restated accurately, but cross-referenced exclusions of § 7 and art. 58 are missing.",
+      "attestation": {
+        "propositionSha256": "5e4fd2ca01eee499c36336f0df80a7a177dfe4c8554051849519ef95707ad825",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+      "inputSha256": "8e9df243ce54eb28004224828cbf5f49be1ffe0ac0cad4b8cc5eb8c1649c569b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 58 (p-54dfe4105857b24085801843) disapplies art. 54 for a natural-person principal having the works carried out for purely private purposes. The actor ('Principal engaging a contractor') reads as covering every principal; the record only says art. 58 is in a separate proposition. Not material for a construction company, which is never such a principal, but the actor is broader than the law. Art. 59 (arts. 54 to 58 stay applicable in reorganisation, bankruptcy, assignment, garnishment and the art. 1798 direct action) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 58 exclusion as an exception (or limit the actor to principals other than a natural person acting for purely private purposes) and note art. 59 in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b1b19126d574efa3707e54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5998899fe58a59894274c8f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c321c4a3656fc2aa98f03ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1155ca601a8191ea7a48d4f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ba965b5ddf336a82b0af03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d22328da3ac76e998785adc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "Text, 35% cap, § 3 Civil Code update (Act 10.02.2026) and § 7 / art. 55 § 4 exceptions verified.",
+      "attestation": {
+        "propositionSha256": "8e9df243ce54eb28004224828cbf5f49be1ffe0ac0cad4b8cc5eb8c1649c569b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+      "inputSha256": "fdb91fd6042c7e67f6510787063e21a4c7bd7a154eb5af2acca43bc0c1ab6e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Circular labelled as guidance; statutory trigger, actor, § 7 and art. 58 exceptions verified against art. 54 § 8 and art. 58.",
+      "attestation": {
+        "propositionSha256": "fdb91fd6042c7e67f6510787063e21a4c7bd7a154eb5af2acca43bc0c1ab6e6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f7450113-cb4c-443b-9d7c-2c2876403ca5",
+      "inputSha256": "42bfcc313b2aa720ef61a2ad9003d701fc76b0adca320b1d16c318dfccaddd52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Belgian Official Gazette publication of the Recovery Code (only FisconetPlus Dutch consolidation archived)"
+      ],
+      "notes": "§ 7 verified; reverse 65 percent rule in art. 30bis § 3 checked in social-security-act-1969.",
+      "attestation": {
+        "propositionSha256": "42bfcc313b2aa720ef61a2ad9003d701fc76b0adca320b1d16c318dfccaddd52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 53-58 of the Recovery Code govern principals, contractors and subcontractors for construction works (art. 20 § 2 VAT royal decree no. 1), so they apply to a Belgian construction company in either role.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

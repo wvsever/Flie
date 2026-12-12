@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a83456a58ad6a3b82198218",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-4a83-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bf99e6e9b2190360af7122ed3ffb5c71af45da7",
+  "startedAt": "2026-12-11T23:04:11Z",
+  "completedAt": "2026-12-11T23:09:25Z",
+  "assigned": [
+    "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+    "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+      "inputSha256": "fe9d78dc50428a13f86b92b50cfb135d204b9f4180461b0cae6e29d832792f44",
+      "outputSha256": "a16fa6e42b683cd9a55d147212b2bb6da2ea27a592a8f5ec07ecd1bc511a39e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action states the experience ground as 5 years in the last 15, the version in force only from 1 April 2022 to 14 April 2023; only the timing entry gives the 5-in-10 replacement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "State the experience ground as at least 5 years in the last 10 (5 in 15 before 15 April 2023).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Action now gives 5 years' construction-sector experience in the last 10 years from 15 April 2023, with the 1 April 2022-14 April 2023 wording kept as historical; e7 added to the action evidence. Verified in CAO 14 September 2023 art. 4 § 1 and art. 7 (in force 15 April 2023).",
+          "resolutionEvidence": ["e7", "p-99c5c84c755036d3a3a3e8ba", "p-4e9883341f0130ad1473d921"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The operative action presents the superseded 5-in-15 experience criterion; a consumer reading the action would apply 15 years.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Change the action to 5 years in the last 10 (5 in 15 until 14 April 2023), cite e7, keep e4 as historical evidence.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same correction as f1: the action states the current 5-in-10 ground with e7 and keeps the 5-in-15 wording only as the historical version (e4). Treated as material since the action is the operative claim.",
+          "resolutionEvidence": ["e7", "p-99c5c84c755036d3a3a3e8ba", "p-ed1ad95963db515084fc936c"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2 / Opus b f2, merged] The statutory presumptions of art. 50bis § 2 and the CAO exemption limit of art. 50quinquies of the royal decree of 25 January 2001 are archived but marked as not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 50bis § 2 and art. 50quinquies, second paragraph, as the statutory presumptions alongside art. 6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Replaced 'not read here' with a cross-reference to lk-79448326 and lk-b7ccb7bb, which already state these rules, and added a limitation summarising art. 50bis § 2 and art. 50quinquies second paragraph (read in the archived consolidated text) and leaving unknown whether each art. 6 ground meets them.",
+          "resolutionEvidence": ["p-919cede66e6cf5a677f21423", "p-b2a40388aa5d26d62593c74e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Five art. 6 grounds verified against the deposited CAO and the 2023 and 2026 amendments (the 2026 refresher CAO does not change art. 6). review set to null."
+    },
+    {
+      "propositionId": "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+      "inputSha256": "612a28966bbe5f23ff4d0e5857a113731c715cf8deda761e836f2d89529e4594",
+      "outputSha256": "75f9dd6e6b037807658773efe90ff7937dceb104f322cf14bf5e0d131bcc3910",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1 / Opus b f1, merged] From 15 April 2023 art. 50quater (quality-assured organisers) and art. 50bis § 1 (five objectives the contractor must be able to prove at any time) of the royal decree of 25 January 2001 apply to the internal route; the 2023 CAO added the quality-assurance clause only to art. 4. The record left them out as 'not verified'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add both statutory conditions and replace the 'not verified' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidated royal decree (arts. 50bis § 1 and 50quater inserted by the royal decree of 7 April 2023, in force 15 April 2023) and the CAO of 14 September 2023 (art. 3 amends art. 4 only). Added two conditions with new evidence e8-e11; how an internal organiser meets art. 50quater is stated as unknown rather than asserted, and whether CAO arts. 3/9 content meets the statutory objectives is not verified. Added DEPENDS_ON lk-79448326 (statutory duty) instead of restating it; 'not verified' limitation removed.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-33cb258f1f8e074dfe7b2d65",
+            "p-e5fae1dd03b7a050504d5ff7",
+            "p-50257cbc9555c43d957381b9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2 / Opus b f2, merged] The recognised-centre route is an alternative way of meeting the same obligation, not an exception, and the action was phrased as a permission under kind obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "State the action as internal training or a recognised centre; move the centre route out of exceptions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action rewritten as the alternative routes (internal competent person with the Constructiv programme, or a recognised centre when the company will not or cannot organise it internally); exceptions emptied.",
+          "resolutionEvidence": ["e7", "p-7e145d9c047ccaa6c8c68ecc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af66b3ce54dcd2c97c2f6831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5373ed3db9979cb66c970c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-79448326-cb1b-4a88-9693-aeafd60330cd": "100a1cdd4e32e8d6fcaac4a9312ed3e603e5f19ca51953cbf1cbb1059c1c93db"
+      },
+      "notes": "Schema bumped to 1.2.0 for the DEPENDS_ON edge. review set to null."
+    },
+    {
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "inputSha256": "9bb612b26c4186fe4c219b7a88503db8192236107ccb8919c605dbd08087c1f1",
+      "outputSha256": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Timing is empty and 'must have followed' reads as a day-one precondition; CAO art. 7 § 3, art. 8 as replaced from 15 April 2023 and RD art. 50bis § 3 allow training within one month of starting.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the one-month window (if possible before starting) and list art. 8/8bis next to arts. 6-7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 7 § 3 (2022 CAO: within the month following start of employment, under art. 4 rules on coordinator sites), art. 8 second paragraph as replaced by art. 5 CAO 14 September 2023, and art. 50bis § 3 RD. Added a timing entry citing them (new e7-e12) and pointing to lk-b9a475b8, lk-c1325838 and lk-fafd84eb (art. 8bis) rather than restating them.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "p-b14f8248f188cd10de314836",
+            "p-ed1ad95963db515084fc936c",
+            "p-c991d05c6ff8dd53b9f60246"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] 'Exemptions and assimilations under arts. 6-7' does not show that an untrained worker may start and has one month (arts. 7 § 3, 8, 8bis; RD art. 50bis § 3); art. 4 could be read as a precondition to any site work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Refer to the training deadlines of arts. 7 § 3, 8 and 8bis and RD art. 50bis § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the new timing entry (see f1), which names the deadlines and their propositions; the exceptions entry is unchanged.",
+          "resolutionEvidence": ["e7", "e8", "e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Only workers are named; the statutory duty to provide the training lies on the contractor (RD art. 50bis § 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the employer as co-addressee.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now also names the contractor's statutory duty to give the training (art. 50bis § 1, evidence e13, proposition lk-79448326); the art. 4 duty itself remains worded on the workers as in the CAO.",
+          "resolutionEvidence": ["e13", "p-e5fae1dd03b7a050504d5ff7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fa0685116ca1e8053f0f133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9afc4f96ab8250a964f87c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Kept the two-reviewer disagreement resolved on the text: art. 4 itself says 'moeten ... gevolgd hebben', but arts. 7 § 3 and 8 give one month, so the timing matters. review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w2/stage-imp/run-lr5-opus-w2-4a83-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

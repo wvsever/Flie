@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
   "kind": "obligation",
-  "title": "A worker of an outside firm who works permanently in a host employer's establishment and believes he suffers violence or harassment from a host worker may use the host's internal procedure; the host contacts the outside employer so individual measures can be taken (Code art. I.3-43)",
+  "title": "A worker of an outside firm who works permanently in a host employer's establishment and believes he is the object of violence, harassment or unwanted sexual behaviour at work from a host worker may use the host's internal procedure; where individual prevention measures must be taken concerning that worker, the host makes the useful contacts with the outside employer so the measures can actually be taken (Code art. I.3-43)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -58,34 +58,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bepalingen van hoofdstuk IV, Afdeling 1, zijn niet van toepassing op de tijdelijke of mobiele bouwplaatsen als bedoeld in hoofdstuk V."
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-1111cf0b7c6a00b9cd3dd0c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die meent het voorwerp te zijn van geweld, pesterijen of ongewenst seksueel gedrag op het werk"
+    },
+    {
+      "id": "e7",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-6263a1c24ffb720b4dcc4962",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning bepaalt de voorwaarden en de nadere regels betreffende de toepassing van"
     }
   ],
   "actor": {
-    "text": "The employer in whose establishment an outside firm's worker permanently carries out work, and that outside worker.",
-    "evidenceIds": ["e1"]
+    "text": "The worker of an outside firm (entitlement) and the employer in whose establishment that worker permanently carries out work (obligation).",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Let the outside worker use the host's internal procedure; where individual prevention measures concern the outside worker, make the useful contacts with the outside firm's employer so the measures can actually be taken.",
+    "text": "The outside worker may use the host employer's internal procedure (an entitlement of the worker: 'kan een beroep doen'); where individual prevention measures must be taken concerning a worker of an outside firm, the host employer must make the useful contacts with the outside firm's employer so that the measures can actually be taken.",
     "evidenceIds": ["e2", "e3"]
   },
   "conditions": [
     {
-      "text": "Only for permanent work in the host's establishment and for conduct by a worker of the host employer.",
-      "evidenceIds": ["e4"]
+      "text": "Only for a worker who believes he is the object of violence, harassment or unwanted sexual behaviour at work by a worker of the employer in whose establishment he permanently carries out work.",
+      "evidenceIds": ["e6", "e4"]
     }
   ],
-  "exceptions": [
-    {
-      "text": "The reference to chapter IV section 1 of the Act suggests this does not cover temporary or mobile construction sites, where art. 13 of the Act excludes that section.",
-      "evidenceIds": ["e5"]
-    }
-  ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "Text read in the archived Justel consolidation of the Welfare Act of 4 August 1996 (welfare-act-1996, Dutch), whose title note gives text updates to 1 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign and the degree sign with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
-    "The exclusion for construction sites is our reading of the cross-reference and was not confirmed by guidance. 'Permanent' is not defined in this passage.",
+    "'Permanent' is not defined in art. I.3-43. Whether the rule applies on temporary or mobile construction sites is unknown (see applicability).",
+    "LR5 improvement 2026-12-12: an independent review found the recorded exception (no application on temporary or mobile construction sites, inferred from art. 13 of the Welfare Act) unsupported by the text; removed as an exception and recorded as an unknown in applicability, with art. 32bis, third paragraph of the Act. Title and conditions now name unwanted sexual behaviour; the action separates the worker's entitlement from the host's obligation.",
+    "LR5 improvement 2026-12-12: a blind final review (run-lr5-opus-w3-finF7-b) found this record compound (the outside worker's entitlement and the host's duty to make useful contacts have different actors and triggers) and that the complaint condition was wrongly applied to the host's duty, which by its words is not limited to a complainant; retained as SPLIT with two atomic successors. Text otherwise unchanged.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -96,14 +113,19 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Code art. I.3-43 and Welfare Act art. 13 read; the outside worker's access to the host's internal procedure matches and applies to field-service workers placed permanently at a host, with the exclusion of temporary or mobile sites marked as the researcher's reading."
+  "review": null,
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "BE",
+    "evidenceIds": ["e5", "e7"],
+    "limits": "Whether the rule reaches outside workers on a temporary or mobile construction site is not settled by the text and is unknown: art. I.3-43 refers to chapter IV, section 1 of the Welfare Act only to identify the outside-firm worker; art. 13 of the Act disapplies the provisions of chapter IV, section 1 on such sites, but does not by its words exclude a Code provision; art. 32bis, third paragraph of the Act empowers the King to set the rules for applying the psychosocial section to workers of outside firms continuously present in the host's establishment (reading: the likely legal basis of art. I.3-43; the Code article does not state it). The rule also requires permanent work in the host's establishment."
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the outside worker's entitlement to use the host's internal procedure (art. I.3-43, first paragraph) and the host employer's duty to make useful contacts with the outside employer (second paragraph), which have different actors and triggers; a blind Opus final review (run-lr5-opus-w3-finF7-b, 12 December 2026) also found the complaint condition wrongly narrowed the host's duty. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-2928203b-58d9-4d17-96a9-b917ab420c03",
+      "lk-6220d887-7001-4e2f-8b50-7bc05cb54a32"
+    ]
   }
 }

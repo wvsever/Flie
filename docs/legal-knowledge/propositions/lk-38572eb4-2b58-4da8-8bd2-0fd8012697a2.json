@@ -155,6 +155,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "door een bevoegde ambtenaar van het Rijksinstituut voor de sociale verzekeringen der zelfstandigen"
+    },
+    {
+      "id": "e16",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-072f5b1e24ca60449d04edec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De ambtenaar bedoeld bij artikel 17ter kan, wanneer verzachtende omstandigheden aanwezig zijn, een\nadministratieve geldboete onder het in § 1, § 1ter en § 1quater vermelde minimumbedrag of onder het in §\n1quinquies vermelde bedrag opleggen zonder dat de geldboete lager mag zijn dan 40 pct. van dat bedrag."
+    },
+    {
+      "id": "e17",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-072f5b1e24ca60449d04edec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dezelfde beslissing waarin hij een administratieve geldboete oplegt, kan de bevoegde ambtenaar geheel of\ngedeeltelijk uitstel van de tenuitvoerlegging van de betaling van die geldboete toekennen."
+    },
+    {
+      "id": "e18",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-072f5b1e24ca60449d04edec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het uitstel is enkel mogelijk indien de bevoegde ambtenaar in de referteperiode geen andere administratieve\ngeldboete heeft opgelegd aan de betrokkene."
+    },
+    {
+      "id": "e19",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer het Rijksinstituut voor de sociale verzekeringen der zelfstandigen vaststelt dat een aannemer\nof onderaannemer sociale schulden heeft"
     }
   ],
   "actor": {
@@ -162,8 +202,8 @@
     "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "May be fined administratively; the fine can cause it to be shown on checkinhoudingsplicht.be as itself subject to withholding. In law the fine equals the art. 15/1 § 6 amount per infringement, capped; an unpaid fine is itself a social debt under art. 15/1 § 1, 5°, which after notice and fifteen days can lead to listing in the public database.",
-    "evidenceIds": ["e1", "e2", "e3", "e7", "e8"]
+    "text": "May be fined administratively; the fine can cause it to be shown on checkinhoudingsplicht.be as itself subject to withholding. In law the fine equals the art. 15/1 § 6 amount per infringement, capped; an unpaid fine is itself a social debt under art. 15/1 § 1, 5°. Listing in the public database after notice and fifteen calendar days (art. 15/1 § 4) applies only to a contractor or subcontractor, so only where the fined party is itself a contractor or subcontractor within art. 15/1 § 1, and only where the threshold and exclusions of art. 15/1 § 1 do not take the amounts out.",
+    "evidenceIds": ["e1", "e2", "e3", "e7", "e8", "e19"]
   },
   "conditions": [
     {
@@ -175,7 +215,12 @@
       "evidenceIds": ["e12"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Law (art. 17bis § 2): where mitigating circumstances exist, the art. 17ter official may impose a fine below the § 1quinquies amount, but not below 40% of it; in the same decision the official may suspend payment of the fine in whole or in part, which is possible only if the official imposed no other administrative fine on the person in the reference period (five years in the consolidated text).",
+      "evidenceIds": ["e16", "e17", "e18"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -206,6 +251,7 @@
     "Repeat fine checked 2026-12-08 against royal-decree-38-1967 art. 17bis § 2/1 (Justel consolidation to 1 June 2026): the law says a doubled fine 'kan' be imposed for a repeat within one year of the notice of the first fine decision; DLPA (SECONDARY) says it 'wordt verdubbeld' and omits the one-year window. The law's wording governs. Reading the doubled amount as uncapped follows from the paragraph's text, which names only 'het dubbele van het bedrag bedoeld in artikel 15/1, § 6'; no archived decision or guidance confirms how RSVZ applies it. DLPA's red-status condition (sector principal, unpaid fine) is consistent with the fine being a social debt under art. 15/1 § 1, 5° but is not stated in any law. Secondary sources name no legal text for the start date or phasing.",
     "The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-11: added the art. 17bis § 2 mitigation (not below 40% of the § 1quinquies amount) and suspension of payment as an exception (e16 to e18, passage p-072f5b1e24ca60449d04edec), and limited the public-database listing to a fined party that is itself a contractor or subcontractor, as art. 15/1 § 4 names only those (e19). The labour courts' power on appeal in the same paragraph refers to the art. 17bis minimum amount and is not applied here.",
     "Second-reader check 2026-12-08: the condition that a competent RSVZ official establishes the infringement had no supporting quote; e15 added from the same passage (art. 17bis § 1quinquies). Note the law's own wording is 'loopt een administratieve geldboete ... op' (incurs), where the RSZ and RSVZ pages say a fine 'kan' be imposed; amounts, cap, index fraction and the repeat rule were re-read and agree."
   ],
   "secondOpinions": [
@@ -216,14 +262,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "8b69d9ec25b4c1969329c3564a4789baad7cac6bc7687d08e89bf63049eeebf8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree no. 38 arts. 15/1 and 17bis (para. 1quinquies and 2/1), the 2025 index decree, the RSZ and RSVZ pages (guidance) and the DLPA article (commentary) were read; the fine, its cap, the index fraction and the repeat rule match the law and each source is labelled; the base difference is documentation-only conflict 18."
-  }
+  "review": null
 }

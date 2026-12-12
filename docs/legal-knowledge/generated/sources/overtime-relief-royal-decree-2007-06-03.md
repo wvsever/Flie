@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/overtime-relief-royal-decree-2007-06-03.html)
 
+Explicit source-ID mentions in regulatory register: [REG-f8914123-76ae-408a-ad42-755998d8c635](../topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |

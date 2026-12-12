@@ -155,6 +155,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "moeten er in die juridische entiteit in de loop van het kwartaal minstens 3 werknemers tegelijkertijd tewerkgesteld zijn"
+    },
+    {
+      "id": "e16",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "sourceSha256": "3d2333d50f810789b57fffb0eeddc19c401ca6e0fde9ec67650a6e541dffd93c",
+      "passageId": "p-f3f853a046224e55715f4d22",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor juridische entiteiten die geen deel uitmaken van een TBE, verandert er niets."
+    },
+    {
+      "id": "e17",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "sourceSha256": "3d2333d50f810789b57fffb0eeddc19c401ca6e0fde9ec67650a6e541dffd93c",
+      "passageId": "p-75fcdde9e0566e50485630a5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "behalve in het geval meerdere 1ste of nde verminderingen bij 1 werkgever toegepast werden; dit was echter reeds uitzonderlijk"
+    },
+    {
+      "id": "e18",
+      "sourceId": "rsz-first-recruitment-reduction",
+      "sourceSha256": "3d2333d50f810789b57fffb0eeddc19c401ca6e0fde9ec67650a6e541dffd93c",
+      "passageId": "p-75fcdde9e0566e50485630a5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de werkgever zal dan moeten kiezen voor wie hij een bepaalde vermindering toepast"
     }
   ],
   "actor": {
@@ -162,8 +192,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Opens the right only if the hire is additional employment and not a replacement within the TBE: A = the maximum number of heads employed at the same time in the TBE during the 12 months (day to day) before the hire, leaving out the 5 calendar days with the highest numbers; B = the workers hired on the first day by the new employer plus those still employed by the other employers in the TBE; the right opens if B exceeds A by at least one.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "For an employer that belongs to a simultaneous or historical TBE: opens the right only if the hire is additional employment and not a replacement within the TBE: A = the maximum number of heads employed at the same time in the TBE during the 12 months (day to day) before the hire, leaving out the 5 calendar days with the highest numbers; B = the workers hired on the first day by the new employer plus those still employed by the other employers in the TBE; the right opens if B exceeds A by at least one.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e16"]
   },
   "conditions": [
     {
@@ -179,7 +209,12 @@
       "evidenceIds": ["e14", "e15"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Exception to the retention of rights opened by a hire before 1 January 2022: where several 1st or nth reductions were applied at one employer, the employer must choose for whom it applies a given reduction.",
+      "evidenceIds": ["e17", "e18"]
+    }
+  ],
   "timing": [
     {
       "text": "These TBE counting rules apply to workers hired after 31 December 2021; rights opened by a hire before 1 January 2022 are kept.",
@@ -197,16 +232,8 @@
     "Source: RSZ administrative instructions for the DmfA, edition 2026/4, chapter on the first-recruitment target-group reduction (text-only snapshot). This is an administrative instruction of the social security office, not legislation; it explains the Programme Act (I) of 24 December 2002 (arts. 336 and 342, not archived), the Act of 16 October 2023 on various social security provisions (not archived) and the Programme Act of 30 May 2026 (archived as programme-act-2026; arts. 103 to 108 amend the reduction from 1 July 2026, see lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab). The royal decree on transitional rules (Programme Act 2026 art. 107) is not archived. The text was confirmed unchanged against the live page on 8 December 2026 (archived as rsz-first-recruitment-reduction-2026-12-08; same words apart from spacing and page navigation).",
     "The snapshot is a flattened text export: tables are split into one cell per line and the order of some blocks is mixed (for example the end of the list of excluded workers appears in passage p-7db3218b2ecef5924e28cb03 after a worked example). Quotes are taken within single lines.",
     "For Flie: Flie does not compute DmfA reductions; these rules matter for payroll-export reconciliation and for showing an administrator which hire may open which reduction rank. Any value shown is the company's or its social secretariat's, not a Flie determination.",
+    "LR5 improvement 2026-12-11: the A/B test is now stated for an employer in a TBE, as RSZ describes it ('geen werknemer vervangen binnen een TBE'); for legal entities outside a TBE RSZ says 'verandert er niets' (e16), but how the replacement test applies to them is not stated in the archived text (unknown). The RSZ exception to the retention of pre-2022 rights (several reductions of the same rank at one employer) was added.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "191e27501b8ea519c6b036e218539557a8bf5de0d8a1c40238415732aebab984",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: it matches the RSZ DmfA instructions."
-  }
+  "review": null
 }

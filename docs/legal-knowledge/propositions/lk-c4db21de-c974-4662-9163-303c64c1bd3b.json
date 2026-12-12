@@ -105,6 +105,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "vingt-cinquième jour du mois qui suit chaque trimestre civil, lorsque le chiffre d'affaires annuel, hors taxe sur"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-f8accbbebd3b15bba74c3560",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt het eerste lid vervangen als volgt:\n\" � 2. In afwijking van paragraaf 1, mag de belastingplichtige een kwartaalaangifte indienen, uiterlijk de vijfentwintigste dag van de maand na ieder kalenderkwartaal, wanneer de jaaromzet, exclusief belasting over de toegevoegde waarde, voor de volledige economische activiteit niet meer bedraagt dan 2.500.000 euro.\"."
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 10 januari 2026"
     }
   ],
   "actor": {
@@ -118,7 +138,7 @@
   "conditions": [
     {
       "text": "Quarterly filing allowed when annual turnover excluding VAT does not exceed EUR 2,500,000 for the whole economic activity; excluded when monthly intra-EU listings are due.",
-      "evidenceIds": ["e3", "e4", "e5"]
+      "evidenceIds": ["e3", "e4", "e5", "e11"]
     }
   ],
   "exceptions": [],
@@ -134,6 +154,10 @@
     {
       "text": "Text from 10 January 2026 according to the publisher.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The single EUR 2,500,000 condition for quarterly returns results from art. 6 of the royal decree of 17 December 2025, which replaced art. 17, § 2, first subparagraph of royal decree no. 1; that decree came into force on 10 January 2026 according to the Justel header (its chapter 4 and art. 11 have other dates).",
+      "evidenceIds": ["e11", "e12"]
     }
   ],
   "quantities": [
@@ -145,7 +169,9 @@
   "limitations": [
     "Research package rq-ea89e402a67b40f64b5d1ec7da6cc531.",
     "Source: unofficial FisconetPlus coordination of the VAT royal decrees in French (updated to the royal decree of 14 February 2026), copy hosted by a chamber of commerce; registered as a SECONDARY source extracted with gaps, not the authentic text. Version notes are the publisher's; force on 9 December 2026 was not verified against the Belgian Official Gazette.",
+    "The archived Justel consolidation of royal decree no. 1 (vat-royal-decree-1-1992, art. 17, passage p-32b72a0c98fd312b8c980ca0) is stale on this point: it still shows the former § 2 with a second condition of at most EUR 250,000 turnover from energy products, mobile phones and computers, and motor land vehicles, which the royal decree of 17 December 2025 (art. 6, LEGISLATION source vat-royal-decree-2025-12-17) removed.",
     "For Flie: Flie does not file VAT returns; mentioned only so that Flie's export timing is not presented as a filing service.",
+    "LR5 improvement 2026-12-11: added the binding amending royal decree of 17 December 2025, art. 6, as evidence for the EUR 2,500,000 quarterly-return condition and its entry into force, and a warning that the archived Justel consolidation of royal decree no. 1 still shows the pre-2026 sector sub-threshold. The formal review no longer binds this wording and was cleared.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -156,14 +182,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "f968581ff89765cc048b3d32f4ed60a2efc4f28cf56df912c832d9a36ba2ca95",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 17 of royal decree no. 1 (text from 10 January 2026) was read in full in the unofficial French FisconetPlus collection (a secondary source) and the deadlines and threshold match. It applies to a company running Flie as a filer of periodic VAT returns; Flie files nothing."
-  }
+  "review": null
 }

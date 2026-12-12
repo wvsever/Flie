@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-54f4b069-3d78-4469-9102-41972e11137d",
   "kind": "obligation",
   "title": "Employer gives the Committee all information needed for informed advice, keeps the annex II.1-1 documentation and environmental reports available, and keeps the order form, delivery documents and commissioning report for work equipment, PPE and collective protection available to it with a regular overview (Code art. II.7-14)",
@@ -55,31 +55,48 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "en legt hij regelmatig een verslag of overzicht ter bespreking voor aan het Comit"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van de hoofdstukken II en III van deze titel wordt onder Comit"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de vakbondsafvaardiging, en, bij ontstentenis van een vakbondsafvaardiging, de werknemers zelf, overeenkomstig de bepalingen van artikel 53 van de wet."
     }
   ],
   "actor": {
-    "text": "Employer.",
-    "evidenceIds": ["e1"]
+    "text": "Employer, towards the Committee, which for this article (chapter III of title 7) means the Committee for prevention and protection at work, failing one the union delegation, failing that the workers themselves (art. II.7-1, first paragraph; art. 53 of the Act of 4 August 1996).",
+    "evidenceIds": ["e1", "e6", "e7"]
   },
   "action": {
-    "text": "Gives the Committee all information needed to advise with full knowledge, and keeps available to it the documentation on well-being and the internal and external environment whose content is set in annex II.1-1.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Gives the Committee all information needed to advise with full knowledge; keeps available to it the documentation on well-being and the internal and external environment whose content is set in annex II.1-1; and keeps the order form, delivery documents and commissioning report for the choice, purchase and use of work equipment, PPE and collective protective equipment available for inspection by the Committee, regularly submitting a report or overview to it for discussion.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
-  "conditions": [
-    {
-      "text": "The order form, delivery documents and commissioning report for the choice, purchase and use of work equipment, PPE and collective protective equipment are kept for inspection by the Committee, and a report or overview is regularly submitted for discussion.",
-      "evidenceIds": ["e4", "e5"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Research package rq-994ce29a51cc82d32f71c317568024b0 (wellbeing-at-work-code-2017). Passages: p-acb2236d09b7a1af657c912a (Art. II.7-14).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
+    "Art. II.7-14 is in chapter III of title 7 of book II (heading at the end of passage p-bd2d47ec839356acea57a277); art. II.7-1, first paragraph, defines 'Committee' for chapters II and III, so in a company without a Committee the duty runs to the union delegation or, failing that, to the workers themselves.",
     "Annex II.1-1 was not read. The paragraphs on environmental permits and nanomaterials were read and are not modelled.",
     "Relevance to Flie: if Flie records equipment purchases or PPE issues, it could export an overview for the Committee or workers; the documents themselves remain company records.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12: the actor now states the meaning of 'Committee' under art. II.7-1 (Committee, failing it the union delegation, failing that the workers themselves), with evidence e6 and e7 and a dependency on lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853; the equipment-documents duty was moved from conditions into the action, because it is a further obligation ('Bovendien'), not a condition. Found in two blind Opus initial reviews of package lp-ec23101a997d334a6589272d."
   ],
   "secondOpinions": [
     {
@@ -89,14 +106,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. II.7-14 was read in full with art. II.7-1 and matches. It applies to every employer, towards the Committee or, failing one, the union delegation or the workers themselves; annex II.1-1 was not read. Not legal advice."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853",
+      "evidenceIds": ["e6", "e7"],
+      "note": "Art. II.7-1, first paragraph, defines 'Committee' for chapters II and III of title 7, which include art. II.7-14; the target records that definition."
+    }
+  ]
 }

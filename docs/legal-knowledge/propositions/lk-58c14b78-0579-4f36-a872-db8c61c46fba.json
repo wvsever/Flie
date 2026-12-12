@@ -8,23 +8,23 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Can be fined EUR 50 to 1,250; examples include refusing to answer an information request or to grant access to business premises.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Can be fined EUR 50 to 1,250; examples include refusing to answer an information request or to grant access to business premises. Procedure, not an exception: requests for remission or reduction of these fines are decided by the fiscal mediation service.",
+    "evidenceIds": ["e1", "e2", "e7"]
   },
   "conditions": [
     {
-      "text": "Repetition counts only prior fines within the 4 calendar years before the year of the new sanction.",
-      "evidenceIds": ["e3"]
+      "text": "Earlier infringements (good-faith scale) are disregarded when no infringement at all was sanctioned in the four calendar years preceding the calendar year in which the new infringement is to be sanctioned; the four-year window is a test for disregarding earlier infringements, not a limit on which earlier fines count.",
+      "evidenceIds": ["e3", "e8"]
+    },
+    {
+      "text": "Cumulatively, an infringement counts as a second or later infringement only if, when it was committed, the offender had already been notified of the fine for the earlier infringement.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "exceptions": [
     {
       "text": "Nil fine where the infringement results from circumstances beyond the will of the debtor or co-debtor.",
       "evidenceIds": ["e4"]
-    },
-    {
-      "text": "Requests for remission or reduction are decided by the fiscal mediation service.",
-      "evidenceIds": ["e7"]
     }
   ],
   "timing": [],
@@ -39,7 +39,8 @@
     "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
     "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
     "Circular cites art. 84 WMGI and art. 11 of the implementing royal decree. This scale is separate from the administrative fine for failure to withhold under the contractor mechanism (art. 393 WIB 92, described in a different passage of the circular not assigned to this package; the statute is archived as income-tax-code-art-393).",
-    "Cross-check 2026-12-08: royal-decree-2019-12-20 art. 11 (p-67e98bc7645665782d13aebb, p-c9ed53316e1749c472f80593) sets the scale: nil for an infringement due to circumstances beyond the debtor's or co-debtor's control; EUR 50, 125, 250, 625 and 1,250 for the first, second, third, fourth and following infringements not due to bad faith; EUR 1,250 for bad faith or intent to evade payment. Arts. 12 and 13 (p-8e89e9c6ca7c708e2a610d93, p-6f39d30424f9eaacd8f03d30) disregard earlier infringements when none was sanctioned in the four preceding calendar years, and count a second infringement only after notice of the fine for the earlier one. This matches the circular. WMGI art. 84 itself is not archived. Current force not certified."
+    "Cross-check 2026-12-08: royal-decree-2019-12-20 art. 11 (p-67e98bc7645665782d13aebb, p-c9ed53316e1749c472f80593) sets the scale: nil for an infringement due to circumstances beyond the debtor's or co-debtor's control; EUR 50, 125, 250, 625 and 1,250 for the first, second, third, fourth and following infringements not due to bad faith; EUR 1,250 for bad faith or intent to evade payment. Arts. 12 and 13 (p-8e89e9c6ca7c708e2a610d93, p-6f39d30424f9eaacd8f03d30) disregard earlier infringements when none was sanctioned in the four preceding calendar years, and count a second infringement only after notice of the fine for the earlier one. This matches the circular. WMGI art. 84 itself is not archived. Current force not certified.",
+    "LR5 improvement 2026-12-10: the repeat-offence condition was corrected (reviews run-lr5-opus-bd58-a and -b). It said only fines in the last four calendar years count; royal-decree-2019-12-20 art. 12 (p-8e89e9c6ca7c708e2a610d93) instead disregards earlier infringements only when none was sanctioned in the four calendar years before the year of the new sanction, and art. 13 (p-6f39d30424f9eaacd8f03d30) and the circular's second indent add the cumulative condition that the earlier fine had been notified before the new infringement was committed. The remission or reduction statement moved from the exceptions to the action as a procedural note. WMGI art. 84 itself is still not archived."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -113,6 +114,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In geval van verzoeken tot kwijtschelding of vermindering van deze boeten, beslist de fiscale bemiddelingsdienst over deze verzoeken (133)."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-2019-12-20",
+      "sourceSha256": "82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7",
+      "passageId": "p-8e89e9c6ca7c708e2a610d93",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De vorige overtredingen die bedoeld zijn in punt B van artikel 11 worden niet in aanmerking genomen voor de vaststelling van het toe te passen bedrag van de geldboeten wanneer geen enkele overtreding werd bestraft voor de laatste vier kalenderjaren die het kalenderjaar voorafgaan waarin de nieuwe overtreding moet worden bestraft."
+    },
+    {
+      "id": "e9",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-2d3fe1afccd2b7157a348e03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- dat op het ogenblik waarop de nieuwe overtreding werd begaan, de geldboete waarmee de eerdere overtreding werd bestraft ter kennis werd gebracht van de overtreder."
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-2019-12-20",
+      "sourceSha256": "82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7",
+      "passageId": "p-6f39d30424f9eaacd8f03d30",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is een tweede of volgende overtreding aanwezig wanneer op het ogenblik waarop een nieuwe overtreding wordt begaan, aan de overtreder kennis is gegeven van de geldboete die de vorige overtreding heeft bestraft."
     }
   ],
   "secondOpinions": [
@@ -123,14 +154,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read point 5.1 of circular 2024/C/88 on administrative fines, which the limitations match to art. 11 of the saved royal decree of 20 December 2019; the fine is a power ('kan'). It is guidance, not law; it applies to a company that breaks the recovery code, which holds the withholding duty on payments to contractors."
-  }
+  "review": null
 }

@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a4967f8b1d6a749298f0adf2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-36d12dd0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2",
+  "startedAt": "2026-12-11T17:59:44Z",
+  "completedAt": "2026-12-11T18:01:30Z",
+  "assigned": [
+    "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+    "lk-1d8287a9-ef3d-406c-93e4-02e3fb100efa",
+    "lk-58d28642-49c5-4378-ae0b-07f8f46f1b93",
+    "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+    "lk-6fc159b4-1198-4c9f-9795-efad417462b2",
+    "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+    "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+    "lk-d771d88f-8d08-40a7-8545-c030ef35749d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+      "inputSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action combines annex VI.3-4 point 3 (working-time organisation, two-hour limit, breaks; the rule art. VI.3-66 refers to) with point 4 (visual and auditory contact), which is a separate, independently amendable requirement under its own heading and is not referred to by art. VI.3-66. The second condition (technical referential item 2.3.20 of annex VI.4-2) is a separate documentation duty of recognised removers rather than a prerequisite. Content is accurate against p-315c51ec6cab8ff62f0daab3, p-60b78326c55fad5a9e8590ab and p-d4673e9953f63912e2780462; non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e9"],
+          "proposedCorrection": "Optionally split point 4 (visual and auditory contact) into its own record, or note in a limitation that point 4 is a separate requirement not covered by art. VI.3-66.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746fca20efb77037e88be0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4673e9953f63912e2780462",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer whose workers remove asbestos with the hermetically sealed zone technique (recognised removers); negative scenario: simple-handling or glove-bag work is outside this annex point.",
+        "blind": true
+      },
+      "notes": "Verified: annex VI.3-4 replaced by annex II of the decree (art. replacing it, archived HTML); art. VI.3-66 sits in chapter X, section 5 (hermetic zone) of the consolidated Codex; entry into force 22 December 2025 (art. 64). Title, exception (longer periods with favourable advice of the occupational physician) and Committee advice condition match the text."
+    },
+    {
+      "propositionId": "lk-1d8287a9-ef3d-406c-93e4-02e3fb100efa",
+      "inputSha256": "afba7223db5598b0d775e36178d728c24ce7728b20730184a4350b2aaa078f6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The action lists field 39 (medical care given at the employer, in the CARE section of the form, not the employment and wage part) and field 56 (working pensioner), which the title omits; fields 48 (NSSO affiliation) and 63 (health insurance fund) of the same part are neither in the title nor the action. The record is labelled form, not law, and the listed field labels match p-3bbd13bb0220beaab140edbf and p-69233c84a72ee40540117c28; non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Align title and action: either drop field 39 from the action (it belongs to the care section) or mention it and field 56 in the title; optionally note fields 48 and 63.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6361546c1807e4fb663aeb8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bbd13bb0220beaab140edbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a76581d18e06d4ec93d048d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee163daed485615bc578b690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69233c84a72ee40540117c28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f240d7fa88346e44b6d283af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afba7223db5598b0d775e36178d728c24ce7728b20730184a4350b2aaa078f6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer declaring a work accident of a worker uses this Fedris private-sector form; negative scenario: it states no legal duty and does not apply to public-sector victims.",
+        "blind": true
+      },
+      "notes": "Form fields 49-62 and the prevention adviser name match both archived form versions; authority correctly given as a form, not law; no legal duty is inferred."
+    },
+    {
+      "propositionId": "lk-58d28642-49c5-4378-ae0b-07f8f46f1b93",
+      "inputSha256": "a4f9ca4e4415d07208dd798ce8e5fcfa82993da0df4d6b02b096fb459bcb2c97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2cb9dcfe51c353c66a04502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c8c3d956ab1004f6d3f45e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5354d0bad1a8ab94ab92a448",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Fedris list of contract categories covered by art. 1/1 (not archived)"],
+      "attestation": {
+        "propositionSha256": "a4f9ca4e4415d07208dd798ce8e5fcfa82993da0df4d6b02b096fb459bcb2c97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing apprentices or work-based trainees within a legal framework is covered; negative scenario: a training organised outside any legal framework is excluded.",
+        "blind": true
+      },
+      "notes": "Art. 1/1 paragraphs 1, 2 and 6 match p-66c8c3d956ab1004f6d3f45e; inserted by law of 21 December 2018, in force 1 January 2020. The 'condition' about the King designating the employer and the Fedris list is context, not a prerequisite; the art. 86/1 special-regime paragraph is not mentioned but changes nothing stated."
+    },
+    {
+      "propositionId": "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+      "inputSha256": "dce189aa17ea44a1a362a4f7c927d9c57a8b5fc41d27ffc80b3787e1db6091c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71f15286f7d35ade17e9733c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8dcc4b436c41b1f6d5b001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f054f14e2668d904a6111ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under art. 35 widening or restricting the notion of pay; law of 29 June 1981 art. 38 section 3novies ceiling amount (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dce189aa17ea44a1a362a4f7c927d9c57a8b5fc41d27ffc80b3787e1db6091c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the pay basis for work-accident compensation of any covered worker of a Belgian construction company; negative scenario: reimbursed actual travel costs or work clothing are not pay.",
+        "blind": true
+      },
+      "notes": "Inclusions, the seven exclusions, the holiday-pay rule and its white-collar exception, the CAO floor and the art. 35bis carve-out match p-8e8dcc4b436c41b1f6d5b001 and p-f054f14e2668d904a6111ea0. The title list is shortened but the limitations say so; royal decrees widening or restricting pay and the art. 38 ceiling amount are unread and stated as such."
+    },
+    {
+      "propositionId": "lk-6fc159b4-1198-4c9f-9795-efad417462b2",
+      "inputSha256": "62eb82538f7c9066ae21d675176c3e148b6180ae7a5856536a41567d7cbe075b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-580946cf9499e940a5342ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62eb82538f7c9066ae21d675176c3e148b6180ae7a5856536a41567d7cbe075b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers workers of a Belgian construction company, notably on multi-day assignments away from home; negative scenario: a recreation route the employer expressly forbade is not assimilated.",
+        "blind": true
+      },
+      "notes": "Points 1-6 and 10-12 of art. 8 section 2 match p-7c1fbed08a351178779ef9ac and p-a828203a57dc251368efad8a, including the employer-prohibition proviso for recreation routes and the employer-permission condition for job seeking; points 7-9 correctly flagged as port, maritime and home workers; list correctly non-exhaustive."
+    },
+    {
+      "propositionId": "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+      "inputSha256": "b78cd83ea3debcb3db02f560b1a63387518a38691cafe1995883f9b8a42e3504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b78cd83ea3debcb3db02f560b1a63387518a38691cafe1995883f9b8a42e3504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to commuting accidents of workers of a Belgian construction company; negative scenario: an unjustified detour for private reasons breaks the normal route.",
+        "blind": true
+      },
+      "notes": "Art. 8 section 1 rule, threshold definition, the two justified detours (1991) and the deemed-at-work cases (union duties, works council or committee, training in normal hours, occupational physician visits) match p-7c1fbed08a351178779ef9ac. Deemed-at-work cases sit under conditions though they are a separate deeming rule; non-material."
+    },
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "SELF_CONTAINED probe: the title states the part-time rule for 'a part-time worker' without the art. 37, d) exclusion for a victim drawing a retirement or survivor's pension (p-572b3e6d637172146b905062), which the record does carry under exceptions. Non-material because the exception is in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the title: 'except for a victim drawing a retirement or survivor's pension (art. 37, d)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to part-time workers of a Belgian construction company in temporary incapacity after a work accident; negative scenario: a working pensioner falls under art. 37 instead.",
+        "blind": true
+      },
+      "notes": "Art. 37bis sections 1 and 2 match p-7fa26339daaa23799b7adae9; the pensioner exception from art. 37, d) and the art. 37ter limitation are correctly stated; no graph edge required as the exception is held in lk-d771d88f."
+    },
+    {
+      "propositionId": "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+      "inputSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585dbf6767eff317319d1f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every covered worker of a Belgian construction company; negative scenario: an accident outside the contract's performance not caused by a third party because of it is not a work accident under art. 7 (subject to art. 8).",
+        "blind": true
+      },
+      "notes": "Art. 7 definition, presumption, third-party paragraph, terrorism paragraph and telework presumption match p-73b058cbe9f191d69c3845b8. The terrorism paragraph's commencement (undetermined, at the latest 1 May 2008) is not given in timing; non-material for current application."
+    },
+    {
+      "propositionId": "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+      "inputSha256": "cc260051e095344fe01ee39dea7d234ae9b66c08c8decec201af48a821cadd61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc260051e095344fe01ee39dea7d234ae9b66c08c8decec201af48a821cadd61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction employer whose workers wear full-face masks during asbestos work; negative scenario: work without a full-face mask is not addressed.",
+        "blind": true
+      },
+      "notes": "FAQ answer quoted accurately from p-8136b1120603cd08b80ac256; the record is correctly typed as reference and labelled guidance, not law, with no legal conclusion drawn from Labour Act art. 19 (p-cc64248a0e5facaae025e8a0). Company decides how to record such breaks, consistent with D-047877e9."
+    },
+    {
+      "propositionId": "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+      "inputSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to working pensioners employed by a Belgian construction company who suffer a work accident; negative scenario: a victim not drawing a retirement or survivor's pension falls under the general base-wage rules.",
+        "blind": true
+      },
+      "notes": "Points a) to d) of art. 37 match p-572b3e6d637172146b905062 word for word in substance; in force 27 January 2019. Art. 34 appears as context elsewhere in the bundle; the derogation from art. 34, second paragraph, is correctly framed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

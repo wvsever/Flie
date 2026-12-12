@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7542c34a7f4b07604c3288ab",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-74da-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c1ffe197e7e9e9b4fb2b161097aaf7e77582b6d8",
+  "startedAt": "2026-12-11T18:09:44Z",
+  "completedAt": "2026-12-11T18:13:46Z",
+  "assigned": ["lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+      "inputSha256": "105b76dd658122beeabcc72dee22d2b15622fd930657ad617c060cc6799ae3f4",
+      "outputSha256": "2ea717645e4e73e623c4334a7ede0c6117d6a6df3fed1f50fce96771e1abc701",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Orchestrator follow-up] The record states the art. 4 § 2 registration and special-declaration duty with empty exceptions, but the fidelity stamps agreement 117345 excludes student employment contracts from the whole agreement (art. 1 § 1, unchanged by 151099; EN sheet p-28515294c67895ae608f94b3), and from 1 January 2019 art. 1 § 2 as replaced by agreement 151099 takes the provisions 'concerning the payment of the contributions' for bad-weather stamps out for all foreign employers and, for fidelity stamps, for EU-established foreign employers whose workers already receive comparable benefits, subject to the art. 1 § 3 Inspection reservation. Employers outside the DmfA are typically exactly these foreign posting employers, so the omission is material. Art. 1 § 3 also sets a separate registration with OPOC met automatically by Limosa, which the record called unexplained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the student-contract and foreign-employer exclusions as exceptions with negative scenarios, state the art. 1 § 3 Limosa registration and leave its link to the art. 4 § 2 registration unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived texts: deposited agreement 117345 art. 1 § 1 (student exclusion) and art. 4 § 2 (matches the sheet), agreement 151099 arts. 2-4 (replaced art. 1 § 2, new § 3, in force 1 January 2019), EN/FR sheets. Added three exceptions (student contracts; bad-weather payment provisions not applying to foreign employers; fidelity payment provisions not applying to EU employers with comparable benefits, with the Inspection reservation), each with a negative scenario; that these exclusions reach art. 4 § 2 is marked as a reading of 'payment of the contributions'. The action now states the art. 1 § 3 Limosa registration, with its relation to the pre-start registration left unknown; the stale limitation was rewritten and two LR5 limitation lines added. Same quotes as lk-3642b7cf and lk-d3319921 reused; review set to null.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-28515294c67895ae608f94b3",
+            "p-4559eda960173cb7f0cdb102",
+            "p-7e97273d9b6875796b1c1dc1",
+            "p-66e26472dc0a3b144dce0a0c",
+            "p-aa7fe89b8fc30ba3f2df7fd7",
+            "p-1687a4f55f54c881ed9763ce",
+            "p-68b84edbd3256fabbaeca251"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9028d8bb747903c5ec59c85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: exceptions added for the student-contract exclusion (art. 1 § 1) and the post-2019 foreign-employer exclusions (art. 1 § 2 as replaced by 151099, with the § 3 Inspection reservation); art. 1 § 3 Limosa registration stated in the action; stale limitation rewritten; deposited art. 4 § 2 quoted (e22). Pre-2019 art. 1 § 2 wording not quoted; later amendments after the 13/10/2026 sheet not searched."
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-98635e07cfe760d386f75ce0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p61-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:48:47Z",
+  "assigned": [
+    "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+    "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+    "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+    "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+    "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+    "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-88434593-6337-457f-91b4-3de21c9dd3c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+      "inputSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11, first paragraph, ends 'onverminderd, wat betreft de handelsvertegenwoordigers, het bepaalde in de wet tot instelling van hun statuut': the end-of-employment deadline is without prejudice to the commercial representatives' statute. The exceptions array is empty and the title states the deadline without this reservation. Also, art. 12 (final-settlement receipt) is listed as a condition although it is independent context. Rarely relevant in construction, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add an exception: 'Without prejudice, for commercial representatives, to the Act establishing their statute (art. 11, first paragraph).' Move the art. 12 note to limitations or context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 11 text verified against the bundle and full context (arts. 1, 9bis, 10, 13, 47bis). Art. 47bis treats payment in breach of art. 11, second and third paragraphs, as non-payment; worth a note but not required. Negative scenario: an ongoing contract is governed by art. 9 pay dates, not art. 11."
+    },
+    {
+      "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+      "inputSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says pay for 'hours above 40 a week' is deferred to the pay period of the recovery rest. Art. 9bis § 1 applies only 'bij toepassing van artikel 26bis', i.e. to overruns that must be offset by recovery rest. Two cases fall outside it. Voluntary overtime under Labour Act art. 25bis is not counted for the art. 26bis average (art. 26bis § 1, 'artikelen 25bis en 26, § 1, 1° en 2°'). Up to 91/130/143 hours a year are excluded from the average at the worker's request under art. 26bis § 2bis. Neither generates recovery rest, so no deferral is anchored. Labour Act art. 29 § 4 also lets a CAO convert the overtime premium into extra recovery rest, which qualifies the condition 'premiums are paid on art. 9 dates'. Whether hours between the statutory 38-hour week (Labour Act art. 19) and 40 hours fall under the 'lower limit set by CAO' wording is not addressed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add a negative scenario and exceptions. Voluntary overtime hours (Labour Act art. 25bis) and hours excluded from the average at the worker's request (art. 26bis § 2bis) give no recovery rest and are not deferred by art. 9bis; their wage follows art. 9. The premium of art. 29 § 1 follows art. 9 unless a CAO under art. 29 § 4 converts it into recovery rest. Narrow the title to 'hours above 40 a week that must be recovered under Labour Act art. 26bis'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Collective agreements of PC 124 on working-time limits below 40 hours (not read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 9bis text verified. Art. 26bis § 3, fourth paragraph (six-month cut-off), matches the current consolidated Labour Act. Labour Act arts. 25bis, 26bis §§ 1, 2bis and 3, and 29 were read through the archive."
+    },
+    {
+      "propositionId": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "inputSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae8df0f967e47c7af5eac72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Arts. 16 to 19bis Work Rules Act and art. 23 Wage Protection Act verified. Scope and derogation articles in the context were checked and none alters the caps: art. 1bis of the Wage Protection Act excludes only PWA, association and similar workers, and the decree-law of 1944, art. 7, concerns only an ONEM allowance. Negative scenario: a fine not provided for in the work rules may not be deducted at all (art. 23, 2°)."
+    },
+    {
+      "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+      "inputSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6/2 Work Rules Act (in force 20 November 2022) applies 'in afwijking van artikel 6, § 1, 1°, eerste lid' to workers under an alternating week regime (Labour Act art. 20quater). For them, the work rules must set a framework with the average weekly hours within the cycle and the minimum and maximum weekly hours. Art. 6/1 adds entries for flexitime (Labour Act art. 20ter). The title promises 'extra entries for ... flexible schedules', but only the art. 20bis entries are listed, and the exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions. Art. 6/2: for an alternating week regime (Labour Act art. 20quater) the work rules set instead the framework of art. 6/2, 1° to 5° (see lk-96e357b5-c507-470e-91e5-39b6c8f49c80). Art. 6/1: flexitime (art. 20ter) needs the additional entries of art. 6/1 (see lk-88434593-6337-457f-91b4-3de21c9dd3c0).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 1° text and the Act of 18 May 2026, arts. 2 and 27, verified (section 1 in force 1 June 2026). Negative scenario: a company that keeps fixed start and end times need not state a framework."
+    },
+    {
+      "propositionId": "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+      "inputSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5dec1c1a1e79aea9adc670b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d8fa8137d231659fc693a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb8e7ab4462cbbb106c9737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27bceb9f5601eacf3f7954bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bb1a87593573e2d7b6d4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f1bf01b99a5b1030f7d049",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93f2ae383ec482daeda18ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 collective agreements on the part-time notice term (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 1°, third paragraph, verified. Programme Act of 22 December 1989, art. 159, was read: it requires the dated written notice 'op de wijze en binnen de termijn bepaald bij het arbeidsreglement' and sets the same 7/3 working-day rule for employers outside the Work Rules Act. This is consistent with the record. The royal decree of 25 June 1990, arts. 1 to 5, was verified. Negative scenario: a part-time worker with a fixed schedule in the contract gets no such notice."
+    },
+    {
+      "propositionId": "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+      "inputSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, although several provisions derogate from art. 11 as well as art. 12. Work Rules Act art. 14 (temporary changes to working hours with 24 hours' posted notice; listed factual entries), art. 12bis, art. 12ter §§ 1, 3 and 4, art. 12ter/1 and art. 6/1 § 3 insert CAO provisions from their deposit. So do Labour Act art. 20bis/1 § 4, art. 36, third paragraph, and art. 38 §§ 1 and 2. Labour Act arts. 36 and 38 § 2 also bring a regime into force on the 8th day after the official's finding of lawfulness 'als bedoeld in artikel 11, zesde lid'. The sibling record lk-5d513030 lists these routes for art. 12. The title also drops 'unless another date is set' from the 15-day entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add the same derogation routes as in lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0 (at least arts. 12bis, 12ter, 12ter/1, 14 and 6/1 § 3, and Labour Act arts. 20bis/1 § 4, 36 and 38). Add '(unless another date is set)' to the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 11 and the Act of 18 May 2026, arts. 3 and 27, verified. The procedure stated is accurate. The omitted routes are alternatives, so following art. 11 stays lawful; hence MINOR."
+    },
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "73fce501f9e7423821ae5e78fbaf56f54bae418b092ff40c5237a221b0e8b65c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c388900dec589d2c7826aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3123d63bc90c984f5ded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d624a7b82bc7bb327799d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ba7b6a12d3087cc7c7d0ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53ebad1717a1858902885b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b911134c2289928506339b79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e000a28c493bd99444e71f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 on the generally binding status of the PC 124 CAO of 22 December 2005 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "73fce501f9e7423821ae5e78fbaf56f54bae418b092ff40c5237a221b0e8b65c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 12, the derogation routes (arts. 12bis, 12ter, 12ter/1, 14 and 6/1 § 3; Labour Act arts. 20bis/1 § 4, 26bis § 2bis, 36 and 38) and PC 124 CAO of 22 December 2005, arts. 7, 14, 38, 40 and 42 to 47, checked against the archive. A search of the Labour Act for 'artikelen 11 en 12' found no further derogation. Negative scenario: a company with a works council follows art. 11 instead."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "639ac8c123935e2facdd7e70633b9f77bc3aec7329df8c41218749a595e346ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "639ac8c123935e2facdd7e70633b9f77bc3aec7329df8c41218749a595e346ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 2° to 20°, and arts. 7 to 9 verified item by item against the Justel text, including the footnote dates. The art. 9 limitation is properly bounded."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "968b577ac3185af2f26582dc89df58dec6f342744ea962a7625f454097b71e6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3109fb071461ab8f338e1e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93b9d7d2cb5b0b7c2dbbeab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 21 December 1994 (original wording of the referenced paragraphs; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "968b577ac3185af2f26582dc89df58dec6f342744ea962a7625f454097b71e6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 12quater verified. Act of 26 July 1996, arts. 37, 38, 42 and 51, and Labour Act arts. 20bis and 26bis § 1 read. The night-worker limit and the in-force reasoning are sound and bounded. Negative scenario: observations sent only by letter to the official, or made in a works-council procedure under art. 11, are outside the text."
+    },
+    {
+      "propositionId": "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+      "inputSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal labour legislation applying to all private employers, including construction (PC 124) employers; no sector exclusion found in the instrument's scope articles.",
+        "blind": true
+      },
+      "notes": "Art. 6/1 §§ 1 to 3 verified word for word. Negative scenario: a firm without flexitime under Labour Act art. 20ter has no art. 6/1 duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

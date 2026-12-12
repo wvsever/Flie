@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a85f8103-e75d-4a7c-beca-cfdf1c3719eb",
   "kind": "obligation",
   "title": "Social Penal Code, article 40: orders to post required notices and orders to social security institutions on personal social data",
@@ -108,6 +108,7 @@
   "timing": [],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-10: split into 2 successor records (lk-821f32b2-3562-4429-b7e9-448d63b90c84 for art. 40, 1°; lk-902015b6-faaa-461f-b8fd-f20bcf61e44e for art. 40, 2°), because the 2° power was filed as a condition of the 1° posting order; this record is kept as history and must not be used as current law.",
     "Research package rq-a87ad2671d202bd1ea743e7d12625dd6 (p-66cb644169763ff6b3575d7a).",
     "Statutory dates come from the Justel amendment footnotes as extracted; they were not checked against the Belgian Official Gazette.",
     "Flie relevance: the posting order can concern documents an employer must display. The data order of item 2° is addressed to social security institutions, so it gives no basis for a Flie feature on correcting or blocking stored data.",
@@ -122,14 +123,13 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "6a12f51bda23b111cd0dc245868171fd836c316e17bc8249cb600f19c3918c49",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 40 matches; posting order addressed to the company, data order to social security institutions, both read as powers. It applies to the company as employer on its sites and fits the safety and inspections entry."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: art. 40 grants two separate powers of social inspectors (1° an order to post required documents, 2° an instruction to social security institutions on personal social data, with its own condition and addressee), but the record filed 2° as a condition of 1°. Two independent reviews (package lp-aaa04c225a7c6a2d3141bcd3) found the defect. The original text is kept as history; each successor states one power.",
+    "successorIds": [
+      "lk-821f32b2-3562-4429-b7e9-448d63b90c84",
+      "lk-902015b6-faaa-461f-b8fd-f20bcf61e44e"
+    ]
   }
 }

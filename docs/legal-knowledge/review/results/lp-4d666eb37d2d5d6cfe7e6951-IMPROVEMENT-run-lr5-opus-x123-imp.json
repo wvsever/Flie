@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4d666eb37d2d5d6cfe7e6951",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-x123-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7d36af06c77c9efa6ca87fe920980d7fd4bb2949",
+  "startedAt": "2026-12-11T04:51:48Z",
+  "completedAt": "2026-12-11T05:06:14Z",
+  "assigned": [
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+    "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+    "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+    "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+    "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+    "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+    "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "d436354ac77afbe94cf109cb9b798d4749b899adace43ba5af7286ae01481dbe",
+      "outputSha256": "b2416a2df14df2566c2be973f5e0077e3e12f877e8f446fdbad71599d055f8ae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[improver self-identified] The record left the wording in force from 1 July 2014 unknown (applicationUntil UNKNOWN, unresolved DEPENDS_ON reference) because agreement 123049/CO/124 was not archived; it is now archived and settles the question.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its arts. 2 to 4 repeat the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for the rows recorded here (other rows and the general rules are cross-referenced to lk-43fd402a, lk-ee114bef and lk-0ffcc0dc), legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation. The unresolved reference was removed and coverage.dependencies updated (PARTIAL: amendments outside the archive not searched).",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-b43fada2203d1ffa2198c653",
+            "p-b5a540f7fc67f963490559fc",
+            "p-6c08e612312e2041214b4815",
+            "p-167b1a9f743ac0ebbba20037"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[improver self-identified] The second LR5 note left open whether the sentence that the supplements do not compensate danger is in the wording in force.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "It is: art. 2 of 123049 keeps it (quoted in lk-ee114bef); the note is marked settled.",
+          "resolutionEvidence": ["p-33a8a433b17da8ccb8efe4e3"],
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Currency settled; corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+      "inputSha256": "0c3b6ccd9ad336de6b0064a31ded36b72f96a0fdf10da6abe6ebf82c818a950e",
+      "outputSha256": "ad23237b42bee187a8b12a2d146b51cb04edb30db729897784443695981d6eeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[improver self-identified] The bar on combining was left with two readings and no default ('same article' in the 2011 binding text, 'same heading/section' in the posting sheet) because the agreement in force was not archived. Art. 4 of agreement 123049/CO/124, now archived and binding by the royal decree of 10 April 2015, says 'in eenzelfde artikel' / 'dans un même article'.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quantity rewritten: binding text (2011 art. 24 until 30 June 2014, art. 4 of 123049 from 1 July 2014) bars combining works in the same article, so list A and list B (both art. 3) cannot be combined; the sheet's 'rubriek/section' is guidance departing from the instrument and does not change the default (D-047877e9). Art. 4 and the article structure quoted; earlier note marked superseded; title corrected. Registers not edited.",
+          "resolutionEvidence": [
+            "p-6c0f9d22cc19a38477e939f5",
+            "p-66bcf6b3bc44746783360b19",
+            "p-7a5ef7877bc1f9e45de50333",
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[improver self-identified] Timing relied only on the posting sheet for the date of the agreement in force.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now quotes the binding decree, art. 8 of 123049 and art. 32 of the 1968 Act (from 1 July 2014, indefinite); legalValidity added.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+      "inputSha256": "424c3a1d4dcc52aebd18cd754570b0e69954588359caabaea461ed5181d17beb",
+      "outputSha256": "14fbab4fe8ca5e411a078cb4b099ecb4c6f4b0d20a74789365a5784543bfb543",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[improver self-identified] The record stated the 2011 list A with currency unknown because agreement 123049 was not archived.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 3 A repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for every list A row, the time-only rule and the roofer exclusion, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-66bcf6b3bc44746783360b19",
+            "p-e2e8b457c1ae1751f7cca34f",
+            "p-7a5ef7877bc1f9e45de50333"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Currency settled; corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "inputSha256": "95e4aa6fcb50fb94b279e5de6552f0ed992b07cb122ace942e40b128880d8d20",
+      "outputSha256": "6402813801cf1bb5f08a566c10fad7438ad9dfd92511aadaf714e039640123d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[improver self-identified] The guidance-based record said whether agreement 123049 words the items the same is unknown and had no timing.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 2 of 123049 read: same items, rates and conditions. Timing (from 1 July 2014, binding decree, art. 32) and legalValidity added; binding quotations added only for rows no other record quotes, the rest cross-referenced to lk-43fd402a, lk-d03882f8 and lk-ee114bef.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-b43fada2203d1ffa2198c653",
+            "p-b5a540f7fc67f963490559fc"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[improver self-identified] The exception said the refinery/nuclear 25% 'is a maximum'; the sheet and the binding text only ask that it be regarded as a maximum.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception reworded with the sheet sentence quoted; the binding wording is quoted in lk-43fd402a.",
+          "resolutionEvidence": ["p-a8658bb3b52b325ce5f9e703", "p-f28ab27064dec2a14d508d13"],
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "inputSha256": "c3e32a0632da13dc29bfeb1756cf8506ffb965dc63a9ea5c4e8f60cd1d48dda6",
+      "outputSha256": "0daa317a2b2433b45f30f2e7fce1477e242c6911db56a7ad450f08e06ed8cb26",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[improver self-identified] The limitation said later amendment or replacement of chapter 10 'was not verified'; agreement 123049, now archived, replaces it from 1 July 2014.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 3 B repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for every recorded row, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation. Formal review cleared.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-7a5ef7877bc1f9e45de50333",
+            "p-6606ba3411b9e510e733ee83"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Currency settled; corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+      "inputSha256": "3210d803be092e0b016f82d4a6699dfbbbd704d4e74b026dbddd85dbe9f77a64",
+      "outputSha256": "95e26da88143725916b6219c258b66269b28aacdb884cf8b6eeee861cef34d8c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[improver self-identified] The limitation said chapter 13 (Art. 28) was not replaced in 2014; art. 8 of agreement 123049 replaces it from 1 July 2014.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 7 repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for every recorded element, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation. The shift-work note now names arts. 5-6 of 123049. Formal review cleared.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-4e02ea4cd78163852cdb8e4c"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Currency corrected in place.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6",
+      "inputSha256": "2ceb7ec9c79c7fc085499fdb32f646b6c0e2c5da8270260bae3a75c678468f7c",
+      "outputSha256": "2ceb7ec9c79c7fc085499fdb32f646b6c0e2c5da8270260bae3a75c678468f7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Historical record of the 2009-2010 agreement, correctly labelled; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}
