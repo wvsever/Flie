@@ -1055,6 +1055,25 @@ def default_publish_checks(ex, worktree, base_ref):
             run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind")]
 
 
+EXTRACTION_CACHE = ".cache/legal-index"
+
+
+def share_extraction_cache(root, worktree):
+    """Point the worktree's pdftotext cache at the main checkout's. Entries are keyed by the SHA-256 of the
+    pdftotext version, command line and PDF bytes and written atomically, and a worktree runs only main's code on
+    main's archived sources (see publishable), so sharing them cannot change a result: it only spares the evidence
+    check from re-extracting every archived PDF (about a minute per publication)."""
+    source = pathlib.Path(root) / EXTRACTION_CACHE
+    target = pathlib.Path(worktree) / EXTRACTION_CACHE
+    try:
+        source.mkdir(parents=True, exist_ok=True)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() and not target.is_symlink():
+            target.symlink_to(source.resolve(), target_is_directory=True)
+    except OSError:
+        pass  # without the shared cache the checks still run, only slower
+
+
 class Worktree:
     def __init__(self, ex, ref):
         self.ex, self.ref = ex, ref
@@ -1068,6 +1087,7 @@ class Worktree:
             target = self.path / "docs/legal-knowledge/review/.cache"
             target.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["cp", "-r", str(cache), str(target)], check=False)
+        share_extraction_cache(self.ex.root, self.path)
         return self.path
 
     def __exit__(self, *exc):
@@ -1075,11 +1095,16 @@ class Worktree:
         self.temp.cleanup()
 
 
+LOCAL_CACHES = ("docs/legal-knowledge/review/.cache", EXTRACTION_CACHE)
+
+
 def status_paths(ex, cwd):
-    """Changed and untracked paths of a worktree (porcelain -z: 'XY path' entries)."""
+    """Changed and untracked paths of a worktree (porcelain -z: 'XY path' entries), without the local caches the
+    executor puts there, which are never committed even where .gitignore does not cover them."""
     done = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=cwd, capture_output=True,
                           env=git_env(), check=True)
-    return sorted(entry[3:] for entry in done.stdout.decode().split("\0") if len(entry) > 3)
+    paths = (entry[3:] for entry in done.stdout.decode().split("\0") if len(entry) > 3)
+    return sorted(path for path in paths if not path.startswith(LOCAL_CACHES))
 
 
 def format_files(ex, cwd, paths):
@@ -1175,7 +1200,7 @@ def op_publish_prepare(ex, request, given):
                 args += ["--report", f"docs/legal-knowledge/research-results/{p['report']}"]
             steps.append(run_check(ex, wt, "record", "legal-factory.py", *args))
         checks = ex.publish_checks(wt, base_ref)
-        changed = [path for path in status_paths(ex, wt) if not path.startswith("docs/legal-knowledge/review/.cache")]
+        changed = status_paths(ex, wt)
         ok = all(c["exitCode"] == 0 for c in steps + checks)
         summary = {"branch": branch, "baseCommit": main_commit, "checks": checks, "steps": steps,
                    "changedFiles": sorted(changed)}
@@ -1245,7 +1270,7 @@ def op_publish_sync(ex, request, given):
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
-        regenerated = [path for path in status_paths(ex, wt) if not path.startswith("docs/legal-knowledge/review/.cache")]
+        regenerated = status_paths(ex, wt)
         checks = ex.publish_checks(wt, base_ref)
         if not all(c["exitCode"] == 0 for c in steps + checks):
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "checks failed after the merge; nothing was pushed",
