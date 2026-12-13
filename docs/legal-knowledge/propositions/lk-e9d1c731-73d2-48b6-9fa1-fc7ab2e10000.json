@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000",
   "kind": "exception",
   "title": "CRA identical replacement spare parts",
@@ -15,32 +15,75 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze verordening is niet van toepassing op reserveonderdelen die op de markt worden aangeboden ter vervanging van identieke componenten in producten door digitale elementen en die zijn vervaardigd volgens dezelfde specificaties als de componenten die zij beogen te vervangen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van lid 2 van dit artikel zijn de in artikel 14 vastgestelde verplichtingen van toepassing op alle producten met digitale elementen die binnen het toepassingsgebied van deze verordening vallen en die vóór 11 december 2027 in de handel zijn gebracht."
     }
   ],
   "actor": {
-    "text": "Supplier of replacement spare parts",
+    "text": "Economic operator making qualifying replacement spare parts available on the market.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "CRA does not apply to spare parts marketed to replace identical components in products with digital elements and manufactured to the same specifications.",
+    "text": "The CRA excludes spare parts made available to replace identical components in products with digital elements when manufactured to the same specifications as the components being replaced.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Both identity of the replaced component and identical manufacturing specifications must be established; a functionally similar but differently specified component is not established to satisfy this exclusion.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "General application from 11 December 2027; Article 14 reporting applies from 11 September 2026 and Chapter IV from 11 June 2026. Article 69(2)-(3) separately addresses products placed on the market before 11 December 2027.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance for Belgian construction and maintenance undertakings that actually market, import, distribute, repair or modify covered connected equipment, for example building automation or smart controls. Mere use of Flie or a connected device does not establish an economic operator role. Verify transaction, product scope and the applicable legal date; do not treat the future general duties as current on 13 December 2026.",
+    "Research only: CRA Regulation (EU) 2024/2847, https://eur-lex.europa.eu/eli/reg/2024/2847/oj. Check Article 2 exclusions, Article 3 definitions, Articles 69 and 71 and any current amendments or sector-specific legislation. Independent final-digest review required.",
+    "This is an exception to CRA product scope, not a repair authorization, warranty determination or exemption from other EU or Belgian product-safety law. The older-product transition does not override the requirement that the spare part be within the scope of Article 2(6)."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "3917934192964c97ebef2f478aafcb68de26bf3ff3ffff50a553f17e046fae2b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 2(6) of Regulation (EU) 2024/2847 was read and the quote is accurate, but it concerns spare parts replacing identical components. Rejected as of no use to a company running Flie or to the register's assessment."
-  }
+  "review": null,
+  "relationships": []
 }

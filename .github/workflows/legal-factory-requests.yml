@@ -83,6 +83,12 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH"
 
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success()
+        run: python3 scripts/legal-index.py --prune-extractions
+
       - name: Fingerprint the caches
         id: fingerprint
         if: success()
@@ -177,6 +183,12 @@ jobs:
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" sweep
           fi
+
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success() && (github.event_name != 'push' || steps.pending.outputs.pending != '0')
+        run: python3 scripts/legal-index.py --prune-extractions
 
       - name: Fingerprint the caches
         id: fingerprint
