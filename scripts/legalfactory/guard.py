@@ -145,6 +145,9 @@ def run(root, base, worktree=False):
     for status, path in changes:
         production = path.startswith(RESULTS + "/")
         trial = path.startswith(TRIALS + "/") and "/results/" in path[len(TRIALS) + 1:]
+        assessment = path.startswith("docs/legal-knowledge/review/assessments/") and path.endswith(".json")
+        if assessment and status != "A":
+            problems.append(f"(a) assessment file {path} changed; assessments are append-only history")
         if production or trial:
             if status == "A":
                 if production:
