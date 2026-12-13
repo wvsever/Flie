@@ -1,0 +1,137 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T12:36:39Z",
+  "executorCommit": "1010f6d86f5121ce6b42cfc43b64b69c545d7df8",
+  "requestCommit": "20a5797422de24fe660deabe01a16e7a68e27dbf",
+  "runAttempt": "1",
+  "runId": "49110143245",
+  "startedAt": "2026-12-13T12:35:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 324874,
+   "path": "responses/fr-0f21814c-63e8-4e8a-8bbf-520584f55133/metrics.json",
+   "sha256": "48677d51b0cd03da78aa4667064ab80add2b0f85bdae5428d647306b143def21"
+  },
+  {
+   "bytes": 9199,
+   "path": "responses/fr-0f21814c-63e8-4e8a-8bbf-520584f55133/metrics.md",
+   "sha256": "66df77c51ac34eb3a91dd1387fe4f72f49cd1ac29c58ad21e7db98db5fdf8c93"
+  }
+ ],
+ "operation": "metrics.report",
+ "requestId": "fr-0f21814c-63e8-4e8a-8bbf-520584f55133",
+ "requestSha256": "0c7a305dac050eb50ce01412807722cd3f51b5ba8e930c928f1175c34a0e2940",
+ "result": {
+  "baseCommit": "1010f6d86f5121ce6b42cfc43b64b69c545d7df8",
+  "claims": {
+   "membersBlocked": 0,
+   "membersCompleted": 27,
+   "revision": 72,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 0,
+    "CLAIMED": 24,
+    "COMPLETE": 8,
+    "IMPROVING": 0,
+    "QUEUED": 30,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  },
+  "overall": {
+   "PROPOSED": 2095,
+   "REJECTED": 1209,
+   "RESEARCH_REVIEWED": 3457,
+   "audits": {
+    "audited": 294,
+    "withMaterialFindings": 1
+   },
+   "blocked": 0,
+   "factoryReady": 2179,
+   "finalDigestReviewed": 2218,
+   "findingsByCode": {
+    "ACTOR": 316,
+    "ATOMICITY": 930,
+    "AUTHORITY": 507,
+    "CONDITIONS": 708,
+    "COVERAGE": 1055,
+    "CURRENCY": 1024,
+    "EVIDENCE": 557,
+    "EXCEPTIONS": 1187,
+    "GRAPH": 498,
+    "LOGIC": 368,
+    "MODALITY": 227,
+    "QUANTITY": 354,
+    "RELEVANCE": 69,
+    "SCOPE": 902,
+    "TIME": 653
+   },
+   "findingsByResolution": {
+    "BOUNDED": 481,
+    "DISMISSED": 31,
+    "OPEN": 5716,
+    "RESOLVED": 3127
+   },
+   "findingsByRootCause": {
+    "COMPOUND": 898,
+    "EXTRACTION": 172,
+    "GUIDANCE_AS_LAW": 263,
+    "MISREAD_TEXT": 451,
+    "MISSING_CONTEXT": 3409,
+    "OTHER": 903,
+    "OVERGENERALISED": 593,
+    "STALE_NOTE": 796,
+    "STALE_VERSION": 331,
+    "TRANSLATION": 137
+   },
+   "findingsBySeverity": {
+    "CRITICAL": 16,
+    "INFO": 710,
+    "MAJOR": 2084,
+    "MINOR": 6545
+   },
+   "improvements": {
+    "CORRECT": 1050,
+    "MERGE": 2,
+    "SPLIT": 137,
+    "SUPERSEDE": 7
+   },
+   "legacySecondOpinionIds": 3583,
+   "legacySecondOpinions": 4508,
+   "materialDefects": {
+    "bounded": 38,
+    "detected": 2100,
+    "dismissed": 5,
+    "open": 1014,
+    "resolved": 1043
+   },
+   "openMaterialFindings": 30,
+   "p0DualFamilyAgreement": 62,
+   "passageDispositions": {
+    "BLOCKED": 4,
+    "CONTEXT_ONLY": 62833,
+    "DUPLICATE": 84,
+    "NO_RELEVANT_CLAIM": 1703,
+    "YIELDED_CLAIMS": 44552
+   },
+   "pending": 4415,
+   "recheckQueue": 117,
+   "reviewerAgreement": {
+    "agree": 2974,
+    "comparable": 3354,
+    "disagree": 380
+   },
+   "stale": 117,
+   "total": 6761,
+   "unresolvedConflicts": 0
+  },
+  "stagedSubmissions": 13
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-20261213",
+ "status": "OK"
+}
