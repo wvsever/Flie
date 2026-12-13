@@ -2,6 +2,10 @@
 
 Status: proposed baseline (2026-11-29). Implementation decisions must be validated through Phase 0. The repository implements the layout below. Toolchain choices are in [ADR 0003](docs/adr/0003-scaffold-toolchain.md); sign-in and sessions are in [ADR 0004](docs/adr/0004-provider-neutral-sign-in.md); worksite access and effective dates are in [ADR 0005](docs/adr/0005-worksite-access-and-effective-dates.md); internal time events are in [ADR 0006](docs/adr/0006-internal-time-events.md); the offline outbox is in [ADR 0007](docs/adr/0007-offline-outbox.md); timesheet approval and export are in [ADR 0008](docs/adr/0008-timesheet-approval.md); work orders are in [ADR 0009](docs/adr/0009-work-orders.md); work-order photos are in [ADR 0010](docs/adr/0010-work-order-photos.md); shift planning is in [ADR 0011](docs/adr/0011-shift-planning.md). Edge CPU and quota behaviour remain unmeasured (A3).
 
+## Product domains and legal knowledge
+
+Belgium is the permanent jurisdictional boundary; construction is the first product domain. A shared, source-backed Belgian legal knowledge layer is reusable across future industry modules. Legal applicability, legal correctness and current product relevance are independent; cross-sector or contextual knowledge does not activate a feature or a compliance rule. No new deployment model, runtime rule or future-sector feature is authorized by this direction. See [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and [implementation contract](docs/legal-knowledge/review/quality-dimensions.md).
+
 ## Topology
 
 ```mermaid
