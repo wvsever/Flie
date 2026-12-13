@@ -28,7 +28,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
+          # The history guard needs the base commit and its merge base. On a pull request the base can be older than
+          # the first parent of the test merge (main moved before the run), so two commits are not enough there either.
+          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && '2' || '0' }}
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Classify changes
