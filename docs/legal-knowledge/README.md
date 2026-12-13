@@ -21,7 +21,7 @@ python3 scripts/legal-index.py --check
 python3 scripts/test-legal-index.py
 ```
 
-Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source.
+Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source. Extractions are cached under `.cache/legal-index/` (gitignored), keyed by the extraction code, the pdftotext version and the source's hash, so a full pass over the archive takes seconds once the cache is warm. `python3 scripts/legal-index.py --prune-extractions` deletes cached extractions of other extraction code.
 
 ## Personal data in archived sources
 
