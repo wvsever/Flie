@@ -95,6 +95,20 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.rules(problems), ["a"])
         self.assertEqual(len(problems), 3)  # a.json edited, b.json renamed away (delete), c.json deleted
 
+    def test_quality_assessment_history_is_append_only(self):
+        folder=pathlib.Path("docs/legal-knowledge/review/assessments")
+        (self.root/folder).mkdir(parents=True)
+        self.write(folder/"qa-old.json",{"synthetic":"history"})
+        self.base(record(1))
+        self.write(folder/"qa-new.json",{"synthetic":"new"})
+        self.commit()
+        self.assertEqual(self.check(),[])
+        self.write(folder/"qa-old.json",{"synthetic":"rewritten"})
+        (self.root/folder/"qa-new.json").unlink()
+        self.commit()
+        self.assertEqual(self.rules(self.check()),["a"])
+        self.assertEqual(len(self.check()),1)  # only base history is immutable against base
+
     def test_trial_results_are_immutable_but_never_authorize_proposition_changes(self):
         d0 = digest(record(1))
         d1 = digest(record(1, "edited"))
