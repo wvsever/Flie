@@ -1,0 +1,58 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T18:28:29Z",
+  "executorCommit": "d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+  "requestCommit": "3b9f4201a965991ceb12564d0e98e964c7ae1068",
+  "runAttempt": "1",
+  "runId": "49146862752",
+  "startedAt": "2026-12-13T18:27:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-b033c5bf-5dfa-4f11-b8fd-32a0fbfd1864",
+ "requestSha256": "fa3145d0f9d118f89ddcec9f1c314612b214e053958662cc1f91f82ddcd9a1f4",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 2,
+  "notQueued": [
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000073",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-43a6e7e6b59a85f284373a0a-FINAL_REVIEW-run-fin-opus-43a6e7e6-9c31.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-4e84e5bd16c4fb29a0b1799f-FINAL_REVIEW-run-lr5-opus-fu-b-91e4.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 2,
+  "packages": [],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-018-20261213",
+ "status": "OK"
+}
