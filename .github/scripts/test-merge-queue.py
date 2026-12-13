@@ -1,5 +1,7 @@
 """Network-free unit tests for the merge queue's admission and safety policy."""
 import importlib.util
+import json
+import os
 import pathlib
 import unittest
 
@@ -85,6 +87,241 @@ class QueuePolicy(unittest.TestCase):
         self.assertEqual(q.ci_state([run, dict(run, id=2, conclusion="failure")], "abc", "feature"), "failed")
         self.assertEqual(q.ci_state([dict(run, conclusion="action_required")], "abc", "feature"), "held")
         self.assertEqual(q.ci_state([dict(run, status="in_progress", conclusion=None)], "abc", "feature"), "pending")
+
+
+OWNER = "wvsever"
+CI_RULES = [
+    {"type": "required_status_checks", "ruleset_id": 1, "parameters": {
+        "strict_required_status_checks_policy": True,
+        "required_status_checks": [{"context": q.CHECK, "integration_id": 15368}]}},
+    {"type": "pull_request", "ruleset_id": 1, "parameters": {
+        "required_approving_review_count": 0, "required_review_thread_resolution": True}},
+    {"type": "pull_request", "ruleset_id": 2, "parameters": {
+        "required_approving_review_count": 1, "dismiss_stale_reviews_on_push": True,
+        "require_code_owner_review": True, "require_last_push_approval": True,
+        "required_review_thread_resolution": True}},
+]
+
+
+class FakeGitHub:
+    """In-memory stand-in for the REST and GraphQL calls the worker makes."""
+
+    def __init__(self):
+        self.main = "m0"
+        self.pulls, self.files, self.reviews, self.threads, self.runs = {}, {}, {}, {}, {}
+        self.contents, self.calls, self.refuse_merge, self.rules = {}, [], set(), CI_RULES
+        self.behind = {}
+
+    def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
+            mergeable=True, files=("frontend/x.ts",), fork=False, state="blocked"):
+        branch = branch or f"feature/{number}"
+        head = f"h{number}"
+        self.pulls[number] = {
+            "number": number, "created_at": f"2026-12-{number:02}T00:00:00Z", "draft": False, "state": "open",
+            "labels": [{"name": n} for n in labels], "base": {"ref": "main"}, "user": {"login": author},
+            "head": {"sha": head, "ref": branch, "repo": {"full_name": "other/fork" if fork else q.REPO}},
+            "mergeable": mergeable, "mergeable_state": state, "changed_files": len(files)}
+        self.files[number] = [{"filename": f} for f in files]
+        self.behind[head] = behind
+        if ci:
+            self.runs[head] = [{"head_sha": head, "head_branch": branch, "event": "pull_request", "id": 1,
+                                "created_at": "2026-12-13T10:00:00Z", "status": "completed", "conclusion": ci}]
+        return self.pulls[number]
+
+    def api(self, method, path, body=None, token=None):
+        self.calls.append((method, path, body, token))
+        path = path.split("?")[0] if not path.startswith("/pulls?") else path
+        if path == "/rules/branches/main":
+            return self.rules
+        if path == "/git/ref/heads/main":
+            return {"object": {"sha": self.main}}
+        if path.startswith("/pulls?"):
+            return [] if "page=2" in path else list(self.pulls.values())
+        if path.startswith("/compare/"):
+            head = path.split("...")[1]
+            return {"behind_by": 0 if self.main == "m0" else self.behind.get(head, 0) or 1}
+        if path.startswith("/actions/workflows/ci.yml/runs"):
+            return {"workflow_runs": [r for runs in self.runs.values() for r in runs]}
+        if path.endswith("/dispatches"):
+            return None
+        parts = path.strip("/").split("/")
+        if parts[0] == "pulls":
+            number = int(parts[1])
+            if len(parts) == 2:
+                return self.pulls[number]
+            if parts[2] == "files":
+                return self.files[number]
+            if parts[2] == "reviews":
+                return self.reviews.get(number, [])
+            if parts[2] == "merge":
+                if number in self.refuse_merge:
+                    raise q.urllib.error.HTTPError(path, 405, "refused", {}, __import__("io").BytesIO(b"rule"))
+                self.main = f"merge-{number}"
+                del self.pulls[number]
+                return {"merged": True}
+            if parts[2] == "update-branch":
+                return {}
+        if parts[0] == "issues":
+            return None
+        if parts[0] == "contents":
+            name = "/".join(parts[1:])
+            if method == "PUT":
+                self.contents[name] = body["content"]
+                return {}
+            if name in self.contents:
+                return {"content": self.contents[name]}
+            raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
+        if parts[0] == "git":
+            if method == "GET":
+                raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
+            return {}
+        if path.startswith("/actions/workflows/"):
+            return {"total_count": 0}
+        raise AssertionError(f"unexpected {method} {path}")
+
+    def graphql(self, query, variables):
+        return {"repository": {"pullRequest": {"reviewThreads": {
+            "nodes": [{"isResolved": False}] * self.threads.get(variables["number"], 0),
+            "pageInfo": {"hasNextPage": False, "endCursor": None}}}}}
+
+    def merges(self):
+        return [(c[1], c[3]) for c in self.calls if c[1].endswith("/merge")]
+
+    def dispatches(self, workflow="ci.yml"):
+        return [c[2]["ref"] for c in self.calls if c[1] == f"/actions/workflows/{workflow}/dispatches"]
+
+
+class QueueSimulation(unittest.TestCase):
+    def setUp(self):
+        self.gh = FakeGitHub()
+        self.saved = (q.api, q.graphql, q.REPO)
+        q.REPO = OWNER + "/flie"
+        q.api, q.graphql = self.gh.api, self.gh.graphql
+        self.notices = []
+        self.saved_notice = q.notice
+        q.notice = self.notices.append
+        os.environ.update(GH_TOKEN="x", QUEUE_ENABLED="true", OWNER_MERGE_TOKEN="app")
+
+    def tearDown(self):
+        q.api, q.graphql, q.REPO = self.saved
+        q.notice = self.saved_notice
+        for key in ("QUEUE_ENABLED", "OWNER_MERGE_TOKEN"):
+            os.environ.pop(key, None)
+
+    def sweep(self):
+        return q.main()
+
+    def test_owner_pr_merges_without_approval_with_app_token(self):
+        self.gh.add(1)
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_owner_pr_waits_without_app(self):
+        os.environ["OWNER_MERGE_TOKEN"] = ""
+        self.gh.add(1)
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_unapproved_contributor_blocked_and_approved_one_merges_with_workflow_token(self):
+        self.gh.add(1, author="collaborator", state="clean")
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.gh.reviews[1] = [{"user": {"login": OWNER}, "state": "APPROVED", "commit_id": "h1", "id": 1,
+                               "submitted_at": "2026-12-13T11:00:00Z"}]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", None)])
+        self.assertIn("main", self.gh.dispatches())
+
+    def test_failed_ci_conflict_fork_and_threads_never_merge(self):
+        self.gh.add(1, ci="failure")
+        self.gh.add(2, mergeable=False)
+        self.gh.add(3, fork=True)
+        self.gh.add(4)
+        self.gh.threads[4] = 1
+        self.gh.add(5, labels=())
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_sequential_one_merge_per_sweep_in_priority_order(self):
+        self.gh.add(1)
+        self.gh.add(2, labels=(q.READY, q.PRIORITY))
+        self.gh.add(3)
+        self.sweep()
+        self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
+        # The rest are now behind main: only the head of the queue is synchronized.
+        self.sweep()
+        updates = [c[1] for c in self.gh.calls if c[1].endswith("/update-branch")]
+        self.assertEqual(updates, ["/pulls/1/update-branch"])
+        self.assertEqual(len(self.gh.merges()), 1)
+
+    def test_missing_ci_is_dispatched_on_branch(self):
+        self.gh.add(1, ci=None)
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertIn("feature/1", self.gh.dispatches())
+
+    def test_merge_refusal_blocks_only_that_pr(self):
+        self.gh.add(1)
+        self.gh.add(2)
+        self.gh.refuse_merge.add(1)
+        self.assertEqual(self.sweep(), 0)
+        self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/1/merge", "/pulls/2/merge"])
+
+    def test_interrupted_run_recovers_main_ci(self):
+        self.gh.runs.clear()
+        self.sweep()
+        self.assertEqual(self.gh.dispatches(), ["main"])
+
+    def test_dry_run_writes_nothing(self):
+        os.environ["QUEUE_ENABLED"] = ""
+        self.gh.add(1)
+        self.gh.add(2, ci=None)
+        self.sweep()
+        self.assertFalse([c for c in self.gh.calls if c[0] != "GET"])
+        self.assertTrue(any("would merge" in n for n in self.notices))
+
+    def test_unsafe_rules_refuse_processing(self):
+        self.gh.rules = CI_RULES[:1]
+        with self.assertRaises(RuntimeError):
+            self.sweep()
+        self.gh.rules = [dict(CI_RULES[0]), dict(CI_RULES[2], ruleset_id=1)]
+        with self.assertRaises(RuntimeError):
+            self.sweep()
+        # A read-only run reports and evaluates nothing.
+        os.environ["QUEUE_ENABLED"] = ""
+        self.gh.add(1)
+        self.assertEqual(self.sweep(), 0)
+        self.assertFalse([c for c in self.gh.calls if c[1].startswith("/pulls")])
+
+    def test_stale_publication_files_one_factory_sync_and_stale_answer_blocks(self):
+        publication = "fr-8c4513bb-4150-4f2e-b6e8-873a35829744"
+        self.gh.add(1, branch=q.PUBLISH_PREFIX + publication,
+                    files=("docs/legal-knowledge/propositions/lk-x.json",))
+        self.gh.main = "m1"
+        self.sweep()
+        rid = q.sync_request_id(publication, "h1", "m1")
+        path = f"factory-requests/{rid}.json"
+        self.assertIn(path, self.gh.contents)
+        filed = json.loads(q.base64.b64decode(self.gh.contents[path]))
+        self.assertEqual(filed["operation"], "publish.sync")
+        self.assertEqual(filed["parameters"], {"publicationRequestId": publication})
+        self.assertTrue(q.REQUEST_ID.fullmatch(filed["requestId"]))
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        # A second sweep files nothing new while the request is pending.
+        self.sweep()
+        self.assertEqual(len([c for c in self.gh.calls if c[0] == "PUT" and c[1].startswith("/contents/")]), 1)
+        response = {"status": "FAILED", "errors": [{"code": "PUBLICATION_CHECKS_FAILED"}]}
+        self.gh.contents[f"responses/{rid}.json"] = q.base64.b64encode(json.dumps(response).encode()).decode()
+        self.sweep()
+        self.assertTrue(any("queue:blocked" in n and "PUBLICATION_CHECKS_FAILED" in n for n in self.notices))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_factory_outcomes(self):
+        self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": True}})[0], "queue:waiting")
+        self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": False}})[0], "queue:blocked")
+        self.assertIn("MERGE_CONFLICT", q.factory_outcome(
+            {"status": "CONFLICT", "errors": [{"code": "MERGE_CONFLICT"}]})[1])
+        self.assertIsNone(q.publication_id("legal-factory/publish/not-an-id"))
 
 
 if __name__ == "__main__":
