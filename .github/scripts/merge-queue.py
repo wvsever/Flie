@@ -14,12 +14,12 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "")
 ROOT = f"/repos/{REPO}"
 
 
-def api(method, path, body=None):
+def api(method, path, body=None, token=None):
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(
         os.environ.get("GITHUB_API_URL", "https://api.github.com") + ROOT + path,
         data=data, method=method, headers={
-            "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+            "Authorization": "Bearer " + (token or os.environ["GH_TOKEN"]),
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
         })
@@ -74,6 +74,20 @@ def owner_approved(reviews, owner, head):
         return False
     last = max(decisions, key=lambda r: (r.get("submitted_at") or "", r["id"]))
     return last["state"] == "APPROVED" and last["commit_id"] == head
+
+
+def owner_authored(pr, owner):
+    return (pr.get("user") or {}).get("login", "").lower() == owner.lower()
+
+
+def owner_merge_allowed(pr, owner, reviews):
+    # No self-approval; still honor outstanding changes requested by any reviewer.
+    decisions = {}
+    for review in sorted(reviews, key=lambda x: (x.get("submitted_at") or "", x["id"])):
+        user = (review.get("user") or {}).get("login", "").lower()
+        if user and review["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
+            decisions[user] = review["state"]
+    return owner_authored(pr, owner) and "CHANGES_REQUESTED" not in decisions.values()
 
 
 def same_repo(pr):
@@ -131,6 +145,7 @@ def main():
     if not protection_ok(api("GET", "/rules/branches/main")):
         raise RuntimeError("Required strict CI and review rules are not active; refusing queue processing")
     owner = REPO.split("/")[0]
+    owner_token = os.environ.get("OWNER_MERGE_TOKEN", "")
     # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
     base = main_sha()
     if enabled and not ci_runs(base):
@@ -174,19 +189,36 @@ def main():
             mark(pr, "queue:blocked" if state == "failed" else "queue:waiting",
                  f"CI {state}", enabled)
             continue
-        if not owner_approved(pages(f"/pulls/{number}/reviews"), owner, head):
-            mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
-            continue
-        if pr["mergeable_state"] != "clean":
-            mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
-            continue
+        reviews = list(pages(f"/pulls/{number}/reviews"))
+        own = owner_authored(pr, owner)
+        if own:
+            if not owner_merge_allowed(pr, owner, reviews):
+                mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
+                continue
+            if not owner_token:
+                mark(pr, "queue:waiting", "Owner approval exempt; configure review-only merge App", enabled)
+                continue
+            if pr["mergeable_state"] not in {"clean", "blocked"}:
+                mark(pr, "queue:waiting", "GitHub merge state not eligible", enabled)
+                continue
+        else:
+            if not owner_approved(reviews, owner, head):
+                mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
+                continue
+            if pr["mergeable_state"] != "clean":
+                mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
+                continue
         fresh = api("GET", f"/pulls/{number}")
         if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
             mark(pr, "queue:waiting", "Head, base or queue membership changed; retry next sweep", enabled)
             continue
+        if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
+            mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
+            continue
         print(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
         if enabled:
-            result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"})
+            result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"},
+                         token=owner_token if own else None)
             if not result.get("merged"):
                 raise RuntimeError(f"GitHub refused merge of #{number}")
             # GITHUB_TOKEN merges do not reliably trigger push workflows.
