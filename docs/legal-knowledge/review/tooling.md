@@ -2,12 +2,14 @@
 
 [Back to review index](README.md) · [Orchestration plan](orchestration.md) · [Protocol](review-protocol.md)
 
-Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus; `record` writes propositions and one report and nothing else. The evidence check keeps a local cache of passes in `docs/legal-knowledge/review/.cache/` (gitignored). CI runs the history guard before dependency installation on pull requests and pushes to main. Legal and full CI run the actual corpus evidence, relationship graph, review-result and run-log validators as well as the synthetic-fixture tests. Sessions without a clone run the same operations through request files and GitHub Actions ([remote execution](remote-execution.md), `scripts/legal-factory-remote.py`, tests `python3 scripts/test-legal-factory-remote.py`). These checks do not replace independent legal review or automatically promote propositions. Duplicate similarity and legal entailment remain review tasks.
+Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus; `record` writes propositions and one report and nothing else. The evidence check keeps a local cache of passes in `docs/legal-knowledge/review/.cache/` (gitignored). CI runs the history guard before dependency installation on pull requests and pushes to main. Legal and full CI run the actual corpus evidence, relationship graph, review-result and run-log validators as well as the synthetic-fixture tests; LR7-A/B also have dedicated deterministic GitHub Actions workflows. Sessions without a clone run the same operations through request files and GitHub Actions ([remote execution](remote-execution.md), `scripts/legal-factory-remote.py`, tests `python3 scripts/test-legal-factory-remote.py`). These checks do not replace independent legal review or automatically promote propositions. Duplicate similarity and legal entailment remain review tasks.
 
 ## Commands
 
 | Command | Effect |
 |---|---|
+| `rejection-inventory --output DIR` | Read-only LR7-A inventory of rejected propositions and candidate reasons; [inventory report](lr7-a-inventory.md). |
+| `quality-assessment --as-of DATE --output DIR [--ledger PATH --ledger-at TIMESTAMP] [--validate-evidence]` | Validate independent LR7-B assessments and produce deterministic JSON and Markdown, with explicit staleness/conflicts and unknowns. No change to propositions, reviews or gates; [assessment documentation](lr7-b-quality-assessments.md). |
 | `queue [--scope S] [--size 20] [--max-size 25] [--output F]` | Build review packages. Scope is `all` or a comma list of priorities (`P0`..`UNKNOWN`) and register IDs. |
 | `queue --protocol-version V` | Protocol version stored in the packages (default 1.1.0). |
 | `queue --check F` | Rebuild with the parameters and base commit stored in F and require a byte-identical file. |
