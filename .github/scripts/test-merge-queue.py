@@ -51,6 +51,18 @@ class QueuePolicy(unittest.TestCase):
         self.assertFalse(q.owner_approved([review, dict(review, id=2, state="DISMISSED")], "owner", "abc"))
         self.assertTrue(q.owner_approved([review, dict(review, id=2, state="COMMENTED")], "owner", "abc"))
 
+    def test_separate_protection(self):
+        ci = {"type": "required_status_checks", "ruleset_id": 1, "parameters": {
+            "strict_required_status_checks_policy": True,
+            "required_status_checks": [{"context": q.CHECK}]}}
+        core = {"type": "pull_request", "ruleset_id": 1, "parameters": {
+            "required_approving_review_count": 0, "required_review_thread_resolution": True}}
+        review = {"type": "pull_request", "ruleset_id": 2, "parameters": {
+            "required_approving_review_count": 1}}
+        self.assertTrue(q.separate_review_rule([ci, core, review]))
+        self.assertFalse(q.separate_review_rule([ci, review]))
+        self.assertFalse(q.separate_review_rule([ci, core, dict(review, ruleset_id=1)]))
+
     def test_owner_exception_is_author_specific(self):
         own = {"user": {"login": "Owner"}}
         other = {"user": {"login": "collaborator"}}
