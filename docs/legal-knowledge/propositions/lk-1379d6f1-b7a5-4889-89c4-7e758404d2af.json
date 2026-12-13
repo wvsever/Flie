@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+  "kind": "obligation",
+  "title": "REACH Article 37(6) — risk assessment despite low-volume chemical safety report exemption",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e5eba2ac8f73340b35fe4a69",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de downstreamgebruiker gebruikt in totaal minder dan 1 ton van de stof als zodanig of in een of meer"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-3ab8c8c096a20fac97f8fd66",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een downstreamgebruiker geen chemischeveiligheidsrapport overeenkomstig lid 4, onder c), opstelt beoordeelt hij het gebruik van de stof, en treft hij passende risicobeheersmaatregelen om ervoor te zorgen dat de risico's voor de gezondheid van de mens en voor het milieu afdoende worden beheerst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-3ab8c8c096a20fac97f8fd66",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze informatie wordt opgenomen in de door hem opgestelde veiligheidsinformatiebladen."
+    }
+  ],
+  "actor": {
+    "text": "Downstream user relying on the Article 37(4)(c) exemption from preparing a chemical safety report.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Assess the substance use and identify and apply appropriate risk-management measures to adequately control human-health and environmental risks. The precise SDS-content qualifier is disputed across language versions and is bounded in limitations.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The downstream user does not prepare a chemical safety report pursuant to Article 37(4)(c), which refers to total use of less than one tonne of the substance per year, on its own or in one or more mixtures.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period in Article 37(4)(c) requires full passage context beyond the truncated quotation.",
+    "Multilingual finding: the archived Dutch Article 37(6) quotation e3 does not express a necessity qualifier, while the English consolidation of 22 June 2026 expressly qualifies SDS inclusion with necessity and the French consolidation of 1 January 2020 uses an equivalent qualifier. The core assessment/risk-control duty is shared; whether SDS inclusion is unconditional remains unresolved. Do not automate this disputed secondary claim. Verify authentic Official Journal wording and corrigenda before acceptance. Sources: https://eur-lex.europa.eu/eli/reg/2006/1907/2026-06-22/eng and https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02006R1907-20200101 (Article 37(6)).",
+    "Draft from archived Dutch REACH consolidation of 22 June 2026. Current applicability and authentic publication not independently checked. No executable rule."
+  ],
+  "priority": {
+    "level": "P1",
+    "rationale": "Small construction companies may handle low quantities of chemicals; the exemption does not remove this express risk-management obligation."
+  },
+  "authorityType": "LEGISLATION",
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "EU",
+    "actors": ["downstream user"],
+    "evidenceIds": ["e1", "e2", "e3"],
+    "limits": "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period in Article 37(4)(c) requires full passage context beyond the truncated quotation."
+  },
+  "review": null
+}
