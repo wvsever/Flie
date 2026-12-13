@@ -1,6 +1,6 @@
 # LR7-D — rejected population remediation
 
-Status: implementation started, execution and validation pending. Baseline main `1010f6d86f5121ce6b42cfc43b64b69c545d7df8`. The baseline is the complete original rejected cohort, derived from original proposition files on that exact commit, not from a mutable navigation snapshot. Reconcile against current main on each run and retain IDs even after a formal decision or priority changes.
+Status: initial reconciliation infrastructure merged in PR #281; legal remediation in progress. Baseline main `1010f6d86f5121ce6b42cfc43b64b69c545d7df8`. The baseline is the complete original rejected cohort, derived from original proposition files on that exact commit, not from a mutable navigation snapshot. Reconcile against current main on each run and retain IDs even after a formal decision or priority changes.
 
 ## Execution and handoff
 
@@ -8,10 +8,14 @@ The [LR7-C reconciliation](lr7-c-reconciliation.md) provides validated current-d
 
 The [remote execution interface](remote-execution.md) remains authoritative: consult live claims, define a disjoint package, obtain an exclusive IMPROVER fence, read findings and primary texts, validate corrections and submit an improvement result. Publish only through the factory and obtain the independent final reviews required by current policy. Existing reviewer claims must finish or be released before LR7-C handoff. No routine proposition generation; splitting, successors and verified gaps only. Existing gates and formal status remain unchanged. No fabricated model identities or attestations.
 
-Session [chatgpt-lr7d-20261213](https://github.com/wvsever/Flie/tree/legal-factory/requests/chatgpt-lr7d-20261213) submitted live claim status, a P2/P3/UNKNOWN queue build including rejections, and metrics requests. These are preparation only; no claims, corrections, independent assessments or completed remediation are asserted.
+Session [chatgpt-lr7d-20261213](https://github.com/wvsever/Flie/tree/legal-factory/requests/chatgpt-lr7d-20261213) submitted live claim status, a P2/P3/UNKNOWN queue build including rejections, and metrics requests. The initial preparation requests returned OK. The first run reconciled all 1,209 rejected records against 6,761 propositions; zero independent sidecars existed at that checkpoint. The 42-test dedicated workflow passed and published [the execution artifact](https://github.com/wvsever/Flie/actions/runs/49110300749/artifacts/16674767097). General CI and the LR7 quality workflow passed for the merged infrastructure. No correction or readiness gain is attributed to LR7-D at that checkpoint.
 
 ## Deterministic reporting
 
 The dedicated workflow archives the pinned baseline proposition directory, runs LR7-A and LR7-B with evidence checks, reconciles the complete baseline and current rejection population, compares two report runs and publishes JSON/Markdown. Existing gate readiness is reported only when validated, never inferred from a changed decision. Published current-revision improvement and final-review result references are observations, not proof of qualifying approval or attribution to LR7-D. The report retains original formal decisions, current restrictions, source issues, conflicts, regulatory IDs, historical lifecycle and findings by code and severity. The published history is read-only. The baseline, current checkout and as-of date are explicit.
 
 This is infrastructure, not legal execution completion. The entire population still requires independent assessment and material construction defects must be corrected or individually blocked. No automatic exclusion, deferral release or completion is implemented. Before declaring completion, reconcile action outcomes, independent final digests, newly ready baseline records and all outstanding restrictions; retain original review trails and obtain independent verification.
+
+## Construction-first routing refinement
+
+A current, non-conflicted assessment that establishes construction relevance and material findings can route those findings even when future-domain dimensions remain UNKNOWN or unassessed. Do not spend resources filling future-domain dimensions just to route construction defects. Unknown core dimensions remain explicit, and missing evidence, dependency problems, conflicts and existing review gates are not waived. The report distinguishes improvement disposition (CORRECT, SPLIT, MERGE, SUPERSEDE) from change kind (SUBSTANTIVE, NON_MATERIAL, STALE_LIMITATION); neither is a readiness attestation.
