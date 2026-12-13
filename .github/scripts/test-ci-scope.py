@@ -21,6 +21,36 @@ class ScopeTests(unittest.TestCase):
             "docs/legal-knowledge/propositions/lk-79580889-f2a1-4f41-9581-ad14854a4f64.json",
         ]), "legal")
 
+    def test_legal_factory_records(self):
+        for path in (
+            "docs/legal-knowledge/review/results/lp-example-IMPROVEMENT-run-example.json",
+            "docs/legal-knowledge/review/runs/lr5-2026-12-10.jsonl",
+            "docs/legal-knowledge/review/policy/review-policy-2.1.0.json",
+            "docs/legal-knowledge/review/trials/2026-12-11/results/result.json",
+            "docs/legal-knowledge/review/trials/2026-12-11/runs.jsonl",
+        ):
+            self.assertEqual(scope.classify([path]), "legal")
+            self.assertEqual(scope.classify([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify([
+            "docs/legal-knowledge/review/review-result.schema.json"
+        ]), "full")
+
+    def test_push_scope(self):
+        base, head = "a" * 40, "b" * 40
+        event = {"before": base, "after": head, "forced": False}
+        for path, expected in (
+            ("docs/example.md", "markdown"),
+            ("docs/legal-knowledge/review/runs/lr5.jsonl", "legal"),
+            ("backend/src/index.ts", "full"),
+        ):
+            raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+            with patch.object(scope, "git", side_effect=[head.encode() + b"\n", b"", raw]):
+                self.assertEqual(scope.push_mode(event), expected)
+        self.assertEqual(scope.push_mode(dict(event, forced=True)), "full")
+        self.assertEqual(scope.push_mode(dict(event, before="0" * 40)), "full")
+        with patch.object(scope, "git", return_value=b"unexpected\n"):
+            self.assertEqual(scope.push_mode(event), "full")
+
     def test_legal_metadata(self):
         for path in ("docs/legal-sources.md", "docs/regulations-details.md",
                      "docs/legal-knowledge/generated/README.md"):

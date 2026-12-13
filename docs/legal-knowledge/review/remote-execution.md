@@ -9,7 +9,7 @@ Status: built and tested on 12 December 2026 against a local stand-in for GitHub
 | Step | Who | Where |
 |---|---|---|
 | 1. Write `factory-requests/<requestId>.json` | AI session, through its GitHub connector | Branch `legal-factory/requests/<sessionId>`, created from main |
-| 2. Push starts the workflow | GitHub | `.github/workflows/legal-factory-requests.yml` (runs on ubuntu-24.04; not part of `ci.yml`). One run at a time; each run answers every request branch, the pushed one first |
+| 2. Push starts the workflow | GitHub | `.github/workflows/legal-factory-requests.yml` (runs on ubuntu-24.04; not part of `ci.yml`). Two lanes: read-only operations of the pushed branch are answered at once, one run per branch and branches in parallel; state-changing operations (claims, submissions, publication) run one at a time over all request branches, the pushed one first |
 | 3. Check out main, read request files as data, refuse a branch that changes other files | Workflow | `scripts/legal-factory-remote.py sweep --first <branch>` |
 | 4. Validate against the allowlist and run the existing factory code | Workflow | `scripts/legalfactory/remote.py` |
 | 5. Store `responses/<requestId>.json` and its files, once | Workflow | Branch `legal-factory/responses` (`remotestore.Store`) |
@@ -35,13 +35,20 @@ Claims go through the same ledger as local work (`legal-factory/claims`). Public
 | `source.search` | **`query`**, `sourceId`, `limit` | `search.txt` |
 | `improvement.plan` | **`packageId`**, `queueRequestId`, `followUp` | IMPROVE, NO_EDIT, RECHECK, EXCLUDED per member; `plan.json` with the improvement package |
 | `submit.result` | **`fence`**, **`result`**, `propositions` | Staged result (and corrected records) on the response branch |
-| `validate.propositions` | `propositionIds` or `propositions` | Digest and validator and graph problems per record |
+| `validate.propositions` | `propositionIds` or `propositions` | Digest and validator and graph problems per record (kept for compatibility; prefer `validate.proposition`) |
+| `validate.schema` | `propositionIds` (up to 200) or `propositions` (up to 25), `expectedDigests` | Contract diagnostics per record (fields, identity, register IDs, claims, evidence references, limitations, review binding) |
+| `validate.evidence` | as `validate.schema` | Per evidence item: source registry, archive hash, passage, version ID, verbatim quotation (with where it stops matching) and version dates |
+| `validate.proposition` | as `validate.schema`, `checks` | Schema, evidence and graph diagnostics in one answer; the archive validator's verdict decides validity |
+| `validate.branch` | **`branch`** or **`pullRequest`**, `commit`, `checks`, `limit`, `expectedDigests` | The branch's changed propositions and result files and the history guard, judged with main's code as the merge would hold them; change kinds, merge base, deleted records |
+| `validate.history` | **`branch`** or **`pullRequest`**, `commit`; or **`propositions`** | Guard rules (a) to (e) on a branch, or (b) to (e) for uncommitted corrections, with the `inputSha256` an IMPROVEMENT item must read |
 | `validate.digests` / `validate.results` / `validate.graph` | IDs / package / `limit` | Current digests / result-file problems and stale items / `graph.json` |
 | `checks.precheck` | none | The EVIDENCE and GRAPH check entries reviewers copy into results |
 | `checks.duplicates` / `checks.impact` / `checks.stale` | `threshold` / IDs, `sourceIds`, `drift` / `priorities` | Advisory duplicates / records to review again / stale reviews and changed sources |
 | `publish.prepare` | **`submissionRequestIds`**, `record`, `report`, `title` | Branch, commit, check outputs, compare URL and pull-request title and body |
 | `publish.sync` | **`publicationRequestId`** | Merge of the latest main, regenerated navigation index, checks |
 | `metrics.report` | `asOf`, `coverage` | Summary; `metrics.json`, `metrics.md`, `coverage-report.json`, `coverage-report.md` |
+
+Validation answers (the five operations above) carry `binding` and `bindingSha256` (main commit, executor commit, subject, validator fingerprint, source registry digest, every record's digest), `summary` (counts by severity and code), `allValid`, `propositions` (rows with `digest`, `currentDigest`, `valid`, `diagnostics`, `evidence` and `evidenceCache`) and `diagnostics` that concern no single record. A diagnostic is `{severity, code, check, propositionId?, evidenceId?, sourceId?, passageId?, path?, message, action}`; only `ERROR` makes a record invalid. A record whose main digest is no longer the one the session read (`expectedDigests`: main's digests, for a correction the digest it started from) answers `STALE` with the current verdicts; a branch whose tip is not the given `commit` answers `STALE` (`BRANCH_MOVED`).
 
 Status values: `OK`; `INVALID` (schema, allowlist or parameter); `NOT_FOUND`; `CONFLICT` (claim, stale fence, expired lease, duplicate submission, self-review, existing branch, merge conflict); `STALE` (a digest changed); `FAILED` (validation or publication checks failed); `ERROR` (a defect in the executor). A tool that runs too long is answered FAILED (`TIMEOUT`). A request whose files another request stored first is answered CONFLICT (`ALREADY_STORED`). Any other infrastructure failure, such as an unreachable remote, leaves the request unanswered so that the next run retries it.
 
@@ -52,14 +59,70 @@ Status values: `OK`; `INVALID` (schema, allowlist or parameter); `NOT_FOUND`; `C
 - **Pinned digests.** Every item's `inputSha256` must equal both the claimed digest and the current main digest. Publication checks again against the latest main, so a session that read an older revision cannot overwrite a newer one; guard rule (c) checks the same in CI.
 - **Separation of duties.** A reviewer may not review a digest it wrote (`protocol.writers` over main and staged results). The readiness gate (`protocol.evaluate`) and the review policy are unchanged; a GPT-6.2 or Sonnet review counts only where policy 2.1.0 says so.
 - **Append-only history.** Result files are never replaced; a duplicate submission is refused. Publications regenerate the navigation index and pass guard, result, graph, navigation-index and evidence checks before anything is pushed.
+- **Read-only validation.** The `validate.*` operations use no ledger, staging or publication and run no repository script as a subprocess. A branch or pull-request head is fetched into `refs/factory-validate/<requestId>`, read with `git cat-file` and deleted afterwards; its scripts are never run, and main's code judges its data. Results complement required CI and never replace it: evidence of a branch that changes the archive is checked against main's archive and says so (`ARCHIVE_CHANGED_ON_BRANCH`).
+- **Cached results.** A record is served from the evidence-pass cache only when its whole content, digest, cited source hashes, validator fingerprint and cited reports equal those of an earlier pass; a failure is never cached, and an inline record never enters the cache. The answer says which records were served from the cache (`evidenceCache: HIT`).
 - **No arbitrary execution.** The job checks out main. Request files are parsed as JSON with a 4 MiB limit. Parameters are checked against fixed patterns, and only repository scripts run, with argument lists built from checked values. `publish.sync` refuses a publication branch that changes anything but propositions, results, research reports and the generated index before it runs anything (`BRANCH_NOT_PUBLISHABLE`).
 
 ## Limitations
 
 - Session IDs and model families are declared, not authenticated, as in orchestrator-written results. Push access to the repository is the trust boundary: GitHub takes a push-triggered workflow's definition from the pushed branch, so until the owner adds the rulesets of [ADR 0060](../../adr/0060-remote-factory-execution.md#owner-actions) (owner action 2), a person who can push can change the workflow on a request branch or write the response and claim branches directly. CI on the publication pull request re-checks everything either way.
 - A pull request needs a person or a session to open it, because pushes made with the workflow token start no workflows. The response gives the title, body and compare URL.
-- Runs are serialised, so a busy period queues requests. Responses take one to three minutes when nothing else is running: runner start, a blob-less clone of main, then seconds per request with warm caches. A cold cache adds about two minutes for context extraction and one for evidence validation; a publication runs the full evidence check (about 65 seconds).
+- State-changing runs are serialised, so a busy period queues claims, submissions and publications; read-only requests run beside them, one run per request branch. Responses take one to three minutes when nothing else is running: runner start, a blob-less clone of main, then seconds per request with warm caches. A cold cache adds about two minutes for context extraction and one for evidence validation; a publication runs the full evidence check in a fresh worktree. The workflow keeps the pdftotext cache (`.cache/legal-index`) between runs and shares it with that worktree; measured locally, the check takes about 18 seconds with it and about 79 seconds without it (75 seconds in a run before the cache was kept).
+- A read-only run that fails (for example an unreachable remote) leaves its requests unanswered until the next push to that request branch or the six-hourly sweep. A push that carries no state-changing request no longer requeues expired leases; `claims.claim` reaps expired leases itself, but `claims.status` can list an expired lease until the next serialized run or sweep.
+- `validate.branch` validates at most `limit` changed propositions (default 200, at most 500); more answers `INCOMPLETE`, and `allValid` is false. Evidence of a branch that changes the archive is checked against main's archive.
 - The response branch keeps every bundle; the owner may prune it, since responses are a cache and main holds the record.
+
+## Optimisation of 13 December 2026
+
+[ADR 0060 amendment](../../adr/0060-remote-factory-execution.md#amendment-structured-remote-validation-request-lanes-and-one-lr7-pipeline-13-december-2026). Local measurements on a 4-core session container at main `86d2b3a2` (6761 propositions, 1145 archived sources); GitHub figures are medians of the 15 latest successful runs before the change.
+
+**Request sweep.** A blob-less clone of a mirror of the live request, response and claims branches (10 request branches, 272 requests, all answered), swept by the old and the new executor:
+
+| | Remote blob fetches | git commands | Sweep, local mirror |
+|---|---|---|---|
+| Before | 545 | 4215 | 14.0 s |
+| After | 1 | 72 | 0.46 s |
+
+On GitHub each of those fetches is a network round trip: the "Answer requests" step took a median of 108 s of a 142-second job while answering nothing new. A push that carries only read-only requests no longer runs the serialized job's setup (Node.js, `pdftotext`, cache restore) at all.
+
+**Validation throughput** (executor compute per request, real corpus; "cold" without the evidence-pass cache, "warm" with it; the old operation takes at most 50 records, so 200 records needed four requests):
+
+| Workload | Old `validate.propositions` | New `validate.proposition`, cold | New, warm |
+|---|---|---|---|
+| Single quotation correction (inline record) | 4.4 s | 4.2 s | 4.9 s (a changed record is never served from the cache) |
+| Batch of 50 records of main | 17.7 s | 7.6 s | 3.0 s |
+| Batch of 200 records of main | 68.1 s in four requests | 9.3 s | 2.7 s |
+
+`validate.schema` alone checks 200 records in about 2.3 s. The graph check now runs once per batch instead of once per record.
+
+**LR7 pipeline** (`legal-quality.yml`, the same commands as the workflows; outputs byte-identical to the old workflows' outputs):
+
+| | Jobs and checkouts | Inventories / plain / validated projections | Compute, local |
+|---|---|---|---|
+| Before: LR7-A, LR7-B/C and LR7-D workflows | 3 (GitHub: about 18 s checkout each, three billed minutes) | 4 / 2 / 1, 13 test-file runs | 92 s (each job with a cold extraction cache) |
+| After, factory change or main (tests and repeats) | 1 | 2 / 2 / 1, 4 test files | 84 s cold, 19 s with the restored caches |
+| After, proposition correction, research or results | 1 | 1 / 1 / 1, no tests | 13 s with the restored caches |
+| After, Markdown only | 1 (checkout and routing only) | none | under 1 s |
+
+The old LR7-D job took a median of 29 s on GitHub only because it skipped every PDF extraction: without `pdftotext` its evidence check failed every PDF-sourced record (1521 factory-ready instead of 2179).
+
+The required CI's legal index job runs its three whole-archive checks (evidence, navigation index, personal data) concurrently, each in its own log group: 91 s one after the other, 44 s together on the session container. The request and LR7 workflows restore their caches by prefix and save them under a hash of their content, so a run that changed nothing in a cache does not upload it again.
+
+### Live validation on GitHub
+
+After the merge, session `claude-validate-demo` pushed seven read-only requests to `legal-factory/requests/claude-validate-demo` (main `6a492b8c`). [Run 49128716211](https://github.com/wvsever/Flie/actions/runs/49128716211) answered all seven in its read-only job; the serialized job counted no state-changing request and skipped its setup. Answering took 41 s with a cold evidence cache (checkout 16 s, `pdftotext` 24 s).
+
+| Operation | Parameters | Answer |
+|---|---|---|
+| `validate.proposition` | `lk-ad49bad6`, `expectedDigests` computed by the session over the whole file | STALE `STALE_DIGEST`: "expected main's digest 3e97af9fd932, but main now has 6b164442e394", with the action "read the current record on main again and start from it". The session had computed the digest wrongly (digest version 2 is not the hash of the file); the answer gave the right one |
+| `validate.proposition` | the same, `expectedDigests` all zeros | STALE `STALE_DIGEST` |
+| `validate.evidence` | an inline correction of `lk-ad49bad6` with one word of the quotation changed | OK, `allValid: false`: ERROR `QUOTE_NOT_IN_PASSAGE` on `e1` with "the first 28 of 369 characters match" and both texts at the divergence; INFO `DIFFERS_FROM_MAIN` |
+| `validate.schema` | 200 records of main | OK, 200 valid |
+| `validate.proposition` | the same 200 records | OK, 200 valid |
+| `validate.branch` | `pullRequest: 288` | OK: 6 changed files, kinds `propositions` and `results`, 4 changed propositions all valid, 1 result file valid, history guard passed |
+| `validate.history` | `pullRequest: 288` | OK, `historyOk: true` |
+
+The first request was then sent again with digest `6b164442…` and answered OK with one valid record in 5 s with the warm cache, under the same `bindingSha256` (`49c7238c…`) as the STALE answer, because both describe the same main and record.
 
 ## Pilot
 
