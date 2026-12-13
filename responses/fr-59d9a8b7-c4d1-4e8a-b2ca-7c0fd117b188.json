@@ -1,0 +1,232 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T17:26:54Z",
+  "executorCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+  "requestCommit": "1961bb7a4ed11a527dd130fea66042bcc079c83e",
+  "runAttempt": "1",
+  "runId": "49140416274",
+  "startedAt": "2026-12-13T17:26:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-59d9a8b7-c4d1-4e8a-b2ca-7c0fd117b188",
+ "requestSha256": "af90f4e7e9950c02bfb5e532e7c992820f2fddcf347243e3893538e035c6af4f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "2f45b641d24fa6cd91e343fddd289e26e1a7e7fc59ec0be00b1d2b49dd0f349e",
+   "digestVersion": "2",
+   "executorCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+   "mainCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+   "propositionDigests": {
+    "lk-91c3a7d2-8b64-4e51-9a72-3f6b2d8c105e": "59a469d3a34b40dcc057e0c5eff485f95b51e6957191e998dcc003da1788ef10",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a001": "b47072853b6184c6645bb737e369fe53b82767182a1c18ebee27650e3dad2b86",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a002": "ff5b0a0bcb23a4af930ac5bed30f3c71da37c36ec387f5fb292454be47124cfa",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a003": "665c947b2fbaa3eb2fee07977184fb363f3a8ee1497c31617a6a275e5da13894",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004": "40d6f26943ce06fbc7358c0b543b721d5b17cd296ca58cbab1666628b4fa1b3c",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005": "a3f1a338d311686e345438309e7e79a2c313228b41be0eb41d383cee390d227c"
+   },
+   "sourcesDigest": "019207988e7c738ae7fe42434f54327b3174218b89be8c5f5e21afbf42c71735",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "c93f0c139052600a95e823f54437e04089f547d7",
+    "kind": "branch",
+    "mergeBase": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+    "ref": "refs/pull/188/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "factory",
+   "other",
+   "propositions"
+  ],
+  "changedFiles": 9,
+  "changedPropositions": 6,
+  "deletedPropositions": [],
+  "diagnostics": [
+   {
+    "action": "merge the latest main and validate again",
+    "check": "binding",
+    "code": "MAIN_CHANGED_SAME_FILE",
+    "message": "main also changed docs/legal-knowledge/propositions/README.md since the merge base",
+    "path": "docs/legal-knowledge/propositions/README.md",
+    "severity": "WARNING"
+   }
+  ],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "59a469d3a34b40dcc057e0c5eff485f95b51e6957191e998dcc003da1788ef10",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bd2bda677717f700e44e5191",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-91c3a7d2-8b64-4e51-9a72-3f6b2d8c105e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b47072853b6184c6645bb737e369fe53b82767182a1c18ebee27650e3dad2b86",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-666de531f7cab816edf1e7c0",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f6be92769453c9643f4fb0e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a001",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ff5b0a0bcb23a4af930ac5bed30f3c71da37c36ec387f5fb292454be47124cfa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-666de531f7cab816edf1e7c0",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f6be92769453c9643f4fb0e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a002",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "665c947b2fbaa3eb2fee07977184fb363f3a8ee1497c31617a6a275e5da13894",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-73511c0151f7843b3dcfd0b1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6f775a7b1c80c98cd68b276e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a003",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "40d6f26943ce06fbc7358c0b543b721d5b17cd296ca58cbab1666628b4fa1b3c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5ab25b265ec9f7e7ffe9d0f5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8dc654b5a70d1805a3779db4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ffc6fab444f0ddab28846390",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ffc6fab444f0ddab28846390",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ffc6fab444f0ddab28846390",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ffc6fab444f0ddab28846390",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a3f1a338d311686e345438309e7e79a2c313228b41be0eb41d383cee390d227c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-156ccb088070e1dec37d9399",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005",
+    "valid": true
+   }
+  ],
+  "results": [],
+  "summary": {
+   "byCode": {
+    "MAIN_CHANGED_SAME_FILE": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "pr188-validation-20261213",
+ "status": "OK"
+}
