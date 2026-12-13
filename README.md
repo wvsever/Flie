@@ -6,7 +6,7 @@
 
 **Your crew. Your work. Your day.**
 
-Flie is a free, open-source app for small construction and field-service companies. Your crew records their hours on their phones, your supervisors approve them, and the office gets a clean payroll export, without paper timesheets, phone calls or a monthly fee per worker.
+Flie is a free, open-source app for small companies in Belgium, starting with construction companies. Other Belgian industries with substantial administrative burdens are a possible later direction, not supported product domains today. Your crew records their hours on their phones, your supervisors approve them, and the office gets a clean payroll export, without paper timesheets, phone calls or a monthly fee per worker.
 
 > **Not ready for real crews yet.** Flie is in pre-release: no version is tagged and it has never been installed in a real company account. Everything described here works and is tested with invented data. See [what works today](STATUS.md) and the [draft release notes](docs/release-notes.md) with their known limitations.
 
