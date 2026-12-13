@@ -37,10 +37,12 @@ def baseline(path, commit):
 
 def route(row, q):
     # A missing or conflicted assessment is never an instruction to edit.
-    if row["state"] != "ASSESSED" or row["conflicts"]:
+    if row["state"] not in ("ASSESSED", "PARTIAL") or row["conflicts"]:
         return "ASSESS_OR_RESOLVE_CONFLICT"
     relevance = row["productRelevance"]["construction"]
     other = [v for k, v in row["productRelevance"].items() if k != "construction"]
+    # Future-domain UNKNOWN values must not suppress a verified construction finding.
+    # The projection populates non-UNKNOWN relevance only from current assessments.
     if relevance == "UNKNOWN":
         return "ASSESS_CONSTRUCTION_RELEVANCE"
     if relevance in MATERIAL_RELEVANCE:
@@ -51,7 +53,9 @@ def route(row, q):
         if any(f["finding"] and f["finding"]["resolution"] == "OPEN"
                and f["finding"]["severity"] in protocol.BLOCKING for f in row["structuredFindingLinks"]):
             return "CLAIM_MATERIAL_REMEDIATION"
-        if row["unknownDimensions"]:
+        core_unknown = [d for d in row["unknownDimensions"] if not d.startswith("productRelevance/")]
+        core_missing = [d for d in row.get("missingDimensions", []) if not d.startswith("productRelevance/")]
+        if core_unknown or core_missing:
             return "ASSESS_UNRESOLVED_DIMENSIONS"
         if q["existingFactoryReady"] is True and not q["existingGateReasons"]:
             return "EXISTING_GATE_READY"
@@ -80,6 +84,7 @@ def reconcile(inventory, projection, cohort, history, read_record):
     finding_counts = collections.Counter()
     finding_domains = collections.Counter()
     changes = collections.Counter()
+    dispositions = collections.Counter()
     for row in report["records"]:
         pid = row["propositionId"]
         q = projected[pid]
@@ -97,13 +102,18 @@ def reconcile(inventory, projection, cohort, history, read_record):
         row["publishedHistory"] = history.get(pid, [])
         final = []
         current_changes = []
+        current_dispositions = []
         for h in row["publishedHistory"]:
             item = h.get("item", {})
             if h["phase"] == "IMPROVEMENT" and item.get("outputSha256") == q["propositionDigest"] and item.get("inputSha256") != item.get("outputSha256"):
                 current_changes.append(item.get("changeKind", "UNSPECIFIED"))
+                current_dispositions.append(item["disposition"])
             if h["phase"] == "FINAL_REVIEW" and item.get("inputSha256") == q["propositionDigest"]:
                 final.append(h)
         row["currentRevisionChangeKinds"] = sorted(set(current_changes))
+        row["currentRevisionImprovementDispositions"] = sorted(set(current_dispositions))
+        for disposition in row["currentRevisionImprovementDispositions"]:
+            dispositions[disposition] += 1
         row["currentDigestFinalReviewResults"] = final
         for kind in row["currentRevisionChangeKinds"]:
             changes[kind] += 1
@@ -129,6 +139,7 @@ def reconcile(inventory, projection, cohort, history, read_record):
     s["noLongerRejected"] = s.pop("noLongerRejectedP0P1")
     s["routes"] = {k: len(v) for k, v in sorted(actions.items())}
     s["publishedCurrentRevisionChangeKinds"] = dict(sorted(changes.items()))
+    s["publishedCurrentRevisionImprovementDispositions"] = dict(sorted(dispositions.items()))
     s["withCurrentDigestFinalReview"] = sum(bool(r["currentDigestFinalReviewResults"]) for r in report["records"])
     s["currentFactoryReadyVerified"] = sum(r["readinessVerifiedByExistingGate"] for r in report["records"])
     s["historicalLifecycle"] = sum(r["historicalLifecycle"] for r in report["records"])
