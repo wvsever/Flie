@@ -3801,8 +3801,17 @@
    "attempt": 3,
    "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
    "claimedAt": "2026-12-13T11:25:15Z",
-   "completion": null,
-   "expiresAt": "2026-12-13T15:25:15Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4",
+     "lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b",
+     "lk-3af68da0-0648-4308-bd7d-ca5da78cd368",
+     "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+     "lk-864272d3-0e10-4d82-86d8-40d917369d70"
+    ]
+   },
+   "expiresAt": null,
    "fence": 58,
    "heartbeatAt": "2026-12-13T11:25:15Z",
    "history": [
@@ -3814,6 +3823,42 @@
      "reason": "claimed as IMPROVER",
      "requestId": "fr-d1f9aa23-443f-42b0-90ce-145ccfe7cd76",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-p1002-20261212-a",
+     "at": "2026-12-13T12:23:01Z",
+     "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestId": "fr-c94b1203-0d8c-486f-a2ef-d2ceef891dc3",
+     "to": "IMPROVING"
+    },
+    {
+     "actor": "chatgpt-p1002-20261212-a",
+     "at": "2026-12-13T12:23:01Z",
+     "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+     "from": "IMPROVING",
+     "reason": "advanced for completion",
+     "requestId": "fr-c94b1203-0d8c-486f-a2ef-d2ceef891dc3",
+     "to": "AWAITING_REVIEW"
+    },
+    {
+     "actor": "chatgpt-p1002-20261212-a",
+     "at": "2026-12-13T12:23:01Z",
+     "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+     "from": "AWAITING_REVIEW",
+     "reason": "advanced for completion",
+     "requestId": "fr-c94b1203-0d8c-486f-a2ef-d2ceef891dc3",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-p1002-20261212-a",
+     "at": "2026-12-13T12:23:01Z",
+     "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+     "from": "READY",
+     "reason": "completed",
+     "requestId": "fr-c94b1203-0d8c-486f-a2ef-d2ceef891dc3",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -3841,11 +3886,11 @@
    "packageId": "lp-e5f24968163e5e5aa6cfe6d6",
    "role": "IMPROVER",
    "session": "chatgpt-p1002-20261212-a",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   }
  ],
  "fence": 58,
  "ledgerVersion": "1.0.0",
- "revision": 67
+ "revision": 68
 }
