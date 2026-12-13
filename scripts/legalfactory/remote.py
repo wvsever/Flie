@@ -978,8 +978,12 @@ BRANCH_CHECKS = ("schema", "evidence", "graph", "results", "history")
 
 
 def branch_name(value, name):
+    """A branch name git accepts (`git check-ref-format`) within a narrow pattern: no option, refspec or revision
+    syntax can pass."""
     if (not isinstance(value, str) or not BRANCH_NAME.fullmatch(value) or ".." in value or "//" in value
-            or value.endswith(("/", ".", ".lock")) or "/." in value):
+            or value.endswith(("/", ".")) or "/." in value
+            or any(part.endswith(".lock") for part in value.split("/"))
+            or subprocess.run(["git", "check-ref-format", f"refs/heads/{value}"], capture_output=True).returncode):
         raise invalid(f"{name} must be a branch name (letters, digits, ., _, - and /)")
     return value
 
@@ -1078,7 +1082,7 @@ def op_validate_records(ex, request, given, checks, default_checks=VALIDATION_CH
     subject = {"kind": kind, "checks": list(chosen)}
     if kind == "inline":
         subject["inputSha256"] = validation.sha256(given["propositions"])
-    return validation_answer(ex, request, rows, subject)
+    return validation_answer(ex, request, rows, subject, unmatched_expectations(expected, rows))
 
 
 def op_validate_schema(ex, request, given):
@@ -1102,12 +1106,21 @@ class FetchedRef:
         self.source = (f"refs/heads/{p['branch']}" if "branch" in p else f"refs/pull/{p['pullRequest']}/head")
 
     def __enter__(self):
+        try:
+            return self._fetch()
+        except BaseException:
+            self.__exit__()  # __exit__ does not run when __enter__ raises: never leave the private ref behind
+            raise
+
+    def _fetch(self):
         done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", self.ex.remote, f"+{self.source}:{self.ref}"],
                               cwd=self.ex.root, capture_output=True, env=git_env())
         if done.returncode:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" in err or "not our ref" in err:
                 raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{self.source} does not exist")
+            if "invalid refspec" in err or "not a valid ref" in err or "bad revision" in err:
+                raise Refusal("INVALID", "INVALID_PARAMETER", f"{self.source} is not a valid ref")
             raise claims.LedgerError(f"git fetch failed: {err.strip()[:300]}")
         self.commit = self.ex.git("rev-parse", f"{self.ref}^{{commit}}")
         if "commit" in self.p and self.p["commit"] != self.commit:
@@ -1129,6 +1142,23 @@ def branch_params(given, extra):
     return p
 
 
+def changed_count(view):
+    return sum(1 for rec in view["records"].values() if rec is not None)
+
+
+def record_checks_truncated(chosen, count, limit):
+    return any(c in VALIDATION_CHECKS for c in chosen) and count > limit
+
+
+def unmatched_expectations(expected, rows):
+    """Diagnostics for expectedDigests keys that name no validated record: their staleness was not checked."""
+    from . import validation
+    seen = {r["propositionId"] for r in rows}
+    return [validation.diag("ERROR", "EXPECTATION_NOT_CHECKED", "binding", f"expectedDigests names {pid}, which this "
+                            "request did not validate", "list it in propositionIds, or drop it from expectedDigests",
+                            propositionId=pid) for pid in sorted(set(expected) - seen)]
+
+
 def op_validate_branch(ex, request, given):
     from . import validation
     p = branch_params(given, {"checks": check_list(BRANCH_CHECKS), "limit": integer(1, 500),
@@ -1145,6 +1175,17 @@ def op_validate_branch(ex, request, given):
         paths = [path for _, path in view["changed"]]
         kinds = validation.classify(paths)
         notes = []
+        for path in view["misnamed"]:
+            notes.append(validation.diag("ERROR", "MISNAMED_PROPOSITION", "schema", f"{path} is not "
+                                         "propositions/<id>.json for the id it holds",
+                                         "name every proposition file lk-<uuid>.json after its own id", path=path))
+        for path in view["unsafe"]:
+            notes.append(validation.diag("ERROR", "UNSAFE_PATH", "schema", f"a changed path contains a line break: "
+                                         f"{path!r}", "rename the file", path=path))
+        if record_checks_truncated(chosen, changed_count(view), limit):
+            notes.append(validation.diag("ERROR", "INCOMPLETE", "binding", f"only {limit} of "
+                                         f"{changed_count(view)} changed propositions were validated",
+                                         "raise limit (up to 500) or validate the rest with validate.proposition"))
         for path in view["unreadable"]:
             notes.append(validation.diag("ERROR", "NOT_JSON", "schema", f"{path} is not a JSON object",
                                          "write the proposition as JSON", path=path))
@@ -1179,6 +1220,7 @@ def op_validate_branch(ex, request, given):
             notes += history
         subject = {"kind": "branch", "ref": fetched.source, "commit": fetched.commit, "mergeBase": view["mergeBase"],
                    "checks": list(chosen)}
+        notes += unmatched_expectations(expected, rows)
         return validation_answer(
             ex, request, rows, subject, notes,
             changedFiles=len(paths), changeKinds=kinds, changedPropositions=len(changed),
@@ -1203,7 +1245,7 @@ def op_validate_history(ex, request, given):
         try:
             history, count = validation.history_diagnostics(ex.root, ex.main_ref, fetched.commit)
         except guard.GuardError as error:
-            raise Refusal("INVALID", "BRANCH_UNRELATED", str(error)) from None
+            raise Refusal("INVALID", "HISTORY_NOT_CHECKED", str(error)) from None
         base = ex.git("merge-base", ex.main_ref, fetched.commit)
         subject = {"kind": "branch", "ref": fetched.source, "commit": fetched.commit, "mergeBase": base,
                    "checks": ["history"]}
@@ -1617,4 +1659,4 @@ def lane_of(raw):
         operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
     except (ValueError, AttributeError, UnicodeDecodeError):
         operation = None
-    return "serialized" if operation in SERIALIZED else "read-only"
+    return "serialized" if isinstance(operation, str) and operation in SERIALIZED else "read-only"

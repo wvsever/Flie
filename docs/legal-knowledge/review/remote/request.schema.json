@@ -1078,7 +1078,7 @@
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$"
                 },
-                "description": "the digests the session read; a record whose digest differs answers STALE"
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
               }
             },
             "required": [],
@@ -1134,7 +1134,7 @@
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$"
                 },
-                "description": "the digests the session read; a record whose digest differs answers STALE"
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
               }
             },
             "required": [],
@@ -1190,7 +1190,7 @@
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$"
                 },
-                "description": "the digests the session read; a record whose digest differs answers STALE"
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
               },
               "checks": {
                 "type": "array",
@@ -1261,7 +1261,7 @@
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$"
                 },
-                "description": "the digests the session read; a record whose digest differs answers STALE"
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
               }
             },
             "required": [],

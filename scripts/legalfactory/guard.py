@@ -50,6 +50,8 @@ class Reader:
             return {p: (self.root / p).read_bytes() if (self.root / p).is_file() else None for p in paths}
         if not paths:
             return {}
+        if any("\n" in p or "\r" in p for p in paths):  # would desynchronise the batch protocol: fail closed
+            raise GuardError("a changed path contains a line break; rename it")
         raw = _git(self.root, "cat-file", "--batch", input="".join(f"{self.rev}:{p}\n" for p in paths).encode())
         out, pos = {}, 0
         for p in paths:

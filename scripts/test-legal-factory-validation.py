@@ -356,6 +356,44 @@ class RemoteValidationTest(rt.Fixture):
         moved = self.send(ex, self.request("validate.branch", {"branch": "qa/delete-record", "commit": "f" * 40}))
         self.assertEqual((moved["status"], moved["errors"][0]["code"]), ("STALE", "BRANCH_MOVED"))
         self.assertNotEqual(commit, "f" * 40)
+        self.assertEqual(ex.git("for-each-ref", "refs/factory-validate"), "")  # removed even when entry fails
+
+    def test_pull_request_heads_truncation_misnamed_and_unsafe_paths(self):
+        def change(root):
+            for n in (13, 14):
+                rt.write_json(root / queue.PROP_DIR / f"{rt.pid(n)}.json", full(n))
+            rt.write_json(root / queue.PROP_DIR / f"{rt.pid(15)}.json", full(16))
+            rt.write_json(root / queue.PROP_DIR / "notes.json", {"x": 1})
+
+        commit = self.branch("pr-source", change)
+        rt.git(self.seed, "push", "--quiet", "origin", f"{commit}:refs/pull/7/head")
+        ex = self.runner()
+        result = self.ok(ex, "validate.branch", {"pullRequest": 7, "commit": commit, "limit": 2})["result"]
+        self.assertEqual(result["binding"]["subject"]["ref"], "refs/pull/7/head")
+        codes_ = [d["code"] for d in result["diagnostics"]]
+        self.assertEqual(codes_.count("MISNAMED_PROPOSITION"), 2)
+        self.assertIn("INCOMPLETE", codes_)
+        self.assertEqual(result["truncated"], 1)
+        self.assertFalse(result["allValid"])
+        nl = self.branch("odd-path", lambda root: rt.write_json(root / queue.RESULTS / "a\nb.json", {}))
+        odd = self.ok(self.runner(), "validate.branch", {"branch": "odd-path", "commit": nl})["result"]
+        self.assertIn("UNSAFE_PATH", [d["code"] for d in odd["diagnostics"]])
+        self.assertFalse(odd["allValid"])
+        from legalfactory import guard
+        with self.assertRaises(guard.GuardError):
+            guard.Reader(ex.root, "HEAD").read_many(["a\nHEAD:b"])
+
+    def test_expected_digests_are_mains_and_all_are_checked(self):
+        ex = self.runner()
+        corrected = full(10, title="Corrected")
+        ok = self.ok(ex, "validate.proposition", {"propositions": {rt.pid(10): corrected},
+                                                  "expectedDigests": {rt.pid(10): DIGEST(full(10))}})["result"]
+        self.assertTrue(ok["allValid"], ok["summary"])  # pinned to the revision the correction started from
+        unmatched = self.ok(ex, "validate.schema", {"propositionIds": [rt.pid(10)],
+                                                    "expectedDigests": {rt.pid(11): DIGEST(full(11))}})["result"]
+        self.assertEqual([d["code"] for d in unmatched["diagnostics"] if d["severity"] == "ERROR"],
+                         ["EXPECTATION_NOT_CHECKED"])
+        self.assertFalse(unmatched["allValid"])
 
     def test_inline_history(self):
         ex = self.runner()
@@ -367,7 +405,7 @@ class RemoteValidationTest(rt.Fixture):
     def test_branch_names_and_missing_branches(self):
         ex = self.runner()
         for name in ("../main", "a..b", "x.lock", "-rf", "refs/heads/main;", "legal-factory/responses", "a//b",
-                     "feature/", ".hidden"):
+                     "feature/", ".hidden", "a.lock/b", "x/y.lock/z"):
             response = self.send(ex, self.request("validate.branch", {"branch": name}))
             self.assertEqual(response["status"], "INVALID", name)
         self.assertEqual(self.send(ex, self.request("validate.branch", {"branch": "main", "pullRequest": 1}))
@@ -399,6 +437,8 @@ class LaneTest(rt.Fixture):
         self.assertEqual(ex.answer(raw_write, f"{write['requestId']}.json", rt.SESSION_A, lane="serialized")
                          ["status"], "OK")
         self.assertEqual(remote.lane_of(b"not json"), "read-only")  # refused without touching shared state
+        for odd in (b'{"operation": []}', b'{"operation": {}}', b'[]', b'"x"', b'{"operation": null}'):
+            self.assertEqual(remote.lane_of(odd), "read-only", odd)
         self.assertEqual(remote.lane_of(json.dumps({"operation": "publish.prepare"}).encode()), "serialized")
 
     def test_concurrent_read_only_runners_store_one_response(self):
@@ -457,6 +497,40 @@ class LaneTest(rt.Fixture):
         self.assertEqual(cli.answered_ids(ex), {bodies[0]["requestId"]})
         self.assertTrue(ex.store.exists(remote.response_path(bodies[0]["requestId"])))
         self.assertFalse(ex.store.exists(remote.response_path(bodies[1]["requestId"])))
+
+
+class CrossLaneOrderTest(rt.Fixture):
+    def test_serialized_lane_answers_a_branch_in_order_when_a_claim_reads_an_earlier_request(self):
+        spec = importlib.util.spec_from_file_location("lfr2", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        work = self.base / "session"
+        rt.git(self.base, "clone", "--quiet", str(self.origin), str(work))
+        branch = "legal-factory/requests/" + rt.SESSION_A
+        rt.git(work, "checkout", "--quiet", "-b", branch)
+        define = self.request("packages.define", {"propositionIds": [rt.pid(1)]})
+        define["createdAt"] = "2026-12-12T09:00:00Z"
+        ex = self.runner()
+        package = remote.op_packages_define(ex, define, define["parameters"])[0]["package"]["packageId"]
+        claim = self.request("claims.claim", {"packageId": package, "role": "REVIEWER",
+                                              "queueRequestId": define["requestId"]})
+        claim["createdAt"] = "2026-12-12T09:01:00Z"
+        for body in (define, claim):
+            rt.write_json(work / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        rt.git(work, "add", "-A")
+        rt.git(work, "commit", "--quiet", "-m", "requests")
+        cli.ROOT = work
+        commit = rt.git(work, "rev-parse", "HEAD")
+        self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="serialized", answered=set()), 2)
+        stored = json.loads(ex.store.read(remote.response_path(claim["requestId"])))
+        self.assertEqual(stored["status"], "OK", stored["errors"])
+        # a branch with only read-only requests is left to the read-only lane
+        other = self.request("validate.digests", {"propositionIds": [rt.pid(1)]})
+        rt.write_json(work / remote.REQUEST_DIR / f"{other['requestId']}.json", other)
+        rt.git(work, "add", "-A")
+        rt.git(work, "commit", "--quiet", "-m", "more")
+        self.assertEqual(cli.process_branch(ex, branch, rt.git(work, "rev-parse", "HEAD"), "origin/main",
+                                            lane="serialized"), 0)
 
 
 class WorkflowTest(unittest.TestCase):

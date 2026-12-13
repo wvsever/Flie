@@ -118,6 +118,12 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None):
     if not remote.SESSION.fullmatch(session):
         raise SystemExit(f"bad session in branch name {branch}")
     pending = requests_at(commit, answered_ids(ex) if answered is None else answered)
+    if lane == "serialized" and any(remote.lane_of(raw) == "serialized" for _, _, raw in pending):
+        # A state-changing request may name an earlier read-only request of the same branch (queueRequestId of a
+        # queue.build, packages.define or improvement.plan). Answer the branch's requests in createdAt order in one
+        # pass, as before the lanes existed, so it never runs before the response it reads; a read-only request the
+        # read-only job answers first is skipped here (write-once).
+        lane = "all"
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
     for _, path, raw in pending:

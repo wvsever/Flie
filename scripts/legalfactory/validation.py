@@ -434,10 +434,12 @@ def validate_record(ctx, proposition, corpus, checks=CHECKS, current=None, expec
                 diagnostics.append(diag("ERROR", "VALIDATOR_FAILED", "evidence", f"{error}"[:1000],
                                         "run legal-review.py validate on the record; the structured checks did not "
                                         "name this defect", propositionId=pid))
-    if expected is not None and digest is not None and expected != digest:
-        diagnostics.append(diag("ERROR", "STALE_DIGEST", "binding", f"expected digest {expected[:12]} but the record "
-                                f"now has {digest[:12]}", "read the current record again before relying on this "
-                                "result", propositionId=pid))
+    if expected is not None and expected != current:
+        # expectedDigests are the digests of main's records the session read; a correction is pinned to the
+        # revision it started from, never to its own new digest
+        diagnostics.append(diag("ERROR", "STALE_DIGEST", "binding", f"expected main's digest {expected[:12]}, but main "
+                                + (f"now has {current[:12]}" if current else "holds no such record"),
+                                "read the current record on main again and start from it", propositionId=pid))
     if current is not None and digest is not None and current != digest:
         diagnostics.append(diag("INFO", "DIFFERS_FROM_MAIN", "binding", f"main holds digest {current[:12]}; this "
                                 f"record has {digest[:12]}", "a correction must start from main's revision "
@@ -514,6 +516,10 @@ def branch_view(root, main_ref, commit, corpus):
         raise ValueError("the branch shares no history with main")
     changed = changes(root, base, commit)
     main_changed = {p for _, p in changes(root, base, main_ref)}
+    unsafe = sorted(p for _, p in changed if "\n" in p or "\r" in p)
+    changed = [(s, p) for s, p in changed if p not in unsafe]
+    misnamed = sorted(p for s, p in changed if s != "D" and p.startswith(PROPS) and p.endswith(".json")
+                      and not PROP_FILE.fullmatch(p))
     reader = guard.Reader(root, commit)
     wanted = [p for s, p in changed if PROP_FILE.fullmatch(p) and s != "D"]
     raw = reader.read_many(wanted)
@@ -533,9 +539,15 @@ def branch_view(root, main_ref, commit, corpus):
         except (TypeError, ValueError):
             unreadable.append(path)
             continue
+        if not isinstance(record, dict):
+            unreadable.append(path)
+            continue
+        if record.get("id") != pid:
+            misnamed.append(path)
         records[pid] = record
         merged[pid] = record
     return {"mergeBase": base, "changed": changed, "records": records, "corpus": merged, "unreadable": unreadable,
+            "misnamed": sorted(misnamed), "unsafe": unsafe,
             "mainAlsoChanged": sorted(p for _, p in changed if p in main_changed)}
 
 
