@@ -3756,7 +3756,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009](lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009.json) | F-gas Annex IV commissioning exception evidence retention | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004](lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004.json) | F-gas Article 7(5) records retention | REJECTED | ACTIVE |
 | [lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b](lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b.json) | F-gas Commission mobile equipment alternatives review | REJECTED | ACTIVE |
-| [lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006](lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006.json) | F-gas customs declaration information | REJECTED | ACTIVE |
+| [lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006](lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006.json) | F-gas customs declaration information | PROPOSED | ACTIVE |
 | [lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f](lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f.json) | F-gas equipment register | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005](lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005.json) | F-gas exceptional time-limited HFC quota exemption | REJECTED | ACTIVE |
 | [lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008](lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008.json) | F-gas existing switchgear repair components | RESEARCH_REVIEWED | ACTIVE |
@@ -3777,10 +3777,10 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006](lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006.json) | F-gas operator identity | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004](lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.json) | F-gas portal registration before import or export | REJECTED | ACTIVE |
 | [lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b](lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b.json) | F-gas precharged equipment customs conformity documents | REJECTED | ACTIVE |
-| [lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009](lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009.json) | F-gas product manuals and advertising information | REJECTED | ACTIVE |
+| [lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009](lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009.json) | F-gas product manuals and advertising information | PROPOSED | ACTIVE |
 | [lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008](lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008.json) | F-gas prohibited non-refillable container seizure | REJECTED | ACTIVE |
 | [lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a](lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a.json) | F-gas reclaimed or recycled cylinder label | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007](lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007.json) | F-gas refillable container import documentation | REJECTED | ACTIVE |
+| [lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007](lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007.json) | F-gas refillable container import documentation | PROPOSED | ACTIVE |
 | [lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005](lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005.json) | F-gas refillable container return arrangement | REJECTED | ACTIVE |
 | [lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006](lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006.json) | F-gas refillable container supplier evidence retention | REJECTED | ACTIVE |
 | [lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009](lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009.json) | F-gas relabelling after retrofit | RESEARCH_REVIEWED | ACTIVE |
@@ -3801,7 +3801,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006](lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006.json) | HFC quota reserve declaration cycle | REJECTED | ACTIVE |
 | [lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a](lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a.json) | HFC trade with non-party states from 2028 | REJECTED | ACTIVE |
 | [lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e](lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e.json) | High-GWP air conditioning and heat pump service restriction | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006](lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006.json) | High-GWP equipment export restriction | REJECTED | ACTIVE |
+| [lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006](lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006.json) | High-GWP equipment export restriction | PROPOSED | ACTIVE |
 | [lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007](lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007.json) | Large stationary chiller GWP 750 restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a](lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a.json) | Medium self-contained HVAC and heat pump GWP 150 restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012](lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012.json) | Member State F-gas sanctions | REJECTED | ACTIVE |
