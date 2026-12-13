@@ -65,6 +65,13 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(r["records"][0]["state"], "PARTIAL")
         self.assertEqual(r["candidateRemediationPackages"][0]["action"], "ACQUIRE_OR_VERIFY_SOURCE")
 
+    def test_baseline_digest_change_visible(self):
+        i, p, c = fixture()
+        c["records"][0]["baselineDigest"] = "previous"
+        r = mod.reconcile(i, p, c)
+        self.assertEqual(r["summary"]["changedBaselineDigests"], 1)
+        self.assertEqual(r["records"][0]["state"], "PENDING")
+
     def test_deterministic(self):
         self.assertEqual(mod.markdown(mod.reconcile(*fixture())), mod.markdown(mod.reconcile(*fixture())))
 

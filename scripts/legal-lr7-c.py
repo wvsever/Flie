@@ -4,7 +4,7 @@ import collections
 import json
 import pathlib
 
-from legalfactory import rejection_inventory
+from legalfactory import quality, queue, rejection_inventory
 
 DIMENSIONS = rejection_inventory.DIMENSIONS
 PRIORITIES = ("P0", "P1")
@@ -31,7 +31,7 @@ def counts(values):
     return dict(sorted(collections.Counter(values).items()))
 
 
-def reconcile(inventory, projection, cohort):
+def reconcile(inventory, projection, cohort, read_record=None):
     if inventory["baseCommit"] != projection["baseCommit"]:
         raise ValueError("inventory and projection must use the same checkout")
     if inventory["summary"]["invalidResultFiles"] or projection["invalidResults"] or projection["invalidAssessments"]:
@@ -64,11 +64,36 @@ def reconcile(inventory, projection, cohort):
                                if not a["staleReasons"] and a["asOf"] == projection["asOf"]]
         missing = [k for k in required if not refs.get(k)]
         unknown = [k for k in required if values[k] in ("UNKNOWN", "UNVERIFIED")]
-        findings = []
+        findings, details, dispositions, unread = [], [], [], set()
         for a in current_assessments:
+            item, sidecar = None, None
+            if read_record is not None:
+                sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
+                result = read_record(a["resultReference"])
+                if (quality.assessment_id(sidecar) != a["id"] or
+                    sidecar["propositionDigest"] != q["propositionDigest"] or
+                    sidecar["propositionId"] != pid or
+                    sidecar["resultReference"] != a["resultReference"] or
+                    queue.sha(result) != sidecar["resultSha256"]):
+                    raise ValueError("assessment/result binding mismatch: " + pid)
+                item = next(i for i in result["items"] if i["propositionId"] == pid)
+                if item["inputSha256"] != q["propositionDigest"]:
+                    raise ValueError("review digest mismatch: " + pid)
+                details.append({"assessmentId": a["id"], "reviewerSession": sidecar["reviewerSession"],
+                                "dimensions": sidecar["dimensions"], "productRelevance": sidecar["productRelevance"],
+                                "resultReference": a["resultReference"], "readPassages": item["passages"]})
+                dispositions.append({"assessmentId": a["id"], "disposition": item["disposition"],
+                                     "notes": item.get("notes")})
+                unread.update(item.get("unreadSources", []))
+                for dimension in list(sidecar["dimensions"].values()) + list(sidecar["productRelevance"].values()):
+                    unread.update(dimension["missingSources"])
             for f in a["findingSubcodes"]:
+                detail = next(x for x in item["findings"] if x["id"] == f["findingId"]) if item else None
+                if detail and detail.get("missingSource"):
+                    unread.add(detail["missingSource"])
                 findings.append({"assessmentId": a["id"], "resultReference": a["resultReference"],
-                                 **f, "suggestedAction": ACTIONS.get(f["subcode"], "REVIEW_AND_CORRECT")})
+                                 **f, "finding": detail,
+                                 "suggestedAction": ACTIONS.get(f["subcode"], "REVIEW_AND_CORRECT")})
         state = ("PENDING" if not current_assessments else
                  "PARTIAL" if missing or q["conflicts"] else "ASSESSED")
         blockers = []
@@ -87,11 +112,17 @@ def reconcile(inventory, projection, cohort):
         rows.append({
             "propositionId": pid, "propositionDigest": q["propositionDigest"], "priority": q["priority"],
             "baselineMember": pid in original, "currentlyRejected": pid in current,
+            "baselineDigest": original.get(pid, {}).get("baselineDigest"),
+            "digestChangedSinceBaseline": (original[pid]["baselineDigest"] != q["propositionDigest"]
+                                           if pid in original and "baselineDigest" in original[pid] else None),
             "formalStatus": q["formalStatus"], "reviewStatus": q["reviewStatus"],
             "state": state, "blockers": blockers, "missingDimensions": missing, "unknownDimensions": unknown,
             "dimensions": q["dimensions"], "productRelevance": q["productRelevance"],
             "assessmentReferences": refs, "currentAssessments": current_assessments,
             "conflicts": q["conflicts"], "structuredFindingLinks": sorted(findings, key=rejection_inventory.stable),
+            "independentAssessmentDetails": details, "reviewDispositions": dispositions,
+            "unreadOrMissingSources": sorted(unread), "assessmentHistory": q["assessments"],
+            "originalFormalReview": i.get("formalReview") if i else None,
             "mechanicalCandidateReasons": i["candidateReasons"] if i else [],
             "sourceRegistryIssues": i["sourceRegistryIssues"] if i else [],
             "unresolvedDependencies": i["unresolvedDependencies"] if i else [],
@@ -102,11 +133,16 @@ def reconcile(inventory, projection, cohort):
     remediation = collections.defaultdict(set)
     for row in rows:
         for f in row["structuredFindingLinks"]:
-            remediation[(row["priority"], f["suggestedAction"])].add(row["propositionId"])
+            if f["finding"] is None or f["finding"]["resolution"] == "OPEN":
+                remediation[(row["priority"], f["suggestedAction"])].add(row["propositionId"])
     summary = {
         "baselinePopulation": len(original), "currentlyRejectedP0P1": len(current), "accountedFor": len(rows),
         "newlyRejectedSinceBaseline": len(current - set(original)),
         "noLongerRejectedP0P1": len(set(original) - current),
+        "changedBaselineDigests": sum(r["digestChangedSinceBaseline"] is True for r in rows),
+        "withUnreadOrMissingSources": sum(bool(r["unreadOrMissingSources"]) for r in rows),
+        "reviewDispositions": counts(d["disposition"] for r in rows for d in r["reviewDispositions"]),
+        "findingSeverity": counts(f["finding"]["severity"] for r in rows for f in r["structuredFindingLinks"] if f["finding"]),
         "states": counts(r["state"] for r in rows),
         "currentIndependentAssessmentCoverage": sum(bool(r["currentAssessments"]) for r in rows),
         "dimensions": {k: counts(r["dimensions"][k] for r in rows) for k in DIMENSIONS},
@@ -163,7 +199,13 @@ def main():
     output = args.output.resolve()
     if output.is_relative_to(root):
         raise ValueError("output must be outside repository")
-    report = reconcile(*(json.loads(p.read_bytes()) for p in (args.inventory, args.projection, args.cohort)))
+    def read_record(ref):
+        path = (root / ref).resolve()
+        if not path.is_relative_to(root / quality.REVIEW):
+            raise ValueError("unsafe assessment/result reference")
+        return json.loads(path.read_bytes())
+    report = reconcile(*(json.loads(p.read_bytes()) for p in (args.inventory, args.projection, args.cohort)),
+                       read_record=read_record)
     output.mkdir(parents=True, exist_ok=True)
     (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
     (output / "reconciliation.md").write_text(markdown(report), encoding="utf-8")
