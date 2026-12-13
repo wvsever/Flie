@@ -1,0 +1,161 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T19:20:12Z",
+  "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "requestCommit": "abaddd5beb4bbd5103b4107eeb0d37d529874b41",
+  "runAttempt": "1",
+  "runId": "49152366264",
+  "startedAt": "2026-12-13T19:20:04Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-705b82b7-5e1b-4e03-b364-a75e603163e6",
+ "requestSha256": "0af40ecdb6502cd1141fd68ae04b503e40eba23767e19847268351311f0381c2",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "064d460d904b921d7561bd1bde348b7e6cda69e231e10fbf07f2993f019a7804",
+   "digestVersion": "2",
+   "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "mainCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "propositionDigests": {
+    "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105": "d54927b7994c99796e859c4c15b59178be397986ecb9e6c736339f71b39c0db9",
+    "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107": "a7884eef1780edc0d5a89fc054ca9c5dcd4ee285d763271d0fb3a143d6027218",
+    "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227110": "05bd5a91e5d2160d8e4356af3231b7b8f854e7db9def9d9362128038c176300b",
+    "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111": "872b94d37461e68987aac0f2463c202f6d005e8c2b9206d7db1014a25410f579"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "c6ffcf0e7faee9e23559b4cfd576b3dc00c7c3e3",
+    "kind": "branch",
+    "mergeBase": "0c5592085995272b0d6a09617e57d096a9cf1884",
+    "ref": "refs/pull/160/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "propositions"
+  ],
+  "changedFiles": 5,
+  "changedPropositions": 4,
+  "deletedPropositions": [],
+  "diagnostics": [],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d54927b7994c99796e859c4c15b59178be397986ecb9e6c736339f71b39c0db9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a7884eef1780edc0d5a89fc054ca9c5dcd4ee285d763271d0fb3a143d6027218",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-46c46a51c2c5640cdde3e617",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "05bd5a91e5d2160d8e4356af3231b7b8f854e7db9def9d9362128038c176300b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227110",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "872b94d37461e68987aac0f2463c202f6d005e8c2b9206d7db1014a25410f579",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-46c46a51c2c5640cdde3e617",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111",
+    "valid": true
+   }
+  ],
+  "results": [],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-008-20261212-b",
+ "status": "OK"
+}
