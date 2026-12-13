@@ -21,6 +21,10 @@ Status: LR1 to LR4 done; LR5 in progress (see the LR5 row). Only work recorded i
 
 Write ADRs for significant changes as AGENTS.md requires; proposed decisions requiring owner authorization remain proposed. Each implementation PR updates owning docs and relevant registers. No runtime rule, worker block or legal default change in this initiative.
 
+## LR7 — Belgian scope and multidimensional quality (in progress)
+
+[ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) and the [implementation contract](quality-dimensions.md) own the detailed design, tickets LR7-A through LR7-G, tests and acceptance gates. Implement in small PRs without blocking ongoing LR5 stabilization or changing existing gates. [LR7-A inventory](lr7-a-inventory.md) executed; [LR7-B assessment infrastructure](lr7-b-quality-assessments.md) implemented and validated. [LR7-C reconciliation](lr7-c-reconciliation.md) and [LR7-D remediation](lr7-d-remediation.md) are in progress. Independently classify the rejected P0/P1 records first, then the remaining rejected population; remediate only substantiated defects, with final-digest independent review. Future-sector extraction is out of scope.
+
 ## Pilot selection
 
 Sample exactly 100 distinct existing proposition IDs from current main. Freeze manifest and digests before reviewers start; use deterministic hash ordering within strata, document exceptions/replacements and avoid cherry-picking only easy records.
