@@ -1,0 +1,191 @@
+"""LR7-D: deterministic, read-only reconciliation and remediation routing.
+
+No routing decision is a claim, legal correction, formal review or release.
+"""
+import argparse
+import collections
+import importlib.util
+import json
+import pathlib
+
+from legalfactory import protocol, quality, queue, rejection_inventory
+
+spec = importlib.util.spec_from_file_location("lr7c", pathlib.Path(__file__).with_name("legal-lr7-c.py"))
+lr7c = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lr7c)
+PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
+MATERIAL_RELEVANCE = ("DIRECT", "CONDITIONAL", "INDIRECT")
+HISTORICAL = ("HISTORICAL", "SUPERSEDED", "SPLIT", "MERGED")
+
+
+def baseline(path, commit):
+    review = queue.review_module()
+    rows = []
+    for file in sorted(path.glob("lk-*.json")):
+        p = json.loads(file.read_bytes())
+        if p["id"] != file.stem:
+            raise ValueError("baseline identity mismatch")
+        if (p.get("review") or {}).get("decision") == "REJECTED":
+            rows.append({"propositionId": p["id"], "baselineDigest": review.proposition_digest(p),
+                         "priority": rejection_inventory.priority_of(p)[0],
+                         "formalReview": p["review"], "regulatoryIds": sorted(p.get("regulatoryIds", [])),
+                         "lifecycle": (p.get("lifecycle") or {}).get("state", "ACTIVE")})
+    if not rows:
+        raise ValueError("empty baseline rejected population")
+    return {"baselineCommit": commit, "records": rows}
+
+
+def route(row, q):
+    # A missing or conflicted assessment is never an instruction to edit.
+    if row["state"] != "ASSESSED" or row["conflicts"]:
+        return "ASSESS_OR_RESOLVE_CONFLICT"
+    relevance = row["productRelevance"]["construction"]
+    other = [v for k, v in row["productRelevance"].items() if k != "construction"]
+    if relevance == "UNKNOWN":
+        return "ASSESS_CONSTRUCTION_RELEVANCE"
+    if relevance in MATERIAL_RELEVANCE:
+        if row["unreadOrMissingSources"] or row["sourceRegistryIssues"]:
+            return "ACQUIRE_OR_VERIFY_SOURCE"
+        if row["unresolvedDependencies"]:
+            return "RESOLVE_DEPENDENCIES"
+        if any(f["finding"] and f["finding"]["resolution"] == "OPEN"
+               and f["finding"]["severity"] in protocol.BLOCKING for f in row["structuredFindingLinks"]):
+            return "CLAIM_MATERIAL_REMEDIATION"
+        if row["unknownDimensions"]:
+            return "ASSESS_UNRESOLVED_DIMENSIONS"
+        if q["existingFactoryReady"] is True and not q["existingGateReasons"]:
+            return "EXISTING_GATE_READY"
+        return "RECONCILE_RESTRICTIONS_AND_REVIEW"
+    if relevance == "CONTEXTUAL":
+        return "CONTEXTUAL_REVIEW_RESTRICTED"
+    if relevance == "IRRELEVANT" and any(v in MATERIAL_RELEVANCE or v == "CONTEXTUAL" for v in other):
+        return "FUTURE_SECTOR_CANDIDATE_RESTRICTED"
+    if relevance == "IRRELEVANT" and other and all(v == "IRRELEVANT" for v in other):
+        return "EXCLUSION_CANDIDATE_RESTRICTED"
+    return "DEFER_UNVERIFIED_SECTOR_SCOPE"
+
+
+def reconcile(inventory, projection, cohort, history, read_record):
+    report = lr7c.reconcile(inventory, projection, cohort, read_record=read_record, priorities=PRIORITIES)
+    inv = lr7c.index(inventory["records"])
+    original = lr7c.index(cohort["records"])
+    projected = lr7c.index(projection["records"])
+    # Verify even records whose priority or formal decision changed.
+    rejected = {p for p, q in projected.items() if q["formalStatus"] == "REJECTED"}
+    if rejected != set(inv):
+        raise ValueError("full rejected population mismatch")
+    if set(original) | rejected != {r["propositionId"] for r in report["records"]}:
+        raise ValueError("cohort membership mismatch")
+    actions = collections.defaultdict(list)
+    finding_counts = collections.Counter()
+    finding_domains = collections.Counter()
+    changes = collections.Counter()
+    for row in report["records"]:
+        pid = row["propositionId"]
+        q = projected[pid]
+        i, b = inv.get(pid, {}), original.get(pid, {})
+        row["originalFormalReview"] = b.get("formalReview") or i.get("formalReview")
+        row["currentFormalReview"] = i.get("formalReview")
+        row["regulatoryIds"] = i.get("regulatoryIds", b.get("regulatoryIds", []))
+        row["lifecycle"] = q["lifecycle"]
+        row["currentlyRejected"] = pid in rejected
+        row["existingFactoryReady"] = q["existingFactoryReady"]
+        row["evidenceValidation"] = q["evidenceValidation"]
+        row["graphValidation"] = q["graphValidation"]
+        row["route"] = route(row, q)
+        # Keep actual published improvement and review history distinct from routing.
+        row["publishedHistory"] = history.get(pid, [])
+        final = []
+        current_changes = []
+        for h in row["publishedHistory"]:
+            item = h.get("item", {})
+            if h["phase"] == "IMPROVEMENT" and item.get("outputSha256") == q["propositionDigest"] and item.get("inputSha256") != item.get("outputSha256"):
+                current_changes.append(item.get("changeKind", "UNSPECIFIED"))
+            if h["phase"] == "FINAL_REVIEW" and item.get("inputSha256") == q["propositionDigest"]:
+                final.append(h)
+        row["currentRevisionChangeKinds"] = sorted(set(current_changes))
+        row["currentDigestFinalReviewResults"] = final
+        for kind in row["currentRevisionChangeKinds"]:
+            changes[kind] += 1
+        # A final-review result is not necessarily a qualifying pass.
+        row["readinessVerifiedByExistingGate"] = q["existingFactoryReady"] is True
+        row["historicalLifecycle"] = q["lifecycle"] in HISTORICAL
+        row["dispatchRequiresLiveClaimAndFence"] = True
+        actions[row["route"]].append(pid)
+        seen = set()
+        for f in row["structuredFindingLinks"]:
+            detail = f["finding"]
+            if detail is None:
+                raise ValueError("missing linked finding detail")
+            key = (f["resultReference"], f["findingId"])
+            if key in seen:
+                continue
+            seen.add(key)
+            finding_counts[(detail["code"], detail["severity"], detail["resolution"])] += 1
+            for reg in row["regulatoryIds"] or ["UNKNOWN"]:
+                finding_domains[(reg, detail["code"], detail["severity"])] += 1
+    s = report["summary"]
+    s["currentlyRejected"] = s.pop("currentlyRejectedP0P1")
+    s["noLongerRejected"] = s.pop("noLongerRejectedP0P1")
+    s["routes"] = {k: len(v) for k, v in sorted(actions.items())}
+    s["publishedCurrentRevisionChangeKinds"] = dict(sorted(changes.items()))
+    s["withCurrentDigestFinalReview"] = sum(bool(r["currentDigestFinalReviewResults"]) for r in report["records"])
+    s["currentFactoryReadyVerified"] = sum(r["readinessVerifiedByExistingGate"] for r in report["records"])
+    s["historicalLifecycle"] = sum(r["historicalLifecycle"] for r in report["records"])
+    s["staleAssessments"] = sum(bool(a["staleReasons"]) for r in report["records"] for a in r["assessmentHistory"])
+    s["findingsByCodeSeverityResolution"] = [{"code": c, "severity": v, "resolution": z, "count": n}
+                                             for (c,v,z),n in sorted(finding_counts.items())]
+    s["findingsByRegulatoryIdCodeSeverity"] = [{"regulatoryId": r, "code": c, "severity": v, "count": n}
+                                              for (r,c,v),n in sorted(finding_domains.items())]
+    report["routing"] = [{"route": k, "propositionIds": sorted(v)} for k,v in sorted(actions.items())]
+    # Remove LR7-C's broad suggestion list; only this report's restricted routing is offered.
+    report.pop("candidateRemediationPackages")
+    report["completion"] = "NOT_ATTESTED"
+    return report
+
+
+def markdown(report):
+    s = report["summary"]
+    lines = ["# LR7-D remediation reconciliation", "", "Read-only; no legal findings, claims, promotions or completion are inferred.",
+             "", "Commit: " + report["baseCommit"], "Baseline: " + report["cohortBaselineCommit"],
+             "As of: " + report["asOf"], "",
+             f"- Baseline rejected: {s['baselinePopulation']}", f"- Current rejected: {s['currentlyRejected']}",
+             f"- Accounted for: {s['accountedFor']}", f"- Current independent assessments: {s['currentIndependentAssessmentCoverage']}",
+             f"- Current final-review results: {s['withCurrentDigestFinalReview']}",
+             f"- Existing gate readiness verified: {s['currentFactoryReadyVerified']}",
+             f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
+             "| Route | Count |", "|---|---:|"]
+    lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    lines += ["", "See reconciliation.json for every ID, original review, linked findings, restrictions, missing sources and published result history.",
+              "No route authorizes editing before live claim/fence validation and full source verification. No completion attested.", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("inventory", "projection", "baseline-dir", "output"):
+        parser.add_argument("--" + name, required=True, type=pathlib.Path)
+    parser.add_argument("--baseline-commit", required=True)
+    args = parser.parse_args()
+    root = pathlib.Path(__file__).resolve().parents[1]
+    output = args.output.resolve()
+    if output.is_relative_to(root):
+        raise ValueError("output must be outside repository")
+    def read_record(ref):
+        path = (root / ref).resolve()
+        if not path.is_relative_to(root / quality.REVIEW):
+            raise ValueError("unsafe assessment/result reference")
+        return json.loads(path.read_bytes())
+    entries, errors = rejection_inventory._load_results(root)
+    if errors:
+        raise ValueError("invalid review results")
+    report = reconcile(json.loads(args.inventory.read_bytes()), json.loads(args.projection.read_bytes()),
+                       baseline(args.baseline_dir, args.baseline_commit),
+                       rejection_inventory._index_results(entries), read_record)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
+    (output / "reconciliation.md").write_text(markdown(report), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
