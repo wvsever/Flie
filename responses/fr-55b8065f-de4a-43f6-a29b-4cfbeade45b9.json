@@ -1,0 +1,236 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T15:37:19Z",
+  "executorCommit": "6a492b8cc5b23998ddcf4b0b46199b68af28472f",
+  "requestCommit": "f7544eef90264ebe024d4ac80924b66ecd591e99",
+  "runAttempt": "1",
+  "runId": "49128716211",
+  "startedAt": "2026-12-13T15:37:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-55b8065f-de4a-43f6-a29b-4cfbeade45b9",
+ "requestSha256": "43e5abfc8575c44ee207a4fa955d6088a48626581c0a671da093b44a6fabba16",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "452fc4e1a836c2a178952a0dec5eba76954f158bfecae2a1019449b4d440d6f7",
+   "digestVersion": "2",
+   "executorCommit": "6a492b8cc5b23998ddcf4b0b46199b68af28472f",
+   "mainCommit": "6a492b8cc5b23998ddcf4b0b46199b68af28472f",
+   "propositionDigests": {
+    "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+    "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+    "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+    "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875"
+   },
+   "sourcesDigest": "019207988e7c738ae7fe42434f54327b3174218b89be8c5f5e21afbf42c71735",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "5dd2acbbcf89eea10887edaae02dadde8f32a752",
+    "kind": "branch",
+    "mergeBase": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+    "ref": "refs/pull/288/head"
+   },
+   "validatorFingerprint": "db5d03369d90a84e3f03eddc62d6d7160b890d0c44cbd7df577647fca0309b87"
+  },
+  "changeKinds": [
+   "propositions",
+   "results"
+  ],
+  "changedFiles": 6,
+  "changedPropositions": 4,
+  "deletedPropositions": [],
+  "diagnostics": [],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b986e7397a73cbba0b04ad91c789e47f93f35e096da2c57bb2b55b453929abfb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b986e7397a73; this record has 930255d20799",
+      "propositionId": "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0296d85f93483ea16f598fb3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+    "valid": true
+   },
+   {
+    "currentDigest": "bea35ef026fecb97bd094a0ef7a68a9215ded152a0c5546512f2e0dd824ed802",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bea35ef026fe; this record has 95e15f1f8d08",
+      "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+    "valid": true
+   },
+   {
+    "currentDigest": "a5d87e2df483b8ca4521dfba5361822117b43d1e07dcbd8c4535704a852d0692",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a5d87e2df483; this record has aeddbdbb0d8c",
+      "propositionId": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b108ad28af82be5833c0044f",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+    "valid": true
+   },
+   {
+    "currentDigest": "3c4ae3062c9ca68b2b11bf42e27bed84ff7885a00450ff22ce477d81b1fe9e2b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3c4ae3062c9c; this record has 280714aaf9e4",
+      "propositionId": "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2f0fca0f4b54f5ff5442746b",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+    "valid": true
+   }
+  ],
+  "results": [
+   {
+    "diagnostics": [],
+    "path": "docs/legal-knowledge/review/results/lp-05e4f2c6d442afd7dcd1f2cc-IMPROVEMENT-chatgpt-p1-005-20261212-b.json",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-validate-demo",
+ "status": "OK"
+}
