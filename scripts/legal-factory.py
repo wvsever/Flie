@@ -399,6 +399,16 @@ def main(argv=None):
 
     s = add("rejection-inventory", cmd_rejection_inventory, help="LR7-A read-only rejection inventory")
     s.add_argument("--output", required=True, help="directory outside the repository")
+    def cmd_quality_assessment(args):
+        from legalfactory import quality
+        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence)
+
+    s = add("quality-assessment", cmd_quality_assessment, help="LR7-B read-only assessment quality projection")
+    s.add_argument("--output", required=True, help="directory outside the repository")
+    s.add_argument("--as-of", required=True, help="explicit ISO date")
+    s.add_argument("--ledger", help="optional read-only claims ledger snapshot")
+    s.add_argument("--ledger-at", help="explicit ledger observation timestamp")
+    s.add_argument("--validate-evidence", action="store_true", help="run full evidence validation with external cache")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)

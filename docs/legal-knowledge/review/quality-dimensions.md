@@ -1,6 +1,6 @@
 # LR7 — Belgian legal knowledge scope and proposition quality
 
-Status: specified on 12 December 2026; not implemented. [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) · [Factory](README.md) · [Protocol](review-protocol.md) · [Delivery plan](implementation-plan.md).
+Status: specified on 12 December 2026; LR7-A inventory executed, LR7-B assessment infrastructure under validation. LR7-C–G remain planned. [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) · [Factory](README.md) · [Protocol](review-protocol.md) · [Delivery plan](implementation-plan.md).
 
 ## Scope and invariants
 

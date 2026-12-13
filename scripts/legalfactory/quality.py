@@ -1,0 +1,417 @@
+"""LR7-B: independent, append-only assessments and diagnostic projections.
+
+No model calls, proposition mutations, review-result changes or readiness promotion.
+Schema and the primary-finding mapping are versioned independently of the review protocol.
+"""
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import re
+
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results
+
+REVIEW = "docs/legal-knowledge/review"
+ASSESSMENTS = REVIEW + "/assessments"
+SCHEMA = REVIEW + "/quality-assessment.schema.json"
+REGISTRY = REVIEW + "/quality-domains.json"
+VERSION = "1.0.0"
+DIMENSIONS = {"correctness":["CORRECT","INCORRECT","PARTIALLY_CORRECT","UNVERIFIED","DISPUTED"],"contextCompleteness":["COMPLETE","PARTIAL","MISSING","UNKNOWN"],"evidenceCompleteness":["COMPLETE","PARTIAL","MISSING","CONTRADICTORY","UNKNOWN"],"legalForce":["IN_FORCE","FUTURE","REPEALED","EXPIRED","ANNULLED","UNKNOWN"],"applicability":["VERIFIED","PARTIAL","UNKNOWN","NOT_APPLICABLE"],"atomicity":["ATOMIC","COMPOUND","UNKNOWN"],"uniqueness":["UNIQUE","DUPLICATE","OVERLAPPING","UNKNOWN"],"logicalCompleteness":["COMPLETE","PARTIAL","AMBIGUOUS","UNKNOWN"]}
+RELEVANCE = ["DIRECT","CONDITIONAL","INDIRECT","CONTEXTUAL","IRRELEVANT","UNKNOWN"]
+SUBCODES = {"MISSING_SOURCE":["EVIDENCE"],"INSUFFICIENT_EVIDENCE":["EVIDENCE"],"EXTRACTION_ERROR":["EVIDENCE"],"MISSING_CONTEXT":["COVERAGE"],"MISSING_DEFINITION":["COVERAGE"],"MISSING_EXCEPTION":["EXCEPTIONS"],"MISSING_CONDITION":["CONDITIONS"],"INCORRECT_INTERPRETATION":["MODALITY"],"OUTDATED_LEGISLATION":["CURRENCY"],"INCORRECT_LEGAL_FORCE":["CURRENCY"],"INCORRECT_ACTOR":["ACTOR"],"INCORRECT_SCOPE":["SCOPE"],"INCORRECT_QUANTITY":["QUANTITY"],"INCORRECT_TIMING":["TIME"],"AMBIGUOUS_LOGIC":["LOGIC"],"AUTHORITY_MISMATCH":["AUTHORITY"],"NON_ATOMIC":["ATOMICITY"],"DUPLICATE":["GRAPH"],"MISSING_DEPENDENCY":["GRAPH"],"OUTSIDE_PRODUCT_SCOPE":["RELEVANCE"],"CONTRADICTORY_SOURCES":["EVIDENCE","AUTHORITY"]}
+UNKNOWN = {k: "UNVERIFIED" if k == "correctness" else "UNKNOWN" for k in DIMENSIONS}
+UNQUALIFIED = {"CORRECT", "COMPLETE", "IN_FORCE", "VERIFIED", "ATOMIC", "UNIQUE"}
+CONTEXT_DEFECTS = {"COVERAGE", "EXCEPTIONS", "CONDITIONS"}
+CORRECTNESS_DEFECTS = CONTEXT_DEFECTS | {"MODALITY", "ACTOR", "SCOPE", "QUANTITY", "TIME", "LOGIC", "AUTHORITY"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def day(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value), "invalid ISO date")
+    return datetime.date.fromisoformat(value)
+
+
+def validate_schema(value, spec, where="$"):
+    """Dependency-free validation of the deliberately small, closed v1 JSON Schema vocabulary."""
+    if "const" in spec:
+        require(value == spec["const"], f"{where}: unsupported value/version")
+    if "enum" in spec:
+        require(value in spec["enum"], f"{where}: invalid enum")
+    kind = spec.get("type")
+    types = kind if isinstance(kind, list) else [kind]
+    if kind:
+        require(any((t == "object" and isinstance(value, dict)) or
+                    (t == "array" and isinstance(value, list)) or
+                    (t == "string" and isinstance(value, str)) or
+                    (t == "null" and value is None) for t in types), f"{where}: invalid type")
+    if isinstance(value, str):
+        require(len(value.strip()) >= spec.get("minLength", 0), f"{where}: empty string")
+        if "pattern" in spec:
+            require(re.fullmatch(spec["pattern"], value), f"{where}: invalid format")
+        if spec.get("format") == "date":
+            day(value)
+    if isinstance(value, list):
+        if spec.get("uniqueItems"):
+            require(len({rejection_inventory.stable(v) for v in value}) == len(value), f"{where}: duplicate items")
+        for i, item in enumerate(value):
+            validate_schema(item, spec.get("items", {}), f"{where}/{i}")
+    if isinstance(value, dict):
+        props = spec.get("properties", {})
+        require(set(spec.get("required", [])) <= value.keys(), f"{where}: missing required keys")
+        for key, item in value.items():
+            child = props.get(key, spec.get("additionalProperties", {}))
+            require(child is not False, f"{where}/{key}: unexpected field")
+            validate_schema(item, child if isinstance(child, dict) else {}, f"{where}/{key}")
+    return value
+
+
+def load_contract(root):
+    root = pathlib.Path(root)
+    schema = json.loads((root / SCHEMA).read_bytes())
+    registry = json.loads((root / REGISTRY).read_bytes())
+    require(registry["schemaVersion"] == VERSION and registry["geographicalScope"] == "BE", "unsupported domain registry")
+    domains = registry["domains"]
+    require(domains.get("construction") == "CURRENT" and
+            all(v == "CANDIDATE" for k, v in domains.items() if k != "construction"),
+            "only construction is a committed domain")
+    return schema, domains
+
+
+def index_passages(root):
+    out = {}
+    for path in sorted((pathlib.Path(root) / "docs/legal-knowledge/generated/passages").glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                pid = json.loads(line)["id"]
+                require(pid not in out or out[pid] == path.stem, f"ambiguous passage {pid}")
+                out[pid] = path.stem
+    return out
+
+
+def dependencies(raw, digests, pid, extra=()):
+    """Conservative transitive graph binding, including incoming exceptions/definitions.
+    Missing targets carry null. No inference of legal applicability from graph edges.
+    """
+    incoming = collections.defaultdict(set)
+    for ident, p in raw.items():
+        for edge in p.get("relationships", []):
+            if edge["type"] in ("EXCEPTION_TO", "DEFINES", "AMENDS", "IMPLEMENTS"):
+                incoming[edge["target"]].add(ident)
+    seen, todo = {pid}, list(extra) + [pid]
+    found = set(extra) - {pid}
+    while todo:
+        ident = todo.pop()
+        targets = {e["target"] for e in raw.get(ident, {}).get("relationships", []) if e["type"] in graph.DEPENDENCY}
+        targets |= incoming[ident]
+        for target in targets - seen:
+            seen.add(target)
+            found.add(target)
+            todo.append(target)
+    return {i: digests.get(i) for i in sorted(found - {pid})}
+
+
+def source_binding(raw, registry, ids, result, passage_ids, passages):
+    expected = collections.defaultdict(set)
+    for pid in ids:
+        for e in raw.get(pid, {}).get("evidence", []):
+            expected[e["sourceId"]].add(e["sourceSha256"])
+    for s in result.get("sourceSnapshot", []):
+        expected[s["sourceId"]].add(s["sourceSha256"])
+    for p in passage_ids:
+        require(p in passages, f"unknown passage {p}")
+        expected[passages[p]]  # source of the reviewed passage, even if not in proposition evidence
+    out = {}
+    for sid, hashes in expected.items():
+        current = registry.get(sid, {}).get("sha256")
+        out[sid] = current if current and protocol.SHA.fullmatch(current) and (not hashes or hashes == {current}) else None
+    return out
+
+
+def assessment_id(a):
+    return "qa-" + queue.sha(a)
+
+
+def check_validity(value, p, as_of):
+    """Use existing evidence-backed dates where available; do not infer force from publisher dates."""
+    validity = p.get("legalValidity", {})
+    def known(key):
+        d = validity.get(key, {})
+        return day(d["value"]) if d.get("status") == "KNOWN" and d.get("evidenceIds") else None
+    start, repeal, end = known("entryIntoForce"), known("repeal"), known("applicationUntil")
+    # applicationUntil is exclusive, but applicationFrom is not the same as entry into force.
+    if value == "IN_FORCE":
+        require(not (start and as_of < start or repeal and as_of >= repeal or end and as_of >= end),
+                "IN_FORCE contradicts evidence-backed legalValidity dates")
+    if value == "FUTURE" and start:
+        require(as_of < start, "FUTURE contradicts entryIntoForce")
+    if value == "REPEALED" and repeal:
+        require(as_of >= repeal, "REPEALED contradicts repeal date")
+    if value == "EXPIRED" and end:
+        require(as_of >= end, "EXPIRED contradicts applicationUntil")
+
+
+def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages, writers=None):
+    """Return freshness reasons. Invalid records raise; stale history remains readable.
+    A linked result establishes provenance, not truth. Positive dimensions need their own evidence and scope.
+    """
+    validate_schema(a, schema)
+    pid, digest = a["propositionId"], a["propositionDigest"]
+    require(pid in raw, "unknown proposition")
+    require(a["digestVersion"] == protocol.DIGEST_VERSION, "unsupported digest version")
+    require(a["policyVersion"] in policies, "unknown policy")
+    require(a["resultReference"] in indexed_results, "unknown or invalid result reference")
+    result = indexed_results[a["resultReference"]]
+    require(queue.sha(result) == a["resultSha256"], "result digest mismatch")
+    actor = result["actor"]
+    require(actor["role"] == "REVIEWER" and actor["sessionId"] == a["reviewerSession"] and
+            result["phase"] != "IMPROVEMENT", "not the linked reviewer session")
+    require(protocol.result_policy(result) == a["policyVersion"] and
+            actor["family"] in policies[a["policyVersion"]]["qualifyingFamilies"], "result policy/reviewer mismatch")
+    relevant = [i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest]
+    require(len(relevant) == 1, "result does not review this proposition digest")
+    item = relevant[0]
+    all_results = list(indexed_results.values())
+    require(actor["sessionId"] not in (writers if writers is not None else protocol.writers(all_results, pid, digest)),
+            "self-review cannot establish semantic assessment")
+    require(day(a["asOf"]) <= protocol._instant(result["completedAt"]).date(), "assessment date after review")
+    require(set(a["productRelevance"]) <= domains.keys(), "unregistered domain")
+    require(a["dimensions"] or a["productRelevance"] or a["findingSubcodes"], "empty assessment")
+    require(all(protocol.PROP_ID.fullmatch(k) for k in a["dependencyDigests"]), "bad dependency identifier")
+    require(all(k.strip() for k in a["sourceDigests"]), "bad source identifier")
+    findings = {f["id"]: f for f in item["findings"]}
+    seen = set()
+    for f in a["findingSubcodes"]:
+        fid, subcode = f["findingId"], f["subcode"]
+        require(fid in findings and findings[fid]["code"] in SUBCODES[subcode], "subcode/primary finding mismatch")
+        require((fid, subcode) not in seen, "duplicate finding subcode")
+        seen.add((fid, subcode))
+        if subcode == "CONTRADICTORY_SOURCES":
+            require(item["disposition"] == "CONFLICT", "contradictory sources require CONFLICT disposition")
+    open_codes = {f["code"] for f in findings.values() if f["severity"] in protocol.BLOCKING and
+                  f["resolution"] in ("OPEN", "BOUNDED")}
+    evidence_ids = {e["id"] for e in raw[pid].get("evidence", [])}
+    passage_ids = {p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}
+    referenced_passages = set()
+    fresh_prop = digests[pid] == digest
+    for name, d in list(a["dimensions"].items()) + list(a["productRelevance"].items()):
+        v, refs, missing = d["value"], set(d["evidenceRefs"]), d["missingSources"]
+        require(refs or missing, f"{name}: name evidence or missing sources")
+        require(v not in UNQUALIFIED or (refs and not missing), f"{name}: unqualified value with missing evidence")
+        require(v in ("UNKNOWN", "UNVERIFIED", "MISSING") or refs, f"{name}: semantic value needs evidence")
+        for e in refs:
+            if e.startswith("p-"):
+                require(e in passage_ids, f"{name}: passage not read by linked reviewer")
+                referenced_passages.add(e)
+            elif fresh_prop:
+                require(e in evidence_ids, f"{name}: unknown evidence ID")
+        if name == "correctness" and v == "CORRECT":
+            require(not (open_codes & CORRECTNESS_DEFECTS), "correctness conflicts with unresolved material finding")
+            require(item["disposition"] != "CONFLICT", "unresolved conflict cannot establish CORRECT")
+            require(not item.get("unreadSources"), "unqualified correctness with unread sources")
+        if name == "contextCompleteness" and v == "COMPLETE":
+            require(not (open_codes & CONTEXT_DEFECTS) and not item.get("unreadSources"), "context incomplete")
+        if name == "evidenceCompleteness" and v == "COMPLETE":
+            require(not (open_codes & {"EVIDENCE", "AUTHORITY"}) and not item.get("unreadSources"), "evidence incomplete")
+        if name == "logicalCompleteness" and v == "COMPLETE":
+            require(not (open_codes & (CONTEXT_DEFECTS | {"LOGIC"})), "logic incomplete")
+        if name == "applicability" and v != "UNKNOWN":
+            require("scenario" in d and d["scenario"]["facts"], "applicability needs actor, jurisdiction and facts")
+            require(not (v == "VERIFIED" and open_codes & {"ACTOR", "SCOPE", "CONDITIONS", "EXCEPTIONS"}),
+                    "applicability conflicts with unresolved material finding")
+        if name == "atomicity" and v == "ATOMIC":
+            require("ATOMICITY" not in open_codes, "atomicity conflicts with unresolved finding")
+        if name == "legalForce" and fresh_prop:
+            check_validity(v, raw[pid], day(a["asOf"]))
+            require(not (v == "IN_FORCE" and "CURRENCY" in open_codes), "legal force conflicts with unresolved finding")
+        if name == "uniqueness" and v in ("DUPLICATE", "OVERLAPPING"):
+            require(d.get("canonicalId") and d["canonicalId"] != pid, "semantic duplicate needs distinct canonical ID")
+        if name == "uniqueness" and v == "UNIQUE":
+            require(not any(s == "DUPLICATE" and findings[f]["resolution"] in ("OPEN", "BOUNDED") for f,s in seen),
+                    "uniqueness conflicts with unresolved duplicate")
+        if name == "uniqueness" and v not in ("DUPLICATE", "OVERLAPPING"):
+            require("canonicalId" not in d, "canonical ID only for duplicate/overlap")
+    # Missing/changed dependency evidence is not a successful freshness check.
+    stale = []
+    if not fresh_prop:
+        stale.append("PROPOSITION_DIGEST_CHANGED")
+    if a["policyVersion"] != policy.current(policies)["policyVersion"]:
+        stale.append("POLICY_CHANGED")
+    extra = [a["dimensions"].get("uniqueness", {}).get("canonicalId")]
+    expected = dependencies(raw, digests, pid, [x for x in extra if x])
+    if a["dependencyDigests"] != expected:
+        stale.append("DEPENDENCY_DIGEST_CHANGED_OR_MISSING")
+    if any(v is None for v in expected.values()) or any(v is None for v in a["dependencyDigests"].values()):
+        stale.append("DEPENDENCY_UNKNOWN")
+    # A formerly read passage may disappear; keep the history, but fail freshness closed.
+    if referenced_passages - passages.keys():
+        stale.append("PASSAGE_MISSING")
+    else:
+        expected_sources = source_binding(raw, registry, {pid, *expected}, result, referenced_passages, passages)
+        if a["sourceDigests"] != expected_sources:
+            stale.append("SOURCE_DIGEST_CHANGED_OR_MISSING")
+        if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
+            stale.append("SOURCE_UNKNOWN")
+    return sorted(set(stale))
+
+
+def review_status(record, observations, live=False, blocked=False):
+    """Mechanical projection only; formal decisions remain separate."""
+    if record["formalStatus"] == "REJECTED":
+        return "FAILED"
+    if record["sourceDrift"] or record["stale"]:
+        return "STALE"
+    if record["lifecycle"] != "ACTIVE" or blocked or record["structural"] == "FAIL" or record["graph"] == "FAIL":
+        return "BLOCKED"
+    if record["factoryReady"]:
+        return "PASSED"
+    if live:
+        return "IN_REVIEW"
+    if any(i.get("disposition") not in (None, "PASS") for i in observations):
+        return "FAILED"
+    if record["structural"] == "NOT_VALIDATED" and observations:
+        return "BLOCKED"
+    return "PENDING"
+
+
+def project(pid, entries, domains, as_of):
+    """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
+    out, conflicts, references = {}, [], {}
+    for key, unknown in {**UNKNOWN, **{f"productRelevance/{d}": "UNKNOWN" for d in domains}}.items():
+        candidates = []
+        for entry in entries:
+            a = entry["assessment"]
+            d = (a["productRelevance"].get(key.split("/", 1)[1]) if key.startswith("productRelevance/")
+                 else a["dimensions"].get(key))
+            if d and not entry["staleReasons"] and a["asOf"] == as_of:
+                candidates.append((entry["id"], d))
+        known = [(i,d) for i,d in candidates if d["value"] != unknown]
+        values = {d["value"] for _,d in known}
+        scopes = {rejection_inventory.stable({k:d[k] for k in ("reviewedScope","scenario","canonicalId") if k in d}) for _,d in known}
+        if len(values) > 1 or len(scopes) > 1:
+            conflicts.append({"dimension": key, "assessments": sorted(i for i,_ in known),
+                              "values": sorted(values), "reason": "DISAGREEMENT_OR_DISTINCT_SCOPES"})
+            value = "DISPUTED" if key == "correctness" and len(values) > 1 else unknown
+        elif known and len(known) == len(candidates):
+            value = known[0][1]["value"]
+        else:
+            value = unknown
+        out[key] = value
+        references[key] = sorted(i for i,_ in candidates)
+    return {"propositionId": pid, "dimensions": {k:out[k] for k in DIMENSIONS},
+            "productRelevance": {d:out[f"productRelevance/{d}"] for d in domains},
+            "assessmentReferences": {k:v for k,v in references.items() if v},
+            "conflicts": conflicts}
+
+
+def ledger_observations(data, digests, instant):
+    live, blocked = set(), set()
+    if data is None:
+        return live, blocked
+    require(data.get("ledgerVersion") == claims.LEDGER_VERSION, "unsupported ledger snapshot")
+    require(instant is not None, "ledger snapshot needs explicit --ledger-at")
+    now = protocol._instant(instant)
+    for c in data["claims"]:
+        members = {m["id"] for m in c["members"] if digests.get(m["id"]) == m["digest"]}
+        if c["state"] in claims.ACTIVE and protocol._instant(c["expiresAt"]) > now:
+            live |= members
+        if c["state"] == "BLOCKED":
+            blocked |= members
+    return live, blocked
+
+
+def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
+    root = pathlib.Path(root)
+    day(as_of)
+    schema, domains = load_contract(root)
+    review = queue.review_module()
+    raw = {}
+    for p in sorted((root / queue.PROP_DIR).glob("lk-*.json")):
+        item = json.loads(p.read_bytes())
+        require(item["id"] == p.stem and p.stem not in raw, "duplicate or mismatched proposition ID")
+        raw[p.stem] = item
+    require(raw, "no proposition corpus")
+    digests = {pid:review.proposition_digest(p) for pid,p in raw.items()}
+    source_registry = queue.read_sources(root)
+    results_entries, errors = rejection_inventory._load_results(root)
+    indexed = {f"{queue.RESULTS}/{name}":r for name,r in results_entries}
+    policies = policy.load(root / REVIEW / "policy")
+    graph_ok, _ = queue.validate_graph(raw)
+    evidence_ok = (queue.validate_evidence(root, raw, source_registry, review.proposition_digest, cache_path=evidence_cache)
+                   if evidence_cache is not None else None)
+    records = queue._records(raw, source_registry, results.plain(results_entries), review.proposition_digest, graph_ok, evidence_ok)
+    live, blocked = ledger_observations(ledger, digests, ledger_at)
+    by_pid = collections.defaultdict(list)
+    invalid = []
+    paths = sorted((root / ASSESSMENTS).glob("*.json"))
+    passages = index_passages(root) if paths else {}
+    for path in paths:
+        try:
+            a = json.loads(path.read_bytes())
+            require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
+            reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
+            if day(a["asOf"]) > day(as_of):
+                reasons.append("AFTER_PROJECTION_DATE")
+            by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":sorted(reasons)})
+        except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
+            invalid.append({"file":path.name, "error":str(e)})
+    history = rejection_inventory._index_results(results_entries)
+    rows = []
+    for pid, record in records.items():
+        row = project(pid, by_pid[pid], domains, as_of)
+        observations = [h["item"] for h in history[pid] if "item" in h and h["item"]["inputSha256"] == digests[pid]]
+        result_block = any("blocked" in h and h["blocked"].get("inputSha256", digests[pid]) == digests[pid] for h in history[pid])
+        row.update({"propositionDigest":digests[pid], "priority":record["priority"], "formalStatus":record["formalStatus"],
+                    "lifecycle":record["lifecycle"], "reviewStatus":review_status(record, observations, pid in live, pid in blocked or result_block),
+                    "existingFactoryReady":record["factoryReady"], "evidenceValidation":record["structural"],
+                    "graphValidation":record["graph"],
+                    "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
+                                    "resultReference":e["assessment"]["resultReference"],
+                                    "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
+        rows.append(row)
+    summary = {"propositions":len(rows), "assessmentFiles":len(paths),
+               "validAssessments":sum(len(v) for v in by_pid.values()), "invalidAssessments":len(invalid),
+               "staleAssessments":sum(bool(e["staleReasons"]) for v in by_pid.values() for e in v),
+               "conflictingPropositions":sum(bool(r["conflicts"]) for r in rows),
+               "rejected":sum(r["formalStatus"] == "REJECTED" for r in rows),
+               "resultFiles":len(results_entries), "invalidResultFiles":len(errors),
+               "existingFactoryReady":sum(r["existingFactoryReady"] for r in rows),
+               "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
+               "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
+               "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    return {"schemaVersion":VERSION, "geographicalScope":"BE", "domains":domains,
+            "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
+            "ledgerProvided":ledger is not None, "evidenceValidationPerformed":evidence_cache is not None,
+            "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows}
+
+
+def markdown(report):
+    s = report["summary"]
+    lines = ["# LR7-B quality baseline", "", f"Commit: {report['baseCommit']} · as of {report['asOf']}",
+             "", "Diagnostic only; unknown is not false or complete. No semantic conclusions from legacy decisions.", ""]
+    for k,v in s.items():
+        if isinstance(v,int):
+            lines.append(f"- {k}: {v}")
+    lines += ["", "| Dimension | State | Count | Denominator |", "|---|---|---:|---:|"]
+    for k,counts in sorted({**s["dimensions"], **{"productRelevance/"+k:v for k,v in s["productRelevance"].items()},
+                            "reviewStatus":s["reviewStatus"]}.items()):
+        for value,count in sorted(counts.items()):
+            lines.append(f"| {k} | {value} | {count} | {s['propositions']} |")
+    return "\n".join(lines)+"\n"
+
+
+def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=False):
+    root, output = pathlib.Path(root).resolve(), pathlib.Path(output).resolve()
+    require(not output.is_relative_to(root), "output must be outside repository")
+    output.mkdir(parents=True, exist_ok=True)
+    data = json.loads(pathlib.Path(ledger).read_bytes()) if ledger else None
+    report = build(root, as_of, data, ledger_at, output / "evidence-cache.json" if validate_evidence else None)
+    (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
+    (output / "quality-baseline.md").write_text(markdown(report), encoding="utf-8")
+    print(markdown(report))
+    return 1 if report["invalidAssessments"] or report["invalidResults"] else 0
