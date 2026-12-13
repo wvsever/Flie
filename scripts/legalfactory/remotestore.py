@@ -77,10 +77,21 @@ class Store:
         return done.stdout if done.returncode == 0 else None
 
     def exists(self, path):
+        """Whether path is on the fetched tip. Reads the tree only: in a blob-less (partial) clone, `cat-file -e`
+        would fetch the blob from the remote, one round trip per call."""
         self._ensure()
         if self.tip is None:
             return False
-        return self.git("cat-file", "-e", f"{self.tip}:{safe_path(path)}", check=False).returncode == 0
+        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", safe_path(path), check=False)
+        return done.returncode == 0 and safe_path(path) in done.stdout.decode().split("\0")
+
+    def names(self, directory):
+        """Names of the entries directly in directory at the fetched tip (one tree read, no blobs)."""
+        self._ensure()
+        if self.tip is None:
+            return set()
+        out = self.git("ls-tree", "--name-only", "-z", self.tip, "--", safe_path(directory) + "/").stdout
+        return {p.rsplit("/", 1)[-1] for p in out.decode().split("\0") if p}
 
     def list(self, prefix):
         self._ensure()
