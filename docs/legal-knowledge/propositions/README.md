@@ -3797,9 +3797,9 @@ Propositions: 6894. P0: 1340, P1: 1871, P2: 2084, P3: 1407, UNKNOWN: 192.
 | [lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007](lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007.json) | HFC quota allocation payment | REJECTED | ACTIVE |
 | [lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004](lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004.json) | HFC quota applicant prior experience | REJECTED | ACTIVE |
 | [lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b](lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b.json) | HFC quota CO2-equivalent rounding | REJECTED | ACTIVE |
-| [lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003](lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003.json) | HFC quota limit at placing on market | REJECTED | ACTIVE |
+| [lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003](lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003.json) | HFC quota limit at placing on market | PROPOSED | ACTIVE |
 | [lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006](lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006.json) | HFC quota reserve declaration cycle | REJECTED | ACTIVE |
-| [lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a](lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a.json) | HFC trade with non-party states from 2028 | REJECTED | ACTIVE |
+| [lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a](lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a.json) | HFC trade with non-party states from 2028 | PROPOSED | ACTIVE |
 | [lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e](lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e.json) | High-GWP air conditioning and heat pump service restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006](lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006.json) | High-GWP equipment export restriction | REJECTED | ACTIVE |
 | [lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007](lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007.json) | Large stationary chiller GWP 750 restriction | RESEARCH_REVIEWED | ACTIVE |
