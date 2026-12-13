@@ -5570,7 +5570,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     ext: 'codex-text',
-    sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
+    sha256: '7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5',
   },
   {
     id: 'flemish-vlarem-chemical-waste-gas-decree-2025-09-12',
