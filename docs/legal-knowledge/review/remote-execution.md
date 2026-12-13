@@ -15,7 +15,7 @@ Status: built and tested on 12 December 2026 against a local stand-in for GitHub
 | 5. Store `responses/<requestId>.json` and its files, once | Workflow | Branch `legal-factory/responses` (`remotestore.Store`) |
 | 6. Read the response | AI session | Ordinary file retrieval |
 
-Claims go through the same ledger as local work (`legal-factory/claims`). Publication builds `legal-factory/publish/<requestId>`; a session or the owner opens the pull request, and required CI and review gates apply as for any other change. A sweep every six hours, and `workflow_dispatch`, answers requests a failed run left unanswered and requeues expired leases.
+Claims go through the same ledger as local work (`legal-factory/claims`). Publication builds `legal-factory/publish/<requestId>`; a session or the owner opens the pull request, and required CI and review gates apply as for any other change. Because GitHub holds pull-request runs triggered by the workflow token for approval, the workflow then starts CI by `workflow_dispatch` on every open publication branch whose head has no other CI run (`.github/scripts/dispatch-publication-ci.py`); the owner's approving review is still required. A sweep every six hours, and `workflow_dispatch`, answers requests a failed run left unanswered and requeues expired leases.
 
 ## Operations
 

@@ -4,6 +4,9 @@ name: CI
 
 on:
   pull_request:
+  # A merge queue tests each pull request on top of main and the PRs queued before it, so PRs need not be kept up to
+  # date by hand while many agents publish at once; it reports the same required check.
+  merge_group:
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,11 +31,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The history guard needs the base commit and its merge base. On a pull request the base can be older than
-          # the first parent of the test merge (main moved before the run), so two commits are not enough there either.
-          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && '2' || '0' }}
+          # Every event runs the history guard, which needs the base commit and its merge base. On a pull request the
+          # base can be older than the first parent of the test merge (main moved before the run), so two commits are
+          # not enough there either.
+          fetch-depth: 0
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
+      - name: Test publication CI dispatch
+        run: python3 .github/scripts/test-dispatch-publication-ci.py
       - name: Classify changes
         id: scope
         run: python3 .github/scripts/ci-scope.py
@@ -44,6 +50,18 @@ jobs:
           set -euo pipefail
           [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]
           python3 scripts/legal-factory.py guard --base "$BASE_SHA"
+      - name: Guard a merge-queue group against its base
+        if: github.event_name == 'merge_group'
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          python3 scripts/legal-factory.py guard --base "$BASE_SHA"
+      - name: Guard a dispatched branch against main
+        # The legal factory dispatches CI on publication branches (ADR 0060); guard them like a pull request.
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: python3 scripts/legal-factory.py guard --base origin/main
       - name: Set up Node.js for reduced checks
         if: steps.scope.outputs.mode != 'full'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
