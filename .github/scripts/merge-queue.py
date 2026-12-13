@@ -66,6 +66,19 @@ def protection_ok(rules):
     return status and review
 
 
+def separate_review_rule(rules):
+    # The bypass must be review-only; a single combined rule set is unsafe.
+    ci = {r.get("ruleset_id") for r in rules if r["type"] == "required_status_checks"
+          and r["parameters"].get("strict_required_status_checks_policy") is True
+          and any(c.get("context") == CHECK for c in r["parameters"].get("required_status_checks", []))}
+    review = {r.get("ruleset_id") for r in rules if r["type"] == "pull_request"
+              and r["parameters"].get("required_approving_review_count", 0) >= 1}
+    core = {r.get("ruleset_id") for r in rules if r["type"] == "pull_request"
+            and r["parameters"].get("required_approving_review_count") == 0
+            and r["parameters"].get("required_review_thread_resolution") is True}
+    return bool((ci & core) - {None}) and bool(review - ci - {None})
+
+
 def owner_approved(reviews, owner, head):
     # A comment does not supersede a decision; a dismissal or change request does.
     decisions = [r for r in reviews if (r.get("user") or {}).get("login", "").lower() == owner.lower()
@@ -142,10 +155,13 @@ def main_sha():
 def main():
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     print("Queue writes enabled" if enabled else "Read-only dry run")
-    if not protection_ok(api("GET", "/rules/branches/main")):
+    rules = api("GET", "/rules/branches/main")
+    if not protection_ok(rules):
         raise RuntimeError("Required strict CI and review rules are not active; refusing queue processing")
     owner = REPO.split("/")[0]
     owner_token = os.environ.get("OWNER_MERGE_TOKEN", "")
+    if owner_token and not separate_review_rule(rules):
+        raise RuntimeError("Owner merge App requires separate active review and CI rulesets")
     # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
     base = main_sha()
     if enabled and not ci_runs(base):
@@ -222,7 +238,8 @@ def main():
             if not result.get("merged"):
                 raise RuntimeError(f"GitHub refused merge of #{number}")
             # GITHUB_TOKEN merges do not reliably trigger push workflows.
-            dispatch_ci("main")
+            if not own:
+                dispatch_ci("main")
         # At most one merge per sweep; recompute main on the next sweep.
         return 0
     return 0
