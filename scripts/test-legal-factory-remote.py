@@ -584,5 +584,17 @@ class ReadOperationsTest(Fixture):
         self.ok(ex, "checks.stale", {})
 
 
+class ExtractionCacheTest(unittest.TestCase):
+    def test_worktree_shares_the_main_checkout_pdftotext_cache(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, wt = pathlib.Path(temp) / "main", pathlib.Path(temp) / "wt"
+            wt.mkdir()
+            remote.share_extraction_cache(root, wt)
+            (wt / remote.EXTRACTION_CACHE / "k.txt").write_text("extracted")
+            self.assertEqual((root / remote.EXTRACTION_CACHE / "k.txt").read_text(), "extracted")
+            remote.share_extraction_cache(root, wt)  # idempotent: an existing link or folder is left alone
+            self.assertTrue((wt / remote.EXTRACTION_CACHE).is_symlink())
+
+
 if __name__ == "__main__":
     unittest.main()

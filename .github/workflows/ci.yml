@@ -4,6 +4,10 @@ name: CI
 
 on:
   pull_request:
+  # A merge queue tests each pull request on top of main and the PRs queued before it, so PRs need not be kept up to
+  # date by hand while many agents publish at once; it reports the same required check.
+  merge_group:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -11,11 +15,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
-# Select a conservative PR scope; main always runs full CI because passing main
-# commits are eligible for demo deployment. Preserve the required check name.
+# Select a conservative scope on PRs and pushes; manual dispatch runs full CI.
+# Demo deployment separately requires a successful full CI suite. Preserve the required check name.
 jobs:
   scope:
     name: Classify changes and check documentation
@@ -27,12 +31,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '0' }} # push, queue and dispatch guard against history
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
+      - name: Test publication CI dispatch
+        run: python3 .github/scripts/test-dispatch-publication-ci.py
       - name: Classify changes
         id: scope
         run: python3 .github/scripts/ci-scope.py
+      - name: Guard proposition revisions and append-only review history
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]
+          python3 scripts/legal-factory.py guard --base "$BASE_SHA"
+      - name: Guard a merge-queue group against its base
+        if: github.event_name == 'merge_group'
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          python3 scripts/legal-factory.py guard --base "$BASE_SHA"
+      - name: Guard a dispatched branch against main
+        # The legal factory dispatches CI on publication branches (ADR 0060); guard them like a pull request.
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: python3 scripts/legal-factory.py guard --base origin/main
       - name: Set up Node.js for reduced checks
         if: steps.scope.outputs.mode != 'full'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -267,7 +293,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }} # the guard needs the merge base
+          fetch-depth: 1 # the history guard runs in scope
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -275,12 +301,44 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Ensure PDF text extractor is available
+        id: pdftotext
         run: |
           if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends poppler-utils
+            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
+            sudo rm -f /var/lib/man-db/auto-update
+            # the runner's package lists usually suffice; update them only if the install fails
+            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
+              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
           fi
           pdftotext -v
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the pdftotext extraction cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # Entries are keyed by the hash of pdftotext's version, command line and the PDF bytes, so a restored entry
+          # can only replace an identical extraction; it spares the evidence, index and personal-data checks from
+          # re-extracting every archived PDF.
+          path: .cache/legal-index
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl') }}
+          restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
+
+      - name: Validate relationship graph, review results and run records
+        run: |
+          set -uo pipefail
+          failed=0
+          check() {
+            echo "::group::$*"
+            if ! "$@"; then
+              echo "::error::Failed: $*"
+              failed=1
+            fi
+            echo "::endgroup::"
+          }
+          check python3 scripts/legal-factory.py graph
+          check python3 scripts/legal-factory.py validate
+          check python3 scripts/legal-factory.py runs
+          exit "$failed"
 
       - name: Test legal source extraction
         run: python3 scripts/test-legal-index.py
@@ -315,6 +373,11 @@ jobs:
       - name: Test remote legal factory execution
         run: python3 scripts/test-legal-factory-remote.py
 
+      - name: Test remote structured validation, request lanes and LR7 routing
+        run: |
+          python3 scripts/test-legal-factory-validation.py
+          python3 .github/scripts/test-legal-change-scope.py
+
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
       - name: Test exclusive legal result publication
@@ -323,21 +386,11 @@ jobs:
       - name: Test legal review graph, coverage and dashboard
         run: python3 scripts/test-legal-factory-coverage.py
 
-      - name: Guard review history against rewrites and stale overwrites
-        if: github.event_name == 'pull_request'
-        run: python3 scripts/legal-factory.py guard --base ${{ github.event.pull_request.base.sha }}
-
       - name: Test legal pilot reconciliation
         run: python3 scripts/test-legal-pilot.py
 
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
-
-      - name: Validate authored propositions against archived evidence
-        run: python3 scripts/legal-review.py check
-
-      - name: Verify the generated navigation index
-        run: python3 scripts/legal-index.py --check
 
       - name: Test the archived-source personal data check
         run: python3 scripts/test-legal-personal-data.py
@@ -345,8 +398,28 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      - name: Reject personal data in archived legal sources
-        run: python3 scripts/legal-personal-data.py --check
+      - name: Evidence, navigation index and personal data checks of the whole archive
+        # Three independent read-only checks over the full archive, run side by side (about 71 s one after another
+        # on the runner). Each keeps its own command and output, and the step fails if any of them fails.
+        run: |
+          set -u
+          log="$RUNNER_TEMP/legal-checks"
+          mkdir -p "$log"
+          python3 scripts/legal-review.py check > "$log/evidence.log" 2>&1 & evidence=$!
+          python3 scripts/legal-index.py --check > "$log/navigation.log" 2>&1 & navigation=$!
+          python3 scripts/legal-personal-data.py --check > "$log/personal-data.log" 2>&1 & personal=$!
+          failed=0
+          for check in "evidence:$evidence:Validate authored propositions against archived evidence" \
+                       "navigation:$navigation:Verify the generated navigation index" \
+                       "personal-data:$personal:Reject personal data in archived legal sources"; do
+            IFS=: read -r name pid title <<< "$check"
+            if wait "$pid"; then result=passed; else result=FAILED; failed=1; fi
+            echo "::group::$title ($result)"
+            cat "$log/$name.log"
+            echo "::endgroup::"
+            if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
+          done
+          exit "$failed"
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
