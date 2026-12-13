@@ -5931,11 +5931,11 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-10d23dc9-257e-4ab8-82bb-452efd09c37e](lk-10d23dc9-257e-4ab8-82bb-452efd09c37e.json) | REACH Article 37(2) — distributors forward identified-use information | REJECTED | ACTIVE |
 | [lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d](lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d.json) | REACH Article 37(5) — downstream-user risk-management measures | RESEARCH_REVIEWED | ACTIVE |
 | [lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a](lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a.json) | REACH Article 37(7) — downstream-user chemical safety report maintenance | RESEARCH_REVIEWED | ACTIVE |
-| [lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d](lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d.json) | REACH Article 38(1) — downstream-user reporting triggers | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40](lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40.json) | REACH Article 38(3) — update notified information | RESEARCH_REVIEWED | ACTIVE |
-| [lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604](lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604.json) | REACH Article 38(4) — different substance classification | RESEARCH_REVIEWED | ACTIVE |
+| [lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d](lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d.json) | REACH Article 38(1) — downstream-user reporting triggers | PROPOSED | ACTIVE |
+| [lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40](lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40.json) | REACH Article 38(3) — update notified information | PROPOSED | ACTIVE |
+| [lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604](lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604.json) | REACH Article 38(4) — different substance classification | PROPOSED | ACTIVE |
 | [lk-2cec0c0d-d271-42ca-a184-bd03fd371d13](lk-2cec0c0d-d271-42ca-a184-bd03fd371d13.json) | REACH Article 39(1) — downstream-user Article 37 deadline | RESEARCH_REVIEWED | ACTIVE |
-| [lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234](lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234.json) | REACH Article 39(2) — downstream-user Article 38 deadline | RESEARCH_REVIEWED | ACTIVE |
+| [lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234](lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234.json) | REACH Article 39(2) — downstream-user Article 38 deadline | PROPOSED | ACTIVE |
 | [lk-7b5f9079-fde2-48ab-b1b4-9cc3a08d21e6](lk-7b5f9079-fde2-48ab-b1b4-9cc3a08d21e6.json) | REACH Article 40(2) — consultation on vertebrate test proposals | REJECTED | ACTIVE |
 | [lk-c84d48b1-a122-4fd7-9c4a-9c7bc41ac587](lk-c84d48b1-a122-4fd7-9c4a-9c7bc41ac587.json) | REACH Article 40(4) — information required by testing decision | REJECTED | ACTIVE |
 | [lk-5fa9053a-88b6-44dc-a6c1-775db8a49877](lk-5fa9053a-88b6-44dc-a6c1-775db8a49877.json) | REACH Article 41(4) — registration compliance decision information | REJECTED | ACTIVE |
