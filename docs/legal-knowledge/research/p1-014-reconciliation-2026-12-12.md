@@ -261,6 +261,17 @@ The table contains **14** distinct assigned passages (11 article versions), leav
 
 No active records were edited and no independent review was asserted. No CLI tests executed; a new CI run is required. Next: read remaining 28 passages, prioritizing renovation premiums and PV deferral/exception wording, then perform full semantic coverage and dependency checks and independent final-digest review only for existing relevant records or verified missing claims.
 
+## Remote factory checkpoint — 13 December 2026
+
+LR6 (ADR 0060) requests from session `chatgpt-p1014-20261213-1923` returned OK on executor `d755c6f28622d2dff0268d4c3e3d92512b95c47b`, [run 49146544129](https://github.com/wvsever/Flie/actions/runs/49146544129).
+
+- `packages.find` (`fr-651fa7e4-f9c3-4ad9-b4b0-7de9620a538e`): 12 existing matching propositions; nine queued in six P2 packages, three factory-ready with six open MINOR findings in total. The historical 157 drafts are not active records.
+- `validate.branch` (`fr-85c40dc9-cb75-4281-a4c1-5a92fe826eb7`): allValid and historyOk true, zero diagnostics, one documentation file changed, zero changed propositions. Subject was `18499785f647b0a208564fe0d4062e26e401a409`; this does not certify the newly synchronized head or replace required CI.
+- `source.passages` (`fr-9ed2cb76-1604-465a-95af-cc7bfe3f5012`): 28 exact passage files returned.
+- `source.context` (`fr-d285a816-f323-42a8-808c-d679b4f123ea`, `fr-e103af25-811e-47b6-beb6-27c4c6a9f378`): two context bundles returned (128,440 and 175,860 bytes). Retrieval alone does not establish semantic review or a new coverage disposition.
+
+Synchronize this documentation-only PR to main `0c5592085995272b0d6a09617e57d096a9cf1884`. Prioritize the nine queued existing records, use the remote claim ledger and revision-bound results, and keep archived drafts deferred. No independent pass or new proposition is asserted here.
+
 ## Orchestrator handoff
 
 1. Keep this generation-only batch deferred under the stabilization policy; release its old generation claim through the orchestrator without asserting completion.
