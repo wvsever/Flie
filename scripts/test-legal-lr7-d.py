@@ -30,6 +30,27 @@ class RoutingTests(unittest.TestCase):
         r["structuredFindingLinks"] = [{"finding":{"resolution":"OPEN","severity":"MAJOR"}}]
         self.assertEqual(mod.route(r, {}), "CLAIM_MATERIAL_REMEDIATION")
 
+    def test_partial_future_unknown_does_not_block_material_finding(self):
+        r = row()
+        r["state"] = "PARTIAL"
+        r["unknownDimensions"] = ["productRelevance/logistics"]
+        r["missingDimensions"] = ["productRelevance/logistics"]
+        r["structuredFindingLinks"] = [{"finding":{"resolution":"OPEN","severity":"MAJOR"}}]
+        self.assertEqual(mod.route(r, {}), "CLAIM_MATERIAL_REMEDIATION")
+
+    def test_partial_core_unknown_does_not_imply_ready(self):
+        r = row()
+        r["state"] = "PARTIAL"
+        r["missingDimensions"] = ["legalForce"]
+        self.assertEqual(mod.route(r, {"existingFactoryReady":True,"existingGateReasons":[]}), "ASSESS_UNRESOLVED_DIMENSIONS")
+
+    def test_partial_unknown_construction_never_dispatches(self):
+        r = row()
+        r["state"] = "PARTIAL"
+        r["productRelevance"]["construction"] = "UNKNOWN"
+        r["structuredFindingLinks"] = [{"finding":{"resolution":"OPEN","severity":"MAJOR"}}]
+        self.assertEqual(mod.route(r, {}), "ASSESS_CONSTRUCTION_RELEVANCE")
+
     def test_conflict_blocks(self):
         r = row()
         r["conflicts"] = ["scope"]
