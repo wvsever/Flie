@@ -86,16 +86,18 @@ jobs:
           echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
 
       - name: Restore extraction and evidence caches
+        id: cache
         if: steps.scope.outputs.reconcile == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # Content-addressed and self-validating: pdftotext output is keyed by extractor version, command line and
           # PDF bytes; an evidence pass by record, digest, source hashes and validator fingerprint, and failures are
-          # never cached. A restored entry can only spare work whose inputs are identical.
+          # never cached. A restored entry can only spare work whose inputs are identical. Saved under the hash of its
+          # content, so an unchanged cache is not uploaded again.
           path: |
             .cache/legal-index
             ${{ runner.temp }}/lr7-evidence-cache
-          key: lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-${{ github.run_id }}
+          key: lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-restore
           restore-keys: |
             lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-
             lr7-${{ steps.pdftotext.outputs.version }}-
@@ -155,6 +157,23 @@ jobs:
           if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi
           git diff --exit-code
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fingerprint the caches
+        id: fingerprint
+        if: success() && steps.scope.outputs.reconcile == 'true'
+        run: |
+          hash=$(find .cache/legal-index "$RUNNER_TEMP/lr7-evidence-cache" -type f -print0 2>/dev/null \
+            | sort -z | xargs -0 -r sha256sum | sed "s#$RUNNER_TEMP#TEMP#" | sha256sum | cut -c1-20)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Save the caches if their content changed
+        if: success() && steps.scope.outputs.reconcile == 'true' && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/legal-index
+            ${{ runner.temp }}/lr7-evidence-cache
+          key: lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-${{ steps.fingerprint.outputs.hash }}
 
       - name: Nothing to reconcile
         if: steps.scope.outputs.reconcile != 'true'

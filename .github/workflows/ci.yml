@@ -278,8 +278,9 @@ jobs:
         id: pdftotext
         run: |
           if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends poppler-utils
+            # the runner's package lists usually suffice; update them only if the install fails
+            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
+              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
           fi
           pdftotext -v
           echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
@@ -350,20 +351,34 @@ jobs:
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
 
-      - name: Validate authored propositions against archived evidence
-        run: python3 scripts/legal-review.py check
-
-      - name: Verify the generated navigation index
-        run: python3 scripts/legal-index.py --check
-
       - name: Test the archived-source personal data check
         run: python3 scripts/test-legal-personal-data.py
 
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      - name: Reject personal data in archived legal sources
-        run: python3 scripts/legal-personal-data.py --check
+      - name: Evidence, navigation index and personal data checks of the whole archive
+        # Three independent read-only checks over the full archive, run side by side (about 71 s one after another
+        # on the runner). Each keeps its own command and output, and the step fails if any of them fails.
+        run: |
+          set -u
+          log="$RUNNER_TEMP/legal-checks"
+          mkdir -p "$log"
+          python3 scripts/legal-review.py check > "$log/evidence.log" 2>&1 & evidence=$!
+          python3 scripts/legal-index.py --check > "$log/navigation.log" 2>&1 & navigation=$!
+          python3 scripts/legal-personal-data.py --check > "$log/personal-data.log" 2>&1 & personal=$!
+          failed=0
+          for check in "evidence:$evidence:Validate authored propositions against archived evidence" \
+                       "navigation:$navigation:Verify the generated navigation index" \
+                       "personal-data:$personal:Reject personal data in archived legal sources"; do
+            IFS=: read -r name pid title <<< "$check"
+            if wait "$pid"; then result=passed; else result=FAILED; failed=1; fi
+            echo "::group::$title ($result)"
+            cat "$log/$name.log"
+            echo "::endgroup::"
+            if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
+          done
+          exit "$failed"
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
