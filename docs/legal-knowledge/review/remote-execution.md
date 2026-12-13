@@ -42,6 +42,8 @@ Claims go through the same ledger as local work (`legal-factory/claims`). Public
 | `publish.prepare` | **`submissionRequestIds`**, `record`, `report`, `title` | Branch, commit, check outputs, compare URL and pull-request title and body |
 | `publish.sync` | **`publicationRequestId`** | Merge of the latest main, regenerated navigation index, checks |
 | `metrics.report` | `asOf`, `coverage` | Summary; `metrics.json`, `metrics.md`, `coverage-report.json`, `coverage-report.md` |
+| `quality.report` | `asOf` | Retrieval-mode counts; `quality-report.json`, `quality-report.md` (LR7, read-only) |
+| `retrieval.query` | `asOf`, `domain`, `modes`, `text`, `actor`, `priorities`, `registers`, `propositionIds`, `includeForceUnknown`, `limit`, `navigate` | Compact records with their retrieval mode at `asOf`, and neighbours of `navigate` records (LR7, read-only; only ACTIONABLE supports an affirmative answer) |
 
 Status values: `OK`; `INVALID` (schema, allowlist or parameter); `NOT_FOUND`; `CONFLICT` (claim, stale fence, expired lease, duplicate submission, self-review, existing branch, merge conflict); `STALE` (a digest changed); `FAILED` (validation or publication checks failed); `ERROR` (a defect in the executor). A tool that runs too long is answered FAILED (`TIMEOUT`). A request whose files another request stored first is answered CONFLICT (`ALREADY_STORED`). Any other infrastructure failure, such as an unreachable remote, leaves the request unanswered so that the next run retries it.
 

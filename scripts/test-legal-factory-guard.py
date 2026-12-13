@@ -95,6 +95,21 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.rules(problems), ["a"])
         self.assertEqual(len(problems), 3)  # a.json edited, b.json renamed away (delete), c.json deleted
 
+    def test_assessments_are_append_only(self):
+        qa = pathlib.Path(guard.ASSESSMENTS)
+        (self.root / qa).mkdir(parents=True)
+        self.write(qa / "qa-1.json", {"a": 1})
+        self.base(record(1))
+        self.write(qa / "qa-2.json", {"a": 2})
+        self.commit()
+        self.assertEqual(self.check(), [])
+        self.write(qa / "qa-1.json", {"a": "edited"})
+        (self.root / qa / "qa-2.json").unlink()
+        self.commit()
+        problems = self.check()
+        self.assertEqual(self.rules(problems), ["a"])
+        self.assertEqual(len(problems), 1)  # qa-2 never existed at the merge base, so removing it is no rewrite
+
     def test_trial_results_are_immutable_but_never_authorize_proposition_changes(self):
         d0 = digest(record(1))
         d1 = digest(record(1, "edited"))

@@ -3,8 +3,8 @@
 Compares the merge base of a ref and HEAD (or the working tree) with the new state, looking at changed files only.
 It refuses what silently destroys review history or lets a stale improver overwrite a newer revision:
 
-(a) an existing production or experimental trial result file is modified, renamed or deleted
-    (results are append-only; added files are fine);
+(a) an existing production or experimental trial result file, or an LR7 quality assessment, is modified, renamed
+    or deleted (results and assessments are append-only; added files are fine);
 (b) a proposition file is deleted (retire it with lifecycle, never by deletion);
 (c) the digest of a proposition that has any factory result item referencing it changed, and the change is not a
     chain of IMPROVEMENT items added in this change that leads from the digest at base to the new digest
@@ -23,6 +23,7 @@ from . import queue
 
 RESULTS = queue.RESULTS
 TRIALS = "docs/legal-knowledge/review/trials"
+ASSESSMENTS = "docs/legal-knowledge/review/assessments"  # LR7 quality assessments, append-only like results
 PROPS = queue.PROP_DIR
 REPLACEMENT = ("SUPERSEDES", "SPLIT_FROM", "MERGED_FROM")
 
@@ -152,6 +153,10 @@ def run(root, base, worktree=False):
             else:
                 kind = {"M": "modified", "D": "deleted"}.get(status[0], "changed")
                 problems.append(f"(a) result file {path} was {kind}; results are append-only history")
+    for status, path in changes:
+        if path.startswith(ASSESSMENTS + "/") and path.endswith(".json") and status != "A":
+            kind = {"M": "modified", "D": "deleted"}.get(status[0], "changed")
+            problems.append(f"(a) assessment file {path} was {kind}; assessments are append-only history")
     for status, path in changes:
         if status == "D" and path.startswith(PROPS + "/"):
             problems.append(f"(b) proposition file {path} was deleted; retire a record with lifecycle instead")

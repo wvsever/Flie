@@ -106,6 +106,9 @@ class Fixture(unittest.TestCase):
                                                             "authority": "LEGISLATION"}) + "\n")
         (self.seed / queue.RESULTS).mkdir(parents=True, exist_ok=True)
         (self.seed / queue.RESULTS / ".keep").write_text("")
+        domains = self.seed / "docs/legal-knowledge/review/quality/product-domains.json"
+        domains.parent.mkdir(parents=True, exist_ok=True)
+        domains.write_bytes((HERE.parent / "docs/legal-knowledge/review/quality/product-domains.json").read_bytes())
         research = self.seed / "docs/legal-knowledge/research/legal-research-p1-002.md"
         research.parent.mkdir(parents=True, exist_ok=True)
         research.write_text("# batch\n\n- `p-" + f"{2:024x}" + "`\n")
@@ -583,6 +586,17 @@ class ReadOperationsTest(Fixture):
         self.assertTrue(self.ok(ex, "validate.results", {})["result"]["ok"])
         self.ok(ex, "checks.stale", {})
 
+    def test_quality_operations_are_read_only_and_checked(self):
+        ex = self.runner()
+        for params in ({"modes": ["ANSWER"]}, {"limit": 0}, {"text": "a\nb"}, {"command": "x"}):
+            response = self.send(ex, self.request("retrieval.query", params))
+            self.assertEqual(response["status"], "INVALID", params)
+        self.assertEqual(self.send(ex, self.request("quality.report", {"asOf": "13-12-2026"}))["status"], "INVALID")
+        found = self.ok(ex, "retrieval.query", {"modes": ["RESTRICTED"], "limit": 5})["result"]
+        self.assertTrue(all(r["mode"] == "RESTRICTED" for r in found["records"]))
+        report = self.ok(ex, "quality.report", {"asOf": "2026-12-13"})
+        self.assertIn("RESTRICTED", report["result"]["retrievalModes"])
+        self.assertTrue(any(f["path"].endswith("quality-report.md") for f in report["files"]))
 
 class ExtractionCacheTest(unittest.TestCase):
     def test_worktree_shares_the_main_checkout_pdftotext_cache(self):

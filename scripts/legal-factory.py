@@ -488,6 +488,8 @@ def main(argv=None):
     s.add_argument("--output")
     s = add("navindex", cmd_navindex, help="regenerate the proposition navigation index; --check fails if stale")
     s.add_argument("--check", action="store_true")
+    from legalfactory import qualitycli
+    qualitycli.register(add)  # LR7: inventory, assess-template, assess-finalise, quality, retrieval-index, retrieve
     args = p.parse_args(argv)
     try:
         return args.fn(args)

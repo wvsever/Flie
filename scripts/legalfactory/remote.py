@@ -1317,6 +1317,39 @@ def op_metrics(ex, request, given):
             "baseCommit": snap["baseCommit"]}, files
 
 
+def op_quality_report(ex, request, given):
+    p = params(given, optional={"asOf": date})
+    from . import qualitycli
+    ctx = qualitycli.context(ex.root, p.get("asOf") or qualitycli._today(), snap=ex.snapshot(True))
+    rep = qualitycli.report(ctx)
+    files = {"quality-report.json": (json.dumps(rep, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode(),
+             "quality-report.md": qualitycli.markdown(rep).encode()}
+    return {"asOf": ctx["asOf"], "retrievalModes": rep["retrievalModes"], "assessmentErrors": len(ctx["errors"]),
+            "note": "dimensions are evidence-backed or UNKNOWN; restricted records never support an affirmative answer"}, files
+
+
+RETRIEVAL_MODES = id_list(re.compile(r"ACTIONABLE|CONTEXTUAL|HISTORICAL|RESTRICTED|EXCLUDED"), "retrieval modes", high=5)
+
+
+def op_retrieval_query(ex, request, given):
+    p = params(given, optional={"asOf": date, "domain": pattern(re.compile(r"[a-z][a-z-]{1,40}"), "a domain id"),
+                                "modes": RETRIEVAL_MODES, "text": text(200), "actor": text(200),
+                                "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"), "priorities", high=5),
+                                "registers": REGISTER_IDS, "propositionIds": PROP_IDS_50,
+                                "includeForceUnknown": boolean, "limit": integer(1, 200), "navigate": PROP_IDS})
+    from . import qualitycli, retrieval
+    rows = retrieval.load_or_build(ex.root, snap=lambda: ex.snapshot(True))
+    as_of = p.get("asOf") or qualitycli._today()
+    found = retrieval.query(rows, as_of, p.get("domain", "construction"),
+                            modes=tuple(p.get("modes", ("ACTIONABLE",))), text=p.get("text"), actor=p.get("actor"),
+                            priorities=p.get("priorities"), registers=p.get("registers"),
+                            ids=set(p["propositionIds"]) if "propositionIds" in p else None,
+                            limit=p.get("limit", 50), force_unknown=p.get("includeForceUnknown", False))
+    return {"asOf": as_of, "records": [retrieval.compact(r) for r in found],
+            "navigation": [retrieval.neighbours(rows, i) for i in p.get("navigate", [])],
+            "note": "only ACTIONABLE records support an affirmative answer; others are context or restricted"}, {}
+
+
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
 OPERATIONS = {
@@ -1347,4 +1380,6 @@ OPERATIONS = {
     "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
     "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
     "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+    "quality.report": (op_quality_report, "multidimensional quality metrics and retrieval modes (read-only)"),
+    "retrieval.query": (op_retrieval_query, "mode-aware search of the compact quality index (read-only)"),
 }

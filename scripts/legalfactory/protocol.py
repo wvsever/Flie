@@ -26,6 +26,18 @@ RESOLUTIONS = ("OPEN", "RESOLVED", "BOUNDED", "DISMISSED")
 ROOT_CAUSES = ("MISREAD_TEXT", "MISSING_CONTEXT", "STALE_VERSION", "COMPOUND", "OVERGENERALISED", "TRANSLATION",
                "EXTRACTION", "GUIDANCE_AS_LAW", "STALE_NOTE", "OTHER")
 PHASES = ("INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW")
+# LR7 (ADR 0061): optional structured subcodes of protocol 1.1.0 findings, each filed under existing primary codes.
+# A 1.0.0 finding never has one, and a finding without one stays valid.
+SUBCODES = {
+    "MISSING_SOURCE": ("EVIDENCE",), "INSUFFICIENT_EVIDENCE": ("EVIDENCE",), "EXTRACTION_ERROR": ("EVIDENCE",),
+    "MISSING_CONTEXT": ("COVERAGE",), "MISSING_DEFINITION": ("COVERAGE",), "MISSING_EXCEPTION": ("EXCEPTIONS",),
+    "MISSING_CONDITION": ("CONDITIONS",), "INCORRECT_INTERPRETATION": ("MODALITY",),
+    "OUTDATED_LEGISLATION": ("CURRENCY",), "INCORRECT_LEGAL_FORCE": ("CURRENCY",), "INCORRECT_ACTOR": ("ACTOR",),
+    "INCORRECT_SCOPE": ("SCOPE",), "INCORRECT_QUANTITY": ("QUANTITY",), "INCORRECT_TIMING": ("TIME",),
+    "AMBIGUOUS_LOGIC": ("LOGIC",), "AUTHORITY_MISMATCH": ("AUTHORITY",), "NON_ATOMIC": ("ATOMICITY",),
+    "DUPLICATE": ("GRAPH",), "MISSING_DEPENDENCY": ("GRAPH",), "OUTSIDE_PRODUCT_SCOPE": ("RELEVANCE",),
+    "CONTRADICTORY_SOURCES": ("EVIDENCE", "AUTHORITY"),
+}
 REVIEWER_FAMILIES = ("Fable", "Opus")  # protocol 1.0.0 reviewers (D-17105b00, D-9583b168); 1.1.0 follows the policy
 FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku", "GPT-6.2")  # GPT-6.2 reviewer eligibility is policy-bound; existing improvement results remain valid
 OUTCOMES = ("YIELDED_CLAIMS", "NO_RELEVANT_CLAIM", "DUPLICATE", "BLOCKED", "CONTEXT_ONLY")
@@ -88,7 +100,7 @@ def validate_finding(f, where, ctx=None):
     new = bool(ctx and ctx["version"] != "1.0.0")
     _keys(f, ["id", "code", "severity", "path", "explanation", "resolution"],
           ["evidenceIds", "missingSource", "proposedCorrection", "rootCause"]
-          + (["resolutionNote", "resolutionEvidence"] if new else []), where)
+          + (["resolutionNote", "resolutionEvidence", "subcode"] if new else []), where)
     if not re.fullmatch(r"f[1-9]\d*", str(f["id"])):
         raise ProtocolError(f"{where}: bad finding id")
     if f["code"] not in FINDING_CODES or f["severity"] not in SEVERITIES or f["resolution"] not in RESOLUTIONS:
@@ -100,6 +112,8 @@ def validate_finding(f, where, ctx=None):
     _optional_text(f, "proposedCorrection", where)
     if "rootCause" in f and f["rootCause"] not in ROOT_CAUSES:
         raise ProtocolError(f"{where}: unknown root cause")
+    if "subcode" in f and (f["subcode"] not in SUBCODES or f["code"] not in SUBCODES[f["subcode"]]):
+        raise ProtocolError(f"{where}: subcode must be a known LR7 subcode filed under its primary code")
     ids = f.get("evidenceIds", [])
     if not isinstance(ids, list) or len(set(map(str, ids))) != len(ids) or not all(re.fullmatch(r"e[1-9]\d*", str(i)) for i in ids):
         raise ProtocolError(f"{where}: bad evidenceIds")

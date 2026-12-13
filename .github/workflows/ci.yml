@@ -329,6 +329,8 @@ jobs:
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
+      - name: Test legal quality dimensions, assessments and retrieval
+        run: python3 scripts/test-legal-factory-quality.py
       - name: Test exclusive legal result publication
         run: python3 scripts/test-legal-publish-result.py
 

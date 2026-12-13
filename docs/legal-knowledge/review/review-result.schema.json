@@ -389,6 +389,10 @@
           "type": "string",
           "minLength": 1
         },
+        "subcode": {
+          "enum": ["MISSING_SOURCE", "INSUFFICIENT_EVIDENCE", "EXTRACTION_ERROR", "MISSING_CONTEXT", "MISSING_DEFINITION", "MISSING_EXCEPTION", "MISSING_CONDITION", "INCORRECT_INTERPRETATION", "OUTDATED_LEGISLATION", "INCORRECT_LEGAL_FORCE", "INCORRECT_ACTOR", "INCORRECT_SCOPE", "INCORRECT_QUANTITY", "INCORRECT_TIMING", "AMBIGUOUS_LOGIC", "AUTHORITY_MISMATCH", "NON_ATOMIC", "DUPLICATE", "MISSING_DEPENDENCY", "OUTSIDE_PRODUCT_SCOPE", "CONTRADICTORY_SOURCES"],
+          "description": "1.1.0 only (LR7, ADR 0061): optional structured subcode; must be filed under one of its primary codes (scripts/legalfactory/protocol.py SUBCODES)."
+        },
         "explanation": {
           "type": "string",
           "minLength": 1
