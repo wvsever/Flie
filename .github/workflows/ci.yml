@@ -327,6 +327,11 @@ jobs:
       - name: Test remote legal factory execution
         run: python3 scripts/test-legal-factory-remote.py
 
+      - name: Test remote structured validation, request lanes and LR7 routing
+        run: |
+          python3 scripts/test-legal-factory-validation.py
+          python3 .github/scripts/test-legal-change-scope.py
+
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
       - name: Test exclusive legal result publication
