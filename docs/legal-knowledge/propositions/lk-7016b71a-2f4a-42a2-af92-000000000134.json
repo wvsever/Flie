@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+  "kind": "threshold",
+  "title": "VLAREBO Annex I (pre-June 2015) 19.4 industrial chemical wood preservation capacities",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-c8512dfdf7493305c2d91025",
+      "versionId": "1540308",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "19.4. Inrichtingen voor het chemisch behandelen van hout en soortgelijke producten, andere dan deze bedoeld in rubriek 19.8:\n1° installaties voor houtverduurzaming met een jaarlijks oplosmiddelenverbruik van maximum 25 ton met:\nproducten met minder dan 150 g VOS/l op emulsie- of dispersiebasis door instrijken/indompeling of drenking in een bad toegepast in een houtverduurzamingsstation waaraan de technische goedkeuring ATG van de Belgische Unie voor de technische goedkeuring in de bouw (BUtgb) is toegekend O\n2° andere installaties voor houtverduurzaming A"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-37ad69e8b5ac60c04ea82547",
+      "versionId": "1540308",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "3° Industriële installaties voor de conservering van hout en houtproducten met chemicaliën met een productiecapaciteit van 50 m3 per dag of meer. A\n4° de conservering van hout en houtproducten met behulp van chemische stoffen met een productiecapaciteit van meer dan 75 m³ per dag, met uitzondering van de behandeling die uitsluitend gericht is op het voorkomen van sapvlekken B"
+    }
+  ],
+  "actor": {
+    "text": "Industrial chemical wood preservation installations.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The listed higher capacity entry is B and the other specified industrial entry is A; potential overlap requires resolving scope and exceptions.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The parent entry excludes rubric 19.8. The 50 m³/day threshold is inclusive, whereas the 75 m³/day threshold is strictly exceeded.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Treatment exclusively aimed at preventing sapstain is excluded from the B subentry, not automatically from the A subentry.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "50 m³/day or more A; more than 75 m³/day B except treatment solely to prevent sapstain.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
+    "Above 75 m³/day the A and B subentries may overlap; do not infer that the B exception eliminates any applicable A classification.",
+    "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
+    "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+  ],
+  "review": null
+}
