@@ -1,0 +1,718 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-42e5d897-245f-4d58-a96e-ecfd846b03a1",
+  "sessionId": "chatgpt-p1-008-20261212-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 76,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-290c64a7eadbd8bde5381359",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-008-20261212-b"
+      },
+      "baseCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+      "startedAt": "2026-12-12T11:29:00Z",
+      "completedAt": "2026-12-13T18:28:46Z",
+      "assigned": [
+        "lk-02184638-04e6-420b-9169-c16ce20bef39",
+        "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+        "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+        "lk-5686ab17-d190-4e42-a335-0be939870caf",
+        "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-02184638-04e6-420b-9169-c16ce20bef39",
+          "inputSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+          "outputSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Check whether downstream installer loading duty is missing.",
+              "resolution": "DISMISSED",
+              "resolutionNote": "Existing separate proposition lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad covers downstream loading; supplier record needs no change.",
+              "resolutionEvidence": [
+                "p-1caf7eecb6d46ad9688eff62"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1caf7eecb6d46ad9688eff62",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "No edit. Supplier and downstream duties are distinct. Not a formal reviewer pass."
+        },
+        {
+          "propositionId": "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+          "inputSha256": "661440f209b053cc2d50956ea0b96f7acb0e1a6931417de4d63ba6601d7db7af",
+          "outputSha256": "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "explanation": "Point 2 depends on the point 1 DNEL values, previously absent.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added exact inhalation and dermal DNELs and strict below-limit comparator.",
+              "resolutionEvidence": [
+                "e1",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "Cable coating date was presented as an exception rather than an elapsed transition.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Moved transition to timing with 9 May 2024 application date.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8f7c5027fe3de318d2941c2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+          "inputSha256": "0b903f400f7f4d48de37b716973a865e5f58448b3ad3ec6b11e785680e172ba6",
+          "outputSha256": "314a5f91878d652a44f2e88b24cf7aade6eac843c5ea9bcdc4fa28987549a9eb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Paragraph 9 user labelling lacked the paragraph 10 warning and language/legibility requirements; supplier portable exception must not be imported.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added exact paragraph 9–10 evidence and requirements; national language provisions and disposal rules remain separate limitations.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b196152b124e0262551535e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4427e67485e037aa0792851",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+          "inputSha256": "2e7c6d9e8b3099622959c63095a7f44809b57de228e8e395a3765157767a56b6",
+          "outputSha256": "4f7a5c63e189b9f19c60c8873738e85ddaa245c0d9ada5b42aa2f9450433188f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Original generic action did not distinguish placing on the market from use and their distinct transitional deadlines.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added separate market/use evidence and explicit inclusive portable deadlines; the general date is not a permission to sell.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "General restriction and portable transitions combine different activities; scope exclusions and other derogations require separate assessment.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Preserved as a restricted research summary, explicitly not a single executable atomic obligation. Independent review must decide whether a split or additional scoped correction is required before readiness.",
+              "resolutionEvidence": [
+                "p-f4427e67485e037aa0792851",
+                "p-b196152b124e0262551535e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f4427e67485e037aa0792851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b196152b124e0262551535e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "No new proposition created; atomicity remains an explicit limitation, not a fully resolved gate."
+        },
+        {
+          "propositionId": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+          "inputSha256": "dbf47b221386b9e3fc55f2c4131b2da877826c045584ebc4c66cbc356abadad7",
+          "outputSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Point 8 documentation and renewal lack explicit point 1 trigger and links to training requirements.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added point 1 evidence, concentration trigger and dependencies on existing training propositions.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "Documentation and renewal may warrant separate atomic treatment.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Retained linked training record requirements; no verified independent coverage gap justifying another record.",
+              "resolutionEvidence": [
+                "p-5c7a6b0b5a2585121cf54f8d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ca5978705e2a22911784e130",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b24307b2de743611584f52ee",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 52
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 2.1
+        },
+        {
+          "command": "Remote validate.proposition fr-4db629a7-c7c5-4945-9d6d-60e1d4e5ac05",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "4/4 candidate records valid, 18/18 evidence items valid; binding 7ab7002cd797168d0b646a60cf6a9ee88de82d8fb316f491f26d739f9e624446 on d755c6f."
+        },
+        {
+          "command": "Remote validate.history fr-537ea470-383f-42c1-8742-564c598c77e3",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "Inline history validation accepted on d755c6f; publication guard remains required."
+        }
+      ],
+      "notes": "Improvement only, no self-review or final approval. Original archived passages and related records read in previous sessions. Candidate digests and all original file blobs checked unchanged on 0c55920. Retain all independent review gates. No new propositions."
+    },
+    "propositions": {
+      "lk-5686ab17-d190-4e42-a335-0be939870caf": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+        "kind": "prohibition",
+        "title": "REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment transitions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4427e67485e037aa0792851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mogen vanaf 23 oktober 2030 niet in de handel worden gebracht of worden gebruikt in blusschuim in een concentratie van1 mg/l of meer voor de som van alle PFAS."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4427e67485e037aa0792851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tot en met 23 oktober 2026 in blusschuim in draagbare blustoestellen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4427e67485e037aa0792851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tot en met 23 april 2027 in alcoholbestendig blusschuim in draagbare blustoestellen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b196152b124e0262551535e7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tot en met 31 december 2030 in draagbare blustoestellen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4427e67485e037aa0792851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van lid 1 mogen PFAS in een concentratie van 1 mg/l of meer voor de som van alle PFAS in de handel worden gebracht:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4427e67485e037aa0792851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van lid 1 mogen PFAS in blusschuim worden gebruikt in een concentratie van 1 mg/l of meer voor de som van alle PFAS:"
+          }
+        ],
+        "actor": {
+          "text": "Suppliers and users of covered PFAS firefighting foam.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Apply the general prohibition on placing covered firefighting foam on the market or using it from 23 October 2030, distinguishing the specific earlier or later marketing and use transitions in paragraphs 5 and 6.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Placing on the market: ordinary portable extinguishers through 23 October 2026 inclusive; alcohol-resistant foam in portable extinguishers through 23 April 2027 inclusive.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "Use: portable extinguishers through 31 December 2030 inclusive.",
+            "evidenceIds": [
+              "e4",
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "General date 23 October 2030.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Sum of all PFAS at least 1 mg/L.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Entry 82 points 1–6. This research summary retains separate marketing and use dates; it is not one executable atomic obligation and must not be used to infer permission from the general date alone. Scope exclusions (point 2), aggregate calculation (point 3), residual contamination (point 4), other sector/activity transitions and point 7 conditions must be assessed separately. Archived text incorporates the PFOS formula correction (C15). Source: https://eur-lex.europa.eu/eli/reg/2025/1988/oj. A verified concentration below 1 mg/L is outside this threshold; unknown concentration is not evidence of exclusion.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+        "kind": "obligation",
+        "title": "REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b196152b124e0262551535e7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met ingang van 23 oktober 2026 zorgen gebruikers van PFAS-houdend blusschuim ervoor dat voorraden niet-gebruikt blusschuim evenals PFAS-houdend afval, met inbegrip van afvalwater, afkomstig van het gebruik van blusschuim, overeenkomstig lid 10 worden geëtiketteerd indien de concentratie van de som van alle PFAS 1 mg/l of meer bedraagt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b196152b124e0262551535e7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tenzij anders bepaald door de betrokken lidsta(a)t(en), wordt het etiket opgesteld in de officiële taal of talen van de lidsta(a)t(en) waar de voorraden niet-gebruikt blusschuim evenals PFAS-houdend afval, met inbegrip van afvalwater, afkomstig van het gebruik van blusschuim, ontstaan en worden behandeld."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b196152b124e0262551535e7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "WAARSCHUWING: Bevat per- en polyfluoralkylstoffen (PFAS) met een concentratie van 1 mg/l of meer voor de som van alle PFAS."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b196152b124e0262551535e7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze informatie wordt zichtbaar, leesbaar en onuitwisbaar aangebracht."
+          }
+        ],
+        "actor": {
+          "text": "Users of PFAS-containing firefighting foam.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Label unused firefighting foam stocks and PFAS-containing waste, including wastewater originating from foam use, with the paragraph 10 warning identifying the sum of all PFAS as at least 1 mg/L; the information must be visible, legible and indelible.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The relevant unused stock or waste from foam use has a verified sum of all PFAS of at least 1 mg/L.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Use the official language(s) of the Member State(s) where the stock or waste arises and is treated, unless those Member States provide otherwise.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "From 23 October 2026.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Sum of all PFAS at least 1 mg/L.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Entry 82 paragraphs 9–10. The portable extinguisher exclusion in paragraph 8 concerns supplier labelling and does not exempt paragraph 9 users. Verified concentration below 1 mg/L is outside this trigger; unknown composition is not. Verify applicable national language provisions and waste treatment rules; labelling does not permit use or disposal. Source: https://eur-lex.europa.eu/eli/reg/2025/1988/oj.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+        "kind": "obligation",
+        "title": "REACH Annex XVII entry 71: NMP worker-exposure risk management",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e8f7c5027fe3de318d2941c2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mag niet worden vervaardigd of worden gebruikt als stof als zodanig of in mengsels in een concentratie gelijk aan of groter dan 0,3 % na 9 mei 2020, tenzij de fabrikanten en downstreamgebruikers passende risicobeheersmaatregelen nemen en zorgen voor operationele omstandigheden die garanderen dat de blootstelling van werknemers lager is dan de DNEL's overeenkomstig punt 1."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e8f7c5027fe3de318d2941c2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de punten 1 en 2 zijn de daarin vervatte verplichtingen met ingang van 9 mei 2024 van toepassing op het in de handel brengen voor gebruik als of het gebruik als oplosmiddel of reactieve stof bij het coaten van kabels."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e8f7c5027fe3de318d2941c2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "afgeleide doses zonder effect (DNEL's) voor blootstelling van werknemers van 14,4 mg/m3 voor blootstelling via inademing en 4,8 mg/kg/dag bij dermale blootstelling"
+          }
+        ],
+        "actor": {
+          "text": "NMP manufacturers and downstream users.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Implement suitable risk management measures and operational conditions ensuring worker exposure below the point 1 DNELs.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "NMP as such or in mixtures at concentrations at least 0.3%.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "General application after 9 May 2020.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For use as a solvent or reactive substance in cable coating, the requirements apply from 9 May 2024; this transition has elapsed.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Worker exposure must be strictly below 14.4 mg/m³ by inhalation and 4.8 mg/kg/day dermally.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Entry 71 points 1–3. The DNELs are worker-exposure limits used by the restriction, not the mixture concentration threshold. Verified NMP concentration below 0.3% is outside this trigger, not a general declaration of safety. Check product SDS and national worker exposure requirements; no universal solvent ban.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+        "kind": "obligation",
+        "title": "REACH Annex XVII entry 74: diisocyanate training records and renewal",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het succesvol voltooien van de in de punten 4 en 5 bedoelde opleiding moet door de werkgever of de zelfstandige worden gedocumenteerd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De opleiding wordt ten minste om de vijf jaar vernieuwd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-ca5978705e2a22911784e130",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mogen na 24 augustus 2023 niet als stoffen als zodanig, als bestanddeel in andere stoffen of in mengsels voor industrieel en beroepsmatig gebruik worden gebruikt, tenzij:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-ca5978705e2a22911784e130",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de concentratie aan diisocyanaten, afzonderlijk en in combinaties, lager is dan 0,1 gewichtsprocent, of"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-ca5978705e2a22911784e130",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de werkgever of de zelfstandige ervoor zorgt dat industriële of beroepsmatige gebruikers vóór het gebruik van de stof(fen) of mengsel(s) met succes een opleiding over het veilig gebruik van diisocyanaten hebben voltooid."
+          }
+        ],
+        "actor": {
+          "text": "Employer or self-employed person subject to entry 74 training requirements.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Document successful completion of the training in points 4 and 5.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Industrial or professional use covered by entry 74 point 1, for which the concentration exception does not apply (0.1% by weight or more, individually or in combination).",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Renew training at least every five years.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Entry 74 point 8. This retains completion documentation and the renewal interval as linked training-record requirements; a further atomic split would require a separately verified need. A verified combined concentration below 0.1% by weight does not trigger point 1 training; unknown composition is not an exception. Supports evidence and reminders without automatic job blocking.",
+          "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "note": "Point 1 supplies the professional-use training trigger."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f7738340-e560-4d7a-9232-113c839d0115",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Point 8 documents completion of the application-specific training referred to in points 4 and 5."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "createdAt": "2026-12-13T18:28:46Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
