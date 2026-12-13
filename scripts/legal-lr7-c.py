@@ -31,7 +31,7 @@ def counts(values):
     return dict(sorted(collections.Counter(values).items()))
 
 
-def reconcile(inventory, projection, cohort, read_record=None):
+def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORITIES):
     if inventory["baseCommit"] != projection["baseCommit"]:
         raise ValueError("inventory and projection must use the same checkout")
     if inventory["summary"]["invalidResultFiles"] or projection["invalidResults"] or projection["invalidAssessments"]:
@@ -41,9 +41,9 @@ def reconcile(inventory, projection, cohort, read_record=None):
     inv = index(inventory["records"])
     projected = index(projection["records"])
     original = index(cohort["records"])
-    current = {pid for pid, row in inv.items() if row["priority"] in PRIORITIES}
+    current = {pid for pid, row in inv.items() if row["priority"] in priorities}
     for pid in original:
-        if original[pid]["priority"] not in PRIORITIES:
+        if original[pid]["priority"] not in priorities:
             raise ValueError("invalid cohort priority")
     if not (current | set(original)) <= set(projected):
         raise ValueError("cohort or current rejection absent from projection")
