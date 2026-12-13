@@ -38,6 +38,10 @@ Illustrative quantity leaf (not an actual reviewed rule):
 
 Support AND, OR, NOT and explicit comparisons LT/LTE/EQ/GTE/GT with typed money (exact decimal or integer minor units), percentages, durations (calendar vs working days), units and fact catalogues. Separate trigger, applicability, exception and consequence. Preserve text and explicit uncertainty; not all legal clauses are safely formalizable.
 
+## Planned quality assessment extension (LR7)
+
+The [implementation contract](quality-dimensions.md) defines independent, revision-bound assessments stored in versioned review results; the generated quality projection is not a second editable source of truth. Reuse legalValidity, applicability, coverage, lifecycle, existing review findings and relationships. Do not modify the 1.1.0 or 1.2.0 digest rules, infer correctness from legacy REJECTED notes, or alter existing review history. A new core schema/digest version is required only if implementation adds substantive legal claims not expressible in 1.2.0.
+
 ## Revision-bound attestations
 
 Keep existing formal review vocabulary and register linkage. Version the digest algorithm: reproduce legacy digests exactly, and define canonical serialization for the new contract (sorted object keys, stable arrays where order matters, UTF-8, no self-referential digest fields). Include all material claims, evidence identity and semantic/validity/relationship fields; exclude only documented operational metadata and derived publisher dates already independently checked. Changes to source hashes or meaning must invalidate dependent attestations. Never change legacy hash semantics silently.
