@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1150. Passage ranges: 150682.
+Sources: 1160. Passage ranges: 152091.
 
 ## Extraction status
 
-- EXTRACTED: 1125
-- EXTRACTED_WITH_GAPS: 13
+- EXTRACTED: 1132
+- EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
 
@@ -191,6 +191,12 @@ Sources: 1150. Passage ranges: 150682.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [Agentschap Wegen en Verkeer, worksite signalling on roads other than motorways, works of the 1st to 4th category, speed limit up to 90 km/h, 2007 (guidance, not law)](sources/awv-worksite-signalling-categories-1-to-4-non-motorways-2007.md) | VERIFIED | EXTRACTED | 190 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 1st category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-1-non-motorways-2015.md) | VERIFIED | EXTRACTED | 35 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on motorways, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-5-motorways-2015.md) | VERIFIED | EXTRACTED | 24 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-5-non-motorways-2015.md) | VERIFIED | EXTRACTED | 11 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 6th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-6-non-motorways-2015.md) | VERIFIED | EXTRACTED | 22 |
+| [Agentschap Wegen en Verkeer, criteria for the proof of training in worksite signalling (Standard specification 250 v4.1, section 10-4.1.3), version of 11 October 2019 (guidance, not law)](sources/awv-worksite-signalling-training-proof-criteria-2019-10-11.md) | VERIFIED | EXTRACTED | 3 |
 | [FOD Financien, Belcotax-on-web brochure, income 2026 (not law)](sources/belcotax-on-web-brochure-income-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 302 |
 | [FOD Financien, Belcotax-on-web pre-opening brochure, version 2.0 of 3 November 2026 (not law)](sources/belcotax-on-web-preopening-brochure-2026-11-03.md) | VERIFIED | EXTRACTED | 231 |
 | [Beswic (FOD WASO), Check Out at Work implementing decree published, 9 October 2026 (not law)](sources/beswic-check-out-at-work-2026-10-09.md) | VERIFIED | EXTRACTED | 10 |
@@ -1240,7 +1246,11 @@ Sources: 1150. Passage ranges: 150682.
 | [ORES sheet G-02 on preparing the indoor gas meter location, version 06 of 30 July 2021 (not law)](sources/ores-gas-meter-location-g02.md) | VERIFIED | EXTRACTED | 4 |
 | [ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)](sources/ores-gas-meter-room-g04.md) | VERIFIED | EXTRACTED | 4 |
 | [Peppol BIS Billing 3.0 specification, version 3.0.22 (not law)](sources/peppol-bis-billing-3.md) | VERIFIED | EXTRACTED | 288 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 17, sewers and drainage of water (technical specification, not law)](sources/sb250-v5-0-chapter-17-sewers.md) | VERIFIED | EXTRACTED_WITH_GAPS | 471 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 20, signalling (technical specification, not law)](sources/sb250-v5-0-chapter-20-signalling.md) | VERIFIED | EXTRACTED_WITH_GAPS | 342 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 22, maintenance and repair works (technical specification, not law)](sources/sb250-v5-0-chapter-22-maintenance-and-repair.md) | VERIFIED | EXTRACTED_WITH_GAPS | 217 |
 | [Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force; no installer rules)](sources/sibelga-gas-technical-regulation-proposal-2024.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 68 |
 | [STS 71-1 Na-isolatie van spouwmuren door in situ vullen van een luchtspouw met een nominale breedte van ten minste 50 mm (cavity-wall insulation), version October 2025, FOD Economie (technical specification, not law)](sources/sts-71-1-cavity-wall-insulation-2025-10.md) | VERIFIED | EXTRACTED | 75 |
 | [Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)](sources/synergrid-g6-02-gas-non-conformity-2005.md) | VERIFIED | EXTRACTED | 15 |
 | [Synergrid G6/02 (French), procedure for a non-conforming customer gas installation when a meter is opened, version of 11 April 2005](sources/synergrid-g6-02-gas-non-conformity-2005-fr.md) | VERIFIED | EXTRACTED | 15 |
+| [VVSG, Code voor infrastructuur- en nutswerken langs gemeentewegen (code for infrastructure and utility works along municipal roads, Code Nuts), version of 18 October 2016 (agreement framework, not law)](sources/vvsg-code-infrastructure-utility-works-municipal-roads-2016-10-18.md) | VERIFIED | EXTRACTED | 94 |
