@@ -1,0 +1,74 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T18:44:24Z",
+  "executorCommit": "d44285ae181572f19e917830e26ed7d9d43a577d",
+  "requestCommit": "131592844cfc6d7161acf06f476eadc7664ffc31",
+  "runAttempt": "1",
+  "runId": "49148318469",
+  "startedAt": "2026-12-13T18:44:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-4b6a4e90-23b4-4e1b-8b12-19a2ff202ab1",
+ "requestSha256": "e2323b30c2d2d39c2c20873781fde84af499528a798e1905b135baf7dd510268",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a665577472ce257663fc854ce5390e992a30b47891cdb418c8e601d2699896b2",
+   "digestVersion": "2",
+   "executorCommit": "d44285ae181572f19e917830e26ed7d9d43a577d",
+   "mainCommit": "d44285ae181572f19e917830e26ed7d9d43a577d",
+   "propositionDigests": {},
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "1855aec6a5ea923c957f36d5114d6ddc20f843d7",
+    "kind": "branch",
+    "mergeBase": "d44285ae181572f19e917830e26ed7d9d43a577d",
+    "ref": "refs/pull/297/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "assessments",
+   "results"
+  ],
+  "changedFiles": 3,
+  "changedPropositions": 0,
+  "deletedPropositions": [],
+  "diagnostics": [],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [],
+  "results": [
+   {
+    "diagnostics": [],
+    "path": "docs/legal-knowledge/review/results/lp-3da5079720ecb417979ee9cb-INITIAL_REVIEW-chatgpt-lr7d-20261213.json",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 0,
+   "valid": 0
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-v2-20261213",
+ "status": "OK"
+}
