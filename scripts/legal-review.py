@@ -70,8 +70,22 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def unique_object(pairs):
+    """JSON object keys must be unambiguous, including inside nested evidence."""
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def reject_constant(value):
+    raise ValueError(f"invalid JSON constant: {value}")
+
+
 def read(path):
-    return json.loads(path.read_bytes())
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_object, parse_constant=reject_constant)
 
 
 def rows(path):
@@ -770,19 +784,22 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
     topics = set(index.REG.findall((root / "docs/regulations-details.md").read_text()))
     text = archive.text
 
-    report, seen = [], set()
+    report, seen, errors = [], set(), []
     folder = root / "docs/legal-knowledge/propositions"
     for path in sorted(folder.glob("*.json")):
-        proposal = read(path)
-        pid = proposal["id"]
-        if pid != path.stem or pid in seen:
-            raise ValueError("duplicate or misnamed proposition")
-        seen.add(pid)
         try:
+            proposal = read(path)
+            if not isinstance(proposal, dict):
+                raise ValueError("proposition must be a JSON object")
+            pid = proposal["id"]
+            if pid != path.stem or pid in seen:
+                raise ValueError("duplicate or misnamed proposition")
+            seen.add(pid)
             state = validate(proposal, registry, indexed, topics, text, lambda path: (root / path).is_file(),
                              archive.dates)
-        except (ValueError, KeyError, TypeError) as error:
-            raise ValueError(f"{path.name}: {error}") from error
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            errors.append(f"{path.name}: {error}")
+            continue
         start, end = version_period(proposal["evidence"])
         report.append({"id": pid, "title": proposal["title"], "status": state,
                        "versionStart": start, "versionEnd": end,
@@ -794,6 +811,9 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
                        "lifecycle": proposal.get("lifecycle", {}).get("state", "ACTIVE"),
                        "staleSecondOpinions": stale_second_opinions(proposal),
                        "sourceIds": sorted({e["sourceId"] for e in proposal["evidence"]})})
+    if errors:
+        # Never publish a partial corpus as a successful validation snapshot.
+        raise ValueError(f"{len(errors)} invalid proposition(s); {len(report)} valid:\n" + "\n".join(errors))
     result = {"schemaVersion": PROPOSITION_VERSION, "propositionCount": len(report), "checkedOn": today.isoformat(),
               "byStatus": dict(collections.Counter(p["status"] for p in report)),
               "byVersionStatus": dict(collections.Counter(p["versionStatus"] for p in report)),
