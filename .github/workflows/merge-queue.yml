@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  # Wake up when CI finishes so a green head merges without waiting for the schedule. The run
+  # uses main's definition and code; no pull-request code is checked out or executed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
 permissions: {}
 
