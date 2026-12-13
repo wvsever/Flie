@@ -3,10 +3,8 @@
 No model calls, proposition mutations, review-result changes or readiness promotion.
 Schema and the primary-finding mapping are versioned independently of the review protocol.
 """
-import argparse
 import collections
 import datetime
-import hashlib
 import json
 import pathlib
 import re
@@ -129,7 +127,7 @@ def source_binding(raw, registry, ids, result, passage_ids, passages):
     out = {}
     for sid, hashes in expected.items():
         current = registry.get(sid, {}).get("sha256")
-        out[sid] = current if current and protocol.SHA.fullmatch(current) and (not hashes or hashes == {current}) else None
+        out[sid] = current if current and protocol.SHA.fullmatch(current) and hashes == {current} else None
     return out
 
 
@@ -214,14 +212,17 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
             require(not (open_codes & CORRECTNESS_DEFECTS), "correctness conflicts with unresolved material finding")
             require(item["disposition"] != "CONFLICT", "unresolved conflict cannot establish CORRECT")
             require(not item.get("unreadSources"), "unqualified correctness with unread sources")
+            require(not (fresh_prop and raw[pid].get("unresolvedReferences")), "unqualified correctness with unresolved references")
         if name == "contextCompleteness" and v == "COMPLETE":
-            require(not (open_codes & CONTEXT_DEFECTS) and not item.get("unreadSources"), "context incomplete")
+            require(not (open_codes & CONTEXT_DEFECTS) and not item.get("unreadSources") and
+                    not (fresh_prop and raw[pid].get("unresolvedReferences")), "context incomplete")
         if name == "evidenceCompleteness" and v == "COMPLETE":
             require(not (open_codes & {"EVIDENCE", "AUTHORITY"}) and not item.get("unreadSources"), "evidence incomplete")
         if name == "logicalCompleteness" and v == "COMPLETE":
             require(not (open_codes & (CONTEXT_DEFECTS | {"LOGIC"})), "logic incomplete")
         if name == "applicability" and v != "UNKNOWN":
             require("scenario" in d and d["scenario"]["facts"], "applicability needs actor, jurisdiction and facts")
+            require(d["scenario"]["jurisdiction"] != "UNKNOWN", "assessed applicability needs known Belgian jurisdiction")
             require(not (v == "VERIFIED" and open_codes & {"ACTOR", "SCOPE", "CONDITIONS", "EXCEPTIONS"}),
                     "applicability conflicts with unresolved material finding")
         if name == "atomicity" and v == "ATOMIC":
@@ -243,9 +244,16 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     if a["policyVersion"] != policy.current(policies)["policyVersion"]:
         stale.append("POLICY_CHANGED")
     extra = [a["dimensions"].get("uniqueness", {}).get("canonicalId")]
-    expected = dependencies(raw, digests, pid, [x for x in extra if x])
+    expected = dependencies(raw, digests, pid, [x for x in extra if x] + list(item.get("dependencyDigests", {})))
     if a["dependencyDigests"] != expected:
         stale.append("DEPENDENCY_DIGEST_CHANGED_OR_MISSING")
+    if fresh_prop:
+        direct = {e["target"] for e in raw[pid].get("relationships", []) if e["type"] in protocol.DEPENDENCY_TYPES}
+        bound = item.get("dependencyDigests", {})
+        if any(t not in bound or bound[t] != a["dependencyDigests"].get(t) for t in direct):
+            stale.append("REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED")
+    if any(a["dependencyDigests"].get(t) != h for t,h in item.get("dependencyDigests", {}).items()):
+        stale.append("REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED")
     if any(v is None for v in expected.values()) or any(v is None for v in a["dependencyDigests"].values()):
         stale.append("DEPENDENCY_UNKNOWN")
     # A formerly read passage may disappear; keep the history, but fail freshness closed.
@@ -264,7 +272,7 @@ def review_status(record, observations, live=False, blocked=False):
     """Mechanical projection only; formal decisions remain separate."""
     if record["formalStatus"] == "REJECTED":
         return "FAILED"
-    if record["sourceDrift"] or record["stale"]:
+    if record["sourceDrift"] or record["stale"] or any("stale: dependency " in r for r in record.get("reasons", [])):
         return "STALE"
     if record["lifecycle"] != "ACTIVE" or blocked or record["structural"] == "FAIL" or record["graph"] == "FAIL":
         return "BLOCKED"
@@ -273,7 +281,11 @@ def review_status(record, observations, live=False, blocked=False):
     if live:
         return "IN_REVIEW"
     if any(i.get("disposition") not in (None, "PASS") for i in observations):
-        return "FAILED"
+        # The existing gate clears objections only through its own same-session rules.
+        # The diagnostic projection does not add a failure if the gate no longer reports that objection.
+        dispositions = {i["disposition"] for i in observations if i.get("disposition") not in (None, "PASS")}
+        if "reasons" not in record or any(any(f": {d}" in reason for d in dispositions) for reason in record["reasons"]):
+            return "FAILED"
     if record["structural"] == "NOT_VALIDATED" and observations:
         return "BLOCKED"
     return "PENDING"
@@ -281,7 +293,7 @@ def review_status(record, observations, live=False, blocked=False):
 
 def project(pid, entries, domains, as_of):
     """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
-    out, conflicts, references = {}, [], {}
+    out, conflicts, references, scope_by_dimension = {}, [], {}, {}
     for key, unknown in {**UNKNOWN, **{f"productRelevance/{d}": "UNKNOWN" for d in domains}}.items():
         candidates = []
         for entry in entries:
@@ -294,11 +306,13 @@ def project(pid, entries, domains, as_of):
         values = {d["value"] for _,d in known}
         scopes = {rejection_inventory.stable({k:d[k] for k in ("reviewedScope","scenario","canonicalId") if k in d}) for _,d in known}
         if len(values) > 1 or len(scopes) > 1:
+            same_scope_conflict = len(values) > 1 and len(scopes) == 1
             conflicts.append({"dimension": key, "assessments": sorted(i for i,_ in known),
-                              "values": sorted(values), "reason": "DISAGREEMENT_OR_DISTINCT_SCOPES"})
-            value = "DISPUTED" if key == "correctness" and len(values) > 1 else unknown
+                              "values": sorted(values), "reason": "DISAGREEMENT" if same_scope_conflict else "DISTINCT_SCOPES"})
+            value = "DISPUTED" if key == "correctness" and same_scope_conflict else unknown
         elif known and len(known) == len(candidates):
             value = known[0][1]["value"]
+            scope_by_dimension[key] = {k:known[0][1][k] for k in ("reviewedScope","scenario","canonicalId") if k in known[0][1]}
         else:
             value = unknown
         out[key] = value
@@ -306,7 +320,7 @@ def project(pid, entries, domains, as_of):
     return {"propositionId": pid, "dimensions": {k:out[k] for k in DIMENSIONS},
             "productRelevance": {d:out[f"productRelevance/{d}"] for d in domains},
             "assessmentReferences": {k:v for k,v in references.items() if v},
-            "conflicts": conflicts}
+            "dimensionScopes": scope_by_dimension, "conflicts": conflicts}
 
 
 def ledger_observations(data, digests, instant):
@@ -364,29 +378,47 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     rows = []
     for pid, record in records.items():
         row = project(pid, by_pid[pid], domains, as_of)
-        observations = [h["item"] for h in history[pid] if "item" in h and h["item"]["inputSha256"] == digests[pid]]
+        observations = [h["item"] for h in history[pid] if "item" in h and h["phase"] != "IMPROVEMENT"
+                        and h["item"]["inputSha256"] == digests[pid]]
         result_block = any("blocked" in h and h["blocked"].get("inputSha256", digests[pid]) == digests[pid] for h in history[pid])
         row.update({"propositionDigest":digests[pid], "priority":record["priority"], "formalStatus":record["formalStatus"],
                     "lifecycle":record["lifecycle"], "reviewStatus":review_status(record, observations, pid in live, pid in blocked or result_block),
-                    "existingFactoryReady":record["factoryReady"], "evidenceValidation":record["structural"],
+                    "existingFactoryReady":record["factoryReady"] if record["structural"] != "NOT_VALIDATED" else None,
+                    "existingGateReasons":record["reasons"], "evidenceValidation":record["structural"],
                     "graphValidation":record["graph"],
                     "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
                                     "resultReference":e["assessment"]["resultReference"],
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
         rows.append(row)
+    finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
+                     for entries in by_pid.values() for e in entries if not e["staleReasons"] and e["assessment"]["asOf"] == as_of
+                     for f in e["assessment"]["findingSubcodes"]}
+    open_material = set()
+    for ref, fid, subcode, pid in finding_links:
+        item = next(i for i in indexed[ref]["items"] if i["propositionId"] == pid)
+        finding = next(f for f in item["findings"] if f["id"] == fid)
+        if finding["severity"] in protocol.BLOCKING and finding["resolution"] == "OPEN":
+            open_material.add((ref, pid, fid))
     summary = {"propositions":len(rows), "assessmentFiles":len(paths),
                "validAssessments":sum(len(v) for v in by_pid.values()), "invalidAssessments":len(invalid),
                "staleAssessments":sum(bool(e["staleReasons"]) for v in by_pid.values() for e in v),
                "conflictingPropositions":sum(bool(r["conflicts"]) for r in rows),
                "rejected":sum(r["formalStatus"] == "REJECTED" for r in rows),
                "resultFiles":len(results_entries), "invalidResultFiles":len(errors),
-               "existingFactoryReady":sum(r["existingFactoryReady"] for r in rows),
+               "existingFactoryReadyWithProvidedChecks":sum(r["existingFactoryReady"] is True for r in rows),
+               "existingReadinessNotValidated":sum(r["existingFactoryReady"] is None for r in rows),
+               "currentStructuredFindings":len({(ref,pid,fid) for ref,fid,_,pid in finding_links}),
+               "currentOpenMaterialFindings":len(open_material),
+               "findingSubcodes":dict(collections.Counter(sc for _,_,sc,_ in finding_links)),
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
     return {"schemaVersion":VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
-            "ledgerProvided":ledger is not None, "evidenceValidationPerformed":evidence_cache is not None,
+            "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
+            "sourceRegistryDigest":queue.sha(sorted([k,v["sha256"]] for k,v in source_registry.items())),
+            "corpusDigest":queue.sha(sorted(digests.items())),
+            "evidenceValidationPerformed":evidence_cache is not None,
             "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows}
 
 
@@ -397,6 +429,10 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    if not report["evidenceValidationPerformed"]:
+        lines += ["", "Full quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate."]
+    if not report["ledgerProvided"]:
+        lines += ["", "No live ledger snapshot supplied; IN_REVIEW cannot be inferred."]
     lines += ["", "| Dimension | State | Count | Denominator |", "|---|---|---:|---:|"]
     for k,counts in sorted({**s["dimensions"], **{"productRelevance/"+k:v for k,v in s["productRelevance"].items()},
                             "reviewStatus":s["reviewStatus"]}.items()):

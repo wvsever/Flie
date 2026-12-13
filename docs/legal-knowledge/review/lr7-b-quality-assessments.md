@@ -18,4 +18,8 @@ The projection and Markdown baseline are deterministic diagnostics, not authorit
 
 LR7-C must supply actual independent review results and evidence-backed sidecars; LR7-D must remediate identified defects through existing claim/fence and review processes. No runtime, policy, proposition, source or existing review-result changes. Do not treat successful compatibility tests as measured legal accuracy or declare factory readiness from this projection.
 
-Execution evidence: pending GitHub Actions validation.
+## Initial full-corpus execution (13 December 2026)
+
+[Actions run 49105996386](https://github.com/wvsever/Flie/actions/runs/49105996386) · [baseline artifact](https://github.com/wvsever/Flie/actions/runs/49105996386/artifacts/16672941487). Initial implementation `ed4b5c0a82f561614b6915e1ebb637222f23219f`. 122 tests passed (16 new quality, 5 LR7-A, 23 protocol, 22 guard, 56 factory). 6,761 propositions, 1,209 formally rejected, 1,203 valid historical results, zero invalid results. Zero independent LR7 assessments; all semantic dimensions UNKNOWN/UNVERIFIED. Both output sets identical and tracked corpus unchanged. No live ledger or full quotation validation was supplied. ZIP SHA-256 `529dc3c686bdd77e3d5bd7e074ec29639e0f9666abd59f7fc7685abfa9e7b8f8` (30-day retention).
+
+Follow-up hardening: require direct dependency binding in the linked review result (a sidecar cannot retroactively attest a new dependency digest), require referenced passage sources to have a historical hash binding, distinguish different reviewed scopes from contradictions, expose reviewed scopes and unvalidated readiness explicitly, test real sidecar/result loading, stale transitions and append-only guard. Applicability scenarios are Belgian-jurisdiction restricted; optional NACE-BEL version/code, joint committee IDs, activities and actors are evidence-scoped context rather than independent legal triggers. Follow-up execution evidence is pending.

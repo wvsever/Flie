@@ -326,8 +326,17 @@
                   "minLength": 1
                 },
                 "jurisdiction": {
-                  "type": "string",
-                  "minLength": 1
+                  "enum": [
+                    "BE",
+                    "BE-VLG",
+                    "BE-WAL",
+                    "BE-BRU",
+                    "BE-DE",
+                    "BE-LOCAL",
+                    "EU",
+                    "SUPRANATIONAL_APPLICABLE_BE",
+                    "UNKNOWN"
+                  ]
                 },
                 "facts": {
                   "type": "array",
@@ -335,6 +344,68 @@
                   "items": {
                     "type": "string",
                     "minLength": 1
+                  }
+                },
+                "sectorContext": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "VERIFIED",
+                        "PARTIAL",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "naceBel": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version",
+                          "code"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "code": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "jointCommitteeIds": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "activities": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "actorTypes": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
                   }
                 }
               }
