@@ -51,6 +51,18 @@ class QueuePolicy(unittest.TestCase):
         self.assertFalse(q.owner_approved([review, dict(review, id=2, state="DISMISSED")], "owner", "abc"))
         self.assertTrue(q.owner_approved([review, dict(review, id=2, state="COMMENTED")], "owner", "abc"))
 
+    def test_owner_exception_is_author_specific(self):
+        own = {"user": {"login": "Owner"}}
+        other = {"user": {"login": "collaborator"}}
+        self.assertTrue(q.owner_merge_allowed(own, "owner", []))
+        self.assertFalse(q.owner_merge_allowed(other, "owner", []))
+        self.assertFalse(q.owner_merge_allowed({}, "owner", []))
+        review = {"user": {"login": "reviewer"}, "state": "CHANGES_REQUESTED",
+                  "commit_id": "abc", "id": 1, "submitted_at": "2026-12-13T10:00:00Z"}
+        self.assertFalse(q.owner_merge_allowed(own, "owner", [review]))
+        self.assertTrue(q.owner_merge_allowed(own, "owner", [
+            review, dict(review, id=2, state="DISMISSED")]))
+
     def test_ci_fails_closed(self):
         run = {"head_sha": "abc", "head_branch": "feature", "event": "pull_request",
                "id": 1, "created_at": "2026-12-13T10:00:00Z",
