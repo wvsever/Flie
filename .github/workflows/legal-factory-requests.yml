@@ -8,6 +8,7 @@
 # takes a push-triggered workflow's definition from the pushed commit, so this file's guarantees hold only while a
 # ruleset stops request branches from changing .github/ (owner action in ADR 0060).
 # Separate from application CI: request branches do not run ci.yml, and this workflow does not run on pull requests.
+# Its second job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
 
 on:
@@ -82,3 +83,26 @@ jobs:
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" sweep
           fi
+
+  start-publication-ci:
+    # Pull-request runs triggered by this workflow's pushes wait for approval, so the required check never reaches a
+    # publication branch. Start CI on each such branch head through workflow_dispatch, which the token may trigger.
+    name: Start CI on publication branches
+    needs: execute
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Dispatch CI where the head has no usable run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/dispatch-publication-ci.py

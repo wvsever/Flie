@@ -6,6 +6,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the legal factory workflow for publication branches its token pushed: GitHub holds pull_request runs
+  # triggered by that token for approval, and only a run on the branch head gives the required check (ADR 0060).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,6 +33,8 @@ jobs:
           fetch-depth: 2
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
+      - name: Test publication CI dispatch
+        run: python3 .github/scripts/test-dispatch-publication-ci.py
       - name: Classify changes
         id: scope
         run: python3 .github/scripts/ci-scope.py
@@ -267,7 +272,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }} # the guard needs the merge base
+          fetch-depth: ${{ github.event_name != 'push' && '0' || '1' }} # the guard needs the merge base
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -338,6 +343,10 @@ jobs:
       - name: Guard review history against rewrites and stale overwrites
         if: github.event_name == 'pull_request'
         run: python3 scripts/legal-factory.py guard --base ${{ github.event.pull_request.base.sha }}
+
+      - name: Guard a dispatched branch against main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: python3 scripts/legal-factory.py guard --base origin/main
 
       - name: Test legal pilot reconciliation
         run: python3 scripts/test-legal-pilot.py
