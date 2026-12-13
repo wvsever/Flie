@@ -1,0 +1,112 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T19:18:02Z",
+  "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "requestCommit": "5292a7ced81bdfc5fb34ebd5e46612601ad127c8",
+  "runAttempt": "1",
+  "runId": "49152245954",
+  "startedAt": "2026-12-13T19:18:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7777cf69-cd57-4f4e-b856-59f3684a8f3a",
+ "requestSha256": "1db671700f8326502768ca78b3d230cd2c69dcc5ee7ab5bb9e268e6817612d2c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8f503696da0eb653190a07f18d2e96d471a6801b98be13ffdcec0d7685a1c5fa",
+   "digestVersion": "2",
+   "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "mainCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "propositionDigests": {
+    "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95": "b2ffc9d75f5677c432a0ad4368be4375be26c98481850c4873a4d5f961de63c2",
+    "lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d": "ddd067c048dca07126bf048c21192cd4f274360f93e0759cd6d3e11813595462",
+    "lk-4fbbdb83-e95a-4326-9873-ebf875114dda": "f4e81d18cfb758de9ca116443955df89ff5d9c9a8437538959fe94e8ac234224"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b2ffc9d75f5677c432a0ad4368be4375be26c98481850c4873a4d5f961de63c2",
+    "diagnostics": [],
+    "digest": "b2ffc9d75f5677c432a0ad4368be4375be26c98481850c4873a4d5f961de63c2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-95b7f18e20819c5924a6e2f7",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-95b7f18e20819c5924a6e2f7",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95",
+    "valid": true
+   },
+   {
+    "currentDigest": "ddd067c048dca07126bf048c21192cd4f274360f93e0759cd6d3e11813595462",
+    "diagnostics": [],
+    "digest": "ddd067c048dca07126bf048c21192cd4f274360f93e0759cd6d3e11813595462",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d",
+    "valid": true
+   },
+   {
+    "currentDigest": "f4e81d18cfb758de9ca116443955df89ff5d9c9a8437538959fe94e8ac234224",
+    "diagnostics": [],
+    "digest": "f4e81d18cfb758de9ca116443955df89ff5d9c9a8437538959fe94e8ac234224",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-00337c731c9b9f7c110fa370",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-4fbbdb83-e95a-4326-9873-ebf875114dda",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1002-20261213-parallel",
+ "status": "OK"
+}
