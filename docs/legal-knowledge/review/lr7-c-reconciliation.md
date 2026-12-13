@@ -12,7 +12,7 @@ Before reviewing, check the live ledger, claim the exact package as REVIEWER and
 
 The LR7 quality workflow runs the LR7-A inventory and joins it with the LR7-B projection using exact IDs and digests on the same checkout. The report retains the original cohort even if a record is later corrected or reclassified, and includes newly rejected P0/P1 IDs. It distinguishes missing, stale and partial independent assessments from mechanical triage. Unknown values do not become legal conclusions. Structured subcode links and proposed remediation routing come only from current, validated assessment records; the linked review result remains authoritative for findings, severity and evidence. The report is diagnostic and does not attest that any original rejection is justified or overturn it.
 
-The JSON and Markdown outputs are compared across repeat runs and uploaded as a workflow artifact. Review coverage, known/unknown dimensions, conflicts, restrictions and missing records remain explicit. All 96 original IDs require actual independent assessment or an individually documented blocker before LR7-C completion. A missing assessment is outstanding work, not completion.
+The JSON and Markdown outputs are compared across repeat runs (on main, on manual runs and when the factory's code changes) and uploaded as a workflow artifact. Review coverage, known/unknown dimensions, conflicts, restrictions and missing records remain explicit. All 96 original IDs require actual independent assessment or an individually documented blocker before LR7-C completion. A missing assessment is outstanding work, not completion.
 
 No change to propositions, policy, source archive, existing review results, retrieval gates or application code is made by this reporting implementation.
 
