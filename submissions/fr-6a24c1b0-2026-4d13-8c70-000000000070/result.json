@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e1082051807fa126f289e3b5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261213"
+  },
+  "baseCommit": "91ce826e44ea120eed491631f5c38b24b95393ea",
+  "startedAt": "2026-12-13T12:41:08Z",
+  "completedAt": "2026-12-13T12:50:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ],
+  "assigned": [
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Article 30bis §7/1 makes RSZ the responsible data controller for the specified data. It does not impose a three-year retention limit on contractors or Flie. It has indirect/contextual relevance for data integration and privacy explanations, including construction, cleaning and maintenance where the declarations are applicable. Original operational rejection justified; blanket uselessness is not.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Keep as authority-side context, never a company retention rule.",
+          "resolutionEvidence": [
+            "p-932230bae82cddc3a1f7442d",
+            "p-2c5f937d295b9ef02b8dfd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 204 of the Act of 15 May 2024 requires commencement by royal decree deliberated in Council of Ministers, at latest 1 January 2027. Actual commencement remains unverified. A future-law marker in an older consolidation cannot establish today's legal force.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Actual commencement of chapter 12, including any subsequently published commencement decree or postponing amendment. Official Justel implementing-decree index showed only chapter 11 and scientific committee decrees on 13 December 2026; absence of a match is not proof of no earlier commencement.",
+          "proposedCorrection": "Record conditional commencement and verify actual effective date before current use."
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The other record in this package reproduces the same substantive retention rule from the inserting Act or consolidated statute. Overlapping legal content, not a second duty; prefer a single canonical semantic proposition with both sources, retaining distinct commencement evidence.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Assess merge/overlap with lk-e77c778a-4a46-495b-9a25-6b4567d86d1e; retain both source references and history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual commencement of chapter 12, including any subsequently published commencement decree or postponing amendment. Official Justel implementing-decree index showed only chapter 11 and scientific committee decrees on 13 December 2026; absence of a match is not proof of no earlier commencement."
+      ],
+      "dependencyDigests": {
+        "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394"
+      },
+      "successorIds": [
+        "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+      ],
+      "notes": "Non-blind independent GPT-6.2 semantic review. Prior legacy decision already visible. Official Justel Act 15 May 2024 NUMAC 2024202958 arts 203-204 and implementing-decree list consulted 13 December 2026; archived original and consolidated passages checked. Original restrictions remain. No automatic approval."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Original Article 1 indeed referred to VAT Royal Decree no. 1 Article 20 §2. Consolidated Article 1 instead defines security-sector activities; the amendment marker identifies Royal Decree 17 July 2013 art. 3, effective 1 September 2013. Historic text accurately quoted but cannot be used as current definition.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain historical version; no executable current scope.",
+          "resolutionEvidence": [
+            "p-cf73224791fa23401e836c4a",
+            "p-e66fe06fdaeab2b70c6c0a6d",
+            "p-589fa99b71948c71da8ea551"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The current statutory scope and historical derogation in Article 38 are separate. Complete historical VAT scope and recovery-code text have not been independently reconstructed.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bound historical interpretation to the original text.",
+          "resolutionEvidence": [
+            "p-cf73224791fa23401e836c4a",
+            "p-5389eafb9fed0852c2824c93"
+          ],
+          "missingSource": "Contemporaneous VAT decree and full historical tax/social-security scope chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete historical VAT and statutory scope chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent GPT-6.2 semantic review. Prior legacy decision already visible. Official Justel Act 15 May 2024 NUMAC 2024202958 arts 203-204 and implementing-decree list consulted 13 December 2026; archived original and consolidated passages checked. Original restrictions remain. No automatic approval."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Article 30bis §7/1 makes RSZ the responsible data controller for the specified data. It does not impose a three-year retention limit on contractors or Flie. It has indirect/contextual relevance for data integration and privacy explanations, including construction, cleaning and maintenance where the declarations are applicable. Original operational rejection justified; blanket uselessness is not.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Keep as authority-side context, never a company retention rule.",
+          "resolutionEvidence": [
+            "p-932230bae82cddc3a1f7442d",
+            "p-2c5f937d295b9ef02b8dfd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 204 of the Act of 15 May 2024 requires commencement by royal decree deliberated in Council of Ministers, at latest 1 January 2027. Actual commencement remains unverified. A future-law marker in an older consolidation cannot establish today's legal force.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Actual commencement of chapter 12, including any subsequently published commencement decree or postponing amendment. Official Justel implementing-decree index showed only chapter 11 and scientific committee decrees on 13 December 2026; absence of a match is not proof of no earlier commencement.",
+          "proposedCorrection": "Record conditional commencement and verify actual effective date before current use."
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The other record in this package reproduces the same substantive retention rule from the inserting Act or consolidated statute. Overlapping legal content, not a second duty; prefer a single canonical semantic proposition with both sources, retaining distinct commencement evidence.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Assess merge/overlap with lk-5ecbc2c1-e122-4669-ac15-610ec208a24b; retain both source references and history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual commencement of chapter 12, including any subsequently published commencement decree or postponing amendment. Official Justel implementing-decree index showed only chapter 11 and scientific committee decrees on 13 December 2026; absence of a match is not proof of no earlier commencement."
+      ],
+      "dependencyDigests": {
+        "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828"
+      },
+      "notes": "Non-blind independent GPT-6.2 semantic review. Prior legacy decision already visible. Official Justel Act 15 May 2024 NUMAC 2024202958 arts 203-204 and implementing-decree list consulted 13 December 2026; archived original and consolidated passages checked. Original restrictions remain. No automatic approval."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The Report to the King says declarations start at EUR 25,000 total invoice value. Original binding Article 31 instead exempts contractors with NO subcontractor only when the total entrusted works amount EXCLUDING VAT is below EUR 25,000. The proposition reproduces the report faithfully but states the simplified amount as an unconditional legal condition; that is materially misleading even historically.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "proposedCorrection": "Distinguish report wording from operative rule; preserve explanatory record as contextual and link to binding historical threshold."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The cited text is a Report to the King, not an operative Article 3 despite the mechanical passage heading. The report can aid interpretation but does not independently establish a contractor obligation.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e7",
+            "e9"
+          ],
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "proposedCorrection": "Classify as explanatory/contextual reference, not an executable obligation."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The original threshold was replaced from 1 January 2014 by EUR 30,000 without subcontractor and EUR 5,000 with one subcontractor, under Article 31 as amended. Do not apply the historical report amount to current work.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Restrict temporal scope; link current binding rules."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "One record combines scope expansion, electronic method, responsible actor, subcontractor communication, data fields and threshold. Separate claims if needed for historical reasoning; no duplicate executable rule.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e8",
+            "e9"
+          ],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep report summary contextual or separate into bounded independent claims."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full contemporaneous Article 30bis and transition/exception chain; no complete current scenario assessment."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent GPT-6.2 semantic review. Prior legacy decision already visible. Official Justel Act 15 May 2024 NUMAC 2024202958 arts 203-204 and implementing-decree list consulted 13 December 2026; archived original and consolidated passages checked. Original restrictions remain. No automatic approval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Review exact source passages from request 068 and official Justel Act 15 May 2024 arts 203-204 / implementing decree index",
+      "result": "PASS",
+      "detail": "Core wording, original-versus-consolidated scope, source authority and overlap checked; actual commencement and full historical applicability remain unresolved."
+    }
+  ],
+  "notes": "Four independent semantic reviews; no proposition modifications or approvals."
+}
