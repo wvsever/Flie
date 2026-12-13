@@ -16,7 +16,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
-| Belgian legal knowledge scope, quality dimensions and rejection remediation (planned) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) |
+| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; further phases planned) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) |
 | Running the legal review factory through GitHub Actions (for sessions with only GitHub access) | [docs/legal-knowledge/review/remote-execution.md](legal-knowledge/review/remote-execution.md) |
 | Independent QA stabilization audit (29 corrected propositions) | [QA audit, 11 December 2026](qa-stabilization-audit-2026-12-11.md) |
 | Construction dispute prevention and management (proposed) | [docs/construction-disputes.md](construction-disputes.md) |

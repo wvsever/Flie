@@ -1,6 +1,6 @@
 # LR7-A / LR7-B assessment interface
 
-Proposed handoff for LR7-B, derived from [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) and [quality dimensions](quality-dimensions.md). LR7-B implementer acknowledgement is pending.
+Accepted interface for LR7-B, derived from [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) and [quality dimensions](quality-dimensions.md). LR7-B acknowledges the additive interface and uses it directly. See [LR7-B implementation](lr7-b-quality-assessments.md).
 
 ## Compatibility
 
@@ -8,7 +8,7 @@ Use a separate versioned assessment record (initial schemaVersion 1.0.0), not a 
 
 Each dimension uses the enum in quality-dimensions.md, rationale, evidence/passage IDs or missing-source references and provenance. Correctness uses UNVERIFIED as its unknown state; other dimensions use UNKNOWN where defined. Product relevance is per stable domain ID (construction, cleaning, maintenance, logistics, employment-agencies, manufacturing; future domains uncommitted). Unknown is not false. Review status remains computed from existing policy, ledger and results; it is not an editable dimension. Distinguish machine-derived observations, suggested triage, and independent semantic assessment. LR7-A reports never count as independent legal assessment.
 
-Append-only independent assessments are digest-bound; preserve conflicts and treat affected assessments as stale on relevant proposition or dependency changes. No latest-writer override. Optional structured finding subcodes belong to the separate assessment schema, mapped to existing primary finding codes; legacy protocol 1.x/2.x records remain readable without modification. Unsupported assessment schema versions fail closed. New semantics require a version bump; never recalculate legacy digest using a new algorithm implicitly.
+Append-only independent assessments are digest-bound; preserve conflicts and treat affected assessments as stale on relevant proposition or dependency changes. No latest-writer override. Optional structured finding subcodes belong to the separate assessment schema, mapped to existing primary finding codes; legacy review protocol 1.x records and digest version 2 remain readable without modification. Unsupported assessment schema versions fail closed. New semantics require a version bump; never recalculate legacy digest using a new algorithm implicitly.
 
 ## Inventory interface
 

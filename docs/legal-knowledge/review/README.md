@@ -4,7 +4,7 @@ Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-propositi
 
 [Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md) · [Independent corrections 11 December](independent-corrections-2026-12-11.md)
 
-**Next architecture work (LR7, specified, not implemented):** [Belgian scope, independent quality dimensions and rejection remediation](quality-dimensions.md) ([ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md)). Construction remains the only committed product domain. Keep legal correctness independent of sector relevance; retain valid contextual and future-sector research, without diluting the current stabilization priority or review gates.
+**LR7 architecture work (incremental delivery):** [Belgian scope, independent quality dimensions and rejection remediation](quality-dimensions.md) ([ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md)). [LR7-A inventory](lr7-a-inventory.md) · [LR7-B assessment infrastructure](lr7-b-quality-assessments.md). Construction remains the only committed product domain. Keep legal correctness independent of sector relevance; retain valid contextual and future-sector research, without diluting the current stabilization priority or review gates.
 
 ## Objective
 
