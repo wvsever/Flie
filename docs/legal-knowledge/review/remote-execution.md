@@ -108,6 +108,22 @@ The old LR7-D job took a median of 29 s on GitHub only because it skipped every 
 
 The required CI's legal index job runs its three whole-archive checks (evidence, navigation index, personal data) concurrently, each in its own log group: 91 s one after the other, 44 s together on the session container. The request and LR7 workflows restore their caches by prefix and save them under a hash of their content, so a run that changed nothing in a cache does not upload it again.
 
+### Live validation on GitHub
+
+After the merge, session `claude-validate-demo` pushed seven read-only requests to `legal-factory/requests/claude-validate-demo` (main `6a492b8c`). [Run 49128716211](https://github.com/wvsever/Flie/actions/runs/49128716211) answered all seven in its read-only job; the serialized job counted no state-changing request and skipped its setup. Answering took 41 s with a cold evidence cache (checkout 16 s, `pdftotext` 24 s).
+
+| Operation | Parameters | Answer |
+|---|---|---|
+| `validate.proposition` | `lk-ad49bad6`, `expectedDigests` computed by the session over the whole file | STALE `STALE_DIGEST`: "expected main's digest 3e97af9fd932, but main now has 6b164442e394", with the action "read the current record on main again and start from it". The session had computed the digest wrongly (digest version 2 is not the hash of the file); the answer gave the right one |
+| `validate.proposition` | the same, `expectedDigests` all zeros | STALE `STALE_DIGEST` |
+| `validate.evidence` | an inline correction of `lk-ad49bad6` with one word of the quotation changed | OK, `allValid: false`: ERROR `QUOTE_NOT_IN_PASSAGE` on `e1` with "the first 28 of 369 characters match" and both texts at the divergence; INFO `DIFFERS_FROM_MAIN` |
+| `validate.schema` | 200 records of main | OK, 200 valid |
+| `validate.proposition` | the same 200 records | OK, 200 valid |
+| `validate.branch` | `pullRequest: 288` | OK: 6 changed files, kinds `propositions` and `results`, 4 changed propositions all valid, 1 result file valid, history guard passed |
+| `validate.history` | `pullRequest: 288` | OK, `historyOk: true` |
+
+The first request was then sent again with digest `6b164442…` and answered OK with one valid record in 5 s with the warm cache, under the same `bindingSha256` (`49c7238c…`) as the STALE answer, because both describe the same main and record.
+
 ## Pilot
 
 Run on 12 December 2026 against the local stand-in, with the real corpus at this change's base commit. Session `claude-p1-002-pilot` (Opus) used only request files; the executor ran the workflow's command on a separate runner clone. Measured times are wall-clock times on the session container.
