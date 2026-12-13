@@ -1,0 +1,116 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T19:18:55Z",
+  "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "requestCommit": "c40d93f5e21a410827ea7d61197957a2cec0fdf0",
+  "runAttempt": "1",
+  "runId": "49152320457",
+  "startedAt": "2026-12-13T19:18:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-4d7ea0c5-f649-42db-9158-a6d3e4f10972",
+ "requestSha256": "12afa25e90301d4af53be598115c827271ffd1b5bf3f9081f9739ae2cae0e39c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8d339a08614791088a999132ea8c3c44266161228635c5f5c89c45c60ae463a5",
+   "digestVersion": "2",
+   "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "mainCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "propositionDigests": {
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "fb504b194035f723c1a2e7d771c065e3fdead2f5",
+    "kind": "branch",
+    "mergeBase": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+    "ref": "refs/pull/205/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "other",
+   "propositions"
+  ],
+  "changedFiles": 3,
+  "changedPropositions": 1,
+  "deletedPropositions": [],
+  "diagnostics": [
+   {
+    "action": "merge the latest main and validate again",
+    "check": "binding",
+    "code": "MAIN_CHANGED_SAME_FILE",
+    "message": "main also changed docs/legal-knowledge/propositions/README.md since the merge base",
+    "path": "docs/legal-knowledge/propositions/README.md",
+    "severity": "WARNING"
+   }
+  ],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+    "valid": true
+   }
+  ],
+  "results": [],
+  "summary": {
+   "byCode": {
+    "MAIN_CHANGED_SAME_FILE": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-005-ci-20261213",
+ "status": "OK"
+}
