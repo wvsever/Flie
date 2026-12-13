@@ -6187,11 +6187,11 @@ Propositions: 6767. P0: 1340, P1: 1871, P2: 1957, P3: 1407, UNKNOWN: 192.
 |---|---|---|---|
 | [lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78](lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78.json) | Archived dangerous-goods annex: authorised IBC owner annual oversight | REJECTED | ACTIVE |
 | [lk-cf621860-e31f-46ec-906e-2966b0bdd132](lk-cf621860-e31f-46ec-906e-2966b0bdd132.json) | Archived dangerous-goods annex: external supervision frequency | REJECTED | ACTIVE |
-| [lk-864272d3-0e10-4d82-86d8-40d917369d70](lk-864272d3-0e10-4d82-86d8-40d917369d70.json) | Archived dangerous-goods annex: IBC inspection authorisation dossier | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1bd5a3d8-2465-4473-808c-daf7e71adea4](lk-1bd5a3d8-2465-4473-808c-daf7e71adea4.json) | Archived dangerous-goods annex: IBC inspection authorisation prerequisites | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b](lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b.json) | Archived dangerous-goods annex: IBC inspection register retention | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3af68da0-0648-4308-bd7d-ca5da78cd368](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | Archived dangerous-goods annex: IBC oversight cost allocation | RESEARCH_REVIEWED | ACTIVE |
-| [lk-510c1a3a-0552-412b-bb82-464147b6a031](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | Archived dangerous-goods annex: IBC oversight deficiency follow-up | RESEARCH_REVIEWED | ACTIVE |
+| [lk-864272d3-0e10-4d82-86d8-40d917369d70](lk-864272d3-0e10-4d82-86d8-40d917369d70.json) | Archived dangerous-goods annex: IBC inspection authorisation dossier | PROPOSED | ACTIVE |
+| [lk-1bd5a3d8-2465-4473-808c-daf7e71adea4](lk-1bd5a3d8-2465-4473-808c-daf7e71adea4.json) | Archived dangerous-goods annex: IBC inspection authorisation prerequisites | PROPOSED | ACTIVE |
+| [lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b](lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b.json) | Archived dangerous-goods annex: IBC inspection register retention | PROPOSED | ACTIVE |
+| [lk-3af68da0-0648-4308-bd7d-ca5da78cd368](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | Archived dangerous-goods annex: IBC oversight cost allocation | PROPOSED | ACTIVE |
+| [lk-510c1a3a-0552-412b-bb82-464147b6a031](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | Archived dangerous-goods annex: IBC oversight deficiency follow-up | PROPOSED | ACTIVE |
 | [lk-12f0c281-ed6b-45e9-801d-deef7709f0b8](lk-12f0c281-ed6b-45e9-801d-deef7709f0b8.json) | Archived dangerous-goods annex: internal inspection record retention | REJECTED | ACTIVE |
 | [lk-1a88e102-5e13-46b9-984f-b47ceea2d92a](lk-1a88e102-5e13-46b9-984f-b47ceea2d92a.json) | Base dangerous-goods decree exceptional individual authorisations | RESEARCH_REVIEWED | ACTIVE |
 | [lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262](lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262.json) | Base dangerous-goods decree prohibition and permission conditions | RESEARCH_REVIEWED | ACTIVE |
