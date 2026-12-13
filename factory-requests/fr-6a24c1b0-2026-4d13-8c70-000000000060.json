@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6a24c1b0-2026-4d13-8c70-000000000060",
+  "sessionId": "chatgpt-lr7c-20261213",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 61,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e933b408921e3e1c4e3a2043",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-20261213"
+      },
+      "baseCommit": "1010f6d86f5121ce6b42cfc43b64b69c545d7df8",
+      "startedAt": "2026-12-13T12:30:23Z",
+      "completedAt": "2026-12-13T12:30:42Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "royal-decree-2007-12-27-gazette",
+          "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+        },
+        {
+          "sourceId": "royal-decree-2007-12-27",
+          "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+        },
+        {
+          "sourceId": "social-security-act-1969",
+          "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+        }
+      ],
+      "assigned": [
+        "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+          "inputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+          "digestVersion": "2",
+          "disposition": "SUPERSEDE",
+          "successorIds": [
+            "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/quantities/0",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "First-publication wording supports the strict EUR 25,000 VAT-exclusive threshold without subcontractors. Official Royal Decree 21 December 2013 (NUMAC 2013207188), arts. 3-4, explicitly replaced this amount with EUR 30,000 and added the single-subcontractor EUR 5,000 case effective 2014-01-01. The existing SUPERSEDED lifecycle and successor correctly bound this historical claim; do not rewrite it as a current rule.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Historical scope already explicit in title, limitations, lifecycle and successor. Original rejection justified for current actionable retrieval, not historical falsity.",
+              "resolutionEvidence": [
+                "p-36eec66f7039f2e84b3645d6",
+                "p-2846003fe10ab52a8ea7e457"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Historical application to particular works cannot be generalized from Article 31 alone. Articles 37 and 39 contain transitional rules, and the later consolidated Act Article 30bis §9 contains specific exclusions from threshold derogations. The contemporaneous full versions of the parent act and all earlier amendments were not independently checked. Do not retroject current exceptions into the historical period.",
+              "missingSource": "Contemporaneous Article 30bis and complete historical applicability/transition chain before 2014",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Only first-publication text and subsequent replacement verified; full historical scenario applicability remains unknown.",
+              "resolutionEvidence": [
+                "p-78f66be892dbd91170cfacaf",
+                "p-3c85a0304bc33e64fc0911be",
+                "p-424476065e5497d5fae724d0"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-36eec66f7039f2e84b3645d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2846003fe10ab52a8ea7e457",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-424476065e5497d5fae724d0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-af1069c8c6ad47cdba6ebd46",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78f66be892dbd91170cfacaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3c85a0304bc33e64fc0911be",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full historical consolidation of Article 30bis for the period before 2014 and complete historical transitional chain; no assertion of exhaustive historical application."
+          ],
+          "dependencyDigests": {},
+          "notes": "Independent supplemental GPT-6.2 review, not blind because prior legacy notes were already read. Official Justel https://www.ejustice.just.fgov.be/eli/besluit/2013/12/21/2013207188/justel arts. 3-4 independently consulted; archived original and consolidated passages checked. Historical text is accurate in the narrow scope; current legal force of that version ended, and construction relevance is contextual/historical. No promotion or change to proposition; P0 Opus gates remain unchanged."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "OTHER",
+          "command": "Read factory source passages response fr-6a24c1b0-2026-4d13-8c70-000000000058 and official Justel NUMAC 2013207188",
+          "result": "PASS",
+          "detail": "Historical wording and replacement independently checked, not exhaustive historical applicability."
+        }
+      ],
+      "notes": "LR7-C supplemental assessment of sole superseded P0. No PASS or automatic approval."
+    }
+  },
+  "baseCommit": "1010f6d86f5121ce6b42cfc43b64b69c545d7df8",
+  "createdAt": "2026-12-13T12:30:42Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
