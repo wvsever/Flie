@@ -23,7 +23,7 @@ Write ADRs for significant changes as AGENTS.md requires; proposed decisions req
 
 ## LR7 — Belgian scope and multidimensional quality (in progress)
 
-[ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) and the [implementation contract](quality-dimensions.md) own the detailed design, tickets LR7-A through LR7-G, tests and acceptance gates. Implement in small PRs without blocking ongoing LR5 stabilization or changing existing gates. [LR7-A inventory](lr7-a-inventory.md) executed; [LR7-B assessment infrastructure](lr7-b-quality-assessments.md) implemented and undergoing validation. Next, independently classify the rejected P0/P1 records first, then the remaining rejected population; remediate only substantiated defects, with final-digest independent review. Future-sector extraction is out of scope.
+[ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) and the [implementation contract](quality-dimensions.md) own the detailed design, tickets LR7-A through LR7-G, tests and acceptance gates. Implement in small PRs without blocking ongoing LR5 stabilization or changing existing gates. [LR7-A inventory](lr7-a-inventory.md) executed; [LR7-B assessment infrastructure](lr7-b-quality-assessments.md) implemented and validated. Next, independently classify the rejected P0/P1 records first, then the remaining rejected population; remediate only substantiated defects, with final-digest independent review. Future-sector extraction is out of scope.
 
 ## Pilot selection
 
