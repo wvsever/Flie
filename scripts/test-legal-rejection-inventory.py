@@ -65,7 +65,13 @@ class InventoryTests(unittest.TestCase):
     def test_unknown_reason_and_stale_review(self):
         p = {"review": {"notes": "Unclear.", "propositionSha256": "d"}, "evidence": [{"id": "e1"}]}
         self.assertEqual(inv._suggestions(p, [], "d", [], [])[0]["code"], "UNKNOWN")
-        self.assertEqual(inv._suggestions(p, [], "different", [], [])[0]["code"], "STALE_REVIEW")
+        self.assertEqual({c["code"] for c in inv._suggestions(p, [], "different", [], [])}, {"STALE_REVIEW", "UNKNOWN"})
+
+    def test_legacy_scope_note_is_suggestion_only(self):
+        p = {"review": {"notes": "Rejected as of no use to a company running Flie; not rejected as wrong.",
+                        "propositionSha256": "d"}, "evidence": [{"id": "e1"}]}
+        self.assertEqual({c["code"] for c in inv._suggestions(p, [], "d", [], [])}, {"OUTSIDE_PRODUCT_SCOPE"})
+        self.assertEqual(inv._domain_signals(p)["construction"]["value"], "UNKNOWN")
 
     def test_stale_findings_not_projected(self):
         p = {"review": {"notes": "Unclear.", "propositionSha256": "d"}, "evidence": [{"id": "e1"}]}

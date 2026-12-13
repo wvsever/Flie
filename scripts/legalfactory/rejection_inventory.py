@@ -15,8 +15,8 @@ DIMENSIONS = ("correctness", "contextCompleteness", "evidenceCompleteness", "leg
               "atomicity", "uniqueness", "logicalCompleteness")
 # Deliberately conservative text triage. The matched text is preserved; none is a verified finding.
 RULES = (
-    ("OUTSIDE_PRODUCT_SCOPE", r"\b(?:not relevant|irrelevant|outside (?:the )?(?:scope|product)|no (?:duty|right) (?:or (?:duty|right) )?for|no (?:duty|right) or (?:duty|right)|binds [^.]{1,60} only|not a (?:company|contractor) (?:duty|obligation))\b", "REVIEW_PRODUCT_RELEVANCE"),
-    ("OUTDATED_LEGISLATION", r"\b(?:superseded|repealed|no longer in force|historical (?:only|version)|obsolete)\b", "VERIFY_HISTORICAL_OR_SUCCESSOR"),
+    ("OUTSIDE_PRODUCT_SCOPE", r"\b(?:not relevant|irrelevant|of no use|outside (?:the )?(?:scope|product)|no (?:duty|right) (?:or (?:duty|right) )?for|no (?:duty|right) or (?:duty|right)|binds [^.]{1,100} only|binds only|(?:a )?duty of [^.]{1,100} only|not a (?:company|contractor) (?:duty|obligation))\b", "REVIEW_PRODUCT_RELEVANCE"),
+    ("OUTDATED_LEGISLATION", r"\b(?:superseded|repealed|no longer in force|historical (?:only|version)|obsolete|is spent|past deadline)\b", "VERIFY_HISTORICAL_OR_SUCCESSOR"),
     ("MISSING_SOURCE", r"\b(?:missing source|source (?:is )?(?:missing|unavailable|not archived)|not (?:read|archived|available))\b", "ACQUIRE_OR_VERIFY_SOURCE"),
     ("INSUFFICIENT_EVIDENCE", r"\b(?:insufficient evidence|not supported|unsupported|not substantiated|not demonstrated|not verified)\b", "REVIEW_PRIMARY_EVIDENCE"),
     ("MISSING_CONTEXT", r"\b(?:missing context|incomplete context|context missing|full context|out of context)\b", "FULL_CONTEXT_REVIEW"),
@@ -126,7 +126,7 @@ def _suggestions(p, history, digest, drift, dependencies):
             else "INSUFFICIENT_EVIDENCE", "REVIEW_PRIMARY_EVIDENCE", "SOURCE_REGISTRY", drift)
     if dependencies:
         add("MISSING_DEPENDENCY", "RESOLVE_DEPENDENCIES", "GRAPH", dependencies)
-    if not candidates:
+    if not any(c["origin"] in ("FORMAL_REVIEW_NOTES", "LIFECYCLE", "HISTORICAL_RESULT_FINDING") for c in candidates):
         add("UNKNOWN", "INDEPENDENT_TRIAGE", "NO_UNAMBIGUOUS_MATCH", "No conservative classification from available data")
     return sorted(candidates, key=stable)
 
@@ -175,7 +175,9 @@ def build(root, base_commit):
         formal = p["review"]
         digest = digests[pid]
         history = [{**h, "digestMatch": ("CURRENT" if h["item"]["inputSha256"] == digest else "STALE")
-                    if "item" in h else "UNKNOWN"} for h in by_id[pid]]
+                    if "item" in h else "UNKNOWN",
+                    "outputDigestMatch": ("CURRENT" if h["item"]["outputSha256"] == digest else "STALE")
+                    if h.get("item", {}).get("outputSha256") else "UNKNOWN"} for h in by_id[pid]]
         drift = []
         for e in p.get("evidence", []):
             sid, sha = e["sourceId"], e["sourceSha256"]
@@ -236,7 +238,7 @@ def build(root, base_commit):
         indexed = set(re.findall(r"^\| \[(lk-[^]]+)\]\([^)]+\) \|.*\| REJECTED \|", nav.read_text(encoding="utf-8"), re.M))
         nav_diff = {"missingFromIndex": sorted(rejected - indexed), "extraInIndex": sorted(indexed - rejected)}
     return {"schemaVersion": VERSION, "baseCommit": base_commit,
-            "corpusDigest": queue.sha(manifest), "sourcesDigest": queue.sha(sources),
+            "corpusDigest": queue.sha(manifest), "sourcesDigest": queue.sha(sorted([k, v["sha256"]] for k, v in sources.items())),
             "digestVersion": review.DIGEST_VERSION, "classificationMethod": "CONSERVATIVE_RULES_V1",
             "summary": {"propositions": len(props), "rejected": len(rows),
                         "priority": {k: priority_counts[k] for k in ORDER},
