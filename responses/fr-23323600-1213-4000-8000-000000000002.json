@@ -1,0 +1,260 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T17:24:53Z",
+  "executorCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+  "requestCommit": "bd771aa5989315cb0a6aaa47c454025c8bac1246",
+  "runAttempt": "1",
+  "runId": "49140189167",
+  "startedAt": "2026-12-13T17:24:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-23323600-1213-4000-8000-000000000002",
+ "requestSha256": "d57217157629d04230767ca59693b1cb676c380f24ef9d2b00f5a7aa13c63b4c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0f417e2b77e2cf62505ffbd3d7f293eb5d8daf209b26e550bf9223074e50449b",
+   "digestVersion": "2",
+   "executorCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+   "mainCommit": "9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+   "propositionDigests": {
+    "lk-1a816371-209e-4a16-9ce1-baeef27d87e8": "fdfdc7212618a13a8c5dca80454b0313102c5486d9772630f8576a08e15f29eb"
+   },
+   "sourcesDigest": "019207988e7c738ae7fe42434f54327b3174218b89be8c5f5e21afbf42c71735",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "f7fd9f004508621700aaf53c3a91fb832dab6533",
+    "kind": "branch",
+    "mergeBase": "5b03c494e399307c0adf0f247623381d51060a0a",
+    "ref": "refs/pull/236/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "propositions",
+   "results"
+  ],
+  "changedFiles": 2,
+  "changedPropositions": 1,
+  "deletedPropositions": [],
+  "diagnostics": [],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e8a22a9087e67a0ff1979da21083bba00a0c44cd0d6b16f34e2addb5eefb1f41",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e8a22a9087e6; this record has fdfdc7212618",
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fdfdc7212618a13a8c5dca80454b0313102c5486d9772630f8576a08e15f29eb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dfc37636bab688fa50722423",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e4b315befbfbf3ab1d7d950a",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e08f862c7f013d3a4d28f6b4",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-356e4580729d5ee2b332649f",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f42e4f4d9f717333bb3a32a9",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "valid": true
+   }
+  ],
+  "results": [
+   {
+    "diagnostics": [],
+    "path": "docs/legal-knowledge/review/results/lp-8f70c80444ed7189f7b8eefb-IMPROVEMENT-run-gpt6-2-qa-pr228-reconciled.json",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr233-236-20261213",
+ "status": "OK"
+}
