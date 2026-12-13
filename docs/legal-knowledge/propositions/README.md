@@ -6487,10 +6487,10 @@ Propositions: 6894. P0: 1340, P1: 1871, P2: 2084, P3: 1407, UNKNOWN: 192.
 | [lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005](lk-d04f27ab-e25a-4b13-8c40-8df9b31c0005.json) | CRA economic operator traceability | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d4f7c2a8-e31c-46a9-8db7-d31a6f2c0002](lk-d4f7c2a8-e31c-46a9-8db7-d31a6f2c0002.json) | CRA existing products substantial modification transition | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005](lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005.json) | CRA full quality assurance documentation | REJECTED | ACTIVE |
-| [lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000](lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000.json) | CRA identical replacement spare parts | REJECTED | ACTIVE |
+| [lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000](lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000.json) | CRA identical replacement spare parts | PROPOSED | ACTIVE |
 | [lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000](lk-b7d3e2a1-e31c-46a9-8db7-d31a6f2c0000.json) | CRA important product conformity classification | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ea564b13-e25a-4b13-8c40-8df9b31c0004](lk-ea564b13-e25a-4b13-8c40-8df9b31c0004.json) | CRA importer nonconformity hold | REJECTED | ACTIVE |
-| [lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003](lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003.json) | CRA importer or distributor treated as manufacturer | REJECTED | ACTIVE |
+| [lk-ea564b13-e25a-4b13-8c40-8df9b31c0004](lk-ea564b13-e25a-4b13-8c40-8df9b31c0004.json) | CRA importer nonconformity hold | PROPOSED | ACTIVE |
+| [lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003](lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003.json) | CRA importer or distributor treated as manufacturer | PROPOSED | ACTIVE |
 | [lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002](lk-a1d3bf71-73d2-48b6-9fa1-fc7ab2e10002.json) | CRA integrated component vulnerability reporting and remediation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001](lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001.json) | CRA integration alone does not determine important product classification | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005](lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005.json) | CRA integrity and corruption reporting | RESEARCH_REVIEWED | ACTIVE |
@@ -6711,7 +6711,7 @@ Propositions: 6894. P0: 1340, P1: 1871, P2: 2084, P3: 1407, UNKNOWN: 192.
 | [lk-b9e016c3-a8d1-42b7-9c3e-ace8f13b0009](lk-b9e016c3-a8d1-42b7-9c3e-ace8f13b0009.json) | Machinery movable guard component failure | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009](lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009.json) | Machinery moving-part contact protection | RESEARCH_REVIEWED | ACTIVE |
 | [lk-720a9b36-a8d1-42b7-9c3e-ace8f13b000b](lk-720a9b36-a8d1-42b7-9c3e-ace8f13b000b.json) | Machinery noise emission minimisation | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005](lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005.json) | Machinery nonconforming demonstration conditions | REJECTED | ACTIVE |
+| [lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005](lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005.json) | Machinery nonconforming demonstration conditions | PROPOSED | ACTIVE |
 | [lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006](lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006.json) | Machinery notified body certificate restriction on nonconformity | REJECTED | ACTIVE |
 | [lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008](lk-ac91b2d7-a6c2-48f1-9bd3-d1e7a3b20008.json) | Machinery operator station exhaust and oxygen safety | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a](lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a.json) | Machinery prevention of electrical hazards | RESEARCH_REVIEWED | ACTIVE |
