@@ -106,6 +106,8 @@ On GitHub each of those fetches is a network round trip: the "Answer requests" s
 
 The old LR7-D job took a median of 29 s on GitHub only because it skipped every PDF extraction: without `pdftotext` its evidence check failed every PDF-sourced record (1521 factory-ready instead of 2179).
 
+The required CI's legal index job runs its three whole-archive checks (evidence, navigation index, personal data) concurrently, each in its own log group: 91 s one after the other, 44 s together on the session container. The request and LR7 workflows restore their caches by prefix and save them under a hash of their content, so a run that changed nothing in a cache does not upload it again.
+
 ## Pilot
 
 Run on 12 December 2026 against the local stand-in, with the real corpus at this change's base commit. Session `claude-p1-002-pilot` (Opus) used only request files; the executor ran the workflow's command on a separate runner clone. Measured times are wall-clock times on the session container.
