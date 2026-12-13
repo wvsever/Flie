@@ -6315,9 +6315,9 @@ Propositions: 7236. P0: 1340, P1: 1897, P2: 2383, P3: 1424, UNKNOWN: 192.
 | [lk-06b6920e-1d54-498f-8bd4-0333c112ab1f](lk-06b6920e-1d54-498f-8bd4-0333c112ab1f.json) | REACH Annex XVII entry 6: intentionally added asbestos fibres | RESEARCH_REVIEWED | ACTIVE |
 | [lk-aa7b0e32-5622-4c61-a901-a426bfdec101](lk-aa7b0e32-5622-4c61-a901-a426bfdec101.json) | REACH Annex XVII entry 70: general D4, D5 and D6 concentration threshold | REJECTED | ACTIVE |
 | [lk-2b49305b-14a3-4b88-ac5b-1e5522c30475](lk-2b49305b-14a3-4b88-ac5b-1e5522c30475.json) | REACH Annex XVII entry 70: silicone polymer residues in sealants and adhesives | REJECTED | ACTIVE |
-| [lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c](lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c.json) | REACH Annex XVII entry 71: NMP worker-exposure risk management | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c](lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c.json) | REACH Annex XVII entry 71: NMP worker-exposure risk management | PROPOSED | ACTIVE |
 | [lk-e3d1db20-1294-4f85-87fb-b8797cb21f32](lk-e3d1db20-1294-4f85-87fb-b8797cb21f32.json) | REACH Annex XVII entry 74: diisocyanate training before professional use | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc](lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc.json) | REACH Annex XVII entry 74: diisocyanate training records and renewal | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc](lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc.json) | REACH Annex XVII entry 74: diisocyanate training records and renewal | PROPOSED | ACTIVE |
 | [lk-f7738340-e560-4d7a-9232-113c839d0115](lk-f7738340-e560-4d7a-9232-113c839d0115.json) | REACH Annex XVII entry 74: expert-delivered training and application-specific tiers | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a6570a3b-f524-4bdb-986e-df85724117b2](lk-a6570a3b-f524-4bdb-986e-df85724117b2.json) | REACH Annex XVII entry 77: construction-envelope formaldehyde derogation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-54064f41-fc07-42bf-846c-e504093c493b](lk-54064f41-fc07-42bf-846c-e504093c493b.json) | REACH Annex XVII entry 77: formaldehyde emission limits for articles | RESEARCH_REVIEWED | ACTIVE |
@@ -6328,7 +6328,7 @@ Propositions: 7236. P0: 1340, P1: 1897, P2: 2383, P3: 1424, UNKNOWN: 192.
 | [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
 | [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
-| [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | RESEARCH_REVIEWED | ACTIVE |
+| [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
 | [lk-c1fc9b76-17f2-4979-b969-6c134df986a0](lk-c1fc9b76-17f2-4979-b969-6c134df986a0.json) | REACH Annex XVII entry 82: site-specific PFAS foam management plan | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb02](lk-f52c9128-6e8d-4c45-8847-1da915c0bb02.json) | REACH Annex XVII entry 83: articles already placed on the Union market | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb01](lk-f52c9128-6e8d-4c45-8847-1da915c0bb01.json) | REACH Annex XVII entry 83: future restriction for 2,4-dinitrotoluene in articles | RESEARCH_REVIEWED | ACTIVE |
