@@ -58,7 +58,7 @@
     },
     "result": {
       "type": "object",
-      "description": "operation-specific; see remote-execution.md"
+      "description": "operation-specific; see remote-execution.md. The validate.schema, validate.evidence, validate.proposition, validate.branch and validate.history operations answer #/$defs/validationResult"
     },
     "files": {
       "type": "array",
@@ -107,6 +107,146 @@
         }
       },
       "required": ["executorCommit", "requestCommit", "startedAt", "completedAt"]
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "check", "message", "action"],
+      "properties": {
+        "severity": {
+          "enum": ["ERROR", "WARNING", "INFO"],
+          "description": "only ERROR makes a record invalid"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "check": {
+          "enum": ["schema", "evidence", "graph", "history", "results", "binding"]
+        },
+        "propositionId": {
+          "type": ["string", "null"]
+        },
+        "evidenceId": {
+          "type": ["string", "null"]
+        },
+        "sourceId": {
+          "type": ["string", "null"]
+        },
+        "passageId": {
+          "type": ["string", "null"]
+        },
+        "path": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "validationRow": {
+      "type": "object",
+      "required": ["propositionId", "digest", "currentDigest", "valid", "diagnostics", "evidence"],
+      "properties": {
+        "propositionId": {
+          "type": ["string", "null"]
+        },
+        "digest": {
+          "type": ["string", "null"]
+        },
+        "currentDigest": {
+          "type": ["string", "null"],
+          "description": "main's digest of the same record, if any"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidenceId": {},
+              "sourceId": {},
+              "passageId": {},
+              "valid": {
+                "type": ["boolean", "null"]
+              }
+            }
+          }
+        },
+        "evidenceCache": {
+          "enum": ["HIT", "MISS", null],
+          "description": "HIT: served from an identical earlier pass of the archive validator"
+        }
+      }
+    },
+    "validationResult": {
+      "type": "object",
+      "required": ["binding", "summary", "allValid", "propositions", "diagnostics"],
+      "properties": {
+        "binding": {
+          "type": "object",
+          "required": [
+            "mainCommit",
+            "executorCommit",
+            "subject",
+            "validatorFingerprint",
+            "sourcesDigest",
+            "digestVersion",
+            "propositionDigests",
+            "bindingSha256"
+          ],
+          "description": "what the answer was computed from; bindingSha256 is the SHA-256 of the canonical JSON of the other members",
+          "properties": {
+            "subject": {
+              "type": "object",
+              "required": ["kind", "checks"],
+              "properties": {
+                "kind": {
+                  "enum": ["main", "inline", "branch"]
+                }
+              }
+            },
+            "bindingSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "summary": {
+          "type": "object"
+        },
+        "allValid": {
+          "type": "boolean"
+        },
+        "propositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationRow"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "description": "findings about no single record: history, results, branch and binding"
+        }
+      }
     }
   }
 }
