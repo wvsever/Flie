@@ -73,6 +73,10 @@ Apply as explicit subchecks under existing finding codes; no new result-schema c
 
 Use severities CRITICAL (could materially change a P0 obligation, financial amount, legal status or eligibility), MAJOR (material scope/interpretation/evidence defect), MINOR (non-material correction), INFO (observation). No unresolved CRITICAL or MAJOR finding may pass the readiness gate. Unknown applicability may be retained as research with explicit scope, but never represented as a validated current obligation; do not set applicabilityChecked true merely to pass CI.
 
+### Planned LR7 classification
+
+[ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) separates legal correctness, completeness and product-domain relevance. Implement the [quality assessment contract](quality-dimensions.md) as a versioned extension; use existing finding codes and optional structured subcodes rather than breaking historical review files. Until implemented, keep the current dispositions, evidence and policy gates. Relevance alone is not a legal defect; a rejected record remains excluded from affirmative retrieval until independently reassessed under the new contract.
+
 ## Dispositions
 
 PASS, CORRECT, SPLIT, MERGE, SUPERSEDE, INCOMPLETE, CONFLICT, REJECT, NEEDS_HUMAN are review workflow dispositions, not new formal proposition statuses. Multiple findings/dispositions may apply, but record a primary disposition and next action. Formal statuses stay PROPOSED, RESEARCH_REVIEWED and REJECTED. Record historical or replaced state separately. REJECT requires reason and existing formal process; no silent deletion.

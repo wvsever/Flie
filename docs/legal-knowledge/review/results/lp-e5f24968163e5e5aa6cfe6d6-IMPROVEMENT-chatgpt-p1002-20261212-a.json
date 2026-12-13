@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e5f24968163e5e5aa6cfe6d6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1002-20261212-a"
+  },
+  "baseCommit": "087e71c771f6a8fe1798417bf600ede04634423f",
+  "startedAt": "2026-12-13T11:25:15Z",
+  "completedAt": "2026-12-13T11:47:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    }
+  ],
+  "assigned": [
+    "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4",
+    "lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b",
+    "lk-3af68da0-0648-4308-bd7d-ca5da78cd368",
+    "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+    "lk-864272d3-0e10-4d82-86d8-40d917369d70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4",
+      "inputSha256": "178b718e4ba2d69c3b0eafb828736cb98e1d42dac7a9f0aaa8ff586c1e30f68f",
+      "outputSha256": "f11a43b57c3188ead27b818b1eca5d270abacb764db9d12b4434da6cee6641a0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "REG-dc47db23-f224-4393-98da-28d731891051 currently scopes Flie to road transport documents, equipment and small-quantity/ancillary transport exemptions. This record is part of specialised IBC self-inspection authorisation/oversight, not a general transport obligation. Annex 2.2.1–2.2.3 support the three partial prerequisites, with 2.2.4–2.2.5 additionally requiring calibrated equipment and instructions/signed declaration. Ordinary carriers using a recognised inspection body are not applicants for self-inspection authority. Five companion records were retained while annual oversight was rejected; reconcile all six under the same product-scope test.",
+          "proposedCorrection": "Recommend rejection for present product relevance (not a finding that the law is false), preserving the record and review history. If the owner explicitly expands scope to IBC self-inspection, re-evaluate all six together using the current regional sources and role-specific conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly limited actor/activity and retained as contextual research under ADR 0061. Relevance is not legal incorrectness; no automatic rejection or release. The related rejected annual-oversight record requires separate independent reassessment.",
+          "resolutionEvidence": ["e4", "e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Brussels ministerial decree 13 October 2023, numac 2023046501, https://www.ejustice.just.fgov.be/eli/besluit/2023/10/13/2023046501/justel (read online, not archived in pinned corpus); Brussels government decree 22 September 2022, numac 2022042182, arts. 30–31.",
+          "explanation": "Archived 2009 annex supports the historical claim, but its Brussels repeal from 27 October 2022 is followed by a distinct regional implementing instrument effective 16 December 2023. The Dutch Justel text of the 13 October 2023 ministerial decree, article 13–14, was read online and contains the corresponding conditional regime. Flemish Codex and Wallex versions retain annex 2.2–2.7. Identical results do not make the 2009 federal/base citation a current nationwide legal basis. The intervening period and cross-regional competence have not been established.",
+          "proposedCorrection": "Archive the Brussels decrees and version-bind regional evidence before any reactivation; keep dates and competent authorities explicit. Do not equate repeal with elimination of the legal obligation; do not apply the road decree to rail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Identified regional replacement text and preserved the archived basis; current territorial applicability remains unknown until regional sources are archived and version-bound. No affirmative current obligation.",
+          "resolutionEvidence": ["e4", "e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived IBC clause supports historical claim, not a current nationwide application."
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read related alternative of recognised-body inspection, authorisation, register and/or oversight conditions."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Added exact annex point 2.2 quotation establishing the self-inspection authorisation condition."
+        }
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "unreadSources": [
+        "ADR 2025 annexes including chapter 6.5.4 and 1.1.3: not read in this targeted review; no exemption or inspection-method conclusion.",
+        "Authentic publication and amendment history for 2009 decree and any applicable transitional provisions between 27 October 2022 and 16 December 2023: not fully verified."
+      ],
+      "notes": "Updated scope and limitations only; prior review binding invalidated by new digest. Historical reviews remain in git and append-only results. No formal approval, rejection or executable rule. Independent final review required."
+    },
+    {
+      "propositionId": "lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b",
+      "inputSha256": "0a946e432381e73391c5142c6f59ae13238febb5f459f20078df4ffc969b5619",
+      "outputSha256": "8248df29584b0dee9ba8e9197ca567bb3535bb8aeb95c29fd3ebed2cf446445e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/0",
+          "evidenceIds": ["e1"],
+          "explanation": "REG-dc47db23-f224-4393-98da-28d731891051 currently scopes Flie to road transport documents, equipment and small-quantity/ancillary transport exemptions. This record is part of specialised IBC self-inspection authorisation/oversight, not a general transport obligation. Annex 2.5 supports five years and availability to the recognised body in the self-inspection regime; do not infer a general retention obligation for every carrier or every IBC user. Five companion records were retained while annual oversight was rejected; reconcile all six under the same product-scope test.",
+          "proposedCorrection": "Recommend rejection for present product relevance (not a finding that the law is false), preserving the record and review history. If the owner explicitly expands scope to IBC self-inspection, re-evaluate all six together using the current regional sources and role-specific conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly limited actor/activity and retained as contextual research under ADR 0061. Relevance is not legal incorrectness; no automatic rejection or release. The related rejected annual-oversight record requires separate independent reassessment.",
+          "resolutionEvidence": ["e2", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Brussels ministerial decree 13 October 2023, numac 2023046501, https://www.ejustice.just.fgov.be/eli/besluit/2023/10/13/2023046501/justel (read online, not archived in pinned corpus); Brussels government decree 22 September 2022, numac 2022042182, arts. 30–31.",
+          "explanation": "Archived 2009 annex supports the historical claim, but its Brussels repeal from 27 October 2022 is followed by a distinct regional implementing instrument effective 16 December 2023. The Dutch Justel text of the 13 October 2023 ministerial decree, article 16 §4, was read online and contains the corresponding conditional regime. Flemish Codex and Wallex versions retain annex 2.2–2.7. Identical results do not make the 2009 federal/base citation a current nationwide legal basis. The intervening period and cross-regional competence have not been established.",
+          "proposedCorrection": "Archive the Brussels decrees and version-bind regional evidence before any reactivation; keep dates and competent authorities explicit. Do not equate repeal with elimination of the legal obligation; do not apply the road decree to rail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Identified regional replacement text and preserved the archived basis; current territorial applicability remains unknown until regional sources are archived and version-bound. No affirmative current obligation.",
+          "resolutionEvidence": ["e2", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived IBC clause supports historical claim, not a current nationwide application."
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read related alternative of recognised-body inspection, authorisation, register and/or oversight conditions."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Added exact annex point 2.2 quotation establishing the self-inspection authorisation condition."
+        }
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "unreadSources": [
+        "ADR 2025 annexes including chapter 6.5.4 and 1.1.3: not read in this targeted review; no exemption or inspection-method conclusion.",
+        "Authentic publication and amendment history for 2009 decree and any applicable transitional provisions between 27 October 2022 and 16 December 2023: not fully verified."
+      ],
+      "notes": "Updated scope and limitations only; prior review binding invalidated by new digest. Historical reviews remain in git and append-only results. No formal approval, rejection or executable rule. Independent final review required."
+    },
+    {
+      "propositionId": "lk-3af68da0-0648-4308-bd7d-ca5da78cd368",
+      "inputSha256": "f58e471b7b6def3e4491d8d88ef6d48cb6307693ea8877a45e5f27d75ad728d5",
+      "outputSha256": "ba0535d50ff8c330fa45f60349775ab22be14f0f6e80194862d462433aa14d34",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/0",
+          "evidenceIds": ["e1"],
+          "explanation": "REG-dc47db23-f224-4393-98da-28d731891051 currently scopes Flie to road transport documents, equipment and small-quantity/ancillary transport exemptions. This record is part of specialised IBC self-inspection authorisation/oversight, not a general transport obligation. Annex 2.7 places the cost of the recognised institution's controls on the owner or holder. Read with the preceding oversight provisions; do not turn it into a generic transport fee or conclude that all external tests under other legal provisions have this same cost rule. Five companion records were retained while annual oversight was rejected; reconcile all six under the same product-scope test.",
+          "proposedCorrection": "Recommend rejection for present product relevance (not a finding that the law is false), preserving the record and review history. If the owner explicitly expands scope to IBC self-inspection, re-evaluate all six together using the current regional sources and role-specific conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly limited actor/activity and retained as contextual research under ADR 0061. Relevance is not legal incorrectness; no automatic rejection or release. The related rejected annual-oversight record requires separate independent reassessment.",
+          "resolutionEvidence": ["e2", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "missingSource": "Brussels ministerial decree 13 October 2023, numac 2023046501, https://www.ejustice.just.fgov.be/eli/besluit/2023/10/13/2023046501/justel (read online, not archived in pinned corpus); Brussels government decree 22 September 2022, numac 2022042182, arts. 30–31.",
+          "explanation": "Archived 2009 annex supports the historical claim, but its Brussels repeal from 27 October 2022 is followed by a distinct regional implementing instrument effective 16 December 2023. The Dutch Justel text of the 13 October 2023 ministerial decree, article 17, was read online and contains the corresponding conditional regime. Flemish Codex and Wallex versions retain annex 2.2–2.7. Identical results do not make the 2009 federal/base citation a current nationwide legal basis. The intervening period and cross-regional competence have not been established.",
+          "proposedCorrection": "Archive the Brussels decrees and version-bind regional evidence before any reactivation; keep dates and competent authorities explicit. Do not equate repeal with elimination of the legal obligation; do not apply the road decree to rail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Identified regional replacement text and preserved the archived basis; current territorial applicability remains unknown until regional sources are archived and version-bound. No affirmative current obligation.",
+          "resolutionEvidence": ["e2", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived IBC clause supports historical claim, not a current nationwide application."
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read related alternative of recognised-body inspection, authorisation, register and/or oversight conditions."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Added exact annex point 2.2 quotation establishing the self-inspection authorisation condition."
+        }
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "unreadSources": [
+        "ADR 2025 annexes including chapter 6.5.4 and 1.1.3: not read in this targeted review; no exemption or inspection-method conclusion.",
+        "Authentic publication and amendment history for 2009 decree and any applicable transitional provisions between 27 October 2022 and 16 December 2023: not fully verified."
+      ],
+      "notes": "Updated scope and limitations only; prior review binding invalidated by new digest. Historical reviews remain in git and append-only results. No formal approval, rejection or executable rule. Independent final review required."
+    },
+    {
+      "propositionId": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+      "inputSha256": "9825577b036664bda1374f93f70d4dc87c8c908c895c412d1ea40909413bbc95",
+      "outputSha256": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "REG-dc47db23-f224-4393-98da-28d731891051 currently scopes Flie to road transport documents, equipment and small-quantity/ancillary transport exemptions. This record is part of specialised IBC self-inspection authorisation/oversight, not a general transport obligation. Annex 2.6 requires the same institution to revisit within three months and inform the competent delegate; recurrent deficiencies trigger immediate notification and withdrawal of the authorisation. It binds recognised bodies and the authority rather than an ordinary construction transporter. Five companion records were retained while annual oversight was rejected; reconcile all six under the same product-scope test.",
+          "proposedCorrection": "Recommend rejection for present product relevance (not a finding that the law is false), preserving the record and review history. If the owner explicitly expands scope to IBC self-inspection, re-evaluate all six together using the current regional sources and role-specific conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly limited actor/activity and retained as contextual research under ADR 0061. Relevance is not legal incorrectness; no automatic rejection or release. The related rejected annual-oversight record requires separate independent reassessment.",
+          "resolutionEvidence": ["e3", "e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Brussels ministerial decree 13 October 2023, numac 2023046501, https://www.ejustice.just.fgov.be/eli/besluit/2023/10/13/2023046501/justel (read online, not archived in pinned corpus); Brussels government decree 22 September 2022, numac 2022042182, arts. 30–31.",
+          "explanation": "Archived 2009 annex supports the historical claim, but its Brussels repeal from 27 October 2022 is followed by a distinct regional implementing instrument effective 16 December 2023. The Dutch Justel text of the 13 October 2023 ministerial decree, article 15 §§2–3, was read online and contains the corresponding conditional regime. Flemish Codex and Wallex versions retain annex 2.2–2.7. Identical results do not make the 2009 federal/base citation a current nationwide legal basis. The intervening period and cross-regional competence have not been established.",
+          "proposedCorrection": "Archive the Brussels decrees and version-bind regional evidence before any reactivation; keep dates and competent authorities explicit. Do not equate repeal with elimination of the legal obligation; do not apply the road decree to rail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Identified regional replacement text and preserved the archived basis; current territorial applicability remains unknown until regional sources are archived and version-bound. No affirmative current obligation.",
+          "resolutionEvidence": ["e3", "e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived IBC clause supports historical claim, not a current nationwide application."
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read related alternative of recognised-body inspection, authorisation, register and/or oversight conditions."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Added exact annex point 2.2 quotation establishing the self-inspection authorisation condition."
+        }
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "unreadSources": [
+        "ADR 2025 annexes including chapter 6.5.4 and 1.1.3: not read in this targeted review; no exemption or inspection-method conclusion.",
+        "Authentic publication and amendment history for 2009 decree and any applicable transitional provisions between 27 October 2022 and 16 December 2023: not fully verified."
+      ],
+      "notes": "Updated scope and limitations only; prior review binding invalidated by new digest. Historical reviews remain in git and append-only results. No formal approval, rejection or executable rule. Independent final review required."
+    },
+    {
+      "propositionId": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+      "inputSha256": "f60f1bf4e323ddfda260d9b1d10e1329c586e13a7a0d205d2309953acf7ced40",
+      "outputSha256": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/0",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "REG-dc47db23-f224-4393-98da-28d731891051 currently scopes Flie to road transport documents, equipment and small-quantity/ancillary transport exemptions. This record is part of specialised IBC self-inspection authorisation/oversight, not a general transport obligation. Annex 2.3–2.4 support the dossier and authorisation when all prerequisites are satisfied; the owner/holder, recognised body and minister's delegate have distinct actions. It is an application for self-inspection, not a document required of every carrier. Five companion records were retained while annual oversight was rejected; reconcile all six under the same product-scope test.",
+          "proposedCorrection": "Recommend rejection for present product relevance (not a finding that the law is false), preserving the record and review history. If the owner explicitly expands scope to IBC self-inspection, re-evaluate all six together using the current regional sources and role-specific conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly limited actor/activity and retained as contextual research under ADR 0061. Relevance is not legal incorrectness; no automatic rejection or release. The related rejected annual-oversight record requires separate independent reassessment.",
+          "resolutionEvidence": ["e7", "e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "Brussels ministerial decree 13 October 2023, numac 2023046501, https://www.ejustice.just.fgov.be/eli/besluit/2023/10/13/2023046501/justel (read online, not archived in pinned corpus); Brussels government decree 22 September 2022, numac 2022042182, arts. 30–31.",
+          "explanation": "Archived 2009 annex supports the historical claim, but its Brussels repeal from 27 October 2022 is followed by a distinct regional implementing instrument effective 16 December 2023. The Dutch Justel text of the 13 October 2023 ministerial decree, article 14, was read online and contains the corresponding conditional regime. Flemish Codex and Wallex versions retain annex 2.2–2.7. Identical results do not make the 2009 federal/base citation a current nationwide legal basis. The intervening period and cross-regional competence have not been established.",
+          "proposedCorrection": "Archive the Brussels decrees and version-bind regional evidence before any reactivation; keep dates and competent authorities explicit. Do not equate repeal with elimination of the legal obligation; do not apply the road decree to rail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Identified regional replacement text and preserved the archived basis; current territorial applicability remains unknown until regional sources are archived and version-bound. No affirmative current obligation.",
+          "resolutionEvidence": ["e7", "e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived IBC clause supports historical claim, not a current nationwide application."
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read related alternative of recognised-body inspection, authorisation, register and/or oversight conditions."
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Added exact annex point 2.2 quotation establishing the self-inspection authorisation condition."
+        }
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "unreadSources": [
+        "ADR 2025 annexes including chapter 6.5.4 and 1.1.3: not read in this targeted review; no exemption or inspection-method conclusion.",
+        "Authentic publication and amendment history for 2009 decree and any applicable transitional provisions between 27 October 2022 and 16 December 2023: not fully verified."
+      ],
+      "notes": "Updated scope and limitations only; prior review binding invalidated by new digest. Historical reviews remain in git and append-only results. No formal approval, rejection or executable rule. Independent final review required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d6d9fa18af05978ecbda3c087d79506221d20627",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d6d9fa18af05978ecbda3c087d79506221d20627",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Five LR7-compatible improvements from PR #265. All five candidates validated by remote executor at 4ab1243bc2aa750021c348575c30a6b0573bd566; checks listed are the previous findings bundle checks, not a new whole-corpus run. Retain contextual legal research without promoting restricted records. Current main checked for unchanged review bindings and history; remote executor rechecks digests."
+}
