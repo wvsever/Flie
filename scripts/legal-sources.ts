@@ -5371,6 +5371,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335',
   },
   {
+    id: 'sts-71-1-cavity-wall-insulation-2025-10',
+    title:
+      'STS 71-1 Na-isolatie van spouwmuren door in situ vullen van een luchtspouw met een nominale breedte van ten minste 50 mm (cavity-wall insulation), version October 2025, FOD Economie (technical specification, not law)',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/STS/STS-71-1-Na-isolatie-van-spouwmuren.pdf',
+    how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8b0036858941571c4313896014e5d68b92fb8aab8dfa7fa04fd4062a3784736e',
+  },
+  {
     id: 'fluvius-gas-connection-guide-low-pressure-2019',
     title:
       'Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)',
@@ -11183,7 +11194,7 @@ const SOURCES: readonly LegalSource[] = [
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1533300',
     how: 'fetch',
     authority: 'LEGISLATION',
-    status: 'FUTURE_EFFECTIVE',
+    status: 'VERIFIED',
     effectiveFrom: '2026-12-12',
     ext: 'json',
     sha256: 'a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a',
