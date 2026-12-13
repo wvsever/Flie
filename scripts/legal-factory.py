@@ -393,6 +393,12 @@ def main(argv=None):
             s.add_argument("--session", required=True)
             s.add_argument("--fence", type=int, default=None, help="token printed by claim; refuses a holder whose claim was replaced")
 
+    def cmd_rejection_inventory(args):
+        from legalfactory import rejection_inventory
+        return rejection_inventory.run(ROOT, args.output)
+
+    s = add("rejection-inventory", cmd_rejection_inventory, help="LR7-A read-only rejection inventory")
+    s.add_argument("--output", required=True, help="directory outside the repository")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)
