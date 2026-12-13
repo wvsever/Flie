@@ -160,6 +160,12 @@ jobs:
           git diff --exit-code
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success() && steps.scope.outputs.reconcile == 'true'
+        run: python3 scripts/legal-index.py --prune-extractions
+
       - name: Fingerprint the caches
         id: fingerprint
         if: success() && steps.scope.outputs.reconcile == 'true'
