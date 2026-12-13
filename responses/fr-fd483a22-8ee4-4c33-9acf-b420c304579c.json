@@ -1,0 +1,77 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T19:19:00Z",
+  "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "requestCommit": "7848ab1a842cbae89e51b47fbdd665bd7cebfcdc",
+  "runAttempt": "1",
+  "runId": "49152343891",
+  "startedAt": "2026-12-13T19:18:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-fd483a22-8ee4-4c33-9acf-b420c304579c",
+ "requestSha256": "d921b13646541ed3a9bb6f88ee4f1a1b85e49864998b7253949556e76642faf0",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c4a2275c9352dc5f7f2159c0eaacaa56b9bfeda137766e4f89d964d170053ca7",
+   "digestVersion": "2",
+   "executorCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "mainCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+   "propositionDigests": {},
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "e5226d625112a7aaa601e2dd0a5666c2abc6ef87",
+    "kind": "branch",
+    "mergeBase": "d44285ae181572f19e917830e26ed7d9d43a577d",
+    "ref": "refs/pull/164/head"
+   },
+   "validatorFingerprint": "51fa646e9dbfccede7268940ac73be33aa08182eb84f2886b699b01775536897"
+  },
+  "changeKinds": [
+   "other"
+  ],
+  "changedFiles": 2,
+  "changedPropositions": 0,
+  "deletedPropositions": [],
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against d44285ae1815; main is 0c5592085995",
+    "severity": "INFO"
+   }
+  ],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [],
+  "results": [],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 0,
+   "valid": 0
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-004-20261212-0950",
+ "status": "OK"
+}
