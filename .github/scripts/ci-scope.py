@@ -1,4 +1,4 @@
-"""Conservative PR change routing. Unknown inputs always require full CI."""
+"""Conservative PR and main push routing. Unknown inputs require full CI."""
 import json
 import os
 import re
@@ -11,6 +11,16 @@ PROPOSITION = re.compile(
     r"docs/legal-knowledge/propositions/lk-[0-9a-f]{8}-[0-9a-f]{4}-"
     r"4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json"
 )
+# These are authored factory records, not application code. Schema and
+# evidence validation still run in legal mode.
+LEGAL_RECORD = re.compile(
+    r"docs/legal-knowledge/review/(?:"
+    r"results/[A-Za-z0-9_.-]+\.json|"
+    r"runs/[A-Za-z0-9_.-]+\.jsonl|"
+    r"policy/review-policy-[0-9]+\.[0-9]+\.[0-9]+\.json|"
+    r"trials/[0-9]{4}-[0-9]{2}-[0-9]{2}/(?:results/[A-Za-z0-9_.-]+\.json|runs\.jsonl)"
+    r")"
+)
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -21,7 +31,7 @@ def classify(paths):
     for path in paths:
         if path == "docs/demo-guide.md":
             return "full"
-        if PROPOSITION.fullmatch(path):
+        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path):
             mode = "legal"
         elif not (ROOT_MARKDOWN.fullmatch(path) or DOC_MARKDOWN.fullmatch(path)):
             return "full"
@@ -42,6 +52,21 @@ def pr_mode(event):
     parents = git("show", "-s", "--format=%P", "HEAD").decode().split()
     if parents != [base, head]:
         return "full"
+    return diff_mode(base)
+
+
+def push_mode(event):
+    base, head = event["before"], event["after"]
+    # New branches, forced updates and unverifiable commit ranges fail closed.
+    if event.get("forced") or not re.fullmatch(r"[0-9a-f]{40}", base):
+        return "full"
+    if base == "0" * 40 or git("rev-parse", "HEAD").decode().strip() != head:
+        return "full"
+    git("merge-base", "--is-ancestor", base, head)
+    return diff_mode(base)
+
+
+def diff_mode(base):
     raw = git("diff", "--raw", "-z", "--no-renames", base, "HEAD")
     records = raw.split(b"\0")
     if records[-1] != b"" or (len(records) - 1) % 2:
@@ -62,10 +87,12 @@ def pr_mode(event):
 
 def main():
     mode = "full"
-    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+    event_name = os.environ.get("GITHUB_EVENT_NAME")
+    if event_name in ("pull_request", "push"):
         try:
             with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
-                mode = pr_mode(json.load(file))
+                event = json.load(file)
+            mode = pr_mode(event) if event_name == "pull_request" else push_mode(event)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             print(f"Change detection unavailable; full CI required: {exc}", file=sys.stderr)
     print(f"CI mode: {mode}")
