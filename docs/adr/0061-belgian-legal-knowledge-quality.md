@@ -1,6 +1,6 @@
 # ADR 0061 — Belgian legal knowledge scope and multidimensional proposition quality
 
-Status: accepted by the agent on 2026-12-12 at the owner's request. Implementation is planned, not completed.
+Status: accepted by the agent on 2026-12-12 at the owner's request. LR7-A and LR7-B are implemented and tested; LR7-C–G remain planned. See the [execution report](../legal-knowledge/review/lr7-b-quality-assessments.md).
 
 ## Context
 
