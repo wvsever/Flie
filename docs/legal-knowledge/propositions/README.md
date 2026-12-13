@@ -6069,9 +6069,9 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-0759ebc5-0d68-498e-bcb7-0221d7de1144](lk-0759ebc5-0d68-498e-bcb7-0221d7de1144.json) | CPR Article 22(7): digital product passport trigger | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3386ab91-d2ae-4a2a-a9db-5183ee4b6c66](lk-3386ab91-d2ae-4a2a-a9db-5183ee4b6c66.json) | CPR Article 22(8): conditional spare-part availability | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7745a3f9-2388-42fb-9c31-fbbd745b99db](lk-7745a3f9-2388-42fb-9c31-fbbd745b99db.json) | CPR Article 24: importer non-compliance | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ff0826a1-c398-4426-8f6e-4047a42c6754](lk-ff0826a1-c398-4426-8f6e-4047a42c6754.json) | CPR Article 25: distributor pre-market checks | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ff0826a1-c398-4426-8f6e-4047a42c6754](lk-ff0826a1-c398-4426-8f6e-4047a42c6754.json) | CPR Article 25: distributor pre-market checks | PROPOSED | ACTIVE |
 | [lk-a9986317-1b77-4c18-b7c1-26e5f90ae31d](lk-a9986317-1b77-4c18-b7c1-26e5f90ae31d.json) | CPR Article 26(3–4): translation and repackaging | REJECTED | ACTIVE |
-| [lk-ef496290-482c-45ee-a93f-370c657108b8](lk-ef496290-482c-45ee-a93f-370c657108b8.json) | CPR Article 26: own-brand importer or distributor | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ef496290-482c-45ee-a93f-370c657108b8](lk-ef496290-482c-45ee-a93f-370c657108b8.json) | CPR Article 26: manufacturer-role triggers for economic operators | PROPOSED | ACTIVE |
 | [lk-a4377202-6829-4b01-88e8-d72b825afceb](lk-a4377202-6829-4b01-88e8-d72b825afceb.json) | CPR Article 29: online offer product information | REJECTED | ACTIVE |
 | [lk-76d9e26c-53ba-4f89-9d8e-235159c942c9](lk-76d9e26c-53ba-4f89-9d8e-235159c942c9.json) | CPR Article 2: used products within scope | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a04364a2-b974-4cea-bb55-3d9d1128e961](lk-a04364a2-b974-4cea-bb55-3d9d1128e961.json) | CPR Article 3(1): construction product | RESEARCH_REVIEWED | ACTIVE |
