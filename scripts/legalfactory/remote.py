@@ -19,7 +19,7 @@ import sys
 import tempfile
 import time
 
-from . import claims, improvement, pilot, protocol, queue, results as results_mod
+from . import claims, guard, improvement, pilot, protocol, queue, results as results_mod
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -373,10 +373,12 @@ class Executor:
             "completedAt": stamp(self.now()), **{k: v for k, v in self.run_info.items() if v}}
         return response, files
 
-    def answer(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
+    def answer(self, raw, file_name, branch_session, request_commit=None, branch_problem=None, lane="all"):
         """process() and store the response with its files in one write-once commit. Returns the response, or None
-        when the request had already been answered (by this or a concurrent run)."""
+        when the request had already been answered (by this or a concurrent run) or belongs to another lane."""
         request_id = file_name[:-5]
+        if lane != "all" and lane_of(raw) != lane:
+            return None
         if self.store.exists(response_path(request_id)):
             return None
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
@@ -963,6 +965,294 @@ def op_stale(ex, request, given):
     return {"records": rows[:p.get("limit", 200)], "total": len(rows)}, {}
 
 
+# ---- operations: structured validation (ADR 0060 amendment, 13 December 2026) -------------------------------------
+#
+# Deterministic and read-only: no ledger, no staging, no publication, no repository script run as a subprocess.
+# Branch data is fetched into a private ref and read with git plumbing; main's code judges it.
+
+PROP_IDS_200 = id_list(protocol.PROP_ID, "proposition IDs (lk-...)", high=200)
+HEX64 = re.compile(r"[a-f0-9]{64}\Z")
+BRANCH_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,199}\Z")
+VALIDATION_CHECKS = ("schema", "evidence", "graph")
+BRANCH_CHECKS = ("schema", "evidence", "graph", "results", "history")
+
+
+def branch_name(value, name):
+    """A branch name git accepts (`git check-ref-format`) within a narrow pattern: no option, refspec or revision
+    syntax can pass."""
+    if (not isinstance(value, str) or not BRANCH_NAME.fullmatch(value) or ".." in value or "//" in value
+            or value.endswith(("/", ".")) or "/." in value
+            or any(part.endswith(".lock") for part in value.split("/"))
+            or subprocess.run(["git", "check-ref-format", f"refs/heads/{value}"], capture_output=True).returncode):
+        raise invalid(f"{name} must be a branch name (letters, digits, ., _, - and /)")
+    return value
+
+
+def digest_map(value, name):
+    if (not isinstance(value, dict) or not 1 <= len(value) <= 200
+            or not all(isinstance(k, str) and protocol.PROP_ID.fullmatch(k) and isinstance(v, str)
+                       and HEX64.fullmatch(v) for k, v in value.items())):
+        raise invalid(f"{name} must map 1 to 200 proposition IDs to 64-hex digests")
+    return value
+
+
+def check_list(allowed):
+    def check(value, name):
+        if (not isinstance(value, list) or not value or len(set(map(str, value))) != len(value)
+                or not all(v in allowed for v in value)):
+            raise invalid(f"{name} must list distinct checks of {', '.join(allowed)}")
+        return value
+    return check
+
+
+def validation_context(ex):
+    if getattr(ex, "_validation", None) is None:
+        from . import validation
+        ex._validation = validation.Context(ex.root, validator=ex._validator, digest_fn=ex.digest_fn)
+    return ex._validation
+
+
+def main_commit(ex):
+    try:
+        return ex.git("rev-parse", "--verify", f"{ex.main_ref}^{{commit}}")
+    except RuntimeError:
+        return ex.snapshot(False).get("baseCommit") or ex.head()
+
+
+def records_to_validate(ex, p):
+    """[(proposition, current digest or None)] from propositionIds (main) or inline propositions (data)."""
+    if ("propositionIds" in p) == ("propositions" in p):
+        raise invalid("give either propositionIds or propositions")
+    snap = ex.snapshot(False)
+    if "propositionIds" in p:
+        missing = [i for i in p["propositionIds"] if i not in snap["raw"]]
+        if missing:
+            raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {missing[0]}"
+                          + (f" and {len(missing) - 1} more" if len(missing) > 1 else ""))
+        return [(snap["raw"][i], snap["records"][i]["digest"]) for i in p["propositionIds"]], "main"
+    props = p["propositions"]
+    if not 1 <= len(props) <= 25:
+        raise invalid("propositions must hold 1 to 25 records keyed by ID")
+    out = []
+    for key, prop in props.items():
+        if not protocol.PROP_ID.fullmatch(key) or not isinstance(prop, dict) or prop.get("id") != key:
+            raise invalid(f"propositions[{key!r}] must be a proposition whose id is its key")
+        out.append((prop, snap["records"].get(key, {}).get("digest")))
+    return out, "inline"
+
+
+def stale_check(rows, response):
+    stale = [d for r in rows for d in r["diagnostics"] if d["code"] == "STALE_DIGEST"]
+    if stale:
+        raise Refusal("STALE", "STALE_DIGEST", f"{len(stale)} record(s) no longer have the expected digest; the "
+                      "result describes the current records", result=response)
+    return response
+
+
+def validation_answer(ex, request, rows, subject, extra_diagnostics=(), extra_binding=None, **fields):
+    from . import validation
+    snap = ex.snapshot(False)
+    main = main_commit(ex)
+    notes = list(extra_diagnostics)
+    if request.get("baseCommit") and main and request["baseCommit"] != main:
+        notes.append(validation.diag("INFO", "BASE_COMMIT_NOT_MAIN", "binding", f"the request was written against "
+                                     f"{request['baseCommit'][:12]}; main is {main[:12]}",
+                                     "compare the binding's digests with what you read"))
+    result = {"binding": validation.binding(validation_context(ex), main, ex.head(), subject, rows,
+                                            snap["sourcesDigest"], extra_binding),
+              "summary": validation.summary(rows, notes), "allValid": all(r["valid"] for r in rows)
+              and not any(d["severity"] == "ERROR" for d in notes),
+              "propositions": rows, "diagnostics": notes, **fields,
+              "note": "deterministic checks of schema, archived evidence, graph and history with this repository's "
+                      "code at the executor commit; not a legal review, and no substitute for required CI"}
+    return stale_check(rows, result), {}
+
+
+def op_validate_records(ex, request, given, checks, default_checks=VALIDATION_CHECKS):
+    from . import validation
+    p = params(given, optional={"propositionIds": PROP_IDS_200, "propositions": obj, "expectedDigests": digest_map,
+                                **({"checks": check_list(VALIDATION_CHECKS)} if checks is None else {})})
+    chosen = tuple(p.get("checks", default_checks)) if checks is None else checks
+    candidates, kind = records_to_validate(ex, p)
+    expected = p.get("expectedDigests", {})
+    corpus = ex.snapshot(False)["raw"]
+    ctx = validation_context(ex)
+    rows = validation.validate_records(ctx, candidates, corpus, chosen, expected, remember=kind == "main")
+    ctx.flush()
+    subject = {"kind": kind, "checks": list(chosen)}
+    if kind == "inline":
+        subject["inputSha256"] = validation.sha256(given["propositions"])
+    return validation_answer(ex, request, rows, subject, unmatched_expectations(expected, rows))
+
+
+def op_validate_schema(ex, request, given):
+    return op_validate_records(ex, request, given, ("schema",))
+
+
+def op_validate_evidence(ex, request, given):
+    return op_validate_records(ex, request, given, ("evidence",))
+
+
+def op_validate_proposition(ex, request, given):
+    return op_validate_records(ex, request, given, None)
+
+
+class FetchedRef:
+    """A branch or pull-request head fetched into refs/factory-validate/<requestId>, removed afterwards."""
+
+    def __init__(self, ex, request, p):
+        self.ex, self.p = ex, p
+        self.ref = f"refs/factory-validate/{request['requestId']}"
+        self.source = (f"refs/heads/{p['branch']}" if "branch" in p else f"refs/pull/{p['pullRequest']}/head")
+
+    def __enter__(self):
+        try:
+            return self._fetch()
+        except BaseException:
+            self.__exit__()  # __exit__ does not run when __enter__ raises: never leave the private ref behind
+            raise
+
+    def _fetch(self):
+        done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", self.ex.remote, f"+{self.source}:{self.ref}"],
+                              cwd=self.ex.root, capture_output=True, env=git_env())
+        if done.returncode:
+            err = done.stderr.decode(errors="replace")
+            if "couldn't find remote ref" in err or "not our ref" in err:
+                raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{self.source} does not exist")
+            if "invalid refspec" in err or "not a valid ref" in err or "bad revision" in err:
+                raise Refusal("INVALID", "INVALID_PARAMETER", f"{self.source} is not a valid ref")
+            raise claims.LedgerError(f"git fetch failed: {err.strip()[:300]}")
+        self.commit = self.ex.git("rev-parse", f"{self.ref}^{{commit}}")
+        if "commit" in self.p and self.p["commit"] != self.commit:
+            raise Refusal("STALE", "BRANCH_MOVED", f"{self.source} is at {self.commit}, not {self.p['commit']}; "
+                                                   "validate the current commit or push the one you meant")
+        return self
+
+    def __exit__(self, *exc):
+        self.ex.git("update-ref", "-d", self.ref, check=False)
+
+
+def branch_params(given, extra):
+    p = params(given, optional={"branch": branch_name, "pullRequest": integer(1, 10 ** 7),
+                                "commit": pattern(protocol.COMMIT, "a full 40-character commit ID"), **extra})
+    if ("branch" in p) == ("pullRequest" in p):
+        raise invalid("give either branch or pullRequest")
+    if "branch" in p and p["branch"].startswith(("legal-factory/responses", "legal-factory/claims")):
+        raise invalid("the response and claims branches hold no propositions")
+    return p
+
+
+def changed_count(view):
+    return sum(1 for rec in view["records"].values() if rec is not None)
+
+
+def record_checks_truncated(chosen, count, limit):
+    return any(c in VALIDATION_CHECKS for c in chosen) and count > limit
+
+
+def unmatched_expectations(expected, rows):
+    """Diagnostics for expectedDigests keys that name no validated record: their staleness was not checked."""
+    from . import validation
+    seen = {r["propositionId"] for r in rows}
+    return [validation.diag("ERROR", "EXPECTATION_NOT_CHECKED", "binding", f"expectedDigests names {pid}, which this "
+                            "request did not validate", "list it in propositionIds, or drop it from expectedDigests",
+                            propositionId=pid) for pid in sorted(set(expected) - seen)]
+
+
+def op_validate_branch(ex, request, given):
+    from . import validation
+    p = branch_params(given, {"checks": check_list(BRANCH_CHECKS), "limit": integer(1, 500),
+                              "expectedDigests": digest_map})
+    chosen = tuple(p.get("checks", BRANCH_CHECKS))
+    limit = p.get("limit", 200)
+    snap = ex.snapshot(False)
+    ctx = validation_context(ex)
+    with FetchedRef(ex, request, p) as fetched:
+        try:
+            view = validation.branch_view(ex.root, ex.main_ref, fetched.commit, snap["raw"])
+        except ValueError as error:
+            raise Refusal("INVALID", "BRANCH_UNRELATED", str(error)) from None
+        paths = [path for _, path in view["changed"]]
+        kinds = validation.classify(paths)
+        notes = []
+        for path in view["misnamed"]:
+            notes.append(validation.diag("ERROR", "MISNAMED_PROPOSITION", "schema", f"{path} is not "
+                                         "propositions/<id>.json for the id it holds",
+                                         "name every proposition file lk-<uuid>.json after its own id", path=path))
+        for path in view["unsafe"]:
+            notes.append(validation.diag("ERROR", "UNSAFE_PATH", "schema", f"a changed path contains a line break: "
+                                         f"{path!r}", "rename the file", path=path))
+        if record_checks_truncated(chosen, changed_count(view), limit):
+            notes.append(validation.diag("ERROR", "INCOMPLETE", "binding", f"only {limit} of "
+                                         f"{changed_count(view)} changed propositions were validated",
+                                         "raise limit (up to 500) or validate the rest with validate.proposition"))
+        for path in view["unreadable"]:
+            notes.append(validation.diag("ERROR", "NOT_JSON", "schema", f"{path} is not a JSON object",
+                                         "write the proposition as JSON", path=path))
+        for path in view["mainAlsoChanged"]:
+            notes.append(validation.diag("WARNING", "MAIN_CHANGED_SAME_FILE", "binding", f"main also changed {path} "
+                                         "since the merge base", "merge the latest main and validate again",
+                                         path=path))
+        if "archive" in kinds:
+            notes.append(validation.diag("WARNING", "ARCHIVE_CHANGED_ON_BRANCH", "evidence", "the branch changes "
+                                         "archived sources, the passage index or the register; evidence was "
+                                         "validated against main's archive",
+                                         "evidence errors about sources the branch adds or changes are expected "
+                                         "here; required CI validates the branch's own archive"))
+        changed = sorted((pid, rec) for pid, rec in view["records"].items() if rec is not None)
+        record_checks = tuple(c for c in chosen if c in VALIDATION_CHECKS)
+        expected = p.get("expectedDigests", {})
+        rows = []
+        if record_checks:
+            rows = validation.validate_records(ctx, [(rec, snap["records"].get(pid, {}).get("digest"))
+                                                     for pid, rec in changed[:limit]],
+                                               view["corpus"], record_checks, expected)
+        results = validation.changed_results(ex.root, fetched.commit, view["changed"]) if "results" in chosen else []
+        for row in results:
+            notes += row["diagnostics"]
+        history = []
+        if "history" in chosen:
+            try:
+                history, _ = validation.history_diagnostics(ex.root, ex.main_ref, fetched.commit)
+            except guard.GuardError as error:
+                history = [validation.diag("ERROR", "HISTORY_NOT_CHECKED", "history", str(error),
+                                           "fetch main with its history and retry")]
+            notes += history
+        subject = {"kind": "branch", "ref": fetched.source, "commit": fetched.commit, "mergeBase": view["mergeBase"],
+                   "checks": list(chosen)}
+        notes += unmatched_expectations(expected, rows)
+        return validation_answer(
+            ex, request, rows, subject, notes,
+            changedFiles=len(paths), changeKinds=kinds, changedPropositions=len(changed),
+            deletedPropositions=sorted(pid for pid, rec in view["records"].items() if rec is None),
+            truncated=max(0, len(changed) - limit) if record_checks else 0, results=results,
+            historyOk=not any(d["severity"] == "ERROR" for d in history) if "history" in chosen else None)
+
+
+def op_validate_history(ex, request, given):
+    """Review-history rules: on a branch (guard rules a to e), or for inline corrections against main's records."""
+    from . import validation
+    if "propositions" in given:
+        p = params(given, required={"propositions": obj})
+        candidates, _ = records_to_validate(ex, p)
+        snap = ex.snapshot(False)
+        rows = [validation.record_history(snap["raw"].get(prop["id"]), prop, snap["results"], current)
+                for prop, current in candidates]
+        subject = {"kind": "inline", "checks": ["history"], "inputSha256": validation.sha256(given["propositions"])}
+        return validation_answer(ex, request, rows, subject)
+    p = branch_params(given, {})
+    with FetchedRef(ex, request, p) as fetched:
+        try:
+            history, count = validation.history_diagnostics(ex.root, ex.main_ref, fetched.commit)
+        except guard.GuardError as error:
+            raise Refusal("INVALID", "HISTORY_NOT_CHECKED", str(error)) from None
+        base = ex.git("merge-base", ex.main_ref, fetched.commit)
+        subject = {"kind": "branch", "ref": fetched.source, "commit": fetched.commit, "mergeBase": base,
+                   "checks": ["history"]}
+        return validation_answer(ex, request, [], subject, history, changedFiles=count,
+                                 historyOk=not any(d["severity"] == "ERROR" for d in history))
+
+
 # ---- operations: submission ---------------------------------------------------------------------------------------
 
 def op_submit_result(ex, request, given):
@@ -1347,4 +1637,26 @@ OPERATIONS = {
     "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
     "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
     "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+    "validate.schema": (op_validate_schema, "proposition contract check with structured diagnostics"),
+    "validate.evidence": (op_validate_evidence, "per-evidence source, passage, quotation and date diagnostics"),
+    "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
+    "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
+    "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
 }
+
+# Operations that change shared state run one at a time in the serialized lane; every other operation only reads
+# main, the ledger snapshot or stored responses, and may run concurrently in the read-only lane.
+SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
+                        "submit.result", "publish.prepare", "publish.sync"})
+READ_ONLY = frozenset(OPERATIONS) - SERIALIZED
+LANES = ("all", "read-only", "serialized")
+
+
+def lane_of(raw):
+    """The lane that answers a request: serialized for state-changing operations, read-only for everything else,
+    including requests too malformed to name an operation (they are refused without touching shared state)."""
+    try:
+        operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
+    except (ValueError, AttributeError, UnicodeDecodeError):
+        operation = None
+    return "serialized" if isinstance(operation, str) and operation in SERIALIZED else "read-only"

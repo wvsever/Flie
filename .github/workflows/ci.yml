@@ -338,8 +338,11 @@ jobs:
         id: pdftotext
         run: |
           if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends poppler-utils
+            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
+            sudo rm -f /var/lib/man-db/auto-update
+            # the runner's package lists usually suffice; update them only if the install fails
+            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
+              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
           fi
           pdftotext -v
           # Extraction cache entries depend on pdftotext and on Python's html.parser.
@@ -389,6 +392,11 @@ jobs:
       - name: Test remote legal factory execution
         run: python3 scripts/test-legal-factory-remote.py
 
+      - name: Test remote structured validation, request lanes and LR7 routing
+        run: |
+          python3 scripts/test-legal-factory-validation.py
+          python3 .github/scripts/test-legal-change-scope.py
+
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
       - name: Test exclusive legal result publication
@@ -413,13 +421,28 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      # The three corpus-wide checks read the archive only; they share the pdftotext cache, whose writes are atomic.
-      - name: Evidence, navigation index and personal data checks over the archive
-        run: >-
-          bash .github/scripts/run-parallel.sh
-          'Validate authored propositions against archived evidence::python3 scripts/legal-review.py check'
-          'Verify the generated navigation index::python3 scripts/legal-index.py --check'
-          'Reject personal data in archived legal sources::python3 scripts/legal-personal-data.py --check'
+      - name: Evidence, navigation index and personal data checks of the whole archive
+        # Three independent read-only checks over the full archive, run side by side (about 71 s one after another
+        # on the runner). Each keeps its own command and output, and the step fails if any of them fails.
+        run: |
+          set -u
+          log="$RUNNER_TEMP/legal-checks"
+          mkdir -p "$log"
+          python3 scripts/legal-review.py check > "$log/evidence.log" 2>&1 & evidence=$!
+          python3 scripts/legal-index.py --check > "$log/navigation.log" 2>&1 & navigation=$!
+          python3 scripts/legal-personal-data.py --check > "$log/personal-data.log" 2>&1 & personal=$!
+          failed=0
+          for check in "evidence:$evidence:Validate authored propositions against archived evidence" \
+                       "navigation:$navigation:Verify the generated navigation index" \
+                       "personal-data:$personal:Reject personal data in archived legal sources"; do
+            IFS=: read -r name pid title <<< "$check"
+            if wait "$pid"; then result=passed; else result=FAILED; failed=1; fi
+            echo "::group::$title ($result)"
+            cat "$log/$name.log"
+            echo "::endgroup::"
+            if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
+          done
+          exit "$failed"
 
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
