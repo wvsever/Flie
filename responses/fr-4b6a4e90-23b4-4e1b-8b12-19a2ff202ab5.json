@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-13T18:44:51Z",
+  "executorCommit": "d44285ae181572f19e917830e26ed7d9d43a577d",
+  "requestCommit": "131592844cfc6d7161acf06f476eadc7664ffc31",
+  "runAttempt": "1",
+  "runId": "49148318469",
+  "startedAt": "2026-12-13T18:44:32Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 28946,
+   "path": "responses/fr-4b6a4e90-23b4-4e1b-8b12-19a2ff202ab5/review-bundle.md",
+   "sha256": "8038d071af0b89f65493d2c77cbaf662b4ed4665db706a9a3ca23e81a0097a4a"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-4b6a4e90-23b4-4e1b-8b12-19a2ff202ab5",
+ "requestSha256": "438231fee780584735ecf167c0d98589887084a556e6d7a73e2fed4d5bd0ac31",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at d44285ae181572f19e917830e26ed7d9d43a577d",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 16.1
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at d44285ae181572f19e917830e26ed7d9d43a577d",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.3
+   }
+  ],
+  "members": [
+   {
+    "digest": "82590615f451bf8aa0ac3292b9a3dcd7b6e69c0d0cbf60d5d5022494bd1f342e",
+    "id": "lk-0d49028c-48ef-4efb-8499-abd8483ae572"
+   },
+   {
+    "digest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+    "id": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f"
+   },
+   {
+    "digest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+    "id": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0"
+   },
+   {
+    "digest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+    "id": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-v2-20261213",
+ "status": "OK"
+}
