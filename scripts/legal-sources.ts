@@ -11663,6 +11663,50 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1',
   },
   {
+    id: 'ciw-sewer-code-part-3-source-measures-2024-12-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 3, source measures, version of 18 December 2024 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_deel3_bronmaatregelen_actualisatie20142.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '2743b231f0d3aa4761df68fcb6c93d168b553647f61529769fcd2727a29867a1',
+  },
+  {
+    id: 'ciw-sewer-code-part-6-sizing-2016-12',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 6, sizing of rainwater and combined sewers, version of December 2016 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_rioleringen_uitgebreid_deel6.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '212038871e2986c567bbf58672e8381cbd67523303cf6efece919ce20423bc1a',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-inspection-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, standards and minimum conditions for sewer inspection, version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-met-betrekking-tot-inspectie',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '0de4c7c7d20bf6b99fc76fb6f523d681cb31f1283b7445001493ff0a288b2632',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-annex-1-condition-classes-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, annex 1, classification of the structural condition class (EN 13508-2), version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-m-b-t-inspectie-classificatie-structurele-toestandsklasse',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6dee14300c89db971740bf74750b11ade60cf7a5b6609b24a91e5c6cd9900905',
+  },
+  {
     id: 'recycled-granulates-unit-regulation-ministerial-decree-2011-07-25',
     title:
       'Flemish ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates (OVAM eenheidsreglement), Justel text',

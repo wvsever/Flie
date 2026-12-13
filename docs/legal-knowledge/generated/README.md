@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1146. Passage ranges: 150503.
+Sources: 1150. Passage ranges: 150682.
 
 ## Extraction status
 
-- EXTRACTED: 1121
+- EXTRACTED: 1125
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -213,6 +213,10 @@ Sources: 1146. Passage ranges: 150503.
 | [Income tax circular 2026/C/102 of 3 December 2026 on the yearly indexation of the amounts for assessment years 2024, 2025 and 2026, its annexes (the circular itself is a cover note linking to them), FisconetPlus](sources/circular-2026-c-102-yearly-indexation.md) | VERIFIED | EXTRACTED | 63 |
 | [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Circular 2026/C/88 on the tax exemption of voluntary overtime and overtime in the hospitality sector, FisconetPlus (not law)](sources/circular-2026-c-88-overtime-voluntary-horeca.md) | VERIFIED | EXTRACTED | 30 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, annex 1, classification of the structural condition class (EN 13508-2), version of 18 June 2021 (guidance, not law)](sources/ciw-sewer-code-part-10-annex-1-condition-classes-2021-06-18.md) | VERIFIED | EXTRACTED | 42 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, standards and minimum conditions for sewer inspection, version of 18 June 2021 (guidance, not law)](sources/ciw-sewer-code-part-10-inspection-2021-06-18.md) | VERIFIED | EXTRACTED | 21 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 3, source measures, version of 18 December 2024 (guidance, not law)](sources/ciw-sewer-code-part-3-source-measures-2024-12-18.md) | VERIFIED | EXTRACTED | 78 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 6, sizing of rainwater and combined sewers, version of December 2016 (guidance, not law)](sources/ciw-sewer-code-part-6-sizing-2016-12.md) | VERIFIED | EXTRACTED | 38 |
 | [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, combined PDF of August 2012 (guidance published by the authority, not the Gazette text)](sources/ciw-sewer-systems-code-of-good-practice-2012.md) | VERIFIED | EXTRACTED | 110 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
 | [Constructiv web page on construction growth jobs (BouwIngroeiBanen, BIB), Dutch; advertises EUR 1,000 support per hired worker without a contract-date limit; guidance, not a legal text; page last modified 2 June 2025](sources/constructiv-bib-growth-jobs-page.md) | VERIFIED | EXTRACTED | 11 |
