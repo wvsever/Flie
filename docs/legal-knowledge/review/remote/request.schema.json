@@ -52,10 +52,15 @@
         "source.passages",
         "source.search",
         "submit.result",
+        "validate.branch",
         "validate.digests",
+        "validate.evidence",
         "validate.graph",
+        "validate.history",
+        "validate.proposition",
         "validate.propositions",
-        "validate.results"
+        "validate.results",
+        "validate.schema"
       ]
     },
     "parameters": {
@@ -1022,6 +1027,294 @@
               }
             },
             "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.schema"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.proposition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "enum": ["schema", "evidence", "graph"]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.branch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "branch": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$",
+                "description": "a branch of this repository (not .., not the response or claims branch)"
+              },
+              "pullRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000,
+                "description": "a pull request; its head is validated"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$",
+                "description": "the commit the session expects; another tip answers STALE (BRANCH_MOVED)"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "enum": ["schema", "evidence", "graph", "results", "history"]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of branch and pullRequest"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.history"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "branch": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$",
+                "description": "a branch of this repository (not .., not the response or claims branch)"
+              },
+              "pullRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000,
+                "description": "a pull request; its head is validated"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$",
+                "description": "the commit the session expects; another tip answers STALE (BRANCH_MOVED)"
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              }
+            },
+            "required": [],
+            "description": "either propositions alone, or exactly one of branch and pullRequest"
           }
         }
       }
