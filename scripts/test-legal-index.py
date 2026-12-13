@@ -232,5 +232,21 @@ class LegalIndexTests(unittest.TestCase):
                 self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), ([], ["recomputed"]))
 
 
+    def test_extraction_cache_skips_unencodable_text_and_prunes_other_extractor_versions(self):
+        raw = "ART. 1. Regel.\n".encode()
+        surrogate = ([index.Block("tekst \ud800", "JSON /Tekst block 1")], [])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(index, "CACHE", pathlib.Path(tmp)):
+            with patch.object(index, "extract", return_value=surrogate):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.json"), raw, index.sha(raw)), surrogate)
+            self.assertEqual(list(pathlib.Path(tmp).glob("extract-*")), [])
+            index.cached_extract(pathlib.Path("s.txt"), raw, index.sha(raw))
+            old = pathlib.Path(tmp) / "extract-0000000000000000-old.json.gz"
+            old.write_bytes(b"")
+            (pathlib.Path(tmp) / "pdftotext.txt").write_bytes(b"")
+            self.assertEqual(index.prune_extractions(), 1)
+            self.assertEqual(len(list(pathlib.Path(tmp).glob("extract-*"))), 1)
+            self.assertTrue((pathlib.Path(tmp) / "pdftotext.txt").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -73,8 +73,9 @@ jobs:
 
       # Prettier's cache is keyed by file content and tsc's build info by file hashes, so a restored cache only
       # skips work whose inputs are unchanged. ESLint is not cached: its type-aware rules depend on other files.
+      # Saved from main only, so pull-request pushes do not fill the repository's cache budget.
       - name: Restore the formatter and type-checker caches
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             node_modules/.cache/prettier
@@ -92,6 +93,15 @@ jobs:
           'Type check::npm run typecheck'
           'Fast demo quota policy tests::node --test scripts/demo-quota.spec.ts'
           'Documentation, secret and licence checks::npm run check:repo'
+
+      - name: Save the formatter and type-checker caches
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.cache/prettier
+            node_modules/.cache/tsc
+          key: static-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
 
   backend:
     needs: scope
