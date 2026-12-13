@@ -4,6 +4,9 @@ name: CI
 
 on:
   pull_request:
+  # A merge queue tests each pull request on top of main and the PRs queued before it, so PRs need not be kept up to
+  # date by hand while many agents publish at once; it reports the same required check.
+  merge_group:
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '0' }} # push and dispatch guard against history
+          fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '0' }} # push, queue and dispatch guard against history
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Test publication CI dispatch
@@ -43,6 +46,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]
+          python3 scripts/legal-factory.py guard --base "$BASE_SHA"
+      - name: Guard a merge-queue group against its base
+        if: github.event_name == 'merge_group'
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
           python3 scripts/legal-factory.py guard --base "$BASE_SHA"
       - name: Guard a dispatched branch against main
         # The legal factory dispatches CI on publication branches (ADR 0060); guard them like a pull request.
