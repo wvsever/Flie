@@ -5850,7 +5850,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-d41b909d-fbb5-43bf-96f0-c94dff5ecb34](lk-d41b909d-fbb5-43bf-96f0-c94dff5ecb34.json) | VLAREM II art. 1.1.2, water definitions (version from 3 November 2026 to 10 December… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ec4a8a8a-9b68-46b4-964a-097304c5c578](lk-ec4a8a8a-9b68-46b4-964a-097304c5c578.json) | VLAREM II art. 4.2.9.1 § 3, 1° and 2° (version from 8 April 2025): dewatering water that… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd](lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd.json) | VLAREM II art. 4.2.9.1 § 3, 3° (version from 8 April 2025): dewatering water discharged… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7016b71a-2f4a-42a2-af92-000000000073](lk-7016b71a-2f4a-42a2-af92-000000000073.json) | VLAREM II art. 5.16.4.3.3 § 1 (subsection 5.16.4.3, filling centres for mobile LPG… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-7016b71a-2f4a-42a2-af92-000000000073](lk-7016b71a-2f4a-42a2-af92-000000000073.json) | VLAREM II art. 5.16.4.3.3 § 1 (subsection 5.16.4.3, filling centres for mobile LPG… | PROPOSED | ACTIVE |
 | [lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80](lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80.json) | VLAREM II art. 5.53.1.2 (groundwater extraction, rubric 53, version from 6 October 2024)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5af63bf-0091-4659-aa09-bda8925bdead](lk-d5af63bf-0091-4659-aa09-bda8925bdead.json) | VLAREM II art. 5.53.2.2 (version from 6 October 2024): in every groundwater extraction… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8a43afdf-d5d4-459a-b13d-1fb56916d123](lk-8a43afdf-d5d4-459a-b13d-1fb56916d123.json) | VLAREM II art. 5.53.6.1.2 § 2 (construction dewatering, subrubric 53.2, version from 8… | RESEARCH_REVIEWED | ACTIVE |
