@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-460c91f8-379e-451f-b8e9-93d6d05d665b",
+  "sessionId": "chatgpt-p1013-20261213-1922",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 103,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1ca7bd5224883d32c499a086",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1013-20261213-1922"
+      },
+      "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "startedAt": "2026-12-14T11:03:00Z",
+      "completedAt": "2026-12-14T11:06:36Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+        "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+        "lk-9a881bc3-2435-42e8-9771-b639af403985",
+        "lk-d64b0423-acfd-40ea-831e-8f641577cd55"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+          "inputSha256": "388fd197d054d3f5e417db53b65342e449ac9a7490eeb4a75a701da24916620c",
+          "outputSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The original payment-process actor did not distinguish project credit-line administration from contractor payee.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Specified the interest-free project credit-line scope, delivery and invoice-check trigger, contractor as recipient, and avoided guessing the payer from passive language.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-effa814110725614d92b5dd0",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            }
+          ],
+          "unreadSources": [
+            "Project-specific payment administration arrangements and separate authentic amending publications not established; payer not inferred."
+          ],
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+        },
+        {
+          "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+          "inputSha256": "f5056552139eff7e9e2752e2046b9f8d95d39e4919601d245c34ea316f8ac127",
+          "outputSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Six months runs from the date of admissible network notification, not physical completion; the prior proof and separate absolute payout cutoffs were omitted.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added statutory commissioning definition, prior notification proof and separate 30-day and six-month time limits, and absolute 36/42-month solar/wind payout cutoffs. The record remains a deadline rule, not a sufficient eligibility decision.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2b5f49dfadf0fa5609b2a157",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            },
+            {
+              "passageId": "p-76c460d044b3095ff0fe23f4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            }
+          ],
+          "unreadSources": [
+            "All separate amending publications, cross-referenced grant eligibility and environmental permit provisions not exhaustively verified."
+          ],
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+        },
+        {
+          "propositionId": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+          "inputSha256": "161f147fd66cea34d71498cc7e6a6a994a20e98e93feb79fa2824c93319f47e0",
+          "outputSha256": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Annual application must not be interpreted as a direct borrower debt-forgiveness entitlement; the regional loan/cooperation agreement and supporting evidence were omitted.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added the qualifying energy-house/region relationship and reasoned evidence-backed annual application. Kept the distinct default, termination, franchise and securities conditions explicit as separate applicability context; the minister's 31 March date is not a filing cutoff.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d2f452e1c888b94acbdb2224",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            },
+            {
+              "passageId": "p-c0c51eff8096def971976610",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            }
+          ],
+          "unreadSources": [
+            "Full cross-referenced cooperation agreement regime, loan-level eligibility and separate amending publications not exhaustively verified; no borrower entitlement."
+          ],
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+        },
+        {
+          "propositionId": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+          "inputSha256": "eff70f734bc52e34fa2e42e0d86af7e2920abd52a5b7da386dc4493d7161bff6",
+          "outputSha256": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Three-year gross value added average is a reference-period rule within the qualifying relocation-risk support-cost limitation; the original new-business clause was not supported by its quotation.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Corrected the title and actor, tied calculation to the specific sector and eligibility framework, and quoted the full new-establishment rules. Kept other eligibility, Annex IV/1 and separate minimum-charge and electricity-calculation rules explicitly outside this narrow record; no individual eligibility finding.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-36820576ea170b3643b8cb3e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            },
+            {
+              "passageId": "p-f87b2d4684429a8584d3ed2e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            },
+            {
+              "passageId": "p-ae91113d6c8c4e644e2676bc",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            },
+            {
+              "passageId": "p-cc13cf36c1570ce8cb21973c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Exact archived evidence used in corrected record; whole-article context examined."
+            }
+          ],
+          "unreadSources": [
+            "Full Annex IV/1 sector-by-sector classification and all separate amending publications not exhaustively independently verified; no entitlement determination."
+          ],
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "SCHEMA",
+          "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+          "result": "PASS",
+          "detail": "4/4 candidate records valid"
+        },
+        {
+          "kind": "EVIDENCE",
+          "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+          "result": "PASS",
+          "detail": "15/15 exact archived evidence references valid"
+        },
+        {
+          "kind": "GRAPH",
+          "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+          "result": "PASS",
+          "detail": "No graph errors on candidate records"
+        },
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.history fr-d881efcf-4ba2-4c06-904a-aad12ad87728",
+          "result": "PASS",
+          "detail": "4/4 inline history validation; publication guard remains required"
+        }
+      ],
+      "notes": "Remediation of four merged contextual-review findings in PR #260. Archived full articles and official Codex consolidation checked; current-law eligibility and all cross-instrument conditions not certified. No independent review attestation or factory-ready claim. Final-digest review must be by separate qualifying session(s)."
+    },
+    "propositions": {
+      "lk-d64b0423-acfd-40ea-831e-8f641577cd55": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+        "kind": "financial",
+        "title": "Flemish Energiebesluit: Gross value added reference period for qualifying renewable-energy and cogeneration support-cost limitation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-36820576ea170b3643b8cb3e",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "Voor het bepalen van de hoogte van de bijdrage, vermeld in paragraaf 1 en 2, moet worden gebruikgemaakt van het rekenkundige gemiddelde over de drie meest recente jaren waarvoor gegevens over de bruto toegevoegde waarde beschikbaar zijn."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-36820576ea170b3643b8cb3e",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "In het geval van ondernemingen of vestigingseenheden die minder dan drie jaar bestaan gelden de volgende regels voor de berekening van de elektriciteitsverbruik, vermeld in paragraaf 4, en de bruto toegevoegde waarde, vermeld in paragraaf 1, 2, 4 en 5:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-36820576ea170b3643b8cb3e",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "1° gedurende de loop van het eerste exploitatiejaar van een nieuw opgerichte inrichting kan geen aanvraag, als vermeld in artikel 6.6.2, § 1, worden ingediend;\n2° voor het tweede exploitatiejaar dienen de gegevens van het eerste jaar worden gebruikt;\n3° voor het derde exploitatiejaar dient het rekenkundig gemiddelde van de gegevens voor het eerste jaar en het tweede jaar te worden gebruikt;\n4° vanaf het vierde exploitatiejaar dient het rekenkundig gemiddelde van gegevens voor de drie voorgaande jaren te worden gebruikt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-f87b2d4684429a8584d3ed2e",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "beperkt tot 1% van de bruto toegevoegde waarde van de onderneming indien de onderneming behoort tot een van de sectoren die risico loopt op delokalisatie"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-ae91113d6c8c4e644e2676bc",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "beperkt tot 0,5 % van de bruto toegevoegde waarde van de onderneming indien de onderneming behoort tot een van de sectoren die een aanzienlijk risico loopt op delokalisatie"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-cc13cf36c1570ce8cb21973c",
+            "versionId": "1482906",
+            "versionStart": "2023-12-01",
+            "versionEnd": "",
+            "quote": "De beperkingen, vermeld in paragraaf 1 en paragraaf 2, gelden zonder onderscheid voor alle ondernemingen en vestigingseenheden die in aanmerking komen, op voorwaarde dat voldaan wordt aan de voorwaarden en de procedures, vermeld in artikel 6.6.2, en voor zover er aan één van de volgende voorwaarden is voldaan:"
+          }
+        ],
+        "actor": {
+          "text": "Undertaking or establishment seeking the limitation of renewable-energy and cogeneration financing-support costs under article 6.6.1 §§1–3",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Calculate the contribution using the arithmetic mean of gross value added data for the three most recent years for which those data are available",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The specific relocation-risk sector categories and other eligibility conditions of article 6.6.1 §§1–3, including the procedure in article 6.6.2, must apply; this is not a generally available contractor benefit",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For undertakings or establishment units less than three years old the special reference-period rules apply: no application during the first operating year; use first-year data in the second; average the first and second years in the third; from the fourth operating year average the preceding three years",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 6.6.1., publisher version 1482906, recorded start 2023-12-01T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
+          "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+          "This record covers the reference-period calculation, not the complete eligibility decision, value-added definition, minimum charge or electricity-consumption calculation. Check article 6.6.1 §§1–5 and 7, article 6.6.2 and annex IV/1 separately before applying the limitation. An ordinary contractor not in a qualifying sector is not eligible simply because it has three years of data. No individual eligibility determination."
+        ],
+        "review": null
+      },
+      "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+        "kind": "financial",
+        "title": "Flemish Energiebesluit: Direct payment to contractors under the noodkoopwoning project credit line",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-effa814110725614d92b5dd0",
+            "versionId": "1482940",
+            "versionStart": "2023-07-01",
+            "versionEnd": "",
+            "quote": "De leningsbedragen worden niet aan de eigenaars van de noodkoopwoningen overgemaakt. In functie van de opgeleverde renovatiewerken in de respectievelijke woningen worden, na controle van de facturen, de verschuldigde bedragen op de rekening van de aannemers gestort."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-effa814110725614d92b5dd0",
+            "versionId": "1482940",
+            "versionStart": "2023-07-01",
+            "versionEnd": "",
+            "quote": "De subsidie wordt verleend onder de vorm van een renteloze kredietlijn die aan het project wordt toegekend, met het oog op het verstrekken van renteloze leningen voor de renovatie van noodkoopwoningen aan de eigenaars van deze noodkoopwoningen."
+          }
+        ],
+        "actor": {
+          "text": "Payment administration of a subsidized interest-free credit-line project for renovation of noodkoopwoningen; the contractor is the payee",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Transfer amounts due for completed renovation works directly to the contractors' bank accounts after checking invoices, rather than transferring the loan amounts to the dwelling owners",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The payment concerns the specified project credit line for renovation loans for noodkoopwoning owners, not ordinary private renovation contracts",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Renovation works delivered and invoices checked",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 7.2.26., publisher version 1482940, recorded start 2023-07-01T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
+          "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+          "The passive wording of article 7.2.26 does not itself assign a named payer; article 7.2.22 governs the OCMW or OCMW-lastnemer credit line and energy-house loan management. Do not infer a contractor subsidy entitlement or conflate the separate operating-fee payment mechanism with the contractor payment."
+        ],
+        "review": null
+      },
+      "lk-9a881bc3-2435-42e8-9771-b639af403985": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+        "kind": "deadline",
+        "title": "Flemish Energiebesluit: Annual energy-house request for regional loan forgiveness",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d2f452e1c888b94acbdb2224",
+            "versionId": "1483045",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Het energiehuis dient eenmaal per jaar een aanvraag voor kwijtschelding in bij het VEKA. Daarbij worden alle dossiers van de vorige twaalf maanden gegroepeerd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c0c51eff8096def971976610",
+            "versionId": "1483045",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Onder de voorwaarden, vermeld in dit artikel, kunnen leningen kwijtgescholden worden die het Vlaamse Gewest toegekend heeft aan energiehuizen waarmee een samenwerkingsovereenkomst, als vermeld in artikel 7.9.1, § 1, eerste lid, werd afgesloten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d2f452e1c888b94acbdb2224",
+            "versionId": "1483045",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De aanvraag wordt gemotiveerd en is voorzien van alle bewijsstukken die aantonen dat aan alle voorwaarden voor de kwijtschelding is voldaan."
+          }
+        ],
+        "actor": {
+          "text": "Energy house with the specified cooperation agreement, seeking forgiveness of loans granted to it by the Flemish Region",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Submit a reasoned annual request for loan forgiveness to VEKA, grouping the preceding twelve months' dossiers and supplying supporting documents demonstrating that all forgiveness conditions are met",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The request concerns the regional loans and cooperation agreement specified in article 7.9.4 §1 and is subject to that article's forgiveness conditions",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Once per year; group all dossiers from the preceding twelve months",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived article 7.9.4., publisher version 1483045, recorded start 2023-09-07T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
+          "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+          "This is an energy-house application procedure, not a direct borrower or contractor entitlement. Article 7.9.4 §1 governs default, unpaid principal, franchise, termination and securities; §3 gives the minister a 31 March decision deadline, not a 31 March filing deadline. Check §4 for the inherited federal fund loan extension."
+        ],
+        "review": null
+      },
+      "lk-146e1294-d361-4c8e-b2f7-29b0214de26d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+        "kind": "deadline",
+        "title": "Flemish Energiebesluit: Chapter XI solar or wind support complete payout request deadline",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2b5f49dfadf0fa5609b2a157",
+            "versionId": "1483048",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Die volledige aanvraag wordt ingediend uiterlijk zes maanden na de datum van indienstname. De steun wordt niet uitbetaald als een volledige aanvraag wordt ingediend later dan zes maanden na de datum van indienstname vermeld in paragraaf 1."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-76c460d044b3095ff0fe23f4",
+            "versionId": "1483048",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De datum van die ontvankelijke aanmelding wordt beschouwd als de datum van indienstname van de installatie. De aanvrager bezorgt dat bewijs aan het VEKA uiterlijk dertig dagen na de datum van indienstname."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2b5f49dfadf0fa5609b2a157",
+            "versionId": "1483048",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Nadat een bewijs van de ontvankelijke aanmelding als vermeld in paragraaf 1, is ingediend, dient de aanvrager een volledige aanvraag tot uitbetaling in, via een elektronisch formulier op de website van het VEKA."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2b5f49dfadf0fa5609b2a157",
+            "versionId": "1483048",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De steun wordt in elk geval niet uitbetaald later dan 36 maanden na de betekening van de beslissing zoals omschreven in artikel 7.11.3, § 3, tiende lid, in het geval van installaties op basis van zonne-energie en later dan 42 maanden na de betekening van de beslissing in het geval van installaties op basis van windenergie."
+          }
+        ],
+        "actor": {
+          "text": "Applicant for payout of investment support under article 7.11.4",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Submit a complete electronic payout request via VEKA within six months of statutory commissioning, after submitting proof of admissible notification; support is not paid for a late complete request",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Proof of admissible notification under article 7.11.4 §1 has been submitted; physical completion alone is not the statutory trigger",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Commissioning date means the date of admissible notification; proof must be supplied within 30 days of that date; complete payout application within six months",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Separate absolute payout limits are 36 months from notification of the award decision for solar and 42 months for wind",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived article 7.11.4., publisher version 1483048, recorded start 2023-09-07T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
+          "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+          "The six-month deadline is a necessary, not sufficient, payout condition. Check article 7.11.4 §2 for required dossier contents, §3 for cumulative payout eligibility including installations commissioned after 29 June 2025 used to satisfy the Title VI Chapter VII obligation, and article 7.11.3 for separate commissioning and support conditions. A timely incomplete request does not meet the completeness requirement."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "createdAt": "2026-12-14T11:06:36Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
