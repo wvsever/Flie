@@ -8,6 +8,7 @@ import copy
 import datetime
 import importlib.util
 import json
+import shutil
 import pathlib
 import subprocess
 import sys
@@ -18,7 +19,7 @@ import uuid
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, guard, protocol, queue, remote  # noqa: E402
+from legalfactory import claims, guard, protocol, quality, queue, remote  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -335,6 +336,89 @@ class ClaimTest(Fixture):
             ex.answer(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)
         self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
         self.assertEqual(self.send(self.runner(), body)["status"], "OK")
+
+
+HEX = "c" * 64
+
+
+class AssessmentTest(Fixture):
+    """LR7 quality assessments ride along with a review result and are published with it, append-only."""
+
+    def setUp(self):
+        super().setUp()
+        for rel in ("docs/legal-knowledge/review/quality-assessment.schema.json",
+                    "docs/legal-knowledge/review/quality-domains.json"):
+            (self.seed / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE.parent / rel, self.seed / rel)
+        shutil.copytree(HERE.parent / "docs/legal-knowledge/review/policy", self.seed / "docs/legal-knowledge/review/policy")
+        for n in (1, 2, 3):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", self.prop(n))
+        (self.seed / queue.SOURCES).write_text(json.dumps({"id": "src-a", "sha256": HEX, "authority": "LEGISLATION"}) + "\n")
+        passages = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        passages.parent.mkdir(parents=True, exist_ok=True)
+        passages.write_text("".join(json.dumps({"id": "p-" + f"{n:024x}"}) + "\n" for n in (1, 2, 3)))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "quality contract")
+        git(self.seed, "push", "--quiet", "origin", "main")
+
+    def prop(self, n):
+        p = prop(n)
+        p["evidence"][0]["sourceSha256"] = HEX
+        return p
+
+    def digest(self, n):
+        return DIGEST(self.prop(n))
+
+    def review(self, package, findings=()):
+        finding = {"id": "f1", "code": "RELEVANCE", "severity": "MAJOR", "resolution": "OPEN",
+                   "path": "/actor", "explanation": "Outside the construction scope (synthetic)"}
+        r = result(package["packageId"], "FINAL_REVIEW", SESSION_B,
+                   [item(1, self.digest(1), "REJECT", findings or [finding])])
+        r.update(schemaVersion="1.1.0", protocolVersion="1.1.0", policyVersion="2.1.0")
+        return r
+
+    def assessment(self, review, **dims):
+        name = f"{queue.RESULTS}/" + remote.results_mod.RESULT_NAME.format(
+            package=review["packageId"], phase="FINAL_REVIEW", session=SESSION_B)
+        dim = {"value": "IRRELEVANT", "rationale": "Synthetic fixture only", "reviewedScope": "Example facts",
+               "evidenceRefs": ["e1"], "missingSources": []}
+        return {"schemaVersion": "1.0.0", "propositionId": pid(1), "propositionDigest": self.digest(1),
+                "digestVersion": protocol.DIGEST_VERSION, "dependencyDigests": {}, "sourceDigests": {"src-a": HEX},
+                "policyVersion": "2.1.0", "asOf": "2026-12-12", "reviewerSession": SESSION_B,
+                "resultReference": name, "resultSha256": queue.sha(review), "provenance": "INDEPENDENT_SEMANTIC",
+                "dimensions": dims, "productRelevance": {"construction": dim},
+                "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
+
+    def test_assessment_is_checked_staged_and_published(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        good = self.assessment(review)
+        stale = dict(good, sourceDigests={"src-a": "d" * 64})
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                               "assessments": [stale]}, SESSION_B), SESSION_B)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "ASSESSMENT_NOT_FRESH"), refused["errors"])
+        self.assertEqual(refused["result"]["expectedSourceDigests"], {"src-a": HEX})
+        wrong = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
+            dict(good, resultSha256="0" * 64)]}, SESSION_B), SESSION_B)
+        self.assertEqual(wrong["errors"][0]["code"], "ASSESSMENT_INVALID")
+        submitted = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                                 "assessments": [good]}, SESSION_B), SESSION_B)
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        qa = submitted["result"]["assessments"][0]
+        self.assertEqual(qa, quality.assessment_id(good))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        files = git(self.origin, "ls-tree", "-r", "--name-only", published["result"]["branch"]).splitlines()
+        self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
+        self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
+
+    def test_improvement_carries_no_assessment(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], "IMPROVER", SESSION_A)
+        r = result(package["packageId"], "IMPROVEMENT", SESSION_A, [dict(item(1, self.digest(1)),
+                                                                          outputSha256=self.digest(1))])
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": r, "assessments": [{}]}))
+        self.assertEqual(refused["status"], "INVALID")
 
 
 class SubmissionTest(Fixture):
