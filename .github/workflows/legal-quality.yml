@@ -18,6 +18,7 @@ on:
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
+      - 'scripts/test-legal-retrieval.py'
       - 'scripts/test-legal-rejection-inventory.py'
       - 'docs/legal-knowledge/propositions/**'
       - 'docs/legal-knowledge/review/**'
@@ -33,6 +34,7 @@ on:
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
+      - 'scripts/test-legal-retrieval.py'
       - 'scripts/test-legal-rejection-inventory.py'
       - 'docs/legal-knowledge/propositions/**'
       - 'docs/legal-knowledge/review/**'
@@ -70,6 +72,7 @@ jobs:
         run: |
           python3 scripts/test-legal-rejection-inventory.py
           python3 scripts/test-legal-quality.py
+          python3 scripts/test-legal-retrieval.py
           python3 scripts/test-legal-lr7-c.py
           python3 scripts/test-legal-lr7-d.py
 
@@ -155,6 +158,22 @@ jobs:
           if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi
           git diff --exit-code
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: LR7-E retrieval modes at the commit date
+        if: steps.scope.outputs.reconcile == 'true'
+        env:
+          REPEAT: ${{ steps.scope.outputs.repeat }}
+        run: |
+          # Reuses the evidence cache LR7-D just filled; nothing is written to the repository.
+          mkdir -p .cache/legal-quality
+          cp "$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json" .cache/legal-quality/evidence-cache.json
+          asof=$(git log -1 --format=%cs)
+          python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts > "$RUNNER_TEMP/lr7-e-counts.json"
+          if [ "$REPEAT" = true ]; then
+            python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts | diff "$RUNNER_TEMP/lr7-e-counts.json" -
+          fi
+          git diff --exit-code
+          { echo '### LR7-E retrieval modes'; echo '```json'; cat "$RUNNER_TEMP/lr7-e-counts.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
       # one full set per legal-index.py or Python version.
