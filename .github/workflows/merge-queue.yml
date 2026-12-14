@@ -48,4 +48,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          # Optional bounds (repository variables; defaults in merge-queue.py): re-runs after a verified
+          # infrastructure failure (0-5, default 2), minutes before a running CI run or an unanswered Factory
+          # publish.sync stops holding the queue (default 120 and 240).
+          INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
+          CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
+          FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
