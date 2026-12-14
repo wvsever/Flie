@@ -6674,8 +6674,18 @@
    "attempt": 1,
    "baseCommit": "746e2301169c95c2dc18b3e93d18f40e1cd4b275",
    "claimedAt": "2026-12-14T11:17:21Z",
-   "completion": null,
-   "expiresAt": "2026-12-14T15:17:21Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+     "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+     "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+     "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+     "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+     "lk-ee26f0d0-675e-4045-af0a-640105c83707"
+    ]
+   },
+   "expiresAt": null,
    "fence": 108,
    "heartbeatAt": "2026-12-14T11:17:21Z",
    "history": [
@@ -6687,6 +6697,33 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-9a7ce8c3-85e0-41bd-b768-e262f3dfe195",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-p1002-20261214",
+     "at": "2026-12-14T14:58:12Z",
+     "baseCommit": "746e2301169c95c2dc18b3e93d18f40e1cd4b275",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestId": "fr-cfd54214-4a2d-45cd-a29e-9893d642c202",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-p1002-20261214",
+     "at": "2026-12-14T14:58:12Z",
+     "baseCommit": "746e2301169c95c2dc18b3e93d18f40e1cd4b275",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestId": "fr-cfd54214-4a2d-45cd-a29e-9893d642c202",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-p1002-20261214",
+     "at": "2026-12-14T14:58:12Z",
+     "baseCommit": "746e2301169c95c2dc18b3e93d18f40e1cd4b275",
+     "from": "READY",
+     "reason": "completed",
+     "requestId": "fr-cfd54214-4a2d-45cd-a29e-9893d642c202",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -6718,7 +6755,7 @@
    "packageId": "lp-00d9a429a4557b39e3cb80a1",
    "role": "REVIEWER",
    "session": "chatgpt-p1002-20261214",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -8233,5 +8270,5 @@
  ],
  "fence": 132,
  "ledgerVersion": "1.0.0",
- "revision": 169
+ "revision": 170
 }
