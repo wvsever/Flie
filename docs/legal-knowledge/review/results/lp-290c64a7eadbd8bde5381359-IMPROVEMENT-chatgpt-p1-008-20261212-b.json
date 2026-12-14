@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-290c64a7eadbd8bde5381359",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-008-20261212-b"
+  },
+  "baseCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "startedAt": "2026-12-12T11:29:00Z",
+  "completedAt": "2026-12-13T18:28:46Z",
+  "assigned": [
+    "lk-02184638-04e6-420b-9169-c16ce20bef39",
+    "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+    "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+    "lk-5686ab17-d190-4e42-a335-0be939870caf",
+    "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02184638-04e6-420b-9169-c16ce20bef39",
+      "inputSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+      "outputSha256": "c77b2a15556ae2fdfddda8055118ac21bdd441522a7853441b7f60408465c44d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Check whether downstream installer loading duty is missing.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Existing separate proposition lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad covers downstream loading; supplier record needs no change.",
+          "resolutionEvidence": ["p-1caf7eecb6d46ad9688eff62"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No edit. Supplier and downstream duties are distinct. Not a formal reviewer pass."
+    },
+    {
+      "propositionId": "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+      "inputSha256": "661440f209b053cc2d50956ea0b96f7acb0e1a6931417de4d63ba6601d7db7af",
+      "outputSha256": "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Point 2 depends on the point 1 DNEL values, previously absent.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact inhalation and dermal DNELs and strict below-limit comparator.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Cable coating date was presented as an exception rather than an elapsed transition.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Moved transition to timing with 9 May 2024 application date.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+      "inputSha256": "0b903f400f7f4d48de37b716973a865e5f58448b3ad3ec6b11e785680e172ba6",
+      "outputSha256": "314a5f91878d652a44f2e88b24cf7aade6eac843c5ea9bcdc4fa28987549a9eb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Paragraph 9 user labelling lacked the paragraph 10 warning and language/legibility requirements; supplier portable exception must not be imported.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact paragraph 9–10 evidence and requirements; national language provisions and disposal rules remain separate limitations.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+      "inputSha256": "2e7c6d9e8b3099622959c63095a7f44809b57de228e8e395a3765157767a56b6",
+      "outputSha256": "4f7a5c63e189b9f19c60c8873738e85ddaa245c0d9ada5b42aa2f9450433188f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Original generic action did not distinguish placing on the market from use and their distinct transitional deadlines.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added separate market/use evidence and explicit inclusive portable deadlines; the general date is not a permission to sell.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "General restriction and portable transitions combine different activities; scope exclusions and other derogations require separate assessment.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserved as a restricted research summary, explicitly not a single executable atomic obligation. Independent review must decide whether a split or additional scoped correction is required before readiness.",
+          "resolutionEvidence": ["p-f4427e67485e037aa0792851", "p-b196152b124e0262551535e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "No new proposition created; atomicity remains an explicit limitation, not a fully resolved gate."
+    },
+    {
+      "propositionId": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+      "inputSha256": "dbf47b221386b9e3fc55f2c4131b2da877826c045584ebc4c66cbc356abadad7",
+      "outputSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Point 8 documentation and renewal lack explicit point 1 trigger and links to training requirements.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added point 1 evidence, concentration trigger and dependencies on existing training propositions.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Documentation and renewal may warrant separate atomic treatment.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retained linked training record requirements; no verified independent coverage gap justifying another record.",
+          "resolutionEvidence": ["p-5c7a6b0b5a2585121cf54f8d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 52
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.1
+    },
+    {
+      "command": "Remote validate.proposition fr-4db629a7-c7c5-4945-9d6d-60e1d4e5ac05",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "4/4 candidate records valid, 18/18 evidence items valid; binding 7ab7002cd797168d0b646a60cf6a9ee88de82d8fb316f491f26d739f9e624446 on d755c6f."
+    },
+    {
+      "command": "Remote validate.history fr-537ea470-383f-42c1-8742-564c598c77e3",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "Inline history validation accepted on d755c6f; publication guard remains required."
+    }
+  ],
+  "notes": "Improvement only, no self-review or final approval. Original archived passages and related records read in previous sessions. Candidate digests and all original file blobs checked unchanged on 0c55920. Retain all independent review gates. No new propositions."
+}
