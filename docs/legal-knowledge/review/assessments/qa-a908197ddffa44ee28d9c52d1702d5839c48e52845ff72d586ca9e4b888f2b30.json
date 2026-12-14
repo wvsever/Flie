@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+  "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-14",
+  "reviewerSession": "chatgpt-lr7c-07-20261214",
+  "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+  "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Extraction labels the annex under unrelated art.5.32.7bis; values appear in annex table, not that article.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Extraction labels the annex under unrelated art.5.32.7bis; values appear in annex table, not that article. 500 guide and 1000 limit annual means both use 24h or 48h sampling; 5000 maximum 24h mean. Fibre length >5 micrometre, diameter <3 micrometre, strict endpoints excluded; reference volume 293 K, 101.3 kPa. Equivalent methods require conversion of values where applicable. These are ambient, not workplace limits.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Exact archived evidence and graph validated; current legal context is not fully source-bound.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "Current legal force not conclusively established from archived source and context checks.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Textual actor and regional scope identified; application to an individual case and current force not fully verified.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ],
+      "scenario": {
+        "actor": "Flemish environmental authority assessing ambient air",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Ambient-air sampling and measurement, not occupational exposure or site limit"],
+        "sectorContext": {
+          "status": "PARTIAL"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Several independently actionable conditions, regimes, amounts or duties are represented together.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Advisory duplicate scan returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not verified.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": ["Complete semantic corpus comparison including skipped bucket"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Scope and/or contextual dependencies remain incomplete: Repair source segmentation and anchor; verify original visual table and exact units.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Relevant as legal context or if the company independently holds the regulated role; not a direct generic contractor duty.",
+      "reviewedScope": "VLAREM II annex 2.5.1, ambient asbestos standard",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "EXTRACTION_ERROR"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}
