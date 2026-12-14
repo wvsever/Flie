@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e1d25f7e-608e-4d16-9013-a7dc1b0ee115",
+  "sessionId": "chatgpt-p1-017-20261213",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 151,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-51913d5fabde4f7fc941d51a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-017-20261213"
+      },
+      "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+      "startedAt": "2026-12-14T14:52:36Z",
+      "completedAt": "2026-12-14T19:35:00Z",
+      "assigned": [
+        "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+        "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+          "inputSha256": "374959406f4d4177d0c7b5c28967c62eb26043700de7a48a83ce9db32cc91559",
+          "outputSha256": "11a8005283a677e74032dc91f36cba07d231d414de1cfa049a19251851aa2b0d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The existing record mentions only some overrides and omits the PFAS-related override and the two spatial exceptions in its operative claim.",
+              "resolution": "RESOLVED",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "All four override circumstances and both spatial exceptions are stated explicitly; the strict less-than-one-year boundary and standard procedure are preserved.",
+              "resolutionEvidence": [
+                "p-7070783f5b21753df632941f"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Targeted correction, not an independent review or applicability attestation. Broader Soil Decree and current site applicability remain bounded."
+        },
+        {
+          "propositionId": "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a",
+          "inputSha256": "c86ec04a527c0ed481934b4b876d01614b4fcd346dec425df2df90f7a6c76c75",
+          "outputSha256": "d7983739cd3f2f6c480fd3ae8543ebc0a3c4b2633225fd28e43cc65568f3d79e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "The existing timing omits the four initial deadline branches and does not resolve the applicable B/B* classification lists.",
+              "resolution": "RESOLVED",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Four initial deadline branches and subsequent ten-year interval are now explicit, with the column-8 B* storage restriction.",
+              "resolutionEvidence": [
+                "p-30d19601cf2c99135f1bf068"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Targeted correction, not an independent review or applicability attestation. Broader Soil Decree and current site applicability remain bounded."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "Remote validate.proposition fr-b1d25f7e-608e-4d16-9013-a7dc1b0ee082",
+          "kind": "SCHEMA",
+          "result": "PASS",
+          "detail": "Schema/evidence/graph: 2 valid, zero errors."
+        },
+        {
+          "command": "Remote validate.history fr-b1d25f7e-608e-4d16-9013-a7dc1b0ee083",
+          "kind": "OTHER",
+          "result": "PASS",
+          "detail": "Two valid candidates, no history errors."
+        }
+      ],
+      "notes": "Claim fence 151; independent review required. No activation or self-approval."
+    },
+    "propositions": {
+      "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+        "kind": "exception",
+        "title": "VLAREBO: risk-land transfer new investigation exemptions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "§ 1. Voor de overdracht van risicogrond, vermeld in artikel 29, 30 en 102 van het Bodemdecreet, moet in de volgende gevallen geen nieuw oriënterend bodemonderzoek worden uitgevoerd :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "1° sinds de datum van de ondertekening van het meest recente verslag van oriënterend bodemonderzoek is of was op de te onderzoeken grond geen risico-inrichting gevestigd;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "2° als sinds de datum van de ondertekening van het meest recente verslag van oriënterend bodemonderzoek wel een risico-inrichting op de te onderzoeken grond gevestigd is of was : de voormelde ondertekening dateert van minder dan een jaar voor de overdracht van de risicogrond."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "In de gevallen, vermeld in het eerste lid, moet in de volgende situaties toch een nieuw oriënterend bodemonderzoek worden uitgevoerd :"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "1° de ruimtelijke omschrijving van de onderzochte grond of gronden stemt niet overeen met de ruimtelijke omschrijving van de grond waarop de onderzoeksplicht rust, tenzij er voldaan is aan een van de volgende voorwaarden :"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "a) de te onderzoeken grond ligt volledig binnen de ruimtelijke omschrijving van de onderzochte grond of gronden;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "b) de te onderzoeken grond wordt gevormd door een onderzochte grond en een grond waarop geen risico-inrichting gevestigd is of was;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "2° de bestemming van de te onderzoeken grond conform de vigerende plannen van aanleg of de ruimtelijke uitvoeringsplannen is sinds de datum van de ondertekening van het meest recente verslag van oriënterend bodemonderzoek gewijzigd, waardoor een bestemmingstype met een lagere bodemsaneringsnorm van toepassing is;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "3° sinds de datum van de ondertekening van het meest recente verslag van oriënterend bodemonderzoek heeft er zich een schadegeval op de grond voorgedaan;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "4° voor de datum van het meest recente verslag van oriënterend bodemonderzoek was op de grond een risico-inrichting als vermeld in artikel 21, eerste lid, 3°, aanwezig, uitgenomen wanneer het voormeld oriënterend bodemonderzoek dateert van na de datum van 12 februari 2024."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-7070783f5b21753df632941f",
+            "versionId": "1520649",
+            "versionStart": "2025-01-23",
+            "versionEnd": "",
+            "quote": "Het nieuwe oriënterend bodemonderzoek wordt uitgevoerd conform de standaardprocedure, vermeld in artikel 28, § 2, van het Bodemdecreet."
+          }
+        ],
+        "actor": {
+          "text": "Person transferring risk land under articles 29, 30 and 102",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Article 64 §1 permits transfer without a new orienting soil investigation in either specified case, unless an override applies. A new investigation required under the paragraph follows the standard procedure under Soil Decree Article 28 §2.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e11"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For a transfer covered by Soil Decree Articles 29, 30 and 102, either no risk installation has existed on the land since signature of the most recent report, or a risk installation has existed and that signature is less than one year before transfer. Both alternatives remain subject to the listed overrides.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A new investigation is required if the spatial description of the surveyed land differs from that of the land subject to the duty, unless the land is fully within the surveyed area or consists of surveyed land plus land on which no risk installation exists or existed.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "A new investigation is required if, since signature of the latest report, the planning designation has changed so that a destination type with a lower remediation standard applies.",
+            "evidenceIds": [
+              "e4",
+              "e8"
+            ]
+          },
+          {
+            "text": "A new investigation is required if a damage event occurred on the land since signature of the latest report.",
+            "evidenceIds": [
+              "e4",
+              "e9"
+            ]
+          },
+          {
+            "text": "A new investigation is required if an Article 21 first paragraph point 3 risk installation was present before the latest report, except where that investigation dates after 12 February 2024.",
+            "evidenceIds": [
+              "e4",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Codex version 1520649. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
+          "No executable rule, eligibility determination or government submission.",
+          "This record is confined to Article 64 §1; §3 concerns a distinct one-time investigation duty under Soil Decree Article 33bis §2. The broader Soil Decree and current applicability remain separate checks. A report signed exactly one year before transfer does not satisfy the less-than-one-year alternative."
+        ],
+        "review": null
+      },
+      "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a",
+        "kind": "deadline",
+        "title": "VLAREBO: category B periodic exploratory investigation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De exploitanten van de risico-inrichtingen die in de kolom 'Categorie' van de lijst in bijlage I, gevoegd bij dit besluit, met de letter B zijn aangeduid, en de exploitanten van de risico-inrichtingen die in kolom 8 van de indelingslijst, vermeld in artikel 5.2.1, § 1, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, met de letter B zijn aangeduid, evenals met de letter B* voor zover het gaat om een inrichting met ondergrondse opslag of met een combinatie van ondergrondse of bovengrondse opslag, moeten op eigen kosten een oriënterend bodemonderzoek uitvoeren volgens het volgende tijdschema :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "1° een eerste maal :"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "a) de risico-inrichtingen waarvan de exploitatie voor 29 oktober 1995 is aangevat : voor 31 december 2011;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "b) de risico-inrichtingen waarvan de exploitatie tussen 29 oktober 1995 en de inwerkingtreding van dit besluit is aangevat : voor 31 december 2015;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "c) de risico-inrichtingen waarvan de exploitatie na de inwerkingtreding van dit besluit is aangevat en waar geen oriënterend bodemonderzoek op de grond werd uitgevoerd binnen de periode van tien jaar voor de aanvang van de exploitatie : binnen zes jaar na de aanvang van de exploitatie;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "d) de risico-inrichtingen waarvan de exploitatie na de inwerkingtreding van dit besluit is aangevat en waar een oriënterend bodemonderzoek op de grond werd uitgevoerd binnen de periode van tien jaar voor de aanvang van de exploitatie : binnen tien jaar na de aanvang van de exploitatie;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-30d19601cf2c99135f1bf068",
+            "versionId": "1310285",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "2° vervolgens periodiek om de tien jaar."
+          }
+        ],
+        "actor": {
+          "text": "Operators of category B installations in Annex I or DABM classification column 8, and operators of qualifying column-8 B* installations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Conduct an exploratory soil investigation at own cost according to the article 61 schedule.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "For category B, either the Annex I category column or the DABM Article 5.2.1 §1 classification list column 8 applies as appropriate. For B* in column 8, underground storage or combined underground and aboveground storage is required under Article 61.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "For operations commenced before 29 October 1995, first investigation before 31 December 2011.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "For operations commenced between 29 October 1995 and entry into force of this decree, first investigation before 31 December 2015.",
+            "evidenceIds": [
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "For operations commenced after entry into force, without an orienting investigation on the land in the ten years preceding commencement, first investigation within six years after commencement.",
+            "evidenceIds": [
+              "e2",
+              "e5"
+            ]
+          },
+          {
+            "text": "For operations commenced after entry into force, with such an investigation in the ten years preceding commencement, first investigation within ten years after commencement.",
+            "evidenceIds": [
+              "e2",
+              "e6"
+            ]
+          },
+          {
+            "text": "Subsequently an investigation periodically every ten years.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Codex version 1310285. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
+          "No executable rule, eligibility determination or government submission.",
+          "Do not apply Article 61 to a solely aboveground B* installation on the basis of B* alone; Article 62 addresses that storage case. The applicability of Article 21 and the underlying Soil Decree must be checked for a concrete installation. The dated initial deadlines are historical branches, not fresh deadlines."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "createdAt": "2026-12-14T19:35:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
