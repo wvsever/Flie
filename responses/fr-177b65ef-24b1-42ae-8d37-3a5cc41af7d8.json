@@ -1,0 +1,438 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:05:08Z",
+  "executorCommit": "87440437ebc45137b68f45af152abcb114d8ea7c",
+  "requestCommit": "a7df7637130757b2f4ebdaa5af9db410c5049430",
+  "runAttempt": "1",
+  "runId": "49367924779",
+  "startedAt": "2026-12-14T19:05:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-177b65ef-24b1-42ae-8d37-3a5cc41af7d8",
+ "requestSha256": "a3a78d5161fe965df071a67b5a1d9b1d684f6487c6cfb75d84c5a643e02f23e7",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "947be6b71d5d362f613f754dca8f34bae6f0941081a3e8dd106710e52e212975",
+   "digestVersion": "2",
+   "executorCommit": "87440437ebc45137b68f45af152abcb114d8ea7c",
+   "mainCommit": "87440437ebc45137b68f45af152abcb114d8ea7c",
+   "propositionDigests": {
+    "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e": "9178c371a5b934d8ad8fef199c5f8cbbb013d035c39d872520be7608092128af",
+    "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5": "792d006319193db79e24015e0b820b75eb4adfc0187203609524a3440db73f99",
+    "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4": "5dd9c899155e66a14985e2cdbaef687d039270c7b083c8cc1fc25fd670bf6cee",
+    "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7": "725765ba9b61e205c7708d59e580c28b9ff39aa355ace9bcd5755ffbbce60c3c"
+   },
+   "sourcesDigest": "d34abb4f730b6bf3ce59280225b85ab2877c80a3b831ff30c580bd9219de522e",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b2efed301fc92cb0ed7421ecdeb73d8b2b98a2e415b831e24018e8edbd68f32f",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "9aff5f9647029f50a54ec3f079b4b77ad4ef410f99d784a62c0ba70fa4d7c07e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9aff5f964702; this record has 9178c371a5b9",
+      "propositionId": "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9178c371a5b934d8ad8fef199c5f8cbbb013d035c39d872520be7608092128af",
+    "evidence": [
+     {
+      "evidenceId": "e8",
+      "passageId": "p-38f9e4b2d42d8eac05223ce0",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-38f9e4b2d42d8eac05223ce0",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-38f9e4b2d42d8eac05223ce0",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+    "valid": true
+   },
+   {
+    "currentDigest": "a48642785a0ec26b88abb46e713d284bc660efffe47bd6159489ab64880ba4d1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a48642785a0e; this record has 792d00631919",
+      "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "792d006319193db79e24015e0b820b75eb4adfc0187203609524a3440db73f99",
+    "evidence": [
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+    "valid": true
+   },
+   {
+    "currentDigest": "6436d2a3bb89e539e46503d9660f96a8381f2303464ecac1776d57f15770fc72",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6436d2a3bb89; this record has 5dd9c899155e",
+      "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5dd9c899155e66a14985e2cdbaef687d039270c7b083c8cc1fc25fd670bf6cee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a6209e93d625d5422b09899d",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a6209e93d625d5422b09899d",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a6209e93d625d5422b09899d",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a6209e93d625d5422b09899d",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-0a1f19539edb0305a8de14f4",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+    "valid": true
+   },
+   {
+    "currentDigest": "637ce9e9b50a59d2cbed6bcbda75de7bbecd35ac5a893a3bda08173d49280cb2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 637ce9e9b50a; this record has 725765ba9b61",
+      "propositionId": "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "725765ba9b61e205c7708d59e580c28b9ff39aa355ace9bcd5755ffbbce60c3c",
+    "evidence": [
+     {
+      "evidenceId": "e11",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-530588b0b53446604caf5345",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-2a9724fa23b8b82b6541042a",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-pr235-20261214",
+ "status": "OK"
+}
