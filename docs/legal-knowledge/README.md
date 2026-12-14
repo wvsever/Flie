@@ -21,7 +21,7 @@ python3 scripts/legal-index.py --check
 python3 scripts/test-legal-index.py
 ```
 
-Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source.
+Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source. Extractions are cached under `.cache/legal-index/` (gitignored), keyed by the extraction code, the pdftotext version and the source's hash, so a full pass over the archive takes seconds once the cache is warm. `python3 scripts/legal-index.py --prune-extractions` deletes cached extractions of other extraction code.
 
 ## Personal data in archived sources
 
@@ -136,6 +136,17 @@ For the second command the candidate folders must have names `legal-knowledge-sh
 A proposition is PROPOSED until a reviewer explicitly records a research decision. Since 9 December 2026 that reviewer is Fable, which records the decision itself as `"reviewer": "Fable"`, meaning reviewed by Fable against the saved texts, not validated ([D-17105b00-3bfb-4133-9f07-1270a1caa43b](../decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b)). Since 10 December 2026 Opus may record the decision under the same rules, as `"reviewer": "Opus"` ([D-9583b168-c77c-49d4-9987-ef999f187fab](../decisions-details.md#d-9583b168-c77c-49d4-9987-ef999f187fab)). The reviewer checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
 
 A proposition may also carry `secondOpinions`: advisory second readings, oldest first, each with the reviewer, the date, a verdict (`OK`, `CORRECTED`, `NEEDS_HUMAN` or `REJECT_RECOMMENDED`) and the report under `research-results/` that explains it. Fable, the project's specialist reviewer ([D-d511adb2-9424-490a-a640-d6a153b274d6](../decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)), is recorded as `"reviewer": "Fable"`, meaning reviewed by Fable against the saved texts. `CORRECTED` means the file was changed after that reading, so the current text already holds the correction. A second opinion is not a review decision: it never changes the status, is left out of the proposition hash, and does not replace `review`. Record one only where the report names the reviewer and gives a verdict for that proposition. The check validates the verdict, the date order and that the report exists, and lists each proposition's verdicts in its output.
+
+## Measuring research progress
+
+The authored proposition directory is the source of truth for the number of committed proposition records. Its manually maintained README is a navigation aid and may lag behind concurrent research. GitHub's Contents API directory listing is limited to 1,000 entries; use Git tree traversal (and check the truncation flag), or count tracked files from a checked-out revision:
+
+```bash
+git ls-files 'docs/legal-knowledge/propositions/*.json' | wc -l
+python3 scripts/legal-review.py check --output dist/legal-research-status
+```
+
+The first command counts tracked JSON records, not verified legal interpretations. The second validates the evidence and produces `dist/legal-research-status/propositions.json`, with proposition counts by review status. Record the Git revision alongside any reported count. Do not equate proposition count with completed research packages: a package may produce zero or many propositions and requires a separate coverage report. Neither a passing evidence check nor a completed package is authorization to execute a legal rule.
 
 ## Research assignment Markdown
 
