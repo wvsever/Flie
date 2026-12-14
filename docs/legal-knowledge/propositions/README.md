@@ -4659,8 +4659,8 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7](lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7.json) | Airtightness and ventilation quality framework examinations and controls | PROPOSED | ACTIVE |
 | [lk-40607c35-6cd6-4774-9450-860dff434c8e](lk-40607c35-6cd6-4774-9450-860dff434c8e.json) | Ambient air limit values for particulate matter (VLAREM II annex 2.5.3.1, as replaced by… | REJECTED | ACTIVE |
 | [lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6](lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6.json) | Archived CHP certificates during negative electricity prices | PROPOSED | ACTIVE |
-| [lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302](lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) | Archived E-level exemption for small office in mixed or industrial building | PROPOSED | ACTIVE |
 | [lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6](lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6.json) | Archived E-level tightening for renewable-energy and heating-design noncompliance from… | PROPOSED | ACTIVE |
+| [lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302](lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) | Archived legacy office E-level exemption under article 9.1.11 §3 | PROPOSED | ACTIVE |
 | [lk-69297d33-c7b2-4397-a554-7641c3d4e5f6](lk-69297d33-c7b2-4397-a554-7641c3d4e5f6.json) | Archived public office and school renewable energy early trigger | PROPOSED | ACTIVE |
 | [lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6](lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6.json) | Archived renewable energy requirement for new EPN units | PROPOSED | ACTIVE |
 | [lk-39983f96-8783-4dc6-9046-4b42a17ab293](lk-39983f96-8783-4dc6-9046-4b42a17ab293.json) | Art. 74 of the Flemish government decree of 1 October 2026 (from 3 November 2026): an… | RESEARCH_REVIEWED | ACTIVE |
@@ -5249,6 +5249,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321](lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321.json) | Omgevingsvergunningsbesluit forms (version from 1 December 2025 and 3 November 2026)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-865e9157-4875-415e-835c-46423b671297](lk-865e9157-4875-415e-835c-46423b671297.json) | Omgevingsvergunningsbesluit notification form OV-07 (version from 1 December 2025): the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7](lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7.json) | Omgevingsvergunningsbesluit notification form OV-07, part 2.1 (version from 1 December… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461](lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461.json) | Ordinary EPB renovation: thermal performance of changed components | PROPOSED | ACTIVE |
 | [lk-94da6fb3-4d31-4292-a574-7fb0309b9213](lk-94da6fb3-4d31-4292-a574-7fb0309b9213.json) | ORES gas connection regulation (2014), section III.a: the GRD sets the connection type… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-77eba064-8a55-49b9-bd5f-371e62b8cabf](lk-77eba064-8a55-49b9-bd5f-371e62b8cabf.json) | ORES gas connection regulation (2014), section III.b: the meter is supplied, installed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2faff152-1a7f-4165-8de7-2af3f6c5534e](lk-2faff152-1a7f-4165-8de7-2af3f6c5534e.json) | ORES gas connection regulation (2014), section III.c.6: before the connection is put into… | RESEARCH_REVIEWED | ACTIVE |
@@ -5287,7 +5288,6 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6](lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6.json) | Renewable energy installation annual reporting | PROPOSED | ACTIVE |
 | [lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6](lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6.json) | Renewable production below 10,000 kWh: VEKA estimation exception | PROPOSED | ACTIVE |
 | [lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d](lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d.json) | Renovation credit subsidy amended provision application date | PROPOSED | ACTIVE |
-| [lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461](lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461.json) | Renovation EPB thermal performance of changed components | PROPOSED | ACTIVE |
 | [lk-a8c8df04-c544-4536-b622-fb73530bb751](lk-a8c8df04-c544-4536-b622-fb73530bb751.json) | Required bund capacity for stores of dangerous liquids (VLAREM II art. 5.17.4.3.7)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e2500539-d84e-43a5-a6c4-f592766650ca](lk-e2500539-d84e-43a5-a6c4-f592766650ca.json) | Royal decree of 21 September 1988 on works near transport pipelines, art. 3 (chapter II… | PROPOSED | ACTIVE |
 | [lk-09c76cb5-897d-4e43-b1ba-32f89facfa42](lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.json) | Royal decree of 21 September 1988 on works near transport pipelines, art. 4 (chapter II… | PROPOSED | ACTIVE |
@@ -6304,7 +6304,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-ca658c83-c5d3-4fdb-b7a1-771ba976d130](lk-ca658c83-c5d3-4fdb-b7a1-771ba976d130.json) | REACH Annex XVII entry 55: DEGBE consumer aerosol paints and cleaners | REJECTED | ACTIVE |
 | [lk-8d942c69-f078-437f-90b2-a2e4adebe345](lk-8d942c69-f078-437f-90b2-a2e4adebe345.json) | REACH Annex XVII entry 55: DEGBE non-spray paint warning | REJECTED | ACTIVE |
 | [lk-0c129510-b685-4d54-bd99-046fb6dbce6a](lk-0c129510-b685-4d54-bd99-046fb6dbce6a.json) | REACH Annex XVII entry 59: dichloromethane paint stripper professional-use restriction | RESEARCH_REVIEWED | ACTIVE |
-| [lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430](lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430.json) | REACH Annex XVII entry 5: benzene concentration restriction | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430](lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430.json) | REACH Annex XVII entry 5: benzene concentration restriction | PROPOSED | ACTIVE |
 | [lk-2abf39a1-6a24-4882-acee-d232f47e28b6](lk-2abf39a1-6a24-4882-acee-d232f47e28b6.json) | REACH Annex XVII entry 60: acrylamide for grouting | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107](lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107.json) | REACH Annex XVII entry 62: supply of articles containing listed phenylmercury compounds | PROPOSED | ACTIVE |
 | [lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111](lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111.json) | REACH Annex XVII entry 62: use of mixtures containing listed phenylmercury compounds | PROPOSED | ACTIVE |
@@ -6332,10 +6332,10 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-5d35064e-2b47-4a05-acf5-fdb41a622858](lk-5d35064e-2b47-4a05-acf5-fdb41a622858.json) | REACH Annex XVII entry 78: permanent solid matrix microplastic derogation | REJECTED | ACTIVE |
 | [lk-5eceb366-1c86-4584-b193-6185e497f7e6](lk-5eceb366-1c86-4584-b193-6185e497f7e6.json) | REACH Annex XVII entry 78: synthetic sports surfaces granular infill transition | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
-| [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | RESEARCH_REVIEWED | ACTIVE |
+| [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | PROPOSED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
 | [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
-| [lk-c1fc9b76-17f2-4979-b969-6c134df986a0](lk-c1fc9b76-17f2-4979-b969-6c134df986a0.json) | REACH Annex XVII entry 82: site-specific PFAS foam management plan | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c1fc9b76-17f2-4979-b969-6c134df986a0](lk-c1fc9b76-17f2-4979-b969-6c134df986a0.json) | REACH Annex XVII entry 82: site-specific PFAS foam management plan | PROPOSED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb02](lk-f52c9128-6e8d-4c45-8847-1da915c0bb02.json) | REACH Annex XVII entry 83: articles already placed on the Union market | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb01](lk-f52c9128-6e8d-4c45-8847-1da915c0bb01.json) | REACH Annex XVII entry 83: future restriction for 2,4-dinitrotoluene in articles | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8](lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8.json) | REACH Annex XVII petroleum listing: heavy hydrocracked base oil CAS 64741-76-0 | RESEARCH_REVIEWED | ACTIVE |
