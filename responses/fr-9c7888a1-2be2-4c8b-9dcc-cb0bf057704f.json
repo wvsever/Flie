@@ -1,0 +1,158 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:54:03Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "c106610a19166fdea5a791f2755b0d796392fdfe",
+  "runAttempt": "1",
+  "runId": "49314439218",
+  "startedAt": "2026-12-14T14:53:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-9c7888a1-2be2-4c8b-9dcc-cb0bf057704f",
+ "requestSha256": "347ba3d255719d22826afc600d541dab2cb96f06d1ad62f727b8fda3d9378b53",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a3a6a9a78e283bbbe5addefcd5408df309f83aed072ab52849ed2536ffee8faf",
+   "digestVersion": "2",
+   "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "mainCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "propositionDigests": {
+    "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12": "6eb3936635fe94885a158d8d83bbdf175c64a610fc4f417b6708a9a357d6c61c",
+    "lk-ee26f0d0-675e-4045-af0a-640105c83707": "a5da45d8414f9c36e0ed8e234080004f69c53750df6e4211b5881f62f810b255"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "05044a4dd7444816a206d5d94f31577c5a3e3c09acdf28c8c4cfa508b180687e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a02b307e13d0; this record has 6eb3936635fe",
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6eb3936635fe94885a158d8d83bbdf175c64a610fc4f417b6708a9a357d6c61c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a04e18598b0c42384496a347",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+    "valid": true
+   },
+   {
+    "currentDigest": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c13e8e492aa4; this record has a5da45d8414f",
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a5da45d8414f9c36e0ed8e234080004f69c53750df6e4211b5881f62f810b255",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a04e18598b0c42384496a347",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1002-20261214",
+ "status": "OK"
+}
