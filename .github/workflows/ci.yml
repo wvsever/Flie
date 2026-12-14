@@ -319,6 +319,11 @@ jobs:
       - name: Browser tests
         run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
 
+      # Diagnostic branch only: do not merge. Exercise all time scenarios with parallel workers.
+      - name: Repeat time-tracking scenarios ten times without retries
+        if: matrix.shard == 3
+        run: npm run e2e -- tests/e2e/time.spec.ts --project=${{ matrix.project }} --repeat-each=10 --retries=0 --trace=retain-on-failure
+
       - name: Keep the browser test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
