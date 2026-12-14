@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-c3a31440406230db0a041a62",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-02-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:37:07Z",
+  "completedAt": "2026-12-13T09:43:58Z",
+  "items": [
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "propositionSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Faithfully restates section 5 of the 2007 report to the King (withholding only where the co-contractor has social and/or tax debts, capped at the debt and at 35 % social / 15 % tax of the amount owed; registration no longer relevant; joint liability kept for the principal or contractor who contracted with a party having debts at conclusion and failed to withhold at payment; chain liability 'purely and simply abandoned'). As a statement of law it is only historically correct: the title and exception state chain liability as abandoned in the present tense, whereas art. 30bis § 3/2 (inserted 2012) and Recovery Code art. 54 reintroduced stepped chain liability. Report text is explanatory, not operative.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes entail what the report says; they cannot entail the operative rule (arts. 400-408 CIR 1992 in 2007 version not archived; operative social cap verified separately in art. 30bis § 4 current text, 35 % excluding VAT limited to debts).",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSources": [
+            "Income Tax Code 1992 arts. 402-404 as in force 2008 (former tax withholding provisions)"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the report's own statement that the tax withholding was to be suspended for one year, and the current 2012 chain-liability reinstatement appears only in limitations."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Explanatory report to the King has no normative force of its own; the 'chain liability abandoned' statement is superseded by art. 30bis § 3/2 (p-07a31f6a647d23be01194a45 area). Not assessed as IN_FORCE.",
+          "passageIds": ["p-07a31f6a647d23be01194a45"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Combines the withholding trigger, two caps, the joint-liability rule and the abandonment of chain liability."
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Current-law counterparts exist: lk-177442f5-965f-49d0-8615-f2000ddd5676 (invoice withholding), lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248 (percentages), lk-b8c62e17-d86d-4673-86d4-9ed69327d93c (Recovery code art. 54 joint liability)."
+        },
+        "logicalCompleteness": {
+          "value": "AMBIGUOUS",
+          "rationale": "'Abandonment of chain liability' is placed in exceptions though it is not an exception to the withholding duty; the joint-liability condition is phrased for 'the co-contractor', which the report uses for the principal/contractor contracting with the debtor, an easy misreading."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The subject matter (invoice withholding and joint liability for works in immovable property under art. 30bis and the Recovery Code) is a direct, material obligation of a construction principal or main contractor, but this record is a 2007 explanatory text with a superseded element; the current obligation is held by the current-law records listed under uniqueness."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-95b9dd2baf6dec2ae331e522",
+        "p-01fb4e9221323c1c0ea5c5c8",
+        "p-8587f78c7a21df03d57c618d",
+        "p-07a31f6a647d23be01194a45"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and exceptions state 'chain joint liability abandoned' without temporal qualification; false under current law (art. 30bis § 3/2; Recovery Code art. 54 § 8). Limitations note it, but the claim fields do not.",
+          "subcode": "OUTDATED_LEGISLATION",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Abandonment of chain liability is not an exception to the withholding duty; structurally misplaced.",
+          "subcode": "AMBIGUOUS_LOGIC",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "All evidence is the report to the King (explanatory), not operative provisions."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected the record as superseded explanatory text: chain joint liability returned in art. 30bis § 3/2 and the Recovery Code. Verified: art. 30bis current text contains § 3/2 stepped chain liability. Rejection correctly reasoned; the underlying obligation is material for construction but is covered by current-law records, so this is not a wrongly rejected construction obligation."
+      }
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 6 § 2 as first published (FR/NL): continuer (spouse, heirs or successors in direct line) notifies the competent commission within fifteen days; notice counts as an application under art. 3; original registration deemed valid for the continuer pending decision. Correct as a historical statement of the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail every claim for the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated text: art. 6 repealed by KB 2012-08-03/08, art. 1, in force 01-09-2012.",
+          "passageIds": ["p-f9936ac6c2a6ecebe4cc5d1d"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one trigger, one notification duty with its deemed effect.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical registration procedure of contractors (a matter that once concerned construction contractors directly) but abolished since 1 September 2012; no current duty or right of a Belgian construction company follows from it. Kept CONTEXTUAL (historical knowledge) rather than IRRELEVANT only because it explains legacy references to 'registered contractors'."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-dcae1563bd84283be0609ac2", "p-f9936ac6c2a6ecebe4cc5d1d"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Repealed registration regime; no current construction duty.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected it because the contractor registration regime (arts. 4 to 18 of the decree) was repealed by the royal decree of 3 August 2012, art. 1, in force 1 September 2012; I verified the Justel repeal marker in the consolidated text. The claim itself is accurately quoted. This is a historical-only rejection, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "propositionSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 26 § 2 as first published: a PC 124 employer is not a debtor towards a subsistence-security fund if all gross-pay data up to the penultimate quarter are available to OPOC/PDOK (via DmfA/CBSS or direct declarations) and it owes no more than EUR 70 for loyalty and bad-weather stamps.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail each claim for the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated art. 26 § 2 shows '[3 ...]3', W 2018-12-21/49, art. 47, in force 01-04-2019.",
+          "passageIds": ["p-6f651bd6c8bdf5b4baa2fc55"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One debtor-status rule with cumulative conditions.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Substantively the same criteria now appear in art. 30bis § 3/1 second paragraph (verified text); current-law records lk-498e3469 / lk-779d3696."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The subject (when an employer counts as having social debts for the art. 30bis invoice-withholding check) shapes a material withholding duty of a construction principal or contractor and the status of a PC 124 employer; but this 2007 wording is repealed and the current rule is art. 30bis § 3/1, second paragraph."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-1c4f02a717c577e3790389c5",
+        "p-6f651bd6c8bdf5b4baa2fc55",
+        "p-07a31f6a647d23be01194a45"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Repealed 2019; successor in art. 30bis § 3/1 second paragraph with materially identical criteria.",
+          "subcode": "OUTDATED_LEGISLATION"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected as repealed from 1 April 2019 with the rule moved to art. 30bis; verified. Not a wrongly rejected obligation since the current text carries it."
+      }
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "propositionSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 5 § 1 as first published: documents to be attached on pain of inadmissibility (criminal-record extracts or equivalents, list of directors/managers for legal persons, proof of employer registration and accident insurance for employer-applicants, attestations of no arrears for foreign applicants), except documents whose data the enterprise counter confirms are already in the CBE or another accessible public database. Listing is summary ('including'), not exhaustive, which the text allows.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes support the cited items; other items (copy of articles, professional-register entry, art. 5 § 2 sworn statement) are not cited, as the limitation admits."
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Art. 5 repealed by KB 2012-08-03/08, art. 1, in force 01-09-2012.",
+          "passageIds": ["p-81f50f6e86ef4be7f3769694"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Several applicant categories each with different document lists."
+        },
+        "logicalCompleteness": {
+          "value": "AMBIGUOUS",
+          "rationale": "The same CBE carve-out is recorded both as a condition and as an exception."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical registration procedure of contractors (a matter that once concerned construction contractors directly) but abolished since 1 September 2012; no current duty or right of a Belgian construction company follows from it. Kept CONTEXTUAL (historical knowledge) rather than IRRELEVANT only because it explains legacy references to 'registered contractors'."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-af73a8d18ab29068a106cf27",
+        "p-33c13974912b7010baa8df60",
+        "p-6dbd796f4e58768db2d5db8b",
+        "p-b04df1aafecf56af98f92134",
+        "p-81f50f6e86ef4be7f3769694"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Carve-out for data already in the CBE is duplicated as condition and exception.",
+          "subcode": "AMBIGUOUS_LOGIC",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Repealed registration regime; no current construction duty.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected it because the contractor registration regime (arts. 4 to 18 of the decree) was repealed by the royal decree of 3 August 2012, art. 1, in force 1 September 2012; I verified the Justel repeal marker in the consolidated text. The claim itself is accurately quoted. This is a historical-only rejection, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "propositionSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 6 § 3 as first published: the one-partner company into which a registered sole trader converted informs the competent commission within fifteen days of the deed of incorporation; notice counts as a new application; original registration deemed valid for the company pending decision.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail every claim for the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Art. 6 repealed by KB 2012-08-03/08, art. 1, in force 01-09-2012.",
+          "passageIds": ["p-f9936ac6c2a6ecebe4cc5d1d"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Single notification duty with deemed effect.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical registration procedure of contractors (a matter that once concerned construction contractors directly) but abolished since 1 September 2012; no current duty or right of a Belgian construction company follows from it. Kept CONTEXTUAL (historical knowledge) rather than IRRELEVANT only because it explains legacy references to 'registered contractors'."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-f551df350a6a89b7f3ed3d9a", "p-f9936ac6c2a6ecebe4cc5d1d"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Repealed registration regime; no current construction duty.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected it because the contractor registration regime (arts. 4 to 18 of the decree) was repealed by the royal decree of 3 August 2012, art. 1, in force 1 September 2012; I verified the Justel repeal marker in the consolidated text. The claim itself is accurately quoted. This is a historical-only rejection, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "propositionSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 26 § 1 as first published: for art. 30bis § 3 seventh paragraph, an employer is not an RSZ debtor if all declarations up to the penultimate quarter were sent and no more than EUR 2,500 is owed; by derogation, a PC 124 employer that owed no contributions for the corresponding quarter of the previous year must have paid the art. 34bis provisions. Historical statement of the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail each claim for the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated art. 26 § 1 shows '[3 ...]3', footnote (3) W 2018-12-21/49, art. 47, in force 01-04-2019.",
+          "passageIds": ["p-08b87a9e9be09a817c70876d"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One debtor-status rule with its cumulative conditions and one derogation.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Successor rule in art. 30bis § 3/1 recorded as lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437; the current PC 124 derogation no longer contains the 'no contributions in the corresponding quarter of the previous year' qualifier (verified in art. 30bis § 3/1 text), so not a duplicate."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The subject (when an employer counts as having social debts for the art. 30bis invoice-withholding check) shapes a material withholding duty of a construction principal or contractor and the status of a PC 124 employer; but this 2007 wording is repealed and the current rule is art. 30bis § 3/1 of the Act of 27 June 1969 (lk-498e3469)."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-8ab81a58ecbbef32588927c8",
+        "p-08b87a9e9be09a817c70876d",
+        "p-07a31f6a647d23be01194a45"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Limitation says the EUR 2,500 rule now sits in art. 30bis § 3/1; note that the current PC 124 derogation dropped the previous-year qualifier, so the 2007 exception must not be carried forward.",
+          "subcode": "OUTDATED_LEGISLATION",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected as repealed from 1 April 2019 (Act of 21 December 2018, art. 47), rule moved to art. 30bis § 3/1; verified. Material subject matter, but covered by the current-law record; not a wrongly rejected obligation."
+      }
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "propositionSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Faithful to the report to the King, sections 1-4: decision within two months from a complete application, extendable by one month with specific reasons; radiation decided at the latest one month after receipt of the proposal with a hearing duty; debt-based proposals allow short regularisation (e.g. one week); enterprise counters only from 1 January 2009; publication in the Moniteur belge continues in 2008. Correct as a description of the report (not operative text).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Each claim is entailed by a quoted report fragment (scope: the report).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Explanatory report; the operative registration articles were repealed from 1 September 2012 (p-0a36e495a0a96c690df0e6ff for art. 12).",
+          "passageIds": ["p-0a36e495a0a96c690df0e6ff"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Mixes application deadline, radiation deadline, regularisation, enterprise-counter start and publication transition."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Commission-side deadlines of an abolished regime; historical context only."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-85bfd24048374c8d682b2f56",
+        "p-e43ff4a625d220bc8c8acab7",
+        "p-54d052ca5422b4329d96b204",
+        "p-49959e7566ca8f49d9bbd226",
+        "p-95b9dd2baf6dec2ae331e522"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Five distinct procedural statements in one record.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Commission-side deadlines of an abolished regime.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected because the deadlines bind only commissions and the registration regime ended 1 September 2012; verified. Primarily historical, secondarily actor outside domain; compound too, but that was not the stated reason."
+      }
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "propositionSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches arts. 32 and 33: by derogation from art. 3 §§ 1 and 2 second paragraph, applications were filed directly with the competent or central commission until the last day of the quarter in which the central platform became operational, and the art. 12 two-month period ran from receipt of such applications.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the claims.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Arts. 32 and 33 are unchanged in the consolidated text but spent: art. 12, from which art. 33 derogates, and the registration articles were repealed from 1 September 2012 (KB 2012-08-03/08). The date the platform became operational was not verified, so the exact end of the transition is unknown, but it cannot outlast the 2012 repeal.",
+          "passageIds": [
+            "p-51f7cd8e1176127c7ea6cd78",
+            "p-67125bb44052a12942a457f1",
+            "p-0a36e495a0a96c690df0e6ff"
+          ]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Two transitional derogations (filing route; start of the decision period)."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical registration procedure of contractors (a matter that once concerned construction contractors directly) but abolished since 1 September 2012; no current duty or right of a Belgian construction company follows from it. Kept CONTEXTUAL (historical knowledge) rather than IRRELEVANT only because it explains legacy references to 'registered contractors'."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-630755c4783a8d3868fec2d9",
+        "p-7c945e4f62eed0315ba621c9",
+        "p-51f7cd8e1176127c7ea6cd78",
+        "p-67125bb44052a12942a457f1"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Spent transitional provision of an abolished regime.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected arts. 32-33 as a spent transitional regime of the abolished registration scheme; verified (articles still printed but their base articles repealed from 1 September 2012). Historical-only, no legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "propositionSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 12 § 1 as first published: commission decides within two months from filing through the central IT platform, extendable once by one month by registered, reasoned letter within the initial period; failure to respond to art. 10 § 2 requests is a further rejection ground.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail each claim for the 2007 text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Art. 12 repealed by KB 2012-08-03/08, art. 1, in force 01-09-2012.",
+          "passageIds": ["p-0a36e495a0a96c690df0e6ff"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Combines the decision deadline/extension with a separate rejection ground."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds a public commission only, and the regime is abolished; historical context at most."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-f7fc5fdb7213aefb75d6d304", "p-0a36e495a0a96c690df0e6ff"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Commission-side deadline of an abolished regime.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected it because the contractor registration regime (arts. 4 to 18 of the decree) was repealed by the royal decree of 3 August 2012, art. 1, in force 1 September 2012; I verified the Justel repeal marker in the consolidated text. The claim itself is accurately quoted. This is a historical-only rejection, not a legal defect. The notes also cite that it binds only the commission (actor outside domain), a secondary relevance reason."
+      }
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "propositionSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Faithful to the report to the King's summary of art. 26 (declarations up to the penultimate quarter, EUR 2,500 tolerance, PC 124 provisions condition assessed from the third worker on the basis of DIMONA, OPOC debts counted from EUR 70). As law it is outdated: art. 26 §§ 1-2 repealed from 1 April 2019; the current art. 30bis § 3/1 PC 124 derogation no longer carries the previous-year qualifier, and the 'third worker' assessment rule was not found in the operative 2007 art. 26 and is unverified in current law (rsz-royal-decree-1969 art. 34bis not read). The limitation's statement that the criteria 'now appear' in § 3/1 glosses over this change.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Report quotes support the report-level claims; the 'third worker / DIMONA' threshold rests only on explanatory text.",
+          "evidenceIds": ["e7"],
+          "missingSources": [
+            "Royal decree of 28 November 1969 art. 34bis (provisions regime, third-worker threshold) in its applicable version"
+          ]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Explanatory report; the described art. 26 §§ 1-2 repealed 01-04-2019 (p-08b87a9e9be09a817c70876d).",
+          "passageIds": ["p-08b87a9e9be09a817c70876d"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "RSZ debtor criteria and OPOC/fund debtor criteria in one record."
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Overlaps lk-c75d68a8 and lk-b62565af (same art. 26 from the operative text) and current lk-498e3469."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The subject (when an employer counts as having social debts for the art. 30bis invoice-withholding check) shapes a material withholding duty of a construction principal or contractor and the status of a PC 124 employer; but this 2007 wording is repealed and the current rule is art. 30bis § 3/1 (lk-498e3469)."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-8587f78c7a21df03d57c618d",
+        "p-01fb4e9221323c1c0ea5c5c8",
+        "p-08b87a9e9be09a817c70876d",
+        "p-07a31f6a647d23be01194a45"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "PC 124 condition 'owed no contributions for the corresponding quarter of the previous calendar year' is absent from current art. 30bis § 3/1; the limitation implies continuity.",
+          "subcode": "OUTDATED_LEGISLATION",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'From the third worker, based on DIMONA' is supported only by the report, not by operative text.",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "RSZ and OPOC criteria combined.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Opus rejected as superseded explanatory text of the repealed art. 26 §§ 1-2; verified. Not a wrongly rejected construction obligation: the current rule is held elsewhere."
+      }
+    }
+  ],
+  "notes": "LR7C-02 assessed by lr7c-opus-02-a. All ten records come from the royal decree of 27 December 2007 (Gazette 31.12.2007, first publication), operative articles or the report to the King. Text read from the extracted gazette and consolidated Justel copy; current art. 30bis read for §§ 3/1, 3/2, 4. All rejections are HISTORICAL_ONLY and correctly reasoned; none is a wrongly rejected current construction obligation, because current-law records (lk-177442f5, lk-4f602d18, lk-498e3469, lk-779d3696, lk-b8c62e17) carry the live withholding and debtor rules. Research, not legal advice."
+}
