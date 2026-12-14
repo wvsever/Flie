@@ -1,0 +1,90 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:26:34Z",
+  "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "requestCommit": "a9b867b60758dfe89ea1d4bbefe440b772df1bc0",
+  "runAttempt": "1",
+  "runId": "49372303049",
+  "startedAt": "2026-12-14T19:26:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-01900000-1214-4000-8000-000000000044",
+ "requestSha256": "d3e6efec03e770ce72f77f69508d63f0840ebd261531c7d0b2ab09077a4422b8",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d5aecb5159f0a1a163040aa16e03f4fd8477deb6ecf657843cbc3708a261b7d4",
+   "digestVersion": "2",
+   "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+   "mainCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+   "propositionDigests": {
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0": "4d7bc7511f6261d29a91a179462eb82ef2129b4117d1d25127b18438e9df3fd9"
+   },
+   "sourcesDigest": "d34abb4f730b6bf3ce59280225b85ab2877c80a3b831ff30c580bd9219de522e",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "9045fa4fefea43ce6d6d2de463147a20d97736c7581b4db24ca32c650a06678b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c848cd01179b; this record has 4d7bc7511f62",
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4d7bc7511f6261d29a91a179462eb82ef2129b4117d1d25127b18438e9df3fd9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c67e0db8ea46bb7d9310854e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3891b22d79b716bd4e93370d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-p1019-sync2-20261213",
+ "status": "OK"
+}
