@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f520ba7e378308cb0a45adee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-p1019-sync2-20261213"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T10:58:00Z",
+  "completedAt": "2026-12-14T11:01:43Z",
+  "assigned": ["lk-290a6499-51fa-4200-9775-9b45211ccaf0"],
+  "items": [
+    {
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "inputSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 6.9.0.1 restricts the chapter to non-classified activities. The title and actor are broader than this scope, even though a condition states the chapter restriction. Other classified installations have separate rules; a negative scenario under this article is not permission under those rules.",
+          "proposedCorrection": "Qualify the title and actor as non-classified extraction or drilling; explicitly bind the scope to the action and maintain the piezometer exception and strict >2.5 m threshold. Link the existing chapter-scope proposition lk-3891b22d-79b7-46bd-be93-370db8d51c25 after checking graph direction and current digest.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The official Codex consolidation and the archived 10 December 2026 copy reproduce both provisions without textual change. The generic historical disclaimer is now overly broad, but the original Gazette amendment chain and site-specific zone designation remain separate checks.",
+          "proposedCorrection": "Record comparison with the official consolidation and archived 10 December copy, retaining limitations about classification, site facts and separate derogations. https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-885f18c89acad9de421e4ca3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-580b5ad60dd0c12698c19989",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "unreadSources": [
+        "Original Gazette publication chain and complete site-specific water-protection-zone designation/derogation decisions not verified; no blanket current compliance assertion."
+      ],
+      "notes": "Non-blind follow-up. Official Codex articles 6.9.0.1 and 6.9.1.1ter independently compared, and 1985 protection-zone activity rules inspected. Type III and exactly 2.5 m are not triggers under this article, which does not establish legality under other provisions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ]
+}

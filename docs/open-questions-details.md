@@ -818,3 +818,38 @@ Both formulations appear in the Dutch text of art. 53 of the BVR of 12 December 
 
 **Evidence that closes it** — A binding correction, amendment or applicable authoritative adjudication clarifying both the eligibility and start clauses, with dates. Guidance can clarify the practical reading but is not a legislative amendment.
 
+## Q-7813be60-b184-4102-a7b6-1ee366c79831
+
+**ASR scenario 2: annual-reassessment-only employer obligation**
+
+**Question** — Does the first temporary unemployment after 30 September, without an independent Article 133 §1 4° a), b) or c) trigger, require the employer's scenario 2 declaration as a binding statutory duty, or as administrative procedure?
+
+**Readings and sources** — [RD 25 November 1991 arts. 133, 137 and 138bis](https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel) distinguish the optional higher-benefit application under d), ex officio filing by the payment institution, and the employer certificate duty expressly covering a), b), c). [RD 24 September 2006 art. 3(a), reproduction of NUMAC 2006202973](https://etaamb.openjustice.be/nl/koninklijk-besluit-van-24-september-2006_n2006202973) deliberately narrowed that cross-reference effective 1 October 2006. [MD 26 November 1991 art. 87](https://www.ejustice.just.fgov.be/eli/arrete/1991/11/26/1992013272/justel) describes the broader application form but does not independently establish an unconditional employer filing trigger. [RVA E21](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector), [T32 (25 August 2026)](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) and [ASR scenario 2 administrative instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) retain the annual declaration procedure. Archived evidence: RD passages p-4119770423d9dea987d8737e, p-03f9c371ff57b0670446cdde and p-b5bba7cf68e41e6eaae4606b; MD p-deff2d08edc2fe25eacb98e1.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today. The express a/b/c duty remains established; any wider statutory d)-only duty is unknown. Show the administrative procedure separately, not as legislation and not as an exemption. If implemented later, the company administrator may record its own unvalidated value on advice, with an audit trail; never block a worker, certify compliance or send a filing on the basis of that value alone. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md) and [D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28).
+
+**Evidence that closes it** — A binding provision or authoritative adjudication specifically establishing the wider d)-only employer scope; official guidance can clarify practice without changing the statutory default. The original 2006 Gazette copy was not retrieved directly; the consolidated RD confirms the wording.
+
+## Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a
+
+**Temporary-unemployment application: inclusive 36 calendar months**
+
+**Question** — Is the interruption threshold inclusive at 36 calendar months or strictly more than three years?
+
+**Readings and sources** — [RD 25 November 1991 art. 133 §1 4° a)](https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel), archive p-4119770423d9dea987d8737e, requires at least 36 calendar months without receipt of temporary-unemployment benefits. [RVA T32](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) says more than three years; [RVA E21](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector) and [ASR instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) use at least 36 months. Do not equate absence of unemployment with absence of benefit receipt without establishing the relevant facts.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today; if implemented, use the binding inclusive threshold as default, show the guidance difference and treat missing benefit history as unknown. The company's own unvalidated choice and audit trail follow D-047877e9-2593-41f5-8123-bc55b8264a28. No worker block or automatic filing. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md).
+
+**Evidence that closes it** — A binding amendment, adjudication or official correction harmonising the threshold, with dates. At 35 calendar months the interruption trigger is false; at 36 it is true, subject to the other statutory facts.
+
+## Q-cb3e216f-f556-4e91-9120-307dd97427e9
+
+**ASR scenario 2: ordinary versus exceptional dossier receipt**
+
+**Question** — Should the general two-month administrative instruction be applied to all benefit applications including Article 133 §1 4° b) or d)?
+
+**Readings and sources** — [MD 26 November 1991 art. 92 §§1–2 and 5](https://www.ejustice.just.fgov.be/eli/arrete/1991/11/26/1992013272/justel), archive p-4433ffbb6664d45953b28a42, prescribes payment-institution filing, ordinary two-month receipt and three years for b) or d); the conditional one-month extension is limited to the specified ordinary periods. [ASR scenario 2 instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) give the general two-month period without that b/d exception; [RVA T32](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) confirms the 36-month exception. The employer's declaration deadline is a different question; the mixed-trigger priority is not inferred.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today; if implemented, default to the binding differentiated receipt periods, show the guidance difference, distinguish the payment institution from the employer, and keep mixed-trigger classification unknown where needed. Company values are unvalidated and auditable under D-047877e9-2593-41f5-8123-bc55b8264a28. Never block a worker or treat a receipt deadline as an employer filing deadline. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md).
+
+**Evidence that closes it** — A binding change or authoritative clarification of mixed-trigger precedence, and correction of the general instruction's omitted exception.
