@@ -6968,8 +6968,15 @@
    "attempt": 2,
    "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
    "claimedAt": "2026-12-14T12:25:43Z",
-   "completion": null,
-   "expiresAt": "2026-12-14T16:25:43Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+     "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+     "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e"
+    ]
+   },
+   "expiresAt": null,
    "fence": 115,
    "heartbeatAt": "2026-12-14T12:25:43Z",
    "history": [
@@ -6981,6 +6988,42 @@
      "reason": "claimed as IMPROVER",
      "requestId": "fr-0e91b0cd-3b04-4a30-ae27-3e6ba2711404",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-p1-015-20261213-1823",
+     "at": "2026-12-14T14:36:50Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestId": "fr-d673c96d-1250-4bdb-b7a8-823f67be9324",
+     "to": "IMPROVING"
+    },
+    {
+     "actor": "chatgpt-p1-015-20261213-1823",
+     "at": "2026-12-14T14:36:50Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "IMPROVING",
+     "reason": "advanced for completion",
+     "requestId": "fr-d673c96d-1250-4bdb-b7a8-823f67be9324",
+     "to": "AWAITING_REVIEW"
+    },
+    {
+     "actor": "chatgpt-p1-015-20261213-1823",
+     "at": "2026-12-14T14:36:50Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "AWAITING_REVIEW",
+     "reason": "advanced for completion",
+     "requestId": "fr-d673c96d-1250-4bdb-b7a8-823f67be9324",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-p1-015-20261213-1823",
+     "at": "2026-12-14T14:36:50Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "READY",
+     "reason": "completed",
+     "requestId": "fr-d673c96d-1250-4bdb-b7a8-823f67be9324",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -7000,7 +7043,7 @@
    "packageId": "lp-a06d965fea6d001e3a2ffe43",
    "role": "IMPROVER",
    "session": "chatgpt-p1-015-20261213-1823",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -7529,5 +7572,5 @@
  ],
  "fence": 123,
  "ledgerVersion": "1.0.0",
- "revision": 151
+ "revision": 152
 }
