@@ -3995,7 +3995,6 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-011dacd7-2d65-41d4-ab4c-c687d1c7efed](lk-011dacd7-2d65-41d4-ab4c-c687d1c7efed.json) | Soil transfer exemption application implementing rules | PROPOSED | ACTIVE |
 | [lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64](lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64.json) | Transfer of remediation obligation to recognized organization | PROPOSED | ACTIVE |
 | [lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6](lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6.json) | Transferability and expiry of soil exemption | PROPOSED | ACTIVE |
-| [lk-7016b71a-2f4a-42a2-af92-000000000108](lk-7016b71a-2f4a-42a2-af92-000000000108.json) | VLAREBO annex (list of risk establishments), rubric 2.4.4, for risk establishments whose… | PROPOSED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000109](lk-7016b71a-2f4a-42a2-af92-000000000109.json) | VLAREBO annex (list of risk establishments), rubric 2.4.5, for risk establishments whose… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000122](lk-7016b71a-2f4a-42a2-af92-000000000122.json) | VLAREBO Annex I (pre-June 2015) 12.1 electricity generation | PROPOSED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000123](lk-7016b71a-2f4a-42a2-af92-000000000123.json) | VLAREBO Annex I (pre-June 2015) 15.2 motor vehicle workshop | PROPOSED | ACTIVE |
@@ -4036,6 +4035,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-7016b71a-2f4a-42a2-af92-000000000140](lk-7016b71a-2f4a-42a2-af92-000000000140.json) | VLAREBO Annex I (pre-June 2015) 50 road salt storage | PROPOSED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000120](lk-7016b71a-2f4a-42a2-af92-000000000120.json) | VLAREBO Annex I (pre-June 2015) 6.1 solid fuel mechanical processing | PROPOSED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000121](lk-7016b71a-2f4a-42a2-af92-000000000121.json) | VLAREBO Annex I (pre-June 2015) 6.2 solid fuel storage | PROPOSED | ACTIVE |
+| [lk-7016b71a-2f4a-42a2-af92-000000000108](lk-7016b71a-2f4a-42a2-af92-000000000108.json) | VLAREBO Annex I rubric 2.4.4: qualifying pre-1 June 2015 non-inert landfills are category… | PROPOSED | ACTIVE |
 | [lk-f62dcc4d-c964-417d-a245-760779bbb859](lk-f62dcc4d-c964-417d-a245-760779bbb859.json) | VLAREBO Annex I: historical rubric 1.1. category B | PROPOSED | ACTIVE |
 | [lk-41a60194-8155-41d2-a18a-cf3f41714895](lk-41a60194-8155-41d2-a18a-cf3f41714895.json) | VLAREBO Annex I: historical rubric 1.2. category A | PROPOSED | ACTIVE |
 | [lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b](lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b.json) | VLAREBO Annex I: historical rubric 1.3. category B | PROPOSED | ACTIVE |

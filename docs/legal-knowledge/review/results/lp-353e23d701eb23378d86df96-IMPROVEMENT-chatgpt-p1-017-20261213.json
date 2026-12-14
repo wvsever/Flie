@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-353e23d701eb23378d86df96",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-017-20261213"
+  },
+  "baseCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "startedAt": "2026-12-14T10:59:00Z",
+  "completedAt": "2026-12-14T12:26:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": ["lk-7016b71a-2f4a-42a2-af92-000000000108"],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6",
+      "outputSha256": "f066ce30a407cffa77270cce1b76a1f3ec4c8d7665b9ef4cbcf0aca475d7dbc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates the category B legend. The operative schedule is art. 61 VLAREBO (version from 23 February 2017, no end; p-30d19601cf2c99135f1bf068): first investigation by dated deadlines (31 December 2011 or 2015 for older establishments), then 'periodiek om de tien jaar'. Art. 64 (version from 23 January 2025; p-7070783f5b21753df632941f, p-626b95a9c550efcb30e39df0) exempts a transfer from a new orienting investigation in listed cases. Neither is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: the periodic schedule is set by art. 61 (first time by the dated deadlines, then every ten years) and art. 64 lists cases where no new orienting investigation is needed at transfer; cite both passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the complete Article 61 first-investigation schedule and subsequent periodicity, and the Article 64 §1 transfer exemptions with their overriding circumstances. Retained the Annex I classification threshold and historical applicability limitations; the operator-specific schedule is distinguished from transfer triggers. No current legal applicability determination is asserted.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068", "p-7070783f5b21753df632941f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626b95a9c550efcb30e39df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I annex 1 complete applicable rubric and exclusions; modern DABM column 8; complete Soil Decree event-specific exemptions, as bounded in the corrected record."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted correction of the open minor finding, not independent review or final readiness attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    },
+    {
+      "command": "Remote validate.proposition fr-81d25f7e-608e-4d16-9013-a7dc1b0ee062",
+      "kind": "SCHEMA",
+      "result": "PASS",
+      "detail": "Inline candidate, schema/evidence/graph 1/1 valid, zero errors; binding 3303877fc166a6fc80b27361625df389628b62206fc720342e8fe781c77f0563"
+    },
+    {
+      "command": "Remote validate.history fr-81d25f7e-608e-4d16-9013-a7dc1b0ee063",
+      "kind": "OTHER",
+      "result": "PASS",
+      "detail": "No history errors; IMPROVEMENT chain required and provided by this result."
+    }
+  ],
+  "notes": "Factory claim fence 116. Independent final review still required on the changed digest. No rule activation."
+}
