@@ -201,6 +201,7 @@ class FakeGitHub:
         self.behind, self.jobs, self.annotations, self.refs, self.factory_runs = {}, {}, {}, set(), []
         self.next_run, self.fail_compare = 100, set()
         self.refuse_approve = False
+        self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
             mergeable=True, files=("frontend/x.ts",), fork=False, state="blocked"):
@@ -228,6 +229,7 @@ class FakeGitHub:
 
     def api(self, method, path, body=None, token=None):
         self.calls.append((method, path, body, token))
+        path_query = path
         path = path.split("?")[0] if not path.startswith("/pulls?") else path
         if path == "/rules/branches/main":
             return self.rules
@@ -239,7 +241,9 @@ class FakeGitHub:
             head = path.split("...")[1]
             if head in self.fail_compare:
                 raise RuntimeError("compare unavailable")
-            return {"behind_by": 0 if self.main == "m0" else self.behind.get(head, 0) or 1}
+            if self.main == "m0" or head in self.up_to_date:
+                return {"behind_by": 0}
+            return {"behind_by": self.behind.get(head, 0) or 1}
         if path == "/actions/runs":
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs
                                       if r.get("conclusion") == "action_required"]}
@@ -290,6 +294,9 @@ class FakeGitHub:
                     raise q.urllib.error.HTTPError(path, code, "refused", {}, __import__("io").BytesIO(text))
                 return {}
         if parts[0] == "issues":
+            if method == "GET":
+                name = q.urllib.parse.unquote(path_query.split("labels=")[1].split("&")[0])
+                return [] if "page=2" in path_query else [i for i in self.closed if name in q.labels(i)]
             return None
         if parts[0] == "contents":
             name = "/".join(parts[1:])
@@ -325,6 +332,9 @@ class FakeGitHub:
 
     def reruns(self):
         return [c[1] for c in self.calls if c[1].endswith("/rerun-failed-jobs")]
+
+    def deleted_labels(self):
+        return [c[1] for c in self.calls if c[0] == "DELETE" and "/labels/" in c[1]]
 
     def updates(self):
         return [c[1] for c in self.calls if c[1].endswith("/update-branch")]
@@ -698,6 +708,74 @@ class QueueSimulation(unittest.TestCase):
             text = file.read()
         self.assertIn("| #1 | `queue:blocked` | CI failed in https://github.example.invalid/runs/", text)
         self.assertIn("| #2 | `merge` |", text)
+
+    def test_in_flight_pr_goes_first_and_reserves_the_merge(self):
+        # Root cause of 14 Dec 2026: an older PR labelled after a younger one was synchronized past the PR in flight,
+        # and an up-to-date PR could merge while the head's CI or Factory sync was pending, invalidating that work.
+        self.gh.add(1, behind=2)                      # older, behind main
+        self.gh.add(2, ci="success")                  # younger, synchronized, CI running
+        self.gh.runs["h2"][-1].update(status="in_progress", conclusion=None, created_at="2026-12-14T11:50:00Z")
+        self.gh.add(3)                                # up to date and green
+        self.gh.main = "m1"
+        self.gh.up_to_date |= {"h2", "h3"}
+        self.sweep()
+        self.assertEqual(self.gh.updates(), [])
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.decisions(1)[0][0], "queue:stale")
+        self.assertIn("waits for #2", self.decisions(3)[0][1])
+        # The head's CI passes: it merges, and only then does the queue move on.
+        self.gh.runs["h2"][-1].update(status="completed", conclusion="success")
+        self.sweep()
+        self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
+
+    def test_pending_factory_sync_reserves_the_merge(self):
+        self.publication(1)
+        self.gh.main = "m1"
+        self.sweep()  # files publish.sync for #1 onto m1
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        # A PR that is up to date and green arrives while the sync is pending: the publication, still behind main,
+        # keeps its place, and the newcomer does not merge past it and invalidate the sync's checks.
+        self.gh.add(2)
+        self.gh.up_to_date.add("h2")
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.decisions(1)[0][0], "queue:stale")
+        self.assertIn("waits for #1", self.decisions(2)[0][1])
+
+    def test_obsolete_labels_are_removed(self):
+        self.gh.add(1, labels=("queue:stale",))                     # left the queue
+        self.gh.add(2, labels=(q.READY, "queue:blocked"), ci="failure")  # still queued: keeps its state
+        self.gh.closed = [{"number": 9, "labels": [{"name": q.READY}, {"name": "queue:waiting"}]}]
+        self.sweep()
+        deleted = self.gh.deleted_labels()
+        self.assertIn("/issues/1/labels/queue%3Astale", deleted)
+        self.assertIn("/issues/9/labels/queue%3Aready", deleted)
+        self.assertIn("/issues/9/labels/queue%3Awaiting", deleted)
+        self.assertFalse([d for d in deleted if d.startswith("/issues/2/")])
+        # A dry run reports and removes nothing.
+        self.gh.calls.clear()
+        os.environ["QUEUE_ENABLED"] = ""
+        self.sweep()
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.assertTrue(any("obsolete queue labels" in n for n in self.notices))
+
+    def test_merged_pr_loses_every_queue_label(self):
+        self.gh.add(1, labels=(q.READY, q.PRIORITY, "queue:waiting"))
+        self.sweep()
+        self.assertEqual(sorted(self.gh.deleted_labels()), [
+            "/issues/1/labels/queue%3Apriority", "/issues/1/labels/queue%3Aready", "/issues/1/labels/queue%3Awaiting"])
+
+    def test_unknown_mergeability_of_an_up_to_date_pr_wakes_the_queue_without_holding_it(self):
+        with tempfile.NamedTemporaryFile("r+") as output:
+            os.environ["GITHUB_OUTPUT"] = output.name
+            try:
+                self.gh.add(1, mergeable=None)
+                self.gh.add(2)
+                self.sweep()
+                self.assertIn("followup=true", output.read())
+            finally:
+                os.environ.pop("GITHUB_OUTPUT")
+        self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
 
     def test_factory_outcomes(self):
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": True}})[0], "queue:waiting")
