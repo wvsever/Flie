@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
   "kind": "deadline",
   "title": "REACH Article 39(2) — downstream-user Article 38 deadline",
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Binnen zes maanden na ontvangst van een registratienummer dat hun door hun leveranciers in een veiligheidsinformatieblad wordt meegedeeld, moeten de downstreamgebruikers aan de voorschriften van artikel 38 voldoen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-687c240e00982f442c81be8f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-687c240e00982f442c81be8f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
     }
   ],
   "actor": {
@@ -31,26 +51,27 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "timing": [
     {
       "text": "Within six months of receipt.",
       "evidenceIds": ["e1"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "limitations": [
-    "Check the Article 38 reporting triggers and exemptions, including the specific-use quantity threshold; do not generate a universal reporting obligation.",
+    "The six-month period after receipt of the registration number applies only to obligations triggered under Article 38; it does not restart for later changes to previously reported information (Article 38(3)).",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "a8ae95a99906488824022c920500a55fb2b8622341229f0612eb5c0479a541a0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 39 of REACH was read with art. 38, including the 1-tonne exemption of art. 38(5); the six-month period after receiving a registration number in a safety data sheet is quoted as written. It applies to a company as downstream user only where art. 38 applies to it."
-  }
+  "review": null
 }
