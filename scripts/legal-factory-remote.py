@@ -190,23 +190,24 @@ def cmd_sweep(args):
 
 def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
-    the new requests' blobs only; write pending=<n> to $GITHUB_OUTPUT when it is set. Lets the serialized job skip
-    its setup when a push carried only read-only requests."""
+    the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
+    A push router can classify its branch in one scan, before either execution lane is queued."""
     fetch_main(args)
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     pattern = f"refs/heads/{args.branch}" if args.branch else f"refs/heads/{remote.REQUEST_PREFIX}*"
     heads = [line.split() for line in git("ls-remote", "--heads", args.remote, pattern).splitlines()]
-    pending = 0
+    counts = {"read-only": 0, "serialized": 0}
     for sha, ref in heads:
         branch = ref[len("refs/heads/"):]
         git("fetch", "--quiet", "--no-tags", args.remote, f"+{ref}:refs/remotes/{args.remote}/{branch}")
-        pending += sum(1 for _, _, raw in requests_at(sha, answered)
-                       if args.lane == "all" or remote.lane_of(raw) == args.lane)
+        for _, _, raw in requests_at(sha, answered):
+            counts[remote.lane_of(raw)] += 1
+    pending = sum(counts.values()) if args.lane == "all" else counts[args.lane]
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"pending={pending}\n")
+            out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n")
     return 0
 
 
