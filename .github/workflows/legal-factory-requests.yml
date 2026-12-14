@@ -13,9 +13,11 @@
 # - read-only: validation, bundles, sources, queue views and metrics. One run per request branch at a time, branches in
 #   parallel, so a session's validation never waits behind another session's publication. Only the pushed branch is
 #   answered; responses are write-once, so a race with another run stores one answer.
-# - serialized: claims, submissions and publication. One run at a time over all request branches, as before; on a push
-#   it first counts unanswered state-changing requests and skips its setup when there are none.
+# - serialized: claims, submissions and publication. One run at a time over all request branches, as before.
+# A lightweight read-only router counts both lanes on the pushed branch before scheduling either execution job.
+# A failed or incomplete routing check falls back to both lanes. The serialized sweep rechecks the global backlog.
 # The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
+# A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
 
 on:
@@ -29,9 +31,37 @@ permissions:
   contents: read
 
 jobs:
+  route:
+    name: Classify unanswered factory requests
+    if: github.event_name == 'push' && github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      read_only: ${{ steps.pending.outputs.read_only }}
+      serialized: ${{ steps.pending.outputs.serialized }}
+    steps:
+      - name: Check out main, not the request branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: Count unanswered requests of both lanes on the pushed branch
+        id: pending
+        env:
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH"
+
   read-only:
     name: Answer read-only legal factory requests
-    if: github.event_name == 'push' && github.event.deleted != true
+    needs: route
+    # Fail open for an infrastructure failure or missing output, never for a deleted branch.
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' && github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.read_only != '0')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -52,12 +82,8 @@ jobs:
       - name: Ensure PDF text extractor is available
         run: |
           # Without pdftotext every PDF-sourced evidence check fails; try the runner's package lists before updating.
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
 
       - name: Restore evidence, extraction and context caches
@@ -82,6 +108,12 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH"
 
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success()
+        run: python3 scripts/legal-index.py --prune-extractions
+
       - name: Fingerprint the caches
         id: fingerprint
         if: success()
@@ -103,7 +135,12 @@ jobs:
 
   execute:
     name: Answer legal factory requests
-    if: github.event_name != 'push' || github.event.deleted != true
+    needs: route
+    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    if: >-
+      always() && !cancelled() &&
+      (github.event_name != 'push' || (github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     concurrency:
@@ -139,12 +176,8 @@ jobs:
       - name: Ensure PDF text extractor is available
         if: github.event_name != 'push' || steps.pending.outputs.pending != '0'
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
 
       - name: Restore evidence, extraction and context caches
@@ -177,6 +210,12 @@ jobs:
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" sweep
           fi
 
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success() && (github.event_name != 'push' || steps.pending.outputs.pending != '0')
+        run: python3 scripts/legal-index.py --prune-extractions
+
       - name: Fingerprint the caches
         id: fingerprint
         if: success() && (github.event_name != 'push' || steps.pending.outputs.pending != '0')
@@ -195,3 +234,30 @@ jobs:
             .cache/legal-context
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
+  start-publication-ci:
+    # Pull-request runs triggered by this workflow's pushes wait for approval, so the required check never reaches a
+    # publication branch. Start CI on each such branch head through workflow_dispatch, which the token may trigger.
+    name: Start CI on publication branches
+    needs: execute
+    # A skipped/cancelled pending executor cannot have published anything. Recover partial failures and manual sweeps.
+    if: always() && !cancelled() && (needs.execute.result == 'success' || needs.execute.result == 'failure')
+    concurrency:
+      group: legal-factory-publication-ci
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Dispatch CI where the head has no usable run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/dispatch-publication-ci.py

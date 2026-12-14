@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d9d7a317659f002dc89ab8d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1002-20261213-parallel"
+  },
+  "baseCommit": "728696bd6e81135e6dafebef4caaccfc585c3421",
+  "startedAt": "2026-12-13T19:21:04Z",
+  "completedAt": "2026-12-13T21:06:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95",
+    "lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d",
+    "lk-4fbbdb83-e95a-4326-9873-ebf875114dda"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95",
+      "inputSha256": "b2ffc9d75f5677c432a0ad4368be4375be26c98481850c4873a4d5f961de63c2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived article binds recognised inspection institutions, not carriers. The previous rejection solely on product relevance overlooks the indirect relevance of prompt document issuance to a Belgian construction company whose vehicle requires ADR approval. The archived wording itself is supported.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Preserve actor, distinguish inspection document from type approval, classify conditional indirect construction relevance rather than a carrier duty.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived article includes an explicit Brussels repeal marker effective 27 October 2022. Current regional applicability and the applicable ADR vehicle categories have not been established by the archived evidence.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Archive and verify current regional successor provisions and ADR 9.1.3.1/9.1.3.5; restrict the present proposition to its archived context until then.",
+          "resolution": "OPEN",
+          "missingSource": "Brussels Government Decree 22 September 2022, current Flemish and Walloon versions, current ADR Part 9."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b7f18e20819c5924a6e2f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe0a396468009bb39de215ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7308e6b722532adde64902fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current version-bound regional successor legislation and ADR Part 9 not fully verified in archive."
+      ],
+      "registerLinks": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment of the archived claims. Previous formal decision was read. Findings identify verifiable scope and context defects; not a PASS or full legal validation. Preserve original rejection and route any correction through LR7 remediation."
+    },
+    {
+      "propositionId": "lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d",
+      "inputSha256": "ddd067c048dca07126bf048c21192cd4f274360f93e0759cd6d3e11813595462",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 49(3) explicitly limits the duty to high-risk systems listed in Annex III. The structured conditions are empty and the action and timing do not state that trigger; the existing exception alone cannot prevent an overbroad interpretation.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Annex III high-risk classification trigger, retaining the point 2 exclusion. Note paragraphs 4 and 5 separate restricted database and national registration; verify Article 6 classification and applicable transitional dates.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The actor explicitly includes persons acting on behalf of public authorities. A private construction company could be in that role, but a public contract by itself does not establish it.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record conditional construction relevance without asserting actual applicability or altering the formal rejection automatically.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4610159d3ebe1733394d90a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1598328f41fd4dd23bbbe33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full original Article 113/111 transition context and authentic amendments, Annex III classification and scenario-specific role analysis remain incomplete; no current effective duty attested."
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment of the archived claims. Previous formal decision was read. Findings identify verifiable scope and context defects; not a PASS or full legal validation. Preserve original rejection and route any correction through LR7 remediation."
+    },
+    {
+      "propositionId": "lk-4fbbdb83-e95a-4326-9873-ebf875114dda",
+      "inputSha256": "f4e81d18cfb758de9ca116443955df89ff5d9c9a8437538959fe94e8ac234224",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 27(3) refers to an assessment under paragraph 1. The actor merely references that paragraph and the conditions array is empty. The same archived passage states the Article 6(2) trigger, point 2 exclusion and precise categories of deployers. These must be explicit or graph-linked to avoid overbroad notification.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind exact paragraph 1 evidence to actor, system classification and exclusion; preserve paragraph 3 possible Article 46(1) waiver, distinguish paragraph 2 reuse and update context and paragraph 4 DPIA cross-references. Verify transition and full Article 46 context before approval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Paragraph 1 includes private entities providing public services, not every private construction company. Conditional relevance is possible and the categorical product-scope rejection should be reassessed independently.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain as conditional or contextual research with specific role and high-risk system facts; ordinary construction work alone is insufficient.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00337c731c9b9f7c110fa370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae321e69025d5cc91ee3d826",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Article 46(1), Article 111/113, authentic amending act and Annex III implementation context not fully verified; no current legal force attested."
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment of the archived claims. Previous formal decision was read. Findings identify verifiable scope and context defects; not a PASS or full legal validation. Preserve original rejection and route any correction through LR7 remediation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 86d2b3a20c7b1037adfa36c189209fa0634c0625",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 19.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 86d2b3a20c7b1037adfa36c189209fa0634c0625",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.6
+    }
+  ],
+  "notes": "Targeted reassessment using actual archived article passages and context excerpts; incomplete cross-reference and current regional/transition verification explicitly recorded. Bundle checks run at 86d2b3a; digest-bound validation on 0c559208 passed all three; no changed record identified in latest main read. No legal approval, no proposition writes, no release of restrictions. Same conversation as earlier P1-002 work, never independent reviewer of its authored changes."
+}

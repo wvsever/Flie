@@ -71,8 +71,13 @@ def acquire(source, output, hosts):
         publisher = urllib.parse.urlsplit(source["url"])
         if publisher.hostname == "publications.europa.eu" and publisher.path.startswith("/resource/celex/"):
             # Official Publications Office REST interface (not the EUR-Lex browser).
-            headers.update({"Accept": "application/xhtml+xml", "Accept-Language": "eng",
+            languages = urllib.parse.parse_qs(publisher.query).get("language", ["eng"])
+            if len(languages) != 1 or languages[0] not in ("eng", "nld", "fra", "deu"):
+                raise ValueError("unsupported or ambiguous Cellar language")
+            requested_language = languages[0]
+            headers.update({"Accept": "application/xhtml+xml", "Accept-Language": requested_language,
                             "Accept-Max-Cs-Size": str(LIMIT)})
+            result["requestedLanguage"] = requested_language
         req = urllib.request.Request(source["url"], headers=headers)
         with urllib.request.build_opener(Redirects(hosts)).open(req, timeout=25) as response:
             data = response.read(LIMIT + 1)
@@ -89,6 +94,19 @@ def acquire(source, output, hosts):
             ext = "html"
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)
+            if result.get("requestedLanguage"):
+                # The Official Journal XHTML carries an explicit two-letter language
+                # marker. A successful HTTP status does not establish language identity.
+                expected = {"eng": "EN", "nld": "NL", "fra": "FR", "deu": "DE"}[result["requestedLanguage"]]
+                marker = re.search(r"""<p\b[^>]*class=["']oj-hd-lg["'][^>]*>\s*([A-Z]{2})\s*</p>""",
+                                   head, flags=re.I)
+                if marker:
+                    actual = marker.group(1).upper()
+                    result["documentLanguage"] = actual
+                    if actual != expected:
+                        return dict(result, outcome="REJECTED", reason="official journal language mismatch")
+                elif result["requestedLanguage"] != "eng":
+                    return dict(result, outcome="MANUAL_REVIEW", reason="requested language not verified")
             if (title and BLOCK_PAGE.search(title.group(1))) or (
                 len(data) < 12000 and BLOCK_PAGE.search(head)
             ):
