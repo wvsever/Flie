@@ -1,0 +1,224 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T08:43:24Z",
+  "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "requestCommit": "4eecade05159fc47f1ab19010c26c10a7fcfd144",
+  "runAttempt": "1",
+  "runId": "49246755855",
+  "startedAt": "2026-12-14T08:43:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-02178abd-750b-44c8-8838-1c08ddfa23e9",
+ "requestSha256": "4e1645f0c6f408dc27c987b0bff94ee6af09e9da33759de215592d1c35ffaf44",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1fef86aa455b41e881234898d95f84ebdf2a0b6d008030acaa1b5ee6dfd0e518",
+   "digestVersion": "2",
+   "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "mainCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "propositionDigests": {
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe": "e96afc90248fc35dd9bdf04e444fbc264070baf5c80e3f11cbcba46f9cc1e293"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "faed83687e9ce0694a41702f130cd83f42d5adb5",
+    "kind": "branch",
+    "mergeBase": "209a072319a487b16472bfba49b78b6533bac7e7",
+    "ref": "refs/pull/237/head"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "changeKinds": [
+   "propositions",
+   "results"
+  ],
+  "changedFiles": 2,
+  "changedPropositions": 1,
+  "deletedPropositions": [],
+  "diagnostics": [],
+  "historyOk": true,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "be2ea381c1b684ec87b470f84dbae5ba81a133286e21a2186744ee857f772b97",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest be2ea381c1b6; this record has e96afc90248f",
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e96afc90248fc35dd9bdf04e444fbc264070baf5c80e3f11cbcba46f9cc1e293",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-879fd3386b558db11de6aacb",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-64c719cdb0e952b9cd0d51e9",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a42a60bcfe9dbc152f0f14db",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a42a60bcfe9dbc152f0f14db",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "valid": true
+   }
+  ],
+  "results": [
+   {
+    "diagnostics": [],
+    "path": "docs/legal-knowledge/review/results/lp-fe16f617c69a22c032a8a62a-IMPROVEMENT-run-gpt62-issue232-20261211.json",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr237-fix-20261214",
+ "status": "OK"
+}
