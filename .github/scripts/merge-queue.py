@@ -207,8 +207,15 @@ def relevant_runs(runs, head, branch):
 
 
 def latest_run(runs, head, branch):
-    """The newest CI run of this exact head, or None."""
-    return max(relevant_runs(runs, head, branch), key=lambda r: (r["created_at"], r["id"]), default=None)
+    """The CI run that decides this exact head, or None: the newest pull_request run while it is unfinished
+    (GitHub expects the required check from it, and a re-run or an approval keeps its original created_at,
+    so a dispatched run started meanwhile looks newer: #301, 14 Dec 2026), otherwise the newest run."""
+    relevant = relevant_runs(runs, head, branch)
+    pull = max((r for r in relevant if r["event"] == "pull_request"), key=lambda r: (r["created_at"], r["id"]),
+               default=None)
+    if pull and pull["status"] != "completed":
+        return pull
+    return max(relevant, key=lambda r: (r["created_at"], r["id"]), default=None)
 
 
 def ci_state(runs, head, branch):
