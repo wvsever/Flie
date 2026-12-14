@@ -1,0 +1,228 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:04:52Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "6762b19ccb01c5531b3f61d1a9d01224b5daf502",
+  "runAttempt": "1",
+  "runId": "49271497891",
+  "startedAt": "2026-12-14T11:04:46Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a67cda2b-773c-4d33-9441-2432680051cc",
+ "requestSha256": "32431b246a2aabbe200319826b14092d06ba28c7f128a73f2e339c47171e5dbe",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3c1c5f7f24b8626727b72df3358264d0898f11cce935e14bb5270a75aec27ac1",
+   "digestVersion": "2",
+   "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "mainCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "propositionDigests": {
+    "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+    "lk-146e1294-d361-4c8e-b2f7-29b0214de26d": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+    "lk-9a881bc3-2435-42e8-9771-b639af403985": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+    "lk-d64b0423-acfd-40ea-831e-8f641577cd55": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "29ec5cd5035a9a089d73bf6be478d07026a95be579e1bf37526217e8d8978ff1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "eff70f734bc52e34fa2e42e0d86af7e2920abd52a5b7da386dc4493d7161bff6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest eff70f734bc5; this record has b2a6d20a6cfe",
+      "propositionId": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-36820576ea170b3643b8cb3e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-36820576ea170b3643b8cb3e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-36820576ea170b3643b8cb3e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f87b2d4684429a8584d3ed2e",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ae91113d6c8c4e644e2676bc",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cc13cf36c1570ce8cb21973c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+    "valid": true
+   },
+   {
+    "currentDigest": "388fd197d054d3f5e417db53b65342e449ac9a7490eeb4a75a701da24916620c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 388fd197d054; this record has 8aec04e716e3",
+      "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-effa814110725614d92b5dd0",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-effa814110725614d92b5dd0",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+    "valid": true
+   },
+   {
+    "currentDigest": "161f147fd66cea34d71498cc7e6a6a994a20e98e93feb79fa2824c93319f47e0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 161f147fd66c; this record has 2470374ee263",
+      "propositionId": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d2f452e1c888b94acbdb2224",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c0c51eff8096def971976610",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2f452e1c888b94acbdb2224",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+    "valid": true
+   },
+   {
+    "currentDigest": "f5056552139eff7e9e2752e2046b9f8d95d39e4919601d245c34ea316f8ac127",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f5056552139e; this record has ffec42d601c8",
+      "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2b5f49dfadf0fa5609b2a157",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-76c460d044b3095ff0fe23f4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2b5f49dfadf0fa5609b2a157",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2b5f49dfadf0fa5609b2a157",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1013-20261213-1922",
+ "status": "OK"
+}
