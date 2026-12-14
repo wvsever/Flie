@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005",
+  "kind": "obligation",
+  "title": "VLAREM II art. 5.53.6.2.8: stop groundwater extraction for aquifer thermal energy storage if reinjection is impossible",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-156ccb088070e1dec37d9399",
+      "versionId": "",
+      "versionStart": "2012-03-31",
+      "versionEnd": "",
+      "quote": "Als de herinjectie van het opgepompte grondwater, al dan niet tijdelijk, niet mogelijk is, wordt het oppompen van het grondwater stopgezet."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-environment-technical-update-decree-2011-12-23",
+      "sourceSha256": "e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc",
+      "passageId": "p-d26e332471a13b3e609ea527",
+      "versionId": "",
+      "versionStart": "2012-03-31",
+      "versionEnd": "",
+      "quote": "Grondwaterwinningen voor thermische energieopslag in watervoerende lagen met inbegrip van terugpompingen"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-74a4d3aa84c8c915f402644f",
+      "versionId": "",
+      "versionStart": "2012-03-31",
+      "versionEnd": "",
+      "quote": "Voor inrichtingen die voor 1 januari 2012 vergund zijn, gelden de verplichtingen, vermeld in deze onderafdeling, vanaf 1 januari 2015."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-284b0a5087c1acc8ee9a0d63",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze onderafdeling zijn van toepassing op de activiteiten, vermeld in subrubriek 53.2 van de indelingslijst."
+    }
+  ],
+  "actor": {
+    "text": "Operator of groundwater extraction for thermal energy storage in aquifers, including reinjection, within subsection 5.53.6.2.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Stop pumping groundwater.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Extraction is within subsection 5.53.6.2 for thermal energy storage in aquifers, including reinjection.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Reinjection of the extracted groundwater is impossible, even temporarily.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "For installations permitted before 1 January 2012, the subsection's obligations applied from 1 January 2015.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Article 137 of the decree of 23 December 2011 explicitly gives subsection 5.53.6.2 the thermal-energy-storage scope. Article 5.53.6.2.8 and transitional article 5.53.6.2.10 are present in the dated 10 December 2026 consolidation. The decree of 21 June 2024 amends neighbouring articles 5.53.6.2.1–.3, .5–.7 and .9, not .8 or .10; its relevant changes apply from 8 April 2025.",
+    "Negative scenario: ordinary construction dewatering under subrubric 53.2 is not this aquifer thermal energy storage duty. No assertion about its separate reinjection or discharge obligations. Specific permit terms must be checked; no executable rule."
+  ],
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "applicability": {
+    "status": "VERIFIED",
+    "jurisdiction": "BE-VLG",
+    "actors": ["Operator of aquifer thermal energy storage groundwater extraction"],
+    "activities": ["Thermal energy storage in aquifers, including reinjection"],
+    "evidenceIds": ["e1", "e2", "e4"],
+    "limits": "Ordinary construction dewatering is regulated in separate subsection 5.53.6.1 under subrubric 53.2. Installation classification and individual permits still require verification."
+  },
+  "coverage": {
+    "context": {
+      "status": "PARTIAL",
+      "justification": "Amending act scope, separate dewatering subsection, transitional article and dated consolidated text read; full annex classification and permit conditions not assessed.",
+      "passageIds": [
+        "p-d26e332471a13b3e609ea527",
+        "p-156ccb088070e1dec37d9399",
+        "p-74a4d3aa84c8c915f402644f",
+        "p-284b0a5087c1acc8ee9a0d63",
+        "p-254961fb413c4461ed2d8e4b",
+        "p-63b61baedf5dbccb89b483dc"
+      ]
+    }
+  }
+}

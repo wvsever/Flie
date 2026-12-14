@@ -1,0 +1,743 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-581c9cd3b827be36710116f5",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-01-b"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:37:07Z",
+  "completedAt": "2026-12-13T09:47:34Z",
+  "items": [
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "propositionSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Actor (RSZ as controller), object of processing and the three alternative start points of the maximum three-year retention match art. 30bis § 7/1 in the future-law version of the consolidated Act (Dutch).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-932230bae82cddc3a1f7442d"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes e1-e3 entail actor, processing object and retention claims; the entry-into-force claim sits in a limitation and is supported by footnote 16 of the future-law version (W 2024-05-15/19, art. 203, in force 01-01-2027), which I read in the archived HTML but which the record does not cite as evidence.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-932230bae82cddc3a1f7442d", "p-2cb6eaeb3ed75a7ea7fd01ac"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the middle sentence of § 7/1 (data collected and processed for the purposes described in the article) and does not cite the footnote as evidence for future force; limitation attributes the date to project notes although footnote 16 states it."
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "§ 7/1 appears only in the 'Art. 30bis TOEKOMSTIG RECHT' version; footnote 16 gives W 2024-05-15/19 art. 203 with entry into force 01-01-2027, after the as-of date. Art. 204 of the amending act allows an earlier royal-decree date; no such decree was found in the archive (Justel annotation says 01-01-2027).",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-932230bae82cddc3a1f7442d", "p-2cb6eaeb3ed75a7ea7fd01ac"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Applies to RSZ as controller of declaration-of-works data, Belgian federal law.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-932230bae82cddc3a1f7442d"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (RSZ), one consequence (retention limit for the § 7 data), the processing object being its scope.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "uniqueness": {
+          "value": "DUPLICATE",
+          "rationale": "Same § 7/1 rule as lk-e77c778a-4a46-495b-9a25-6b4567d86d1e, which cites the amending act art. 203 and its entry-into-force art. 204 directly; semantic content identical (processing object plus three-year retention by RSZ)."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds RSZ only; tells a construction company how long RSZ keeps its declaration-of-works data, no duty or right for the company. Does not set Flie's own retention."
+          }
+        }
+      },
+      "remediation": "SEMANTIC_MERGE",
+      "passages": [
+        "p-932230bae82cddc3a1f7442d",
+        "p-2cb6eaeb3ed75a7ea7fd01ac",
+        "p-2c5f937d295b9ef02b8dfd34",
+        "p-2d116f1cb6561a70e0193a9f"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "subcode": "DUPLICATE",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicates lk-e77c778a-4a46-495b-9a25-6b4567d86d1e (same § 7/1, cited from the amending act)."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds RSZ only; contextual knowledge for construction."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Future-force date is attributed to project notes; footnote 16 of the archived future-law version (W 2024-05-15/19, art. 203, in force 01-01-2027) states it and could be cited."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: quotes right but the paragraph binds only RSZ as controller and gives a company no duty. Verified: actor is RSZ; legally correct, relevance-only rejection, not a legal defect."
+      },
+      "canonicalId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "notes": "Read § 7/1 and footnotes 1-16 of Art. 30bis TOEKOMSTIG RECHT in legal-sources/social-security-act-1969.html; current in-force version has no § 7/1."
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "propositionSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Accurately describes the report to the King and preamble: a pending bill/programme law planned to suspend the fiscal withholding on invoices (preamble: and resulting joint liability) for about a year until SPF Finances can publish tax debts in line with the 1992 privacy law; the decree keeps the implementing provisions because the suspension is temporary (Council of State remark 3°). Verified in French and Dutch columns of pages 24-25 and the preamble.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "passageIds": [
+            "p-01fb4e9221323c1c0ea5c5c8",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-1c7f16d32d3806bef7ad35ec",
+            "p-bfdb6a02625dc0f8e2a21399",
+            "p-aae736c5d95667989f3d3104",
+            "p-d988675a2a09a95dca765643"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes are short fragments but, read in context, entail every claim; the French 'abrogation'/Dutch 'opschorting' difference is disclosed.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The record correctly flags that the act enacting or lifting the suspension is not archived; its historical outcome (withholding now under Recovery Code art. 53/54-55 WMGI) is only noted from guidance."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Explanatory report and preamble have no normative force of their own; whether the announced suspension was enacted and when it ended was not verified from a legal instrument."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Combines the planned suspension (with its duration and condition) and the decision to keep the implementing provisions despite the Council of State remark."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical explanatory material about the 2008 withholding regime for construction; no current duty or right for a company."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-01fb4e9221323c1c0ea5c5c8",
+        "p-189afc8ccc76624d88bdc10b",
+        "p-1c7f16d32d3806bef7ad35ec",
+        "p-bfdb6a02625dc0f8e2a21399",
+        "p-aae736c5d95667989f3d3104",
+        "p-d988675a2a09a95dca765643"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Spent historical explanatory text; no current construction duty."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Two distinct statements (planned suspension; retention of implementing provisions) in one record."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "subcode": "MISSING_SOURCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The act that enacted or lifted the suspension is not archived.",
+          "missingSource": "Programme/various-provisions act of late 2007 enacting the suspension and the later act lifting it"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: quotes match but the plan is spent and the withholding now rests on the Recovery Code. Verified: non-operative explanatory text describing a spent 2007-2008 plan; content correct."
+      },
+      "notes": "Historical-only; keep as contextual history if retained."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "propositionSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 3 § 2 as first published: application to the chair of the commission of the domicile/seat/main establishment/partner's domicile area; art. 2 § 5 applicants to the central registration commission.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-b4b412cdf72881d38420fedd"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes e1-e4 with the surrounding lines entail the routing rule.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-b4b412cdf72881d38420fedd"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits art. 3 § 1 (submission via the central IT platform through an enterprise counter) and the transitional derogation of art. 32 (direct submission to the commission until the platform was operational)."
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated text: arts. 4-18 repealed by KB 2012-08-03/08 from 1 September 2012, and art. 3 now carries a different meat-sector rule 'hersteld' by KB 2015-12-16/09 from 22 December 2015, so the original art. 3 § 2 no longer exists. The exact repeal annotation for the original art. 3 is not shown in the consolidation.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-5e7b6fdc69fb80c7804dd495"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (applicant), one action (address application to competent commission) with the art. 2 § 5 alternative.",
+          "evidenceIds": ["e1", "e4"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical: the contractor registration regime ended in 2012; no current duty."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-b4b412cdf72881d38420fedd",
+        "p-5e7b6fdc69fb80c7804dd495",
+        "p-630755c4783a8d3868fec2d9"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Repealed historical rule; correctly limited as historical."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "subcode": "MISSING_EXCEPTION",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 32 transitional derogation (direct submission until the central platform was operational) not recorded."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: quoted correctly but the registration regime was abolished from 1 September 2012. Verified in consolidated royal-decree-2007-12-27."
+      },
+      "notes": "Kind 'obligation' acceptable for the historical text."
+    },
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "propositionSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Quotes and attributions are exact (Vanrobaeys question: operational only end 2025, ONSS/RSZ IT developments; Houtmeyers: nothing yielded in 2024-2025, some millions from 2026). The title labels it the 'self-employed withholding obligation', but the quoted passage speaks of the withholding obligation and ONSS/RSZ IT work, not RSVZ; the attribution to the self-employed (RSVZ) withholding is an inference not shown in the quoted passage.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-75436baed82338201ac0123a", "p-448779aab39c9265d543089e"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes entail the statements; the identification as the self-employed withholding is not entailed by the cited quotes.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Parliamentary preparatory work; statements have no legal force."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Two statements by two different committee members (operational date; revenue forecast)."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "A 2023 forecast by a committee member, contradicted by later guidance; gives a construction company nothing to act on and must not be used as a start date."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-75436baed82338201ac0123a", "p-448779aab39c9265d543089e"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Non-normative parliamentary statement."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "subcode": "INCORRECT_SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title calls it the self-employed withholding obligation; the quoted question refers to ONSS/RSZ IT developments, so the RSVZ attribution is unsupported by the cited text."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two members' statements combined."
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Notes: only a committee member's forecast, unconfirmed by the minister. Verified: non-normative statement in preparatory work."
+      },
+      "notes": "Long limitations on 2026 guidance dates not assessed in depth; not needed for exclusion."
+    },
+    {
+      "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "propositionSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "As a statement of the first-published art. 31: § 7 does not apply to contractors without a subcontractor for works below EUR 25,000 excl. VAT. Correctly scoped as first publication; current text differs (EUR 30,000 / EUR 5,000 one single subcontractor, KB 2013-12-21/07 from 1 January 2014), disclosed.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-36eec66f7039f2e84b3645d6", "p-2846003fe10ab52a8ea7e457"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail actor, consequence and threshold.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Within the historical scope: art. 38 transitional scope is noted via related records and the successor is linked.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-36eec66f7039f2e84b3645d6", "p-5389eafb9fed0852c2824c93"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "EUR 25,000 wording replaced by KB 2013-12-21/07 art. 3 from 1 January 2014 (consolidated art. 31).",
+          "evidenceIds": ["e4"],
+          "passageIds": ["p-2846003fe10ab52a8ea7e457"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one exemption, one threshold.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "Historical version; current rule is the successor lk-a256f07f-419a-49f2-85e4-27c0093d0a9b, a different version, not a duplicate.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical threshold of a construction duty; the current threshold (successor record) is DIRECT, this version is history only."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-36eec66f7039f2e84b3645d6", "p-2846003fe10ab52a8ea7e457"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/quantities",
+          "explanation": "Superseded amount; successor linked."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: replaced from 1 January 2014; current threshold in another proposition (lifecycle SUPERSEDED with successor). Verified."
+      },
+      "notes": "Correctly handled as superseded history."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "propositionSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches article 1 as first published: activities under art. 400, 1° CIR 92 and art. 30bis § 1, 1° are those of art. 20 § 2 VAT royal decree no. 1.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-cf73224791fa23401e836c4a"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the definition.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 38 derogation (PC 124 scope until 31 May 2009) is only mentioned in limitations; the actor field names a chapter rather than an actor."
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated text: art. 1 replaced by KB 2013-07-17/22 from 1 September 2013 with a security-services rule; the works reference now sits in art. 30bis § 1 of the Act.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-e66fe06fdaeab2b70c6c0a6d"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Single definition.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical definition; the current works definition (art. 30bis § 1 of the Act) is covered elsewhere and is the construction-relevant rule."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-cf73224791fa23401e836c4a",
+        "p-e66fe06fdaeab2b70c6c0a6d",
+        "p-e912ae67d2080c9e4ec2ce1c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Replaced 2013; historical only."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: replaced from 1 September 2013; works scope now in statutes. Verified in consolidated art. 1."
+      }
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "propositionSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 38: by derogation from art. 1, for 1 January 2008 - 31 May 2009 the works under art. 30bis § 7 are those within PC 124's scope.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-5389eafb9fed0852c2824c93"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail derogation, period and scope.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "For the transitional scope read; art. 39 catch-up is a separate record.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-5389eafb9fed0852c2824c93", "p-e7c80fe78423304a83701d7e"]
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Own period ended 31 May 2009; article unchanged in consolidation and spent.",
+          "evidenceIds": ["e2"],
+          "passageIds": ["p-e7c80fe78423304a83701d7e"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One scope rule for one period.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Spent transitional scope of a construction duty; history only."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-5389eafb9fed0852c2824c93", "p-e7c80fe78423304a83701d7e"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Expired 31 May 2009."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: spent transitional provision. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "propositionSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 39: contractor engaged by the principal performing works under written contracts dated before 1 June 2009 that did not need declaring under art. 38 provides the art. 30-31 information before 1 August 2009, if the works will not be finished before 1 October 2009.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-78f66be892dbd91170cfacaf"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail actor, trigger, deadline and condition.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Within the article; links to art. 38 captured.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-78f66be892dbd91170cfacaf", "p-b10b1b65eda8deb8a7c67144"]
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Deadline 1 August 2009 passed; article spent though unrepealed in consolidation.",
+          "evidenceIds": ["e3"],
+          "passageIds": ["p-b10b1b65eda8deb8a7c67144"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one duty, one deadline, one condition.",
+          "evidenceIds": ["e1", "e3", "e4"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Spent 2009 catch-up duty of construction contractors; history only."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-78f66be892dbd91170cfacaf", "p-b10b1b65eda8deb8a7c67144"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Expired 2009 deadline."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: spent catch-up deadline. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "propositionSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 203 of the Act of 15 May 2024 inserts § 7/1: RSZ as controller processes identification data of principals, contractors and subcontractors, nature and place of works, kept at most three years after completion, end of proceedings or recovery of § 8 sums; art. 204: chapter 12 in force on a royal-decree date, at the latest 1 January 2027.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-2c5f937d295b9ef02b8dfd34", "p-2d116f1cb6561a70e0193a9f"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes e1-e4 entail all claims including the long-stop date.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the purpose sentence of § 7/1; the royal decree that might set an earlier date was not read (Justel annotation on the consolidated Act gives 01-01-2027)."
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Long-stop 1 January 2027 (art. 204) and Justel footnote 16 of the consolidated Act give entry into force 01-01-2027, after the as-of date; no earlier royal decree found in the archive.",
+          "evidenceIds": ["e4"],
+          "passageIds": ["p-2d116f1cb6561a70e0193a9f", "p-2cb6eaeb3ed75a7ea7fd01ac"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Binds RSZ, Belgian federal law.",
+          "evidenceIds": ["e1"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, retention limit for one processing.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b (consolidated Act); this record is the better canonical candidate because it cites the entry-into-force article."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds RSZ only; no duty or right of a construction company."
+          }
+        }
+      },
+      "remediation": "SEMANTIC_MERGE",
+      "passages": [
+        "p-2c5f937d295b9ef02b8dfd34",
+        "p-2d116f1cb6561a70e0193a9f",
+        "p-932230bae82cddc3a1f7442d",
+        "p-2cb6eaeb3ed75a7ea7fd01ac"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "subcode": "DUPLICATE",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Overlaps lk-5ecbc2c1-e122-4669-ac15-610ec208a24b; merge with this record as canonical."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "RSZ-only rule; contextual."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "subcode": "INCORRECT_ACTOR",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "Kind 'obligation' is RSZ's obligation, not the company's; limitation states this correctly."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: binds RSZ only, no duty or right for a company. Verified; relevance-only, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "propositionSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Faithful to the report to the King (section 6), but as an 'obligation' the condition 'only for sites from EUR 25,000 total invoice amount' misstates even the 2007 operative law: original art. 31 exempted only contractors without a subcontractor below EUR 25,000 excl. VAT; current art. 31 has EUR 30,000 / EUR 5,000 (one single subcontractor). 'Main contractor' simplifies the operative actor (contractor engaged by the principal, art. 30bis § 7). The limitations disclose these differences, but the claim fields still carry them.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e13", "e14"],
+          "passageIds": [
+            "p-189afc8ccc76624d88bdc10b",
+            "p-599b4848b7d9479eb122ba17",
+            "p-36eec66f7039f2e84b3645d6",
+            "p-2846003fe10ab52a8ea7e457"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes entail what the report says; they do not entail the threshold as a legal condition, which the operative art. 31 contradicts.",
+          "evidenceIds": ["e6"],
+          "passageIds": ["p-36eec66f7039f2e84b3645d6"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Operative arts. 30-31 and 39 not captured in the claims; current rules in other records."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Explanatory report without normative force; the described 2007-2009 arrangement is superseded (art. 31 amended from 1 January 2014)."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Bundles scope extension, electronic filing, actor, content, threshold, private-individual exception and the art. 38 transitional scope."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical description of the construction declaration of works; the current duty is DIRECT but is held in other records (art. 30 decree, art. 30bis § 7 Act, current art. 31)."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-189afc8ccc76624d88bdc10b",
+        "p-599b4848b7d9479eb122ba17",
+        "p-5389eafb9fed0852c2824c93",
+        "p-36eec66f7039f2e84b3645d6",
+        "p-2846003fe10ab52a8ea7e457"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "subcode": "INCORRECT_QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "'Only for sites with a total invoice amount of at least EUR 25,000' is not the law: original art. 31 exempted only contractors without a subcontractor below EUR 25,000 excl. VAT; current thresholds EUR 30,000 / EUR 5,000 (one single subcontractor)."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "subcode": "INCORRECT_ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Main contractor' is the report's wording; operatively the contractor engaged by the principal (and assimilated persons) declares."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Many distinct claims in one record."
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Historical explanatory text; current duty covered elsewhere."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes: describes the 2009 extension and a EUR 25,000 threshold never stated in that form operatively and replaced from 2014; current rules elsewhere. Verified; also carries an interpretation defect in the threshold condition (secondary reason)."
+      },
+      "notes": "Do not use as a current rule; if kept, reclassify as historical explanatory context."
+    }
+  ],
+  "notes": "LR7C-01 assessor lr7c-opus-01-b. No member is a wrongly rejected current construction obligation: six are spent/superseded historical texts or explanatory reports, two (§ 7/1 retention) bind RSZ only and duplicate each other, one is a non-normative committee statement."
+}

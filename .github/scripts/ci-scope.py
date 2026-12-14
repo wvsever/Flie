@@ -1,4 +1,13 @@
-"""Conservative PR and main push routing. Unknown inputs require full CI."""
+"""Conservative change routing for CI. Unknown inputs require full CI.
+
+- pull_request: the synthetic merge commit's tree against the PR base.
+- push to main: the pushed range, unless it was forced or cannot be verified.
+- workflow_dispatch on a branch other than main (the Legal Factory and the merge queue start CI this way on
+  publication and queued branches, ADR 0060): the branch head against its merge base with current main, the same
+  comparison a pull request shows. A dispatch on main, a dispatch with the `full` input, a head that is not the
+  dispatched commit, or a branch whose merge base with main cannot be found runs full CI.
+- merge_group and anything else: full CI.
+"""
 import json
 import os
 import re
@@ -66,6 +75,21 @@ def push_mode(event):
     return diff_mode(base)
 
 
+def dispatch_mode(env):
+    ref, sha = env.get("GITHUB_REF", ""), env.get("GITHUB_SHA", "")
+    if env.get("CI_FULL", "").lower() == "true" or not ref.startswith("refs/heads/") or ref == "refs/heads/main":
+        return "full"
+    if not re.fullmatch(r"[0-9a-f]{40}", sha) or git("rev-parse", "HEAD").decode().strip() != sha:
+        return "full"
+    main = git("rev-parse", "--verify", "origin/main^{commit}").decode().strip()
+    base = git("merge-base", main, "HEAD").decode().strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", base):
+        return "full"
+    if base != main:
+        print(f"Branch is behind main; classifying its own changes since merge base {base[:12]}", file=sys.stderr)
+    return diff_mode(base)
+
+
 def diff_mode(base):
     raw = git("diff", "--raw", "-z", "--no-renames", base, "HEAD")
     records = raw.split(b"\0")
@@ -88,11 +112,14 @@ def diff_mode(base):
 def main():
     mode = "full"
     event_name = os.environ.get("GITHUB_EVENT_NAME")
-    if event_name in ("pull_request", "push"):
+    if event_name in ("pull_request", "push", "workflow_dispatch"):
         try:
-            with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
-                event = json.load(file)
-            mode = pr_mode(event) if event_name == "pull_request" else push_mode(event)
+            if event_name == "workflow_dispatch":
+                mode = dispatch_mode(os.environ)
+            else:
+                with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
+                    event = json.load(file)
+                mode = pr_mode(event) if event_name == "pull_request" else push_mode(event)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             print(f"Change detection unavailable; full CI required: {exc}", file=sys.stderr)
     print(f"CI mode: {mode}")

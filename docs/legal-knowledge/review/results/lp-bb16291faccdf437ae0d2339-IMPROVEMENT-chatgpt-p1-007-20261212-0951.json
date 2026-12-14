@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bb16291faccdf437ae0d2339",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-007-20261212-0951"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:44:05Z",
+  "completedAt": "2026-12-14T08:44:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": ["lk-a6b0f73e-d5a8-4efb-9480-5b271b139872"],
+  "items": [
+    {
+      "propositionId": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+      "inputSha256": "677a8bc1863f4e49f889c1c6d9df5155f80ea0c9b067aae61b5a872052d54d72",
+      "outputSha256": "cdb3abe04b930e31d183be7d60abea2990b0bb6325deeba13c1fb458280a369f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 31(4) permits omission of an SDS for hazardous public-sale substances or mixtures only where sufficient accompanying information is provided and no downstream user or distributor requests the sheet. The record's empty structured exception and generic limitation omit a behavior-changing exception. A professional contractor buying a retail hazardous product may request the SDS; the supplier cannot then rely on the public-sale exception.",
+          "proposedCorrection": "Add Article 31(4) as a conditional, evidence-linked exception including the request override.",
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the exact Article 31(4) exception and its request override to the structured exceptions field, with evidence e3; preserved the underlying Article 31(1)(a) trigger and distinguished the supplier obligation from the contractor's role as recipient.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "unreadSources": [
+        "Full current multilingual amendment chain and Title IV applicability scope have not been independently established; findings concern exact archived Article 31 exceptions only."
+      ],
+      "notes": "Targeted correction only; no independent approval or readiness asserted. Current-digest schema, evidence, graph validation passed in fr-56c99494-4c4a-4b19-a16e-679b02450f04; history validation fr-245a53b5-aa63-4d7e-86a3-b7ccfb5b8245 confirms the required improvement chain. Full Article 31 context and current findings bundle read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Corrects one material finding published in PR #302. Exclusively claimed improvement package fence 88. The rejected Article 31(2) record remains excluded from ordinary planning; no change to that record."
+}

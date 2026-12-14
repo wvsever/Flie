@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
   "kind": "obligation",
   "title": "F-gas refillable container import documentation",
@@ -25,22 +25,32 @@
     "text": "Provide Article 11(4) declaration of conformity and documentary evidence of return arrangements for refilling to customs when submitting release for free circulation declaration.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Actual importer of Annex I or Annex II section 1 F-gases in refillable containers; declaration for release for free circulation.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "When the customs declaration for release for free circulation is submitted.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Check product classification, gas annex, role, exemptions, applicable implementing and delegated acts and subsequent amendments.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance only: the actual activity of a Belgian construction or HVAC undertaking determines whether it is an importer, exporter or supplier. Ordinary installation or intra-EU purchase does not automatically make it an importer/exporter. Check the actual transaction, product and gas classification, current legislation and applicable implementing acts. Research only; independent review required.",
+    "Primary source: Regulation (EU) 2024/573, https://eur-lex.europa.eu/eli/reg/2024/573/oj. Commission guidance (not binding): https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations_en.",
+    "Distinguish importing gas in refillable containers from importing pre-charged equipment; Article 23(8) governs the separate Article 19 documentation. Check the applicable declaration format and customs requirements."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "a5d87e2df483b8ca4521dfba5361822117b43d1e07dcbd8c4535704a852d0692",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 23(6) and Art. 11(4) of Regulation 2024/573 were read and the quote matches, but it binds importers of F-gases in refillable containers at customs clearance. Rejected as of no use to a construction or field-service company running Flie."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "evidenceIds": ["e1"],
+      "note": "Article 23(6) refers to the declaration and binding refill return arrangements under Article 11(4)."
+    }
+  ]
 }
