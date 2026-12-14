@@ -12926,7 +12926,7 @@
    "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
    "claimedAt": "2026-12-14T20:32:09Z",
    "completion": null,
-   "expiresAt": "2026-12-14T21:32:09Z",
+   "expiresAt": null,
    "fence": 200,
    "heartbeatAt": "2026-12-14T20:32:09Z",
    "history": [
@@ -12938,6 +12938,14 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-8c43f71b-7d4a-493c-9e82-c628f519b001",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-14T21:33:39Z",
+     "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -12965,7 +12973,7 @@
    "packageId": "lp-c00f3f3fcbff53b1b222f4f7",
    "role": "REVIEWER",
    "session": "chatgpt-20261214-nearready-1745",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -13107,7 +13115,7 @@
    "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
    "claimedAt": "2026-12-14T20:33:28Z",
    "completion": null,
-   "expiresAt": "2026-12-14T21:33:28Z",
+   "expiresAt": null,
    "fence": 203,
    "heartbeatAt": "2026-12-14T20:33:28Z",
    "history": [
@@ -13119,6 +13127,14 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-7619f0a5-79b3-49bc-8ab1-348c6f076206",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-14T21:33:39Z",
+     "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -13166,7 +13182,7 @@
    "packageId": "lp-42df786c7d50f77a91ca7763",
    "role": "REVIEWER",
    "session": "gpt62-20261214-readiness-1549",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -13203,5 +13219,5 @@
  ],
  "fence": 204,
  "ledgerVersion": "1.0.0",
- "revision": 272
+ "revision": 273
 }
