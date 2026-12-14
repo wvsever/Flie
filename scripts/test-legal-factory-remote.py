@@ -186,6 +186,37 @@ class Fixture(unittest.TestCase):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_coalesced_worker_reads_latest_tip_and_preserves_earlier_request_ids(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        first = self.request("unknown.operation", {})
+        second = self.request("unknown.operation", {})
+        mutation = self.request("claims.claim", {})
+        for batch in ((first,), (second, mutation)):
+            for body in batch:
+                write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request batch")
+            git(self.seed, "push", "origin", branch)
+        # One worker, representing a newer push replacing an older pending job, must answer both reads.
+        ex = self.runner()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", self.seed), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            self.assertEqual(output.read_text(), "pending=3\nread_only=2\nserialized=1\n")
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
+            output.write_text("")
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            self.assertEqual(output.read_text(), "pending=1\nread_only=0\nserialized=1\n")
+        for body in (first, second):
+            response = json.loads(ex.store.read(remote.response_path(body["requestId"])))
+            self.assertEqual(response["requestId"], body["requestId"])
+            self.assertEqual(response["status"], "INVALID")
+
     def test_one_scan_counts_both_lanes_and_ignores_answered_requests(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
