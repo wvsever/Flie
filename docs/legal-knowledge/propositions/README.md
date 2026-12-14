@@ -6400,8 +6400,8 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44](lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44.json) | REACH Article 31(3)(c) — requested safety sheet for mixture with occupational exposure… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3](lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3.json) | REACH Article 31(4) — public sales and requested safety data sheets | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c](lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c.json) | REACH Article 31(8) — first delivery of safety data sheet | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e](lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e.json) | REACH Article 31(9) — safety data sheet updates | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ea7b0dc8-230e-45c1-bc60-2372517faf32](lk-ea7b0dc8-230e-45c1-bc60-2372517faf32.json) | REACH Article 32(1)(c)–(d) — information when no safety data sheet is required | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e](lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e.json) | REACH Article 31(9) — safety data sheet updates | PROPOSED | ACTIVE |
+| [lk-ea7b0dc8-230e-45c1-bc60-2372517faf32](lk-ea7b0dc8-230e-45c1-bc60-2372517faf32.json) | REACH Article 32(1)(c)–(d) — information when no safety data sheet is required | PROPOSED | ACTIVE |
 | [lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94](lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94.json) | REACH Article 33(1) — safe-use information to article recipients | RESEARCH_REVIEWED | ACTIVE |
 | [lk-442912f8-44e1-429a-9dc0-af77221fec81](lk-442912f8-44e1-429a-9dc0-af77221fec81.json) | REACH Article 33(2) — consumer information request for articles | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c34917c0-a8cb-4672-87db-137564bc8555](lk-c34917c0-a8cb-4672-87db-137564bc8555.json) | REACH Article 34(a) — upstream communication of new hazard information | RESEARCH_REVIEWED | ACTIVE |
