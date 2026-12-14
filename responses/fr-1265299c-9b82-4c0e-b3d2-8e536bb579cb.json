@@ -1,0 +1,176 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T12:27:56Z",
+  "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "requestCommit": "ebd54d04e56d044fbc1933dedfabc754294ef34a",
+  "runAttempt": "1",
+  "runId": "49285935495",
+  "startedAt": "2026-12-14T12:27:48Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-1265299c-9b82-4c0e-b3d2-8e536bb579cb",
+ "requestSha256": "fb1cb348bc483da984db440591511aa8c6274d4e451bbebc32cfa4c35d62aaa1",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "bd89c12fe6419dce391858166a1d1f17ebba58c97744a1878a04c5bac4bbe321",
+   "digestVersion": "2",
+   "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "mainCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "propositionDigests": {
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+    "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "66f303ebc5b61333c98d677c418ac14f994ace6fb5d8f349161821e093f3cfca",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1fa5cadacb0374b6236778e37a6541ada9094adea5b543dccc0dadcf9777c692",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1fa5cadacb03; this record has 34bce75b196c",
+      "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "valid": true
+   },
+   {
+    "currentDigest": "622c92d945f6b2b1a353ea4351b57ff7600f979494ab58940aa83c5eee4cc040",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 622c92d945f6; this record has 25eaeb29313e",
+      "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-008-20261212-b",
+ "status": "OK"
+}
