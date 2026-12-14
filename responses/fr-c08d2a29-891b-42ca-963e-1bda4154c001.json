@@ -1,0 +1,199 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T10:03:28Z",
+  "executorCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+  "requestCommit": "c1be2a06e23b15f13cdef3c73230d4c09c46a6af",
+  "runAttempt": "1",
+  "runId": "49260604776",
+  "startedAt": "2026-12-14T10:03:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c08d2a29-891b-42ca-963e-1bda4154c001",
+ "requestSha256": "290380bfeb4110ecbb198f03fa2d4d69edaa73bffa59b5027935b14e5c95d512",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "48f1f2a048069b40b99ff5c76a7cdbfc731c530987853ac143d00e60ce7924d0",
+   "digestVersion": "2",
+   "executorCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+   "mainCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+   "propositionDigests": {
+    "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377": "b692c260b437b300cd8ca20ce77a32edaa812aebc2cf369ad301ff68c05f0511",
+    "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7": "98b01fed0c3db6731ef5ddeb9bfc1210c1f5d00b72c96fda779145001d96419d"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e81947e28e1a2868a86bb42d5fe63fc7d6060ee61076bb344530d8fad3ddd162",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+    "diagnostics": [
+     {
+      "action": "the first 139 of 570 characters match; the quotation has ' tiers d’octave centrée sur 80 Hz pour autant que la personn' where the passage has '\\ntiers d’octave centrée sur 80 Hz pour autant que la personn'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e7",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-9f87aa05fc60a636613fd68a",
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "severity": "ERROR",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023"
+     },
+     {
+      "action": "the first 124 of 691 characters match; the quotation has ' différence arithmétique entre ces deux bandes est inférieur' where the passage has '\\ndifférence arithmétique entre ces deux bandes est inférieur'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e8",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-95aafeb92b4adb316ff419d1",
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "severity": "ERROR",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f83287f7d7d1; this record has b692c260b437",
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b692c260b437b300cd8ca20ce77a32edaa812aebc2cf369ad301ff68c05f0511",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3cd404cd51a388ab664f68f3",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-091f182822489117b80173a9",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e38ffd759fd72fd9e7ce8872",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3d1f37aafac1dfbbbb3abc14",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-95aafeb92b4adb316ff419d1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5f6021e49340f3b85d0319a1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9f87aa05fc60a636613fd68a",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": false
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-95aafeb92b4adb316ff419d1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": false
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+    "valid": false
+   },
+   {
+    "currentDigest": "f527381f7586a085a0e0701d6d7599ad7db329c2eb3fc08eecca83e4c0477189",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f527381f7586; this record has 98b01fed0c3d",
+      "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "98b01fed0c3db6731ef5ddeb9bfc1210c1f5d00b72c96fda779145001d96419d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-599b795587c4a2d63f1400a4",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4548109c36c51c3e53cc2d76",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-23eb08420d3c2015cd3e38fa",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-60508cde33a6aabe8cd50e31",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-45aadfcf05974237cdf56ff7",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "QUOTE_NOT_IN_PASSAGE": 2
+   },
+   "bySeverity": {
+    "ERROR": 2,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 1,
+   "records": 2,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-v2-20261213",
+ "status": "OK"
+}
