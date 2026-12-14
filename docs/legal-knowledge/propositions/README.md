@@ -4658,8 +4658,8 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7](lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7.json) | Airtightness and ventilation quality framework examinations and controls | PROPOSED | ACTIVE |
 | [lk-40607c35-6cd6-4774-9450-860dff434c8e](lk-40607c35-6cd6-4774-9450-860dff434c8e.json) | Ambient air limit values for particulate matter (VLAREM II annex 2.5.3.1, as replaced by… | REJECTED | ACTIVE |
 | [lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6](lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6.json) | Archived CHP certificates during negative electricity prices | PROPOSED | ACTIVE |
-| [lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302](lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) | Archived E-level exemption for small office in mixed or industrial building | PROPOSED | ACTIVE |
 | [lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6](lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6.json) | Archived E-level tightening for renewable-energy and heating-design noncompliance from… | PROPOSED | ACTIVE |
+| [lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302](lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) | Archived legacy office E-level exemption under article 9.1.11 §3 | PROPOSED | ACTIVE |
 | [lk-69297d33-c7b2-4397-a554-7641c3d4e5f6](lk-69297d33-c7b2-4397-a554-7641c3d4e5f6.json) | Archived public office and school renewable energy early trigger | PROPOSED | ACTIVE |
 | [lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6](lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6.json) | Archived renewable energy requirement for new EPN units | PROPOSED | ACTIVE |
 | [lk-39983f96-8783-4dc6-9046-4b42a17ab293](lk-39983f96-8783-4dc6-9046-4b42a17ab293.json) | Art. 74 of the Flemish government decree of 1 October 2026 (from 3 November 2026): an… | RESEARCH_REVIEWED | ACTIVE |
@@ -5247,6 +5247,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321](lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321.json) | Omgevingsvergunningsbesluit forms (version from 1 December 2025 and 3 November 2026)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-865e9157-4875-415e-835c-46423b671297](lk-865e9157-4875-415e-835c-46423b671297.json) | Omgevingsvergunningsbesluit notification form OV-07 (version from 1 December 2025): the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7](lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7.json) | Omgevingsvergunningsbesluit notification form OV-07, part 2.1 (version from 1 December… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461](lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461.json) | Ordinary EPB renovation: thermal performance of changed components | PROPOSED | ACTIVE |
 | [lk-94da6fb3-4d31-4292-a574-7fb0309b9213](lk-94da6fb3-4d31-4292-a574-7fb0309b9213.json) | ORES gas connection regulation (2014), section III.a: the GRD sets the connection type… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-77eba064-8a55-49b9-bd5f-371e62b8cabf](lk-77eba064-8a55-49b9-bd5f-371e62b8cabf.json) | ORES gas connection regulation (2014), section III.b: the meter is supplied, installed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2faff152-1a7f-4165-8de7-2af3f6c5534e](lk-2faff152-1a7f-4165-8de7-2af3f6c5534e.json) | ORES gas connection regulation (2014), section III.c.6: before the connection is put into… | RESEARCH_REVIEWED | ACTIVE |
@@ -5285,7 +5286,6 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6](lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6.json) | Renewable energy installation annual reporting | PROPOSED | ACTIVE |
 | [lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6](lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6.json) | Renewable production below 10,000 kWh: VEKA estimation exception | PROPOSED | ACTIVE |
 | [lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d](lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d.json) | Renovation credit subsidy amended provision application date | PROPOSED | ACTIVE |
-| [lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461](lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461.json) | Renovation EPB thermal performance of changed components | PROPOSED | ACTIVE |
 | [lk-a8c8df04-c544-4536-b622-fb73530bb751](lk-a8c8df04-c544-4536-b622-fb73530bb751.json) | Required bund capacity for stores of dangerous liquids (VLAREM II art. 5.17.4.3.7)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e2500539-d84e-43a5-a6c4-f592766650ca](lk-e2500539-d84e-43a5-a6c4-f592766650ca.json) | Royal decree of 21 September 1988 on works near transport pipelines, art. 3 (chapter II… | PROPOSED | ACTIVE |
 | [lk-09c76cb5-897d-4e43-b1ba-32f89facfa42](lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.json) | Royal decree of 21 September 1988 on works near transport pipelines, art. 4 (chapter II… | PROPOSED | ACTIVE |
