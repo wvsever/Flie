@@ -411,6 +411,7 @@ def main():
     # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
     if enabled and not ci_runs(main_sha()):
         dispatch_ci("main")
+        request_followup(enabled)
     busy, failures = False, 0
     for item in candidates(pages("/pulls?state=open&base=main")):
         number = item["number"]
@@ -427,9 +428,21 @@ def main():
             continue
         if outcome == "merged":
             # At most one merge per sweep; recompute main on the next sweep.
+            request_followup(enabled)
             return 0
         busy = busy or outcome == "busy"
+    if busy:
+        request_followup(enabled)
     return 1 if failures else 0
+
+
+def request_followup(enabled):
+    """Ask the workflow to wake the queue again soon. GitHub's schedule is best effort and
+    CI runs started with the workflow token trigger no workflow_run, so work in flight
+    (CI running, a Factory sync, a fresh merge) would otherwise wait for a late cron."""
+    if enabled and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write("followup=true\n")
 
 
 if __name__ == "__main__":
