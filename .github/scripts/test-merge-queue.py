@@ -85,6 +85,18 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.latest_run([new, old, dict(old, head_sha="x", id=3)], "h", "b")["id"], 2)
         self.assertIsNone(q.latest_run([], "h", "b"))
 
+    def test_running_pull_request_run_decides_over_a_newer_dispatch(self):
+        # #301: the approved pull_request run (original created_at) was still running when the queue saw a newer,
+        # green dispatched run, tried to merge and was refused because the required check was still expected.
+        approved = {"head_sha": "h", "head_branch": "b", "event": "pull_request", "id": 1, "run_attempt": 2,
+                    "created_at": "2026-12-14T07:08:00Z", "status": "in_progress", "conclusion": None}
+        dispatched = dict(approved, event="workflow_dispatch", id=2, run_attempt=1,
+                          created_at="2026-12-14T07:09:00Z", status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "pending")
+        self.assertEqual(q.latest_run([approved, dispatched], "h", "b")["id"], 1)
+        approved.update(status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "success")
+
     def test_settings_are_bounded(self):
         os.environ["INFRA_RETRIES_TEST"] = "99"
         self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 5)
