@@ -207,17 +207,20 @@ def relevant_runs(runs, head, branch):
 
 
 def latest_run(runs, head, branch):
-    """The newest CI run of this exact head that is not held for approval, else the newest held one, else None.
-    A held pull_request run next to a usable dispatched run does not hide it (no needless re-dispatch)."""
-    relevant = relevant_runs(runs, head, branch)
-    usable = [r for r in relevant if r.get("conclusion") != "action_required"]
-    return max(usable or relevant, key=lambda r: (r["created_at"], r["id"]), default=None)
+    """The newest CI run of this exact head, or None."""
+    return max(relevant_runs(runs, head, branch), key=lambda r: (r["created_at"], r["id"]), default=None)
 
 
 def ci_state(runs, head, branch):
-    latest = latest_run(runs, head, branch)
-    if latest is None:
+    relevant = relevant_runs(runs, head, branch)
+    if not relevant:
         return "missing"
+    # GitHub keeps expecting the required check while the latest pull_request run of the
+    # head is held for approval, even when a dispatched run passed (#270, 14 Dec 2026).
+    pull = [r for r in relevant if r["event"] == "pull_request"]
+    if pull and max(pull, key=lambda r: (r["created_at"], r["id"])).get("conclusion") == "action_required":
+        return "held"
+    latest = latest_run(runs, head, branch)
     if latest.get("conclusion") == "action_required":
         return "held"
     if latest["status"] != "completed":
@@ -456,8 +459,26 @@ def consider(pr, owner, owner_token, enabled, busy):
     if state == "failed":
         kind, why = run_failure(run)
         if kind == "not-started":
-            state = "held"
-    if state in {"missing", "held"}:
+            state = "missing"
+    if state == "held":
+        # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
+        # repository branches only (forks were refused above); approving grants nothing the
+        # pusher lacks, and the merge-queue environment never reaches these runs.
+        if not enabled:
+            mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
+            return "busy"
+        try:
+            for run in api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
+                    "workflow_runs"]:
+                if run["head_sha"] == head and run["head_branch"] == branch and run["event"] == "pull_request":
+                    api("POST", f"/actions/runs/{run['id']}/approve")
+        except urllib.error.HTTPError as error:
+            mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
+                                      "approve the workflow runs on the PR", enabled)
+            return "skip"
+        mark(pr, "queue:waiting", "Approved the held CI runs; waiting for CI", enabled)
+        return "busy"
+    if state == "missing":
         # Same-repository branches only (forks were refused above): whoever pushed the branch
         # already has write access, so a dispatched run grants nothing new. The merge-queue
         # environment and its App key are restricted to main and never reach this run.
@@ -466,7 +487,7 @@ def consider(pr, owner, owner_token, enabled, busy):
             mark(pr, "queue:blocked", f"CI was dispatched {len(dispatched)} times on {head[:12]} without a usable "
                  "run; inspect the CI runs of this head", enabled)
             return "skip"
-        cause = {"missing": "no CI run on this head", "held": "CI run held for approval"}[state]
+        cause = "no CI run on this head"
         if kind == "not-started":
             cause = f"CI run {run['html_url']} never started: {why}"
         mark(pr, "queue:waiting", f"{cause}; dispatching CI on the branch head", enabled)
