@@ -12615,6 +12615,43 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5',
   },
   {
+    id: 'flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30',
+    title:
+      'Flemish ministerial decree of 30 September 2024 setting the start of the articles named in art. 65 of the Flemish government decree of 21 June 2024 on water rules (among them arts. 24 and 47) on 8 April 2025, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/09/30/2024009566/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/05/19/2025004194/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fffce2f03e4b2eb54b49a4d9dd73b5454127f50467e986f7415ea3c03289f503',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/06/03_1.pdf#Page46',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0b5b4d1ef5fa6d8386033b5f32dc140364591b25b530faf42c2639f8dee3c36f',
+      pages: '46-47',
+    },
+    ext: 'pdf',
+    sha256: 'b043eab89958791de0fbccc55c6673a095d1e00bf1a1543d8237c4f78a8b9bee',
+  },
+  {
     id: 'flemish-vlarem-dust-amendment-decree-2013-01-18',
     title:
       'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust',
