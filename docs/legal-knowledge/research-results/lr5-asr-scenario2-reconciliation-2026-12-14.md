@@ -1,6 +1,6 @@
 # LR5 ASR scenario 2 reconciliation — 14 December 2026
 
-Issue [#232](https://github.com/wvsever/Flie/issues/232), draft [#237](https://github.com/wvsever/Flie/pull/237); proposition [lk-0039a617-357b-4042-8062-0cc9b51403fe](../propositions/lk-0039a617-357b-4042-8062-0cc9b51403fe.json). GPT-6.2 session gpt62-pr237-fix-20261214, improver, not independent final reviewer.
+Issue [#232](https://github.com/wvsever/Flie/issues/232), documentation PR [#237](https://github.com/wvsever/Flie/pull/237) and Factory publication [#328](https://github.com/wvsever/Flie/pull/328); proposition [lk-0039a617-357b-4042-8062-0cc9b51403fe](../propositions/lk-0039a617-357b-4042-8062-0cc9b51403fe.json). GPT-6.2 session gpt62-pr237-fix-20261214, improver, not independent final reviewer.
 
 ## Sources and legal hierarchy
 
