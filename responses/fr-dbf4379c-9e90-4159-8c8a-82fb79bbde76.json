@@ -1,0 +1,100 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T08:21:16Z",
+  "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "requestCommit": "663904937b78807a95e377fa8892f4740cc94f9c",
+  "runAttempt": "1",
+  "runId": "49243000306",
+  "startedAt": "2026-12-14T08:21:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-dbf4379c-9e90-4159-8c8a-82fb79bbde76",
+ "requestSha256": "0edded2af960b38a7e4e15d7597b87c5e67d608744d639c1efa7138a66cb5e39",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 6,
+    "packageId": "lp-e2de6d1ef3f3f45c608f9caa",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 7,
+    "packageId": "lp-9e5d5a94156680811e2ad2a2",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 2,
+    "expiresAt": null,
+    "fence": 11,
+    "packageId": "lp-e2de6d1ef3f3f45c608f9caa",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 2,
+    "expiresAt": null,
+    "fence": 12,
+    "packageId": "lp-9e5d5a94156680811e2ad2a2",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 3,
+    "expiresAt": null,
+    "fence": 55,
+    "packageId": "lp-9e5d5a94156680811e2ad2a2",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 3,
+    "expiresAt": null,
+    "fence": 56,
+    "packageId": "lp-e2de6d1ef3f3f45c608f9caa",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 72,
+    "packageId": "lp-db53265962acbf07603120c3",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "membersBlocked": 2,
+   "membersCompleted": 31,
+   "revision": 98,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 10,
+    "IMPROVING": 0,
+    "QUEUED": 68,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-011-20261212",
+ "status": "OK"
+}
