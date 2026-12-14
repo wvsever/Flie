@@ -316,6 +316,7 @@ class QueueSimulation(unittest.TestCase):
         q.notice, q.sleep, q.now = self.notices.append, self.sleeps.append, lambda: NOW
         # The real workflow runs these tests before a sweep: they must not write to its summary or annotations.
         self.summary = os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        self.output = os.environ.pop("GITHUB_OUTPUT", None)
         os.environ.update(GH_TOKEN="x", QUEUE_ENABLED="true", OWNER_MERGE_TOKEN="app")
 
     def tearDown(self):
@@ -324,6 +325,8 @@ class QueueSimulation(unittest.TestCase):
             os.environ.pop(key, None)
         if self.summary is not None:
             os.environ["GITHUB_STEP_SUMMARY"] = self.summary
+        if self.output is not None:
+            os.environ["GITHUB_OUTPUT"] = self.output
 
     def sweep(self):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -392,6 +395,25 @@ class QueueSimulation(unittest.TestCase):
         self.gh.runs.clear()
         self.sweep()
         self.assertEqual(self.gh.dispatches(), ["main"])
+
+    def test_followup_requested_only_while_work_is_in_flight(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("r+") as output:
+            os.environ["GITHUB_OUTPUT"] = output.name
+            try:
+                self.gh.add(1, ci="failure")
+                self.sweep()
+                self.assertEqual(output.read(), "")
+                self.gh.add(2, ci=None)
+                self.sweep()
+                self.assertIn("followup=true", output.read())
+                output.truncate(0)
+                os.environ["QUEUE_ENABLED"] = ""
+                self.sweep()
+                output.seek(0)
+                self.assertEqual(output.read(), "")
+            finally:
+                os.environ.pop("GITHUB_OUTPUT")
 
     def test_dry_run_writes_nothing(self):
         os.environ["QUEUE_ENABLED"] = ""
