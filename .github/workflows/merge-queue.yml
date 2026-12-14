@@ -44,8 +44,26 @@ jobs:
           permission-contents: write
         # The App bypasses only the separate review ruleset, never strict CI.
       - name: Reconcile durable PR queue
+        id: reconcile
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          # Optional bounds (repository variables; defaults in merge-queue.py): re-runs after a verified
+          # infrastructure failure (0-5, default 2), minutes before a running CI run or an unanswered Factory
+          # publish.sync stops holding the queue (default 120 and 240).
+          INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
+          CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
+          FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
+      - name: Schedule a follow-up sweep while work is in flight
+        # GitHub's schedule can lag by hours and workflow-token CI runs start no workflow_run,
+        # so the queue wakes itself while a PR waits for CI or a Factory sync, or after a
+        # merge. The concurrency group keeps at most one pending run; the chain ends as soon
+        # as a sweep finds nothing in flight.
+        if: always() && steps.reconcile.outputs.followup == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 120
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main

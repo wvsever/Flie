@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3e46b66961d1bb1241c9634",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-007-20261212-0951"
+  },
+  "baseCommit": "d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+  "startedAt": "2026-12-13T18:21:15Z",
+  "completedAt": "2026-12-13T18:21:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+    "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+    "lk-7270102b-30f4-4c97-928b-cb322d346b4f",
+    "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+    "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+    "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7270102b-30f4-4c97-928b-cb322d346b4f",
+      "inputSha256": "6dba9e29a1b3218d9c90a5626f8951828acdca2539e45d3d5b6f59a1614a0fba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 31(2), second sentence, allows consistency with the chemical safety report for the mixture instead of each substance where an assessment for the mixture has been carried out. The current record only points to the alternative in a limitation. The omitted conditional alternative could generate an incorrect per-substance consistency requirement.",
+          "proposedCorrection": "Add the mixture-level alternative and its actual assessment condition to structured exceptions with exact evidence.",
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "dependencyDigests": {},
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "unreadSources": [
+        "Full current multilingual amendment chain and Title IV applicability scope have not been independently established; findings concern exact archived Article 31 exceptions only."
+      ],
+      "notes": "No PASS or independent approval asserted; prior source review and candidate preparation by this session. Context and blind bundle read."
+    },
+    {
+      "propositionId": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+      "inputSha256": "677a8bc1863f4e49f889c1c6d9df5155f80ea0c9b067aae61b5a872052d54d72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 31(4) permits omission of an SDS for hazardous public-sale substances or mixtures only where sufficient accompanying information is provided and no downstream user or distributor requests the sheet. The record's empty structured exception and generic limitation omit a behavior-changing exception. A professional contractor buying a retail hazardous product may request the SDS; the supplier cannot then rely on the public-sale exception.",
+          "proposedCorrection": "Add Article 31(4) as a conditional, evidence-linked exception including the request override.",
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "dependencyDigests": {},
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "unreadSources": [
+        "Full current multilingual amendment chain and Title IV applicability scope have not been independently established; findings concern exact archived Article 31 exceptions only."
+      ],
+      "notes": "No PASS or independent approval asserted; prior source review and candidate preparation by this session. Context and blind bundle read."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+      "inputSha256": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+      "reason": "Full Title IV applicability/exclusions, Annex XIV distinction and current classification/candidate-list source-chain review not completed; no legal defect confirmed yet."
+    },
+    {
+      "propositionId": "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+      "inputSha256": "1c5dbaf9e6c514d83581b6e117918864437a2c31d90e1cc84e1ad6a42e85dd03",
+      "reason": "Archived Article 31(4) wording and request override agree with the record. Complete Title IV scope and definition checks remain outstanding; no material defect confirmed."
+    },
+    {
+      "propositionId": "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+      "inputSha256": "3f7470f4c80b573fe8fb9e32cfd265f45da0383df69cca9d919f5114642a84f5",
+      "reason": "Archived Article 31(3)(c) supports the request trigger and Community OEL condition; current EU OEL and Title IV scope verification outstanding. Do not infer a Belgian-only OEL trigger or add concentration thresholds from points (a) or (b)."
+    },
+    {
+      "propositionId": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+      "inputSha256": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+      "reason": "Full Annex XIII context, current CLP relationship and Title IV exclusions not yet verified; no legal defect confirmed yet."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 86d2b3a20c7b1037adfa36c189209fa0634c0625",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 19.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 86d2b3a20c7b1037adfa36c189209fa0634c0625",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.7
+    }
+  ],
+  "notes": "Targeted findings for two Article 31 records; remaining four need further substantive review. Evidence and graph checks copied unchanged from archived bundle at 86d2b3a20c7b1037adfa36c189209fa0634c0625; live claim confirmed current digests. Candidate validation requested separately using new validator."
+}
