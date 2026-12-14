@@ -8845,7 +8845,7 @@
    "baseCommit": "870729248b88fb40ea8223980031d27576fe5d52",
    "claimedAt": "2026-12-14T16:51:24Z",
    "completion": null,
-   "expiresAt": "2026-12-14T17:51:24Z",
+   "expiresAt": null,
    "fence": 140,
    "heartbeatAt": "2026-12-14T16:51:24Z",
    "history": [
@@ -8857,6 +8857,14 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-43f28bae-c5e7-4af4-976a-e88e2ef60c32",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-14T17:51:24Z",
+     "baseCommit": "870729248b88fb40ea8223980031d27576fe5d52",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -8868,7 +8876,7 @@
    "packageId": "lp-04245bbccbfe0b16c794740e",
    "role": "REVIEWER",
    "session": "chatgpt-near-ready-20261214-1746",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -9876,9 +9884,40 @@
    "session": "chatgpt-p1012-20261213-1922",
    "state": "CLAIMED",
    "ttl": 3600
+  },
+  {
+   "attempt": 2,
+   "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+   "claimedAt": "2026-12-14T17:51:24Z",
+   "completion": null,
+   "expiresAt": "2026-12-14T18:51:24Z",
+   "fence": 157,
+   "heartbeatAt": "2026-12-14T17:51:24Z",
+   "history": [
+    {
+     "actor": "chatgpt-p1020-20261214-review",
+     "at": "2026-12-14T17:51:24Z",
+     "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+     "from": "QUEUED",
+     "reason": "claimed as IMPROVER",
+     "requestId": "fr-d3c30864-e774-4d08-8e7c-5f6c55dbf1e4",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+     "id": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8"
+    }
+   ],
+   "packageId": "lp-7f079c4311ce43ae63cf3ee2",
+   "role": "IMPROVER",
+   "session": "chatgpt-p1020-20261214-review",
+   "state": "CLAIMED",
+   "ttl": 3600
   }
  ],
- "fence": 156,
+ "fence": 157,
  "ledgerVersion": "1.0.0",
- "revision": 205
+ "revision": 206
 }
