@@ -1,0 +1,938 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-1dac3b8ecc64e9d385ebc3c6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "opus-20261214-rv1"
+  },
+  "baseCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+  "startedAt": "2026-12-14T14:59:46Z",
+  "completedAt": "2026-12-14T15:05:49Z",
+  "assigned": [
+    "lk-00a65ce5-3601-4160-a0df-ed659ffb0183",
+    "lk-073e9332-b1d1-44d5-9d1c-7ca1eea3cd7e",
+    "lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c",
+    "lk-1076bfd9-c6dd-4aba-b860-93046c3036b1",
+    "lk-25b79270-6978-4837-b996-6a66d0026941",
+    "lk-297dae84-ea58-4cc1-b11e-65621c612915",
+    "lk-4a39188c-ed04-4655-b3e9-187007d8d19c",
+    "lk-7cb0b267-2193-4c80-a3e2-a7ae9df35ed1",
+    "lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f",
+    "lk-ac067d93-17df-40b3-b00c-cb7f83a47ab8",
+    "lk-af587f13-cd21-415c-bd39-e9da32ec55ab",
+    "lk-b4fbffc8-606a-41f7-8647-b0eff378670b",
+    "lk-babd644e-de34-4158-8425-9bfc1ac84efc",
+    "lk-cc99acd1-62b8-4d52-b6b8-2384f55738ac",
+    "lk-cf90ebf3-e24f-4cb8-87f5-13ffb602f660",
+    "lk-d42dd670-ee36-4617-8629-75c2ec1cf5e3",
+    "lk-d965db7c-0945-4d40-b518-c5db7d3d450e",
+    "lk-e31eb41b-c18c-4196-89bf-e9ae83841c3c",
+    "lk-f0402c2e-533e-4109-a2af-d1e3b6380764",
+    "lk-f6f53363-94c3-40ba-8afc-290a9ef2603f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00a65ce5-3601-4160-a0df-ed659ffb0183",
+      "inputSha256": "3fde54ba427a97f8842c26bb74be84298096df3f02c7334d9cc1fc0e25d210f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "The exceptions field holds cost consequences (charging the clearing costs, replacing signs at the person's cost), not exceptions to the duty. The content is correct; it belongs under consequences or notes.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c38a2411c7e029c8201065fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4213e33637a3077b4ba3ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffed25ab68a9f5388834b10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c625551aba8685cd5784181",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works police regulation arts. 8-9 read in full: immediate accessibility of hydrants, cables, pipes, sewers and covers, cost recovery, moving hidden signs onto the hoarding with replacement by the city at the person's cost, and the executor's board with name, address and phone number (elsewhere on site without a hoarding) all match.",
+      "attestation": {
+        "propositionSha256": "3fde54ba427a97f8842c26bb74be84298096df3f02c7334d9cc1fc0e25d210f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the executor of works on Ghent public road, i.e. the construction contractor."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-073e9332-b1d1-44d5-9d1c-7ca1eea3cd7e",
+      "inputSha256": "ce8073187e464bf5d95a1bdcf1c908f27ef36b7992bc1ba81f93d30c4639e1cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b15ca4a4f16dbd8dc74a46dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions, the information bullets read in full: written notice to residents and traders at least 5 days before the start and a note 10 days in advance for a full carriageway closure match. The record labels the source as permit conditions, not a regulation, and leaves open whether days are calendar days. The point number 2.6 is not visible in the passage itself (it starts mid-section after 2.5).",
+      "attestation": {
+        "propositionSha256": "ce8073187e464bf5d95a1bdcf1c908f27ef36b7992bc1ba81f93d30c4639e1cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The permit holder of a public-space occupation for works is typically the contractor."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c",
+      "inputSha256": "7d4469ddc928dd61b861cd8026b35f283d77417e604cb50b26e797e369e8f28f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a816a381324403efd3963fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e31198373a91b33f792d8f1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ac1150208b36affc4d181a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works police regulation art. 11 §§ 4-5 read in full: the signalling description in the permit application without prejudice to the Road Code and signalling rules, the notice without delay when the occupation ends wholly or partly, and the extension on a reasoned application before the expiry date match.",
+      "attestation": {
+        "propositionSha256": "7d4469ddc928dd61b861cd8026b35f283d77417e604cb50b26e797e369e8f28f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to whoever applies for and holds a permit to occupy the public road for works."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1076bfd9-c6dd-4aba-b860-93046c3036b1",
+      "inputSha256": "f17f47bfd665e561cce137bb51cda27dcb8872541c4e830d855df835b5abe250",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Art. 3 also rounds the area up to the next whole square metre and bases unlicensed occupations on the dates and area in the official finding; the record does not state these computation details.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af9d22e933712b66489bba49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9c65120b4af7ac15d00fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012fed287ef9add4dde05425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6419474bafd96288b98f8676",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e115363ba2848ec83d5e01b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works occupation tax 2027-2031 arts. 3-5 read: partial taxes per occupation summed per whole and rounded up to the euro, the formula with parking surcharge per (started 5.4 m of) parking place, the hindrance factor 1 + 0.75 x two impacts (0/1/2), the 2027-2031 rate table, the 100% surcharge for unlicensed occupations, indivisible liability at the permit start date rates, and the three-tier jointly liable taxpayer all match. The record flags the regulation as future-effective from 2027.",
+      "attestation": {
+        "propositionSha256": "f17f47bfd665e561cce137bb51cda27dcb8872541c4e830d855df835b5abe250",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The tax falls on whoever applies for a permit to occupy public space for construction works, typically the contractor."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-25b79270-6978-4837-b996-6a66d0026941",
+      "inputSha256": "72c2f95d3e2d2d01e71b8f0fa7eed4aa5d5483dcb867d51b00309d998d63f443",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4882cf8abb994123fc980afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db1cc38212a8dc9c781a43f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d96df0f92d568c1216d5fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3612cafe1d032664333c1a42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works police regulation arts. 2-3 read in full: the 14-day notice of the nature of the works to the mayor or delegate save force majeure (same day in force majeure), start immediately after the safety measures and uninterrupted continuation save force majeure all match.",
+      "attestation": {
+        "propositionSha256": "72c2f95d3e2d2d01e71b8f0fa7eed4aa5d5483dcb867d51b00309d998d63f443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the executor of works, i.e. the construction contractor."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-297dae84-ea58-4cc1-b11e-65621c612915",
+      "inputSha256": "19e1dddd762e8ffcaf2733a9633b076059b77e4dab1d18daa6dd095f8133cedc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82b256db813ecd94f9bc1ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e1e142d35234a8171e0f9e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d94c7e16f7ad9f65c4ac81a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e8f9c075b059282fdcb7f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09c2cc77b3c69143c624e5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d2e03314e2acf2a2300ed02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fe3923ac0ed19bd6acb7cb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent utility-works retribution arts. 1 (from 1 January 2026), 3 § 5, 4 and 5 read: scope under the NINF regulation with the exclusion of city-commissioned or city-requested works, the college's annual rate for intermunicipal associations, the utility owner as debtor, payment within 30 days, the registered reminder with EUR 20 and recovery by enforcement order under art. 177 Local Government Decree all match. The record states that the contractor is not the debtor.",
+      "attestation": {
+        "propositionSha256": "19e1dddd762e8ffcaf2733a9633b076059b77e4dab1d18daa6dd095f8133cedc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4a39188c-ed04-4655-b3e9-187007d8d19c",
+      "inputSha256": "f9608e18045e10601d5afe1796a92aaf8629ad490b44406eb9777a8eafabb834",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-730d9301a23e40d2e147cf3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-335f73dac3e5810809d55969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f314f8f27704d7f778bca723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb19bc4a7fae699348ae3d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279673d9e1ec0cd8532513a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49ee7b1d5cfaed702659469",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d0062aa4ea2d64879c3f65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent private occupation regulation art. 1 §§ 1-3 and art. 1bis § 1 read: the prior written permit, the definition of private occupation including other authorities, the reservation of specific rules (utility works, construction sites) and other regulation, and the no-separate-permit rule where another decision such as the environmental permit includes it all match.",
+      "attestation": {
+        "propositionSha256": "f9608e18045e10601d5afe1796a92aaf8629ad490b44406eb9777a8eafabb834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction sites occupying Ghent public road (hoardings, containers, scaffolding) are private occupations needing a permit."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7cb0b267-2193-4c80-a3e2-a7ae9df35ed1",
+      "inputSha256": "ff493cf2fef8e225eb22ef51c350fdceb17234cd5b6885f574acec21535e780b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d94c7e16f7ad9f65c4ac81a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c9aaf2c928c2ae978db0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd1302d2611e6538ddc7402",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e6cad7527a47437811c875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2c266684c1ef3d28c9e586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e1e142d35234a8171e0f9e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent utility-works retribution art. 2 §§ 1-3 (from 1 July 2023) read in full: categories 1-2 (> 3 m2 and > 10 running metres, or bore > 10 m), the 2 m minimum trench width, the excluded active-road-user corridor, rounding each part of a m2 up, point works (<= 3 m2, <= 10 m or bore <= 10 m, within 5 consecutive working days including paving repair) and urgent works all match. The text itself leaves works over 3 m2 but within 10 m unclassified; the record reproduces it faithfully.",
+      "attestation": {
+        "propositionSha256": "ff493cf2fef8e225eb22ef51c350fdceb17234cd5b6885f574acec21535e780b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f",
+      "inputSha256": "6039a6ec7f1a50e468c5c858622710cb0a784e661b2ea336f8e6dd451f775382",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3612cafe1d032664333c1a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e22508a80e4cb80c521558d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6905821748d417dd27e29b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b9b342ef85138f7e3567b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9e788ed8a69c599f379d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090589d4e5a88c5c4061262f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works police regulation art. 5 and public peace regulation art. 7 read in full: minimum dust and noise when bringing materials, the 22:00-06:00 delivery ban with the mayor's permission as the only exception, and the separate night-noise ban without a permission route match. The record handles the art. 5/6 cross-reference error in the general conditions as documentation only, correctly.",
+      "attestation": {
+        "propositionSha256": "6039a6ec7f1a50e468c5c858622710cb0a784e661b2ea336f8e6dd451f775382",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The ban targets deliveries of building materials to building sites."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ac067d93-17df-40b3-b00c-cb7f83a47ab8",
+      "inputSha256": "014baf3b0b18f5c17e5d678ef9d1d369b97750ec73ce2986b1f6cf3f1dd609cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6419474bafd96288b98f8676",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e115363ba2848ec83d5e01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3255702a486dc746d3bec34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17a766d5f2122c45f9cc9f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works occupation tax 2027-2031 art. 6 read in full: one-day permit exemption with consecutive permits combined, the Groep Gent, worship and social housing exemptions (pro rata for mixed projects) limited to three assessment years from the project's first occupation, the cooperation-agreement exemption, and the cancellation exemption up to four working days before the start with no relief after the start date all match. The working-day definition (Monday to Friday except public holidays) comes from the regulation's definitions, not from art. 6 itself.",
+      "attestation": {
+        "propositionSha256": "014baf3b0b18f5c17e5d678ef9d1d369b97750ec73ce2986b1f6cf3f1dd609cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The exemptions concern taxpayers who apply for occupation permits for construction works, typically contractors."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-af587f13-cd21-415c-bd39-e9da32ec55ab",
+      "inputSha256": "d8df156676c2fc85b6e6194df7457272749cee7f02e04a8be64075e07c28caa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcd879ef59488dfc4c54d3f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ea15b71d2779e3f828463ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-316a838c4bc822c179635d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17a766d5f2122c45f9cc9f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b1c5e87e07e69d5bd17a1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 8 of both Ghent works occupation tax regulations (2026 and 2027-2031) read in full; identical wording: the two filing routes only, the three-month term from the four listed starting points, inadmissibility after the term, and the written, signed, reasoned objection with the hearing request all match.",
+      "attestation": {
+        "propositionSha256": "d8df156676c2fc85b6e6194df7457272749cee7f02e04a8be64075e07c28caa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The objection route serves the contractor that is taxed for occupying public space for works."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b4fbffc8-606a-41f7-8647-b0eff378670b",
+      "inputSha256": "716d8111ed59a0dee16fe1818fdedd477fda39dbef0b0ee010153d400c40dae5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e49ee7b1d5cfaed702659469",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d0062aa4ea2d64879c3f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726c7b26e760b22ef02f8d53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acb37ab6335e6f21ee2ade3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-087d83ec02387635f8423369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f9f95099249f32c2271a6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent private occupation regulation art. 1bis § 2 read in the quoted items: environmental-permit installations whose decision expressly regulates the occupation, facade elements without permit, advertising or light source projecting at most 10 cm, and rainwater downpipes under the five cumulative conditions (10 cm, 1 m cast iron or equivalent, correct connection without discharge, FARYS feasibility and agreement, owner maintenance) all match.",
+      "attestation": {
+        "propositionSha256": "716d8111ed59a0dee16fe1818fdedd477fda39dbef0b0ee010153d400c40dae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Facade work and downpipes on Ghent streets are carried out by builders and contractors."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-babd644e-de34-4158-8425-9bfc1ac84efc",
+      "inputSha256": "94f3ce7dccb39adb098e22b396d6b18786a32fa2a0ec8ca65fcd09507dcbbadc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b28e29a01cdc09739c343bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af9d22e933712b66489bba49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works occupation tax 2027-2031 art. 2 read in full: the occupation definition with the listed site equipment and no-parking zones, displaced-activity containers, unlicensed occupation, whole, partial tax, limited and flow hindrance, public space regardless of ownership, and working days all match.",
+      "attestation": {
+        "propositionSha256": "94f3ce7dccb39adb098e22b396d6b18786a32fa2a0ec8ca65fcd09507dcbbadc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The definition lists construction-site equipment (scaffolding, cranes, hoardings, site huts, rubble containers) occupying public space."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cc99acd1-62b8-4d52-b6b8-2384f55738ac",
+      "inputSha256": "150bbef7ae42bdae6200b3f0cd9be372060d724b27ed904d2fdf5086af00202c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c6b9840fda2daf4c9bea433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions point 2.2 read in full: the mayor's power to impose off-hours execution, safe access and night signalling of pits, emergency access, the written agreement for hindered access to another property, lighting from dusk and below 200 m visibility, stopping work without lighting when daytime visibility falls below about 200 m, high-visibility clothing, continuous signalling evaluation with immediate adjustments, and the 4 m obstacle-free passage unless the permit deviates all match.",
+      "attestation": {
+        "propositionSha256": "150bbef7ae42bdae6200b3f0cd9be372060d724b27ed904d2fdf5086af00202c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the occupation permit holder and the workers doing works on the public road."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cf90ebf3-e24f-4cb8-87f5-13ffb602f660",
+      "inputSha256": "814d797227204da647ca1a8bd200832faaf403295fc2591cc4d7a5cdd1cac8c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33cb7d3d14d5b061ddc94ab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c6b9840fda2daf4c9bea433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions point 2.1 read in full: start only after signalling is placed, legal reflective signalling, covering conflicting signs without tape, parking signs 48 hours ahead with the 'vanaf datum, uur' sub-plate, the contractor board with a permanently reachable phone number, regular parking of site vehicles outside the occupation, and the towing tax for a regularly parked vehicle paid by the permit holder all match. The record omits the general rule that the driver or keeper pays for towing of other vehicles, which does not affect its claims.",
+      "attestation": {
+        "propositionSha256": "814d797227204da647ca1a8bd200832faaf403295fc2591cc4d7a5cdd1cac8c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the occupation permit holder and its contractor."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d42dd670-ee36-4617-8629-75c2ec1cf5e3",
+      "inputSha256": "3cb752d990364d73ed50e4f129be031da74b08b10e0d3298cbc97e908cf3c9f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The works police regulation art. 11 § 5 (lk-0d1bff74 in this package) requires only a reasoned extension application before the expiry date; these general conditions ask for it at least 7 days before. The stricter permit condition does not contradict the regulation, but a link between the two records would help readers see both.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b15ca4a4f16dbd8dc74a46dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions points 2.7-2.8 read in full: ex officio removal of unpermitted signalling, correction within 24 hours with ex officio placement after a second check at the offender's cost and risk, and the extension application at least 7 days before the end date all match.",
+      "attestation": {
+        "propositionSha256": "3cb752d990364d73ed50e4f129be031da74b08b10e0d3298cbc97e908cf3c9f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the occupation permit holder placing works signalling."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d965db7c-0945-4d40-b518-c5db7d3d450e",
+      "inputSha256": "25e736fea3a7b37dcc123bd7f4473a44a3fdc4f263b234dab24824b809655ccb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Art. 1 of the 2027-2031 regulation (cited as e2) also excludes occupations for works in or on the public space itself and occupations on waterways; neither this record nor the definition record mentions these exclusions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7b1c5e87e07e69d5bd17a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b7bb3aae00175bf566b44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28e29a01cdc09739c343bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb5b24ab10a1816b8d09b812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09d64f48579b1791c56c8ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805f7deb41fe6e017aaa357f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbec3a13ed0cbc2926249d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent works occupation tax 2027-2031 arts. 1 and 9, the 2026 regulation header and the city's regulation page read: the transitional rule (part from 1 January 2027 treated as a permit starting that day), the 2027-2031 taxable fact, the 'no longer valid from 1 January 2027' header and the page's validity labels all match; the page is properly labelled guidance.",
+      "attestation": {
+        "propositionSha256": "25e736fea3a7b37dcc123bd7f4473a44a3fdc4f263b234dab24824b809655ccb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The transition concerns contractors whose public-space occupations for works run across the turn of 2026-2027."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e31eb41b-c18c-4196-89bf-e9ae83841c3c",
+      "inputSha256": "c89f043d7fe1149eda1e5dc27ce471ceeeeb3736b18083a66934e5ae7a4b8205",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b9b342ef85138f7e3567b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9e788ed8a69c599f379d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090589d4e5a88c5c4061262f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91514c8a74103c65e8b14da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4bfd6aa4c3bd265a49d81d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6e53544c734a70fb8f5f4fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions point 2.5, public peace regulation art. 7 and art. 40 § 1 read: the 22:00-06:00 delivery and night-noise ban, works starting between 09:00 and 16:00, deviations only expressly in the permit, and the EUR 60 maximum administrative fine for art. 7 all match. The record rightly notes that art. 7 itself has no permit exception and that the art. 6 reference is a cross-reference error, recorded as documentation.",
+      "attestation": {
+        "propositionSha256": "c89f043d7fe1149eda1e5dc27ce471ceeeeb3736b18083a66934e5ae7a4b8205",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to occupation permit holders and their contractors carrying out works."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f0402c2e-533e-4109-a2af-d1e3b6380764",
+      "inputSha256": "64231d4f009e28b3ba1699915c5d6ec054d00cf715cc34dc50902989d1c2a80a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Ghent general conditions points 2.3-2.4 read in full: liability and repair costs for damage with reporting to the roads service, no ground anchors, soiling or paving damage, no moving of bicycle racks, street furniture or signs on own initiative (removed by city services if approved in the permit), the mayor's imposed signalling corrections with costs of ex officio intervention charged to the holder, and immediate reporting of incidents or changes all match.",
+      "attestation": {
+        "propositionSha256": "64231d4f009e28b3ba1699915c5d6ec054d00cf715cc34dc50902989d1c2a80a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the occupation permit holder carrying out works on the public road."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f6f53363-94c3-40ba-8afc-290a9ef2603f",
+      "inputSha256": "fe019059bf4d9adf4726c75ac3c3a672bab5b5c3b7658c15e934be9dc00ad3d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-072f33c82e9c18f0be451063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b2ed46d316d9247708ec976",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d29b0fe77980ee594a400af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9583ecbc627f22b4e97048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46d1554e49beff7eb7f12fdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-305b5a90e7b30736fd449164",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe7a72697752e9304b4607f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c2be0ae71924ba4814340e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7889b0f941900cd5029b259d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eadbfa9983ffd107450a567",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 2-5 read in full: occupation contrary to permit conditions deemed unpermitted (art. 2 s2), immediate removal on order with removal at offender's cost and risk if not followed (art. 3 s1) or without prior order where safety or passage is endangered or the occupation is unidentifiable (art. 3 s2), unilateral change, suspension or withdrawal notified by registered letter setting a term (art. 4 s1), change or removal and restoration at own cost without compensation (art. 4 s2), and fines of at most EUR 120 / EUR 60 for minors for breaches of arts. 1-4 (art. 5) all match. 'kan' modality kept.",
+      "attestation": {
+        "propositionSha256": "fe019059bf4d9adf4726c75ac3c3a672bab5b5c3b7658c15e934be9dc00ad3d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to the holder of a Ghent public-road occupation permit, such as a contractor placing a container, scaffold or site fence."
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run by the remote factory executor at 761a013fb92a7d40ee6af1d57edd7e87a94862a6"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run by the remote factory executor at 761a013fb92a7d40ee6af1d57edd7e87a94862a6"
+    }
+  ],
+  "policyVersion": "2.1.0"
+}
