@@ -1,0 +1,86 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:57:34Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "271e5c7b69d16efdcfc041832361ab95f96af8b8",
+  "runAttempt": "1",
+  "runId": "49314859138",
+  "startedAt": "2026-12-14T14:57:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "publications/fr-9904d462-1fe5-4eab-a8af-7c99f9845c86",
+   "sha256": "d573e8a20b7a33fdd6f1c1ee4f80a82f5a66e6ceb89b80cdb668491f931524d2"
+  }
+ ],
+ "operation": "publish.prepare",
+ "requestId": "fr-ff5c3de1-50e1-4a2e-8e15-1e7a5a16e9d2",
+ "requestSha256": "6486c18278a95534d58ecab03275663ac8bbf9e6c93bf83b1d6ece6ea0e3d7f8",
+ "result": {
+  "baseCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "branch": "legal-factory/publish/fr-ff5c3de1-50e1-4a2e-8e15-1e7a5a16e9d2",
+  "changedFiles": [
+   "docs/legal-knowledge/review/results/lp-e7190ea8af21e95fea63f498-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json"
+  ],
+  "checks": [
+   {
+    "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+    "exitCode": 0,
+    "name": "guard",
+    "output": "guard: ok; 1 changed file(s) checked in 0.1s\n",
+    "seconds": 0.1
+   },
+   {
+    "command": "python3 scripts/legal-factory.py validate",
+    "exitCode": 0,
+    "name": "results",
+    "output": "1244 valid result file(s), 0 invalid\n",
+    "seconds": 0.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "exitCode": 0,
+    "name": "graph",
+    "output": "warning: lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-2e2aca63-c412-4f4c-877f-2a95b418d83a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-db446cc7-9391-4144-9873-c8fdbe55272a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\n7242 records, 721 edges: 0 error(s), 8 warning(s), 0 dependency cycle(s), 8 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}\n",
+    "seconds": 2.4
+   },
+   {
+    "command": "python3 scripts/legal-factory.py navindex --check",
+    "exitCode": 0,
+    "name": "navigation index",
+    "output": "navigation index is current\n",
+    "seconds": 2.2
+   },
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "exitCode": 0,
+    "name": "evidence",
+    "output": "[...]\ninitions (version from 3 November 2026 to 10 December 2026): waste wa\nwarning: lk-d504a903-dbd9-4052-98d0-78575e0a1e94 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 41 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2\nwarning: lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0 ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 §§ 1 and 5 (version from 1 August 2024 to 31 December 2026): the producer of busi\nwarning: lk-da941e86-a9af-44d6-a9c1-d05515fed7a7 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 12 future version (Codex 1429110, commencement unknown): § 4, which now allows any \nwarning: lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 11 future version (Codex 1429109, commencement unknown): the second paragraph keeps\nwarning: lk-e258fab1-61b2-4dd3-997f-cbb327f247f1 ENDS_SOON (quoted version 2025-04-08 to 2026-12-31): VLAREL art. 53/6, 1° to 6° (wording from 8 April 2025 to 31 December 2026; repeated in the version f\nwarning: lk-e42e3712-a434-4791-9bef-c9c32a96ee9d ENDS_SOON (quoted version 2025-01-01 to 2026-12-31): VLAREL art. 40/1, 3° to 6°, and art. 55, §§ 2/3, 3 and 3/0 (art. 40/1 wording from 26 November 2022;\nwarning: lk-e65287e7-ce3b-4225-b490-9e40b8d51c05 ENDED (quoted version 2007-03-16 to 2026-12-10): Archived ambient monitoring point selection and minimum count\nwarning: lk-ee1a482c-c1b6-4391-9932-d61462887b58 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL arts. 6, 2°, d), 17 and 32, § 2, 4° (art. 17 wording from 26 November 2022; art. 6 wording un\nwarning: lk-effb53c3-be6d-4cf9-8b60-f2adf872e029 ENDS_SOON (quoted version 2024-07-01 to 2026-12-31): VLAREMA art. 5.5.4.4 (version from 1 July 2024 to 31 December 2026): every 10 m3 batch of business r\nwarning: lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 6, 2°, a), b), c) and d) (wording from 1 January 2026; unchanged in the versions from 11\nwarning: lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22 NOT_YET_IN_FORCE (quoted version 2027-06-01 to ?): Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 77, § 10 as amende\nwarning: lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c ENDED (quoted version 2025-01-23 to 2026-12-05): VLAREBO: remediation organisation subsidy programme procedure\nwarning: lk-f82ea037-9697-4344-ae9c-89892ed720d8 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Immovable Heritage Decree art. 5.4.4, third paragraph (future version, commencement unknown; publish\nwarning: lk-fe4cb416-2d88-43ce-8909-a44bf828749b ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 § 2 (version from 1 August 2024 to 31 December 2026) and arts. 5.5.2.1 to 5.5.2.4\nwarning: lk-ffd6353d-e799-4525-a826-e03746455450 NOT_YET_IN_FORCE (quoted version 2027-01-01 to ?): Flemish Energiebesluit: Pre-July 2025 invoice reuse restriction (version from 1 January 2027)\n",
+    "seconds": 8.0
+   },
+   {
+    "command": "python3 scripts/legal-factory.py quality-assessment --as-of 2026-12-14 --output /tmp/tmp8heri4pn",
+    "exitCode": 0,
+    "name": "quality assessments",
+    "output": "[...]\nly; unknown is not false or complete. No semantic conclusions from legacy decisions.\n\n- propositions: 7242\n- assessmentFiles: 27\n- validAssessments: 27\n- invalidAssessments: 0\n- staleAssessments: 0\n- conflictingPropositions: 0\n- rejected: 1188\n- resultFiles: 1244\n- invalidResultFiles: 0\n- existingFactoryReadyWithProvidedChecks: 0\n- existingReadinessNotValidated: 7242\n- currentStructuredFindings: 23\n- currentOpenMaterialFindings: 10\n\nFull quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate.\n\nNo live ledger snapshot supplied; IN_REVIEW cannot be inferred.\n\n| Dimension | State | Count | Denominator |\n|---|---|---:|---:|\n| applicability | NOT_APPLICABLE | 7 | 7242 |\n| applicability | PARTIAL | 1 | 7242 |\n| applicability | UNKNOWN | 7234 | 7242 |\n| atomicity | ATOMIC | 4 | 7242 |\n| atomicity | COMPOUND | 4 | 7242 |\n| atomicity | UNKNOWN | 7234 | 7242 |\n| contextCompleteness | PARTIAL | 8 | 7242 |\n| contextCompleteness | UNKNOWN | 7234 | 7242 |\n| correctness | PARTIALLY_CORRECT | 4 | 7242 |\n| correctness | UNVERIFIED | 7238 | 7242 |\n| evidenceCompleteness | PARTIAL | 8 | 7242 |\n| evidenceCompleteness | UNKNOWN | 7234 | 7242 |\n| legalForce | REPEALED | 1 | 7242 |\n| legalForce | UNKNOWN | 7241 | 7242 |\n| logicalCompleteness | AMBIGUOUS | 1 | 7242 |\n| logicalCompleteness | PARTIAL | 7 | 7242 |\n| logicalCompleteness | UNKNOWN | 7234 | 7242 |\n| productRelevance/cleaning | CONDITIONAL | 1 | 7242 |\n| productRelevance/cleaning | CONTEXTUAL | 1 | 7242 |\n| productRelevance/cleaning | INDIRECT | 1 | 7242 |\n| productRelevance/cleaning | UNKNOWN | 7239 | 7242 |\n| productRelevance/construction | CONDITIONAL | 1 | 7242 |\n| productRelevance/construction | CONTEXTUAL | 6 | 7242 |\n| productRelevance/construction | INDIRECT | 1 | 7242 |\n| productRelevance/construction | UNKNOWN | 7234 | 7242 |\n| productRelevance/employment-agencies | CONDITIONAL | 2 | 7242 |\n| productRelevance/employment-agencies | CONTEXTUAL | 1 | 7242 |\n| productRelevance/employment-agencies | INDIRECT | 1 | 7242 |\n| productRelevance/employment-agencies | UNKNOWN | 7238 | 7242 |\n| productRelevance/logistics | CONDITIONAL | 1 | 7242 |\n| productRelevance/logistics | CONTEXTUAL | 1 | 7242 |\n| productRelevance/logistics | INDIRECT | 1 | 7242 |\n| productRelevance/logistics | UNKNOWN | 7239 | 7242 |\n| productRelevance/maintenance | CONDITIONAL | 1 | 7242 |\n| productRelevance/maintenance | CONTEXTUAL | 1 | 7242 |\n| productRelevance/maintenance | INDIRECT | 1 | 7242 |\n| productRelevance/maintenance | UNKNOWN | 7239 | 7242 |\n| productRelevance/manufacturing | CONDITIONAL | 1 | 7242 |\n| productRelevance/manufacturing | CONTEXTUAL | 1 | 7242 |\n| productRelevance/manufacturing | INDIRECT | 1 | 7242 |\n| productRelevance/manufacturing | UNKNOWN | 7239 | 7242 |\n| reviewStatus | BLOCKED | 2236 | 7242 |\n| reviewStatus | FAILED | 1209 | 7242 |\n| reviewStatus | PENDING | 3615 | 7242 |\n| reviewStatus | STALE | 182 | 7242 |\n| uniqueness | UNKNOWN | 7242 | 7242 |\n\n",
+    "seconds": 3.7
+   }
+  ],
+  "commit": "daaea8bf98fa04e6a6dad9835300e187f2356dd1",
+  "compareUrl": "https://github.com/wvsever/Flie/compare/main...legal-factory/publish/fr-ff5c3de1-50e1-4a2e-8e15-1e7a5a16e9d2?expand=1",
+  "pullRequest": {
+   "base": "main",
+   "body": "Remote factory publication fr-ff5c3de1-50e1-4a2e-8e15-1e7a5a16e9d2 on main 987ad5b2897a.\n\n- `lp-e7190ea8af21e95fea63f498-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json` (submission fr-9904d462-1fe5-4eab-a8af-7c99f9845c86)\n\nDeterministic checks run by the executor: guard exit 0, results exit 0, graph exit 0, navigation index exit 0, evidence exit 0, quality assessments exit 0.\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.",
+   "head": "legal-factory/publish/fr-ff5c3de1-50e1-4a2e-8e15-1e7a5a16e9d2",
+   "title": "P1-007: record SDS update and information delivery findings"
+  },
+  "replayed": false,
+  "steps": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-007-20261212-0951",
+ "status": "OK"
+}
