@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:03:23Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "36c738ce92ad14b5db315a3af89a08c14a20b389",
+  "runAttempt": "1",
+  "runId": "49271194450",
+  "startedAt": "2026-12-14T11:03:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 172261,
+   "path": "responses/fr-57e642cc-74a7-4050-beb9-2dc714021779/review-bundle.md",
+   "sha256": "bdede4136c085a4a68a092438730ff98ae157b01afea366d7f36cf7261174b86"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-57e642cc-74a7-4050-beb9-2dc714021779",
+ "requestSha256": "e00b899f0c19533c6ff0936ab2d09c6778c3cf0db597311f6ef688b5b378fb73",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 9.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.1
+   }
+  ],
+  "members": [
+   {
+    "digest": "1027a5e0f6458ef2366a0eeab29528df62b09b178fa58ba6534d8380e0f0496b",
+    "id": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972"
+   },
+   {
+    "digest": "e9c4d9fba2087dd53a7745f2fc13aff9f77d4296f65a610f39506e997e234c00",
+    "id": "lk-4160b06e-7988-43dd-a4b5-86e905631c13"
+   },
+   {
+    "digest": "f7bbb1ab0be811b5d28251806f10d16a14539f846dd6de18aad4e255e7193d88",
+    "id": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b"
+   },
+   {
+    "digest": "41405c6454cd468ef5a75b3d5e37e3965be608b3e5117bc29bfd1600abe16dd8",
+    "id": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1014-20261213-1923",
+ "status": "OK"
+}
