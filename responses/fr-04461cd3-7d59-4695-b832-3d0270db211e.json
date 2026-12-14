@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:04:47Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "07e168b2a8fb08d08973969b360f7c0d602986fc",
+  "runAttempt": "1",
+  "runId": "49271508028",
+  "startedAt": "2026-12-14T11:04:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 21330,
+   "path": "responses/fr-04461cd3-7d59-4695-b832-3d0270db211e/review-bundle.md",
+   "sha256": "6df34be2e4332557e3ce2c16493e51abb05b7fcca7113194b196a342df55aca9"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-04461cd3-7d59-4695-b832-3d0270db211e",
+ "requestSha256": "1380eb8915260849d234ac5eee021af952314fc6c13475b7f39659c3d2c04e30",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 9.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.2
+   }
+  ],
+  "members": [
+   {
+    "digest": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000001"
+   },
+   {
+    "digest": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000002"
+   },
+   {
+    "digest": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000006"
+   },
+   {
+    "digest": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000103"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-018-20261213",
+ "status": "OK"
+}
