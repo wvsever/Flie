@@ -1,0 +1,67 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:25:47Z",
+  "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "requestCommit": "81d434ce9f8bc6a9c93dc76c5925dbb354a38fb2",
+  "runAttempt": "1",
+  "runId": "49372277071",
+  "startedAt": "2026-12-14T19:25:34Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 45642,
+   "path": "responses/fr-43f28bae-c5e7-4af4-976a-e88e2ef60c41/review-bundle.md",
+   "sha256": "1f362369fd253b20837fda3c2e8378c7f734c1caf37eb4f67382b0cba506a123"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-43f28bae-c5e7-4af4-976a-e88e2ef60c41",
+ "requestSha256": "2d69ce82ac4e5d54d3d863da7e93975198e541c83adf04a1a03b49c212770e2f",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 7.4
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.2
+   }
+  ],
+  "members": [
+   {
+    "digest": "92b9e327c049960c5ca416f7671e9af99a530ee6127ee04cd9b188153fe6e28a",
+    "id": "lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006"
+   },
+   {
+    "digest": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+    "id": "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009"
+   },
+   {
+    "digest": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+    "id": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006"
+   },
+   {
+    "digest": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+    "id": "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005"
+   },
+   {
+    "digest": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+    "id": "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-near-ready-20261214-1746",
+ "status": "OK"
+}
