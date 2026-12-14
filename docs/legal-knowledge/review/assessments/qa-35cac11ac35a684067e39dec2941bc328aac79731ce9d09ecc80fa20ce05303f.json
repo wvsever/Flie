@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+  "propositionDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-14",
+  "reviewerSession": "chatgpt-lr7c-07-20261214",
+  "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+  "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Mini-park prohibition applies to all asbestos-containing material and is independent of the bonded-asbestos storage/sorting rule; not an exception authorising collection.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Mini-park prohibition applies to all asbestos-containing material and is independent of the bonded-asbestos storage/sorting rule; not an exception authorising collection. Bundles distinct facility conditions and duties.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Exact archived evidence and graph validated; current legal context is not fully source-bound.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "Current legal force not conclusively established from archived source and context checks.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Textual actor and regional scope identified; application to an individual case and current force not fully verified.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ],
+      "scenario": {
+        "actor": "Recycling-park operator",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Rubric 2.2.1.b recycling park or mini recycling park"],
+        "sectorContext": {
+          "status": "PARTIAL"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Several independently actionable conditions, regimes, amounts or duties are represented together.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Advisory duplicate scan returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not verified.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": ["Complete semantic corpus comparison including skipped bucket"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Scope and/or contextual dependencies remain incomplete: Split separate storage, sorting-only and prevention duty from mini-park collection prohibition; distinguish operator from delivering contractor; no small-quantity waiver inferred.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Relevant as legal context or if the company independently holds the regulated role; not a direct generic contractor duty.",
+      "reviewedScope": "VLAREM II arts 5.2.2.1.0,5.2.2.1.3 §3,5.2.2.1.4 §2",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "AMBIGUOUS_LOGIC"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "NON_ATOMIC"
+    }
+  ]
+}
