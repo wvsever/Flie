@@ -3741,6 +3741,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-bc2f4d0b-a555-42cb-b28b-1e344b0ac86e](lk-bc2f4d0b-a555-42cb-b28b-1e344b0ac86e.json) | Network territory compliance following municipal merger | REJECTED | ACTIVE |
 | [lk-789e0dd9-9b48-4409-8c6b-958874cefd6c](lk-789e0dd9-9b48-4409-8c6b-958874cefd6c.json) | No gas distribution connection for new buildings with 2025 permit applications | RESEARCH_REVIEWED | ACTIVE |
 | [lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc](lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc.json) | Non-reserved technical flexibility in unforeseen operational conditions | REJECTED | ACTIVE |
+| [lk-4160b06e-7988-43dd-a4b5-86e905631c13](lk-4160b06e-7988-43dd-a4b5-86e905631c13.json) | Non-residential renovation obligation in Flanders: qualifying transfers and statutory… | PROPOSED | ACTIVE |
 | [lk-f5a8b785-c3bf-46f5-b080-283ea53f1019](lk-f5a8b785-c3bf-46f5-b080-283ea53f1019.json) | Noncommunicating digital meter remediation | REJECTED | ACTIVE |
 | [lk-c842127b-68c0-49d5-850c-4cd7da99f0f3](lk-c842127b-68c0-49d5-850c-4cd7da99f0f3.json) | Oil boiler ban for new construction and major energy renovation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924](lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924.json) | Oil boiler replacement conditions in existing buildings | RESEARCH_REVIEWED | ACTIVE |
@@ -3803,8 +3804,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32](lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32.json) | Vlaanderen guidance (not law) on non-residential buildings: owners of non-residential… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2](lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation, with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f5315db3-619f-4536-af95-9863d78ce906](lk-f5315db3-619f-4536-af95-9863d78ce906.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation: the Flemish… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-4160b06e-7988-43dd-a4b5-86e905631c13](lk-4160b06e-7988-43dd-a4b5-86e905631c13.json) | Vlaanderen guidance (not law) on which transfers trigger the non-residential renovation… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-dada9d71-3d6f-44c4-b0d1-019f076c135e](lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.json) | Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-dada9d71-3d6f-44c4-b0d1-019f076c135e](lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.json) | Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March… | PROPOSED | ACTIVE |
 | [lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff](lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff.json) | Vlaanderen guidance (not law): an EPC for a non-residential unit is valid for at most… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c8fc7cc6-3b58-4232-8088-fde52a529511](lk-c8fc7cc6-3b58-4232-8088-fde52a529511.json) | Vlaanderen guidance pages (not law) on the demolition exemption from the general EPC NR… | RESEARCH_REVIEWED | ACTIVE |
 

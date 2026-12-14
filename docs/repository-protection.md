@@ -1,6 +1,6 @@
 # Repository protection
 
-**Pending merge queue activation:** the owner has requested an exemption from GitHub approval for owner-authored PRs. The revised ruleset files separate review from mandatory CI and PR integrity. As of 2026-12-13 the live settings are still the older combined **Protect main** ruleset (one approval, CI not required to be up to date, administrator bypass "always"); the session tools cannot write rulesets, so the owner imports and verifies them. Follow [merge queue activation](merge-queue.md#owner-activation), which supersedes the older import steps and removes the administrator's direct-push bypass when activated. Independent Legal Factory review is unaffected.
+**Merge queue active:** the owner requested an exemption from GitHub approval for owner-authored PRs. The revised ruleset files separate review from mandatory CI and PR integrity. Since 2026-12-14 both rulesets are live and the merge queue is active; the administrator bypass is gone, so the owner's PRs merge through the queue. Follow [merge queue activation](merge-queue.md#owner-activation), which supersedes the older import steps and removes the administrator's direct-push bypass when activated. Independent Legal Factory review is unaffected.
 
 [Back to the documentation index](README.md)
 

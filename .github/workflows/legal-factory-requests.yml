@@ -53,12 +53,8 @@ jobs:
       - name: Ensure PDF text extractor is available
         run: |
           # Without pdftotext every PDF-sourced evidence check fails; try the runner's package lists before updating.
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
 
       - name: Restore evidence, extraction and context caches
@@ -146,12 +142,8 @@ jobs:
       - name: Ensure PDF text extractor is available
         if: github.event_name != 'push' || steps.pending.outputs.pending != '0'
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
 
       - name: Restore evidence, extraction and context caches
