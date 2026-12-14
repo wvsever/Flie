@@ -38,6 +38,7 @@ Follow the ordered tickets in the implementation plan, including LR7's increment
 
 ## Follow-up findings
 
+- [Issue #217 primary-source verification](qa-217-source-verification-2026-12-14.md): authentic ASTRID Gazette page, remaining archive import and independent final review.
 - [Reconciled external QA follow-up](external-qa-2026-12-11.md): four current records, remaining source and dependency checks, and withdrawn unverified successors. No new gate attestation.
 
 - [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): all 738 PC 124 and withholding P0 records in seven waves; 56 (7.6%) had a MAJOR, all corrected and re-reviewed. The other 503 factory-ready P0 records follow from wave 8.
