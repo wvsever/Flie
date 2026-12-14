@@ -1,0 +1,762 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-0df13f96edabaa4a84dc54ae",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-08-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:38:33Z",
+  "completedAt": "2026-12-13T09:54:54Z",
+  "items": [
+    {
+      "propositionId": "lk-172709be-0dd8-4438-a9f1-5e76e73dce22",
+      "propositionSha256": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.7.8 first and second sentences: the judge may end sequestration on application of any interested party and decides to whom the property is handed over; actor, modality (may) and consequence match.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-d27fa1d8533d104492d82cbb"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 quotes both sentences that carry the claim.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-d27fa1d8533d104492d82cbb"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Whole art. 7.7.8 read; the other termination grounds are covered by sibling lk-cbb7d5d4. The record does not state that Book 7 only commences on 1 September 2027 (it only says 'verify commencement').",
+          "passageIds": ["p-d27fa1d8533d104492d82cbb", "p-a1b1b703e0b194d9db44abbe"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (judge), one power (end sequestration and designate recipient).",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "Sibling lk-cbb7d5d4 covers the remaining sentences of the same article (lifting of attachment, forced sale); no content overlap.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Judicial power over a court sequestration; no duty or right of a construction company as such."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-d27fa1d8533d104492d82cbb",
+        "p-60121aaf059fd7c3113c2539",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-9b050d20d4c883a5b70e6267"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds the judge; no construction-company duty. Not a legal defect."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "subcode": "INCORRECT_LEGAL_FORCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Record does not state that Book 7 is not yet in force (commencement 1 September 2027, art. 50)."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes reject on usefulness/register fit only; quote confirmed exact. Actor is the court. Relevance-only rejection, no legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18",
+      "propositionSha256": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.4.52: guest notifies damage immediately on knowledge; failure loses the right to hold the hotelkeeper liable, save attributable non-performance of hotelkeeper or auxiliaries. Matches.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-bdf044f7ab7e59dc5b980492"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 and e2 quote the whole article.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Whole article read; surrounding hotelkeeper-liability articles not examined and the 1 September 2027 commencement is not stated.",
+          "passageIds": ["p-a1b1b703e0b194d9db44abbe"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-bdf044f7ab7e59dc5b980492",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one notice duty with its sanction and exception.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Hotel guest/hotelkeeper liability; at most a remote travel scenario, no construction duty."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-bdf044f7ab7e59dc5b980492", "p-a1b1b703e0b194d9db44abbe"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Hotel law; outside construction product scope."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "subcode": "INCORRECT_LEGAL_FORCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Not yet in force (1 September 2027); not stated."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Notes: quotes exact; hotel-guest notice duty of no use to the product. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+      "propositionSha256": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 221 § 2 Privacy Act: art. 83 GDPR does not apply to the 'overheid' (art. 5) and their appointees or agents, unless a public-law legal person offering goods or services on a market; grounded on art. 83(7) GDPR. Core claim matches.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "passageIds": [
+            "p-5c476ae8a8995b15d860c98e",
+            "p-b5d98621ecd749c2b646b1b0",
+            "p-3d3fa949d040e296a095c05e"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 (exemption), e3 (art. 5 definition, first category only), e4 (art. 83(7) basis).",
+          "evidenceIds": ["e1", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Art. 221 and art. 5 read whole; art. 83 GDPR read.",
+          "passageIds": ["p-5c476ae8a8995b15d860c98e", "p-b5d98621ecd749c2b646b1b0"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Act in force since 5 September 2018; art. 221 carries no amendment or repeal marker in the Justel consolidation updated to 2 April 2026. Later changes not checked.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-5c476ae8a8995b15d860c98e"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One exemption with one counter-exception.",
+          "evidenceIds": ["e1"]
+        },
+        "logicalCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "'Conditions' lists § 1 (corrective powers extend to arts. 7-10 etc.) and the GDPR basis; neither is a condition of the § 2 exemption, which misrepresents the logical structure.",
+          "evidenceIds": ["e2", "e4"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Applies to public authorities as defined in art. 5; the record correctly notes a private construction company is not exempt.",
+          "evidenceIds": ["e1", "e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds/benefits public authorities (e.g. a municipal works department or public client); confirms a private construction company remains exposed to GDPR fines."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-5c476ae8a8995b15d860c98e",
+        "p-b5d98621ecd749c2b646b1b0",
+        "p-3d3fa949d040e296a095c05e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Public-authority rule; contextual for construction."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "subcode": "AMBIGUOUS_LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 1 corrective-power extension and the art. 83(7) basis are presented as conditions of the § 2 exemption; they are separate context."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: the exemption only concerns public authorities. Correct actor-based relevance rejection; earlier second opinions confirmed content."
+      }
+    },
+    {
+      "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+      "propositionSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. VII.134 § 1: credit agreement concluded by handwritten or electronic signature of all parties on a durable medium; e-signing by qualified e-signature/seal or another e-signature ensuring identity, consent and integrity; King may set criteria; lender proves functions if disputed; each party with distinct interest gets a copy. Matches.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "passageIds": ["p-4cd6bfec28816eb40214cf42"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1-e7 entail each element.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "For the signature/formation rule of § 1; the credit intermediary copy and handwritten mentions for movable-purpose credit are outside the claim's scope.",
+          "passageIds": ["p-4cd6bfec28816eb40214cf42"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted by Act 2016-04-22 (in force 1 December 2016), amended 2017 (4 May 2017) and 2018 (20 October 2018) per the article's Justel footnotes; consolidation to 4 August 2026. Later amendments not checked.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-4cd6bfec28816eb40214cf42"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Bundles the formation/signature requirement with a separate duty to give each party a copy.",
+          "evidenceIds": ["e1", "e5"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Binds lenders and consumers in mortgage credit; the record itself disclaims use for work-order signatures."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-4cd6bfec28816eb40214cf42"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Credit-sector rule."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Copy-delivery duty bundled with signature requirement."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "subcode": "INCORRECT_SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' mislabels a formal-validity requirement (obligation/formality)."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: stated correctly but binds lenders and consumers only. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+      "propositionSha256": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "DPA Decision 01/2019 point 6 list item and point 8: a controller considering automated collection of health data via an active implantable medical device must carry out a DPIA before starting. Matches.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-85e7f21af37880d130053f61", "p-2bd2595cbfb4a8d325c24e23"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 (duty) and e2 (list item) entail the claim.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Points 6-10 read; point 9 (list not exhaustive, art. 35.1/35.3) is noted in limitations.",
+          "passageIds": ["p-85e7f21af37880d130053f61", "p-2bd2595cbfb4a8d325c24e23"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Decision of 16 January 2019; whether the list has since been revised or replaced (point 10: lists are evolutive) was not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One trigger, one duty.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "No realistic construction-employer processing of implantable-device health data; other list items (e.g. systematic monitoring) may matter but are separate records."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-85e7f21af37880d130053f61",
+        "p-2bd2595cbfb4a8d325c24e23",
+        "p-e44a31f99e795318033d2914"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Health-sector trigger; candidate for a future health domain only."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Notes: quote accurate; implantable-device health data of no use to the product. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9",
+      "propositionSha256": "18ca821171cc7932aa7fbe8133a5d6756d448ef5efe1b24a253aceef2fa3656f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.2.59 § 4: refund of all amounts on dissolution; for paid continuous supply that was conforming for a period, only the proportionate non-conforming part plus prepaid remaining period; without delay and within 14 days of notice of the decision under art. 7.2.57; same payment means unless agreed; no fee. Matches.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-6d4cf7182e8a0e67d6a90262"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1-e5 quote every material element.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "For § 4 of the article: § 1-3 and § 5 (consumer duties, return of carrier, data retrieval) are separate rules (sibling lk-fb78d612 covers retrieval); 7.2.38 definitions and commencement are recorded in limitations.",
+          "passageIds": ["p-6d4cf7182e8a0e67d6a90262", "p-a8d3302465ad0bd53eeb65d0"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-6d4cf7182e8a0e67d6a90262",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One refund obligation of the undertaking with its modalities.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "lk-fb78d612 on the same article covers content retrieval, not refunds.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "B2C digital-product supply; a construction company does not act as such a supplier in its business."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-6d4cf7182e8a0e67d6a90262",
+        "p-1d0d7be70e3c4138c56aacae",
+        "p-a8d3302465ad0bd53eeb65d0",
+        "p-a1b1b703e0b194d9db44abbe",
+        "p-9b050d20d4c883a5b70e6267"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Consumer digital-product law; valid Belgian context for possible other domains, not construction."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Notes: quotes exact; consumer digital-product refunds of no use to the product. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+      "propositionSha256": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.2.40, 6°: digital-product rules do not apply to software offered under a free and open licence for which the consumer pays no price and whose personal data are processed only to improve security, compatibility or interoperability. Cumulative conditions stated correctly.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-91183db713c34dbf3392c9a9"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 (chapeau) and e2 (6°) entail the claim.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Whole article read; the other seven exclusions are separate; definition of digital-product contract (7.2.38, 7°) noted.",
+          "passageIds": ["p-91183db713c34dbf3392c9a9", "p-a8d3302465ad0bd53eeb65d0"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-91183db713c34dbf3392c9a9",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One exclusion with cumulative conditions.",
+          "evidenceIds": ["e2"]
+        },
+        "logicalCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Conditions are cumulative (free/open licence AND no price AND restricted data use), as stated.",
+          "evidenceIds": ["e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Concerns suppliers of FOSS to consumers (relevant to the Flie project itself, not to a construction company's duties)."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-91183db713c34dbf3392c9a9",
+        "p-a8d3302465ad0bd53eeb65d0",
+        "p-a1b1b703e0b194d9db44abbe"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Software-supplier rule, not a construction-company obligation."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Notes: quotes exact; FOSS exclusion of no use to a construction company. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+      "propositionSha256": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.2.62 § 1 and § 5: for supply over a period, changes beyond conformity maintenance only if the contract allows them with valid reason, no extra cost, clear information, and (in § 2 cases) advance durable-medium notice; not applicable to bundles with internet access or number-based communication services. Matches.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-40c9d47f5349a42df7fb80f4"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1-e5 quote each condition and the exclusion.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "§ 2 (consumer's right to dissolve within thirty days for non-minor negative effects), § 3 (art. 7.2.59 applies) and § 4 (no dissolution right if unchanged product is kept free) are only pointed to in limitations, not captured.",
+          "passageIds": ["p-40c9d47f5349a42df7fb80f4"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-40c9d47f5349a42df7fb80f4",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One permission with cumulative conditions.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "B2C digital-product modification rule; no construction duty."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-40c9d47f5349a42df7fb80f4", "p-a1b1b703e0b194d9db44abbe"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Consumer digital-product law."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "subcode": "MISSING_CONTEXT",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "§§ 2-4 consumer remedies and their § 4 carve-out are not captured."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Notes: quotes exact; digital-product changes of no use to the product. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+      "propositionSha256": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.7.8: lifting of the underlying attachment ends sequestration by operation of law and the sequestrator must hand the property to the attached party; on forced sale he follows the bailiff's or notary's instructions. Matches.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-d27fa1d8533d104492d82cbb"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1 and e2 quote the relevant sentences.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Article read in full; record omits that Book 7 commences on 1 September 2027.",
+          "passageIds": ["p-a1b1b703e0b194d9db44abbe"]
+        },
+        "legalForce": {
+          "value": "FUTURE",
+          "rationale": "Book 7 is inserted by the Act of 22 July 2026 (Gazette 23 September 2026); art. 50 sets commencement on the first day of the twelfth month after publication, i.e. 1 September 2027; art. 2 (Book 7 content) is not among the early-commencing arts. 6, 8, 11, 14, 15. Not in force on 2026-12-12; art. 49 transitional rule applies after commencement.",
+          "passageIds": [
+            "p-d27fa1d8533d104492d82cbb",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (sequestrator), handover duty with two triggers of the same article.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "Complementary to lk-172709be (judicial termination), not duplicative.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Court-appointed sequestrator role; not a role or contract of a construction company."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-d27fa1d8533d104492d82cbb", "p-a1b1b703e0b194d9db44abbe"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds a sequestrator; not a construction duty."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "subcode": "INCORRECT_LEGAL_FORCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Book 7 not in force until 1 September 2027; record leaves this unstated."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: quotes match; actor is a court-appointed sequestrator outside the company's roles. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "propositionSha256": "9aba73bf5c3b34a2bb9b0bb7b8b0944ddf8e031e42f312ae7b4c767923cd5ca3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Core claim matches arts. 100/14-100/17 (listed inspection and sanction services as controllers may postpone/limit/exclude the rights to information, rectification and restriction, and postpone/limit access). But the condition narrows the harm test to 'harm the control': the text also covers harm to the investigation or preparatory work, and threats to criminal-investigation secrecy or safety of persons. Art. 100/14's proviso (only where art. 14(5)(d) GDPR cannot be invoked) and the five-year maximum retention are omitted.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "passageIds": [
+            "p-35cc91203df1c3730eb7aa5e",
+            "p-c5b65155fefc4b90e60de39b",
+            "p-fb94f78a464022bd32754c20"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes are line fragments; the decision-by-administration restoration rule is 'read, not quoted'; the harm-ground fragment e6 is truncated so it does not show the alternative grounds.",
+          "evidenceIds": ["e6", "e12", "e19"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Missing art. 14(5)(d) proviso, five-year retention cap, DPO duty to inform about complaint to the DPA, and the alternative harm grounds.",
+          "passageIds": [
+            "p-35cc91203df1c3730eb7aa5e",
+            "p-c5b65155fefc4b90e60de39b",
+            "p-fba491291268853f372377d1"
+          ]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted by Act of 5 September 2018 (in force 10 September 2018) per footnote e21; present in Justel consolidation processed to 1 June 2026 without repeal marker. Date of amendment [2] not checked.",
+          "evidenceIds": ["e21"],
+          "passageIds": ["p-4353836d43fedffa3eba085d"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Four articles restricting four distinct GDPR rights, each with its own conditions and periods, merged into one record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "logicalCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The harm test is a disjunction of several grounds; the record states only one.",
+          "evidenceIds": ["e6"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds social inspection and sanction services; workers or managers of a construction company may be data subjects of a social inspection, but the company gains no right or duty."
+          }
+        }
+      },
+      "remediation": "CORRECTION",
+      "passages": [
+        "p-35cc91203df1c3730eb7aa5e",
+        "p-c5b65155fefc4b90e60de39b",
+        "p-fba491291268853f372377d1",
+        "p-fb94f78a464022bd32754c20",
+        "p-a2ba7eb2253918492b933d0c",
+        "p-4353836d43fedffa3eba085d",
+        "p-f09fd321a6eb0d18622cb78b",
+        "p-713da5a7a92f16fee0278c0a"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Authority-only rule; contextual for construction."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "subcode": "MISSING_CONDITION",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Harm test stated as harm to the control only; text also covers investigation, preparatory work, criminal-investigation secrecy and safety of persons."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "subcode": "MISSING_EXCEPTION",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 100/14 applies only where art. 14(5)(d) GDPR cannot be invoked; five-year retention cap omitted."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Four articles and four rights in one record; split per right if retained as context."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: restrictions available only to listed inspection services as controllers; no employer right or duty. Actor-based relevance rejection; the record additionally has content defects noted here."
+      }
+    }
+  ],
+  "notes": "LR7C-08 assessment by lr7c-opus-08-a. All ten rejections are relevance/actor-based; none is a wrongly rejected construction obligation. Book 7 records are FUTURE (commencement 1 September 2027). One record (lk-e4a3c132) has a material condition defect."
+}

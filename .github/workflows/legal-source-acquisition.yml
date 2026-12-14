@@ -7,6 +7,7 @@ on:
       - docs/legal-acquisition-2026-12-07.json
       - docs/legal-acquisition-retry-2026-12-07.json
       - .github/scripts/acquire-legal-sources.py
+      - .github/scripts/test-acquire-legal-sources-language.py
       - .github/workflows/legal-source-acquisition.yml
   workflow_dispatch:
 
@@ -23,6 +24,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Test source language negotiation
+        run: python3 .github/scripts/test-acquire-legal-sources-language.py
 
       - name: Acquire candidate documents
         run: python3 .github/scripts/acquire-legal-sources.py "${RUNNER_TEMP}/legal-source-candidates"

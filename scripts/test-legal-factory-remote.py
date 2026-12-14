@@ -8,6 +8,8 @@ import copy
 import datetime
 import importlib.util
 import json
+import os
+import shutil
 import pathlib
 import subprocess
 import sys
@@ -15,10 +17,11 @@ import tempfile
 import threading
 import unittest
 import uuid
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, guard, protocol, queue, remote  # noqa: E402
+from legalfactory import claims, guard, protocol, quality, queue, remote  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -182,6 +185,43 @@ class Fixture(unittest.TestCase):
         return DIGEST(prop(n))
 
 
+class PendingLaneRoutingTest(Fixture):
+    def test_one_scan_counts_both_lanes_and_ignores_answered_requests(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        answered = self.request("unknown.operation", {})
+        self.send(self.runner(), answered)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        for body in (answered, self.request("metrics.report", {}), self.request("claims.claim", {})):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "mixed requests")
+        git(self.seed, "push", "origin", branch)
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", self.seed), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            for lane, expected in (("all", 2), ("read-only", 1), ("serialized", 1)):
+                output.write_text("")
+                self.assertEqual(cli.main(["--lane", lane, "pending", "--branch", branch]), 0)
+                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\n")
+
+            # A read-only-only push should not queue a serialized job; an empty branch queues neither.
+            for session, bodies, expected in ((SESSION_B, [self.request("metrics.report", {}, SESSION_B)],
+                                                "pending=1\nread_only=1\nserialized=0\n"),
+                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\n")):
+                other = remote.REQUEST_PREFIX + session
+                git(self.seed, "checkout", "-b", other, "main")
+                for body in bodies:
+                    write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+                git(self.seed, "add", "-A")
+                git(self.seed, "commit", "--allow-empty", "-m", "route requests")
+                git(self.seed, "push", "origin", other)
+                output.write_text("")
+                self.assertEqual(cli.main(["pending", "--branch", other]), 0)
+                self.assertEqual(output.read_text(), expected)
+
+
 class RequestValidationTest(Fixture):
     def test_invalid_requests_are_answered_not_executed(self):
         ex = self.runner()
@@ -335,6 +375,89 @@ class ClaimTest(Fixture):
             ex.answer(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)
         self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
         self.assertEqual(self.send(self.runner(), body)["status"], "OK")
+
+
+HEX = "c" * 64
+
+
+class AssessmentTest(Fixture):
+    """LR7 quality assessments ride along with a review result and are published with it, append-only."""
+
+    def setUp(self):
+        super().setUp()
+        for rel in ("docs/legal-knowledge/review/quality-assessment.schema.json",
+                    "docs/legal-knowledge/review/quality-domains.json"):
+            (self.seed / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE.parent / rel, self.seed / rel)
+        shutil.copytree(HERE.parent / "docs/legal-knowledge/review/policy", self.seed / "docs/legal-knowledge/review/policy")
+        for n in (1, 2, 3):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", self.prop(n))
+        (self.seed / queue.SOURCES).write_text(json.dumps({"id": "src-a", "sha256": HEX, "authority": "LEGISLATION"}) + "\n")
+        passages = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        passages.parent.mkdir(parents=True, exist_ok=True)
+        passages.write_text("".join(json.dumps({"id": "p-" + f"{n:024x}"}) + "\n" for n in (1, 2, 3)))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "quality contract")
+        git(self.seed, "push", "--quiet", "origin", "main")
+
+    def prop(self, n):
+        p = prop(n)
+        p["evidence"][0]["sourceSha256"] = HEX
+        return p
+
+    def digest(self, n):
+        return DIGEST(self.prop(n))
+
+    def review(self, package, findings=()):
+        finding = {"id": "f1", "code": "RELEVANCE", "severity": "MAJOR", "resolution": "OPEN",
+                   "path": "/actor", "explanation": "Outside the construction scope (synthetic)"}
+        r = result(package["packageId"], "FINAL_REVIEW", SESSION_B,
+                   [item(1, self.digest(1), "REJECT", findings or [finding])])
+        r.update(schemaVersion="1.1.0", protocolVersion="1.1.0", policyVersion="2.1.0")
+        return r
+
+    def assessment(self, review, **dims):
+        name = f"{queue.RESULTS}/" + remote.results_mod.RESULT_NAME.format(
+            package=review["packageId"], phase="FINAL_REVIEW", session=SESSION_B)
+        dim = {"value": "IRRELEVANT", "rationale": "Synthetic fixture only", "reviewedScope": "Example facts",
+               "evidenceRefs": ["e1"], "missingSources": []}
+        return {"schemaVersion": "1.0.0", "propositionId": pid(1), "propositionDigest": self.digest(1),
+                "digestVersion": protocol.DIGEST_VERSION, "dependencyDigests": {}, "sourceDigests": {"src-a": HEX},
+                "policyVersion": "2.1.0", "asOf": "2026-12-12", "reviewerSession": SESSION_B,
+                "resultReference": name, "resultSha256": queue.sha(review), "provenance": "INDEPENDENT_SEMANTIC",
+                "dimensions": dims, "productRelevance": {"construction": dim},
+                "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
+
+    def test_assessment_is_checked_staged_and_published(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        good = self.assessment(review)
+        stale = dict(good, sourceDigests={"src-a": "d" * 64})
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                               "assessments": [stale]}, SESSION_B), SESSION_B)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "ASSESSMENT_NOT_FRESH"), refused["errors"])
+        self.assertEqual(refused["result"]["expectedSourceDigests"], {"src-a": HEX})
+        wrong = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
+            dict(good, resultSha256="0" * 64)]}, SESSION_B), SESSION_B)
+        self.assertEqual(wrong["errors"][0]["code"], "ASSESSMENT_INVALID")
+        submitted = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                                 "assessments": [good]}, SESSION_B), SESSION_B)
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        qa = submitted["result"]["assessments"][0]
+        self.assertEqual(qa, quality.assessment_id(good))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        files = git(self.origin, "ls-tree", "-r", "--name-only", published["result"]["branch"]).splitlines()
+        self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
+        self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
+
+    def test_improvement_carries_no_assessment(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], "IMPROVER", SESSION_A)
+        r = result(package["packageId"], "IMPROVEMENT", SESSION_A, [dict(item(1, self.digest(1)),
+                                                                          outputSha256=self.digest(1))])
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": r, "assessments": [{}]}))
+        self.assertEqual(refused["status"], "INVALID")
 
 
 class SubmissionTest(Fixture):

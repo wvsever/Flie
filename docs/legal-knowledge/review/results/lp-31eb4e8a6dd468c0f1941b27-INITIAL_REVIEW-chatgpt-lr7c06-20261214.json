@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-31eb4e8a6dd468c0f1941b27",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c06-20261214"
+  },
+  "baseCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "startedAt": "2026-12-14T17:28:00Z",
+  "completedAt": "2026-12-14T17:37:40Z",
+  "assigned": [
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+    "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+    "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+    "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+    "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+    "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article VII.1-21, 3 includes higher containment when known or suspected necessary and the ministerial lower-level derogation; the proposition omits them.",
+          "proposedCorrection": "Restore both qualifications with exact evidence.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article VII.1-23 is not a blanket rule for uncertain agents: serious risk indications from proposed use must coexist with lack of definitive assessment.",
+          "proposedCorrection": "Add the conjunctive threshold as a linked condition or separate proposition.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Different operator settings are combined in one action.",
+          "proposedCorrection": "Split isolation, laboratory and industrial processes; retain shared links and verify annexes.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f3e8ac18137d616e24b1270",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Annex VII.1-2 and VII.1-3 and amendment history; precise distinction from incidental exposure."
+      ],
+      "notes": "LR7-D handoff: Annex VII.1-2 and VII.1-3 and later amendments not completely checked. No candidate pair at 0.65; skipped bucket and incomplete semantic comparison prevent uniqueness certification. Level 3 under VII.1-23 requires BOTH lack of definitive assessment AND indications of serious employee health risk from proposed use; not all uncertainty. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+      "inputSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The centre condition is already reproduced in lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c, but the worker's training duty and the centre's duty are distinct.",
+          "proposedCorrection": "Retain actor-specific contextual record or link to the condition without merging distinct obligations; review contractor duty lk-79448326-cb1b-4a88-9693-aeafd60330cd separately.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Scope of the centres is imported from 2022 CAO art. 4 and must be explicit; RD art. 50quater is addressed to contractors.",
+          "proposedCorrection": "Bind recognition and site scope, preserve centre versus contractor roles and acquire the binding decree.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9afc4f96ab8250a964f87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding royal decree of 21 February 2024 (NUMAC 2024200697) and CAO subsequent termination/replacement history not fully verified in archive."
+      ],
+      "notes": "LR7-D handoff: The 2022 article identifies the centres; the RD places a distinct assurance duty on contractors. Do not equate the actors. Existing worker proposition repeats the centre condition; partial semantic overlap, not full equivalence or a licence to erase actor-specific duty. Actor and triggering site/recognition condition must be explicit, not imported from the separate contractor duty. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e"
+      }
+    },
+    {
+      "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+      "inputSha256": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The target VLAREL text is now archived; the amendment is contextual rather than a direct construction rule.",
+          "proposedCorrection": "Update the stale limitation and link to the verified current recognition definition; keep restricted.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e784e4c92e42ce37f2befa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR7-D handoff: Retain as amendment navigation and link to current air-laboratory definition. Old limitation about missing VLAREL source is outdated. Same amending decree as lk-a4c49678, but different legal target; no exhaustive corpus uniqueness finding. The amendment text and express date are sufficient for the narrow amendment statement. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+      "inputSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Approval qualifies other charitable/philanthropic organisations, not public institutions generally.",
+          "proposedCorrection": "Distinguish public institutions from approved organisations and separate relief units under paragraph 1(2).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Paragraph 4 requires suitable accounts enabling supervision and guarantees in addition to the Commission condition; free availability retains ownership; suspension requires undertaking to pay if refused.",
+          "proposedCorrection": "Bind all cumulative conditions; distinguish later duties in paragraphs 5-8.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "FisconetPlus source is classified SECONDARY; it cannot establish complete primary authority.",
+          "proposedCorrection": "Acquire official 2015 amending RD and verify subsequent force before actionable use.",
+          "resolution": "OPEN",
+          "missingSource": "Official Gazette royal decree of 29 June 2015, art. 2 (NUMAC 2015003199), plus current primary consolidated article 27"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cee66137e5ca52693218e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05ba3d8551e74c232a8fca81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e3a0868546138bf82bb59a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette RD 29 June 2015 art. 2 (NUMAC 2015003199), current primary consolidated article 27 and later amendments; Fisconet collection is SECONDARY."
+      ],
+      "notes": "LR7-D handoff: Article 27 paragraphs 1(2), 3-8 distinguish relief units, retention of ownership, guarantees and subsequent use/transfer. No validated canonical duplicate; heuristic search cannot establish semantic uniqueness. Cumulative Commission decision and paragraph 4 accounting/guarantee criteria; suspension pending decision requires undertaking; rebuilding exclusion is independent. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+      "inputSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Former 2008 decree including annex XXII is repealed under 2025 decree art. 20(2); current enforcement must not be based unqualifiedly on the old annex.",
+          "proposedCorrection": "Retain historical record with end date, verify successor list and transition, create/link successor only after exact current source checks.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 58 supervision, art. 86 annex insertion and examples under arts. 34 and 49 combine distinct legal functions.",
+          "proposedCorrection": "Split historical enforcement reference from current list and actor-specific substantive duties; verify existing candidates.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ae2b8e0962989afd5062595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80346f13bf1ce086400c9e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9822e81cd3467c3e96dd8c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83cc2f4d52fb3f634ae36861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current 2025 enforcement decree art. 16 list, commencement art. 25, transitional rules, current DABM title XVI and Kaderdecreet enforcement interaction."
+      ],
+      "notes": "LR7-D handoff: 2025 decree art. 20(2) repeals 2008 decree from 1 April 2026; new list, transitional provisions and art. 58 residual legal effect require further verification. Potential successors exist under 2025 regime; current article 16 list was not fully verified, so no canonical successor asserted. Do not infer that every obligation disappeared when its former enforcement basis was repealed. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+      "inputSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Subdomain lapse, training-hours lapse, soil-expert staffing lapse and authority notification are different legal propositions.",
+          "proposedCorrection": "Split paragraphs 1/1, 2/1 and 3/1; share or link paragraph 4 notice. Re-recognition may require separate actor-specific records.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Paragraph 2/1 re-recognition remaining hours and grandfathering and paragraph 3 exceptions need actor- and version-specific boundaries; title omits paragraph 3/1.",
+          "proposedCorrection": "Use correct paragraph 3/1 and verify 2027 replacement, signatory definition, and existing siblings 97f53fc1, e42e3712 and 47315b62 before adding successors.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Paragraph 4 notification overlaps lk-42f99247-63b1-4968-8184-61a8e0314cf0; no equivalence of lapse grounds.",
+          "proposedCorrection": "Reuse or link notification clause, do not merge unrelated lapse criteria.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703c7f8145ff1a2b35f861e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74af18caec36e0f8648a9ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full 2027 amendment instrument, art. 53/4 authorisation details, and complete current legal-force history."
+      ],
+      "notes": "LR7-D handoff: Paragraph 2/1 re-recognition remaining hours and grandfathering; paragraph 3/0 is for specified different expert/technician classes; verify 2027 successor. Paragraph 4 notice already appears in active sibling 42f99247 for paragraph 1; other siblings handle different lapse triggers. Overlap only in shared notification, not core rule. Alternative grounds must be scoped by holder category; the force-majeure exception must be attached to its correct class, not all lapse grounds. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-42f99247-63b1-4968-8184-61a8e0314cf0": "7b0d40ce5fd0986b321b99fdec6c7638c28082451bf86e5a2ebb57e358813a7c"
+      }
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The general proportionality principle and inspector identification duty are distinct legal obligations.",
+          "proposedCorrection": "Split articles 19 and 20, scope article 20 exception to anti-discrimination investigation only; link to SIOD guide without treating it as law.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "A shared exception on a compound action risks exempting the proportionality principle.",
+          "proposedCorrection": "Attach card/disclosure exception solely to identification rule and verify article 42/1.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current article 42/1, subsequent amendments and detailed scope of the anti-discrimination power."
+      ],
+      "notes": "LR7-D handoff: Article 20 anti-discrimination exception must not qualify general proportionality duty; SIOD checklist is guidance. SIOD checklist lk-7bae5884-aa12-4459-9f73-46528e5d138c repeats card guidance but cannot serve as canonical statutory replacement. Identification exception must attach only to article 20; article 19 remains independent. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+      "inputSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Target 2006 decree and current 2025 enforcement decree are now archived; stale source limitation should not persist.",
+          "proposedCorrection": "Link verified supervisor definition and preserve narrow contextual classification; no direct employer promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be5beafe9774b5a31875a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR7-D handoff: The current 2006 heating decree and the 2025 enforcement decree are now archived; link the defined authority, not a maintenance obligation. Different legal target from lk-4c0f421c; no exhaustive semantic uniqueness check. Specific substitution and date; it does not itself impose a maintenance frequency or technician duty. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+      "inputSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The entry rule is combined with judicial authorisation, decision timing, powers and police execution.",
+          "proposedCorrection": "Split paragraph 1 gateways from paragraphs 2-3 judicial procedure, paragraph 4 exclusions and paragraph 5 assistance; retain links.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The detailed paragraph 2 request and paragraph 3 decision/file obligations, including dual special justification for night entry and confidentiality, need complete scope.",
+          "proposedCorrection": "Retain statutory canonical entry rule; link employer article 31 exception and SIOD guidance; do not conflate article 39 image authorisation with entry.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full amendment history and all cross-referenced powers in arts. 28-34; verify 2024 amendment and procedural context."
+      ],
+      "notes": "LR7-D handoff: Paragraph 2 request details, special motivation both request and decision for 21:00-05:00, paragraph 3 48-hour decision and file attachment, paragraphs 4-5 scope and assistance. Primary article 24 overlaps guidance lk-7bae5884-aa12-4459-9f73-46528e5d138c and employer art. 31 exception lk-0499b346-2525-4783-ae2a-4d04875c6385; neither is a canonical substitute for art. 24. Keep five alternative gateways as OR; distinguish special judicial justification, no appeal, file attachment and police assistance only to execute authorisation. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The exception requires images intended to establish infringement of worker wellbeing legislation and an actual or possible accident resulting from that infringement.",
+          "proposedCorrection": "Restore both conditions; do not treat waiver of image authorisation as waiver of entry authorisation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Lawful third-party images, inspector-made images in inhabited spaces and rebuttable evidentiary effect are distinct.",
+          "proposedCorrection": "Split paragraph 1 collection, paragraph 2 permission/exception, paragraph 3 evidentiary requirements. Include art. 64 and full cumulative PV fields.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Passages p-15673ff26b9dec068acb87b7 and p-1d011a9824134d693136fb56 are indexed as art. 24 but are continuation of art. 39, following its reference to art. 24 paragraph 2.",
+          "proposedCorrection": "Route archive locator correction without rewriting historical evidence; verify new locators and 2024 amendment before successor publication.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current amendment history, article 64 PV requirements, and corrected article 39 archive locators."
+      ],
+      "notes": "LR7-D handoff: Article 39 continuation is mislabelled article 24 in extracted passages; article 24 paragraph 2 is a cross-reference, not the governing article. No canonical duplicate demonstrated; article 24 entry rule is related but different. Exception requires purpose of establishing worker wellbeing-law infringement AND an accident occurred or could occur as a result. Paragraph 3 requires cumulative PV contents. Preserve rejection, prior reviewer provenance, and original records; no approval or correction in LR7-C.",
+      "attestation": {
+        "propositionSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "pc124-cao-2022-05-12-basic-safety",
+      "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108"
+    },
+    {
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+    },
+    {
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "notes": "LR7C-06 reconciliation of original package lp-244f0441f903dcd6169399d4. Both archived Opus sessions lr7c-opus-06-a/b in PR 319 considered; this is a non-blind new semantic review, not reattribution or a certification of full context. Original rejections and immutable archive remain untouched. No PASS dispositions; all handoffs findings only. Duplicate check found zero candidate pairs with one skipped bucket; unresolved corpus uniqueness stays UNKNOWN. Full source and current-force verification gaps expressly recorded."
+}
