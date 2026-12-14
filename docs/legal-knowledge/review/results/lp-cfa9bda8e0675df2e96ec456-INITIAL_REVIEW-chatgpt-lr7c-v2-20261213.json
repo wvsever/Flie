@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cfa9bda8e0675df2e96ec456",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-v2-20261213"
+  },
+  "baseCommit": "e54828c1ab140950141a1b453563c2c7e8a50a1a",
+  "startedAt": "2026-12-14T09:26:12Z",
+  "completedAt": "2026-12-14T09:26:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "fod-withholding-construction",
+      "sourceSha256": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549"
+    },
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    }
+  ],
+  "assigned": [
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report to the King and preamble describe intended temporary fiscal suspension; they are not the operative statute. Act 21 December 2007 NUMAC 2007021149 arts 13–14 (public Gazette reproduction, https://etaamb.openjustice.be/nl/wet-van-21-december-2007_n2007021149.html) actually suspends effects of CIR92 arts 402 and 403 from 1 January 2008 until commencement of a Council-of-Ministers-deliberated decree finding database operational, no later than 1 January 2009. Archived FOD introduction corroborates application for construction from 1 January 2009. It distinguishes fiscal and social regimes.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical source context only; exact enacted text identified but authentic source and activation instrument not in archive.",
+          "resolutionEvidence": [
+            "p-01fb4e9221323c1c0ea5c5c8",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-1c7f16d32d3806bef7ad35ec",
+            "p-bfdb6a02625dc0f8e2a21399",
+            "p-aae736c5d95667989f3d3104",
+            "p-d988675a2a09a95dca765643",
+            "p-d7d838e7c02ce790e2544281"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The one-year description is an expectation, not the actual legal condition. The statutory end could have been earlier; 1 January 2009 is the ultimate date. FOD guidance and the published public procurement advisory NUMAC 2009021013 corroborate actual fiscal application from that date. Official endpoint for NUMAC 2007021149 inaccessible during this review; do not treat mirror as authentic archived copy.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13–14, any activation decree if adopted, and historical CIR92 arts 402–403."
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "French report uses abrogation and Dutch column opschorting; both surrounding report and later statutory text support temporary suspension of effects rather than a permanent repeal. Record already notes this difference correctly; preserve it.",
+          "evidenceIds": ["e5", "e6"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Read bilingual text in context; adopted statute resolves the historical interpretation, subject to authentic archival acquisition.",
+          "resolutionEvidence": [
+            "p-01fb4e9221323c1c0ea5c5c8",
+            "p-189afc8ccc76624d88bdc10b",
+            "p-1c7f16d32d3806bef7ad35ec",
+            "p-bfdb6a02625dc0f8e2a21399",
+            "p-aae736c5d95667989f3d3104",
+            "p-d988675a2a09a95dca765643",
+            "p-d7d838e7c02ce790e2544281"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d838e7c02ce790e2544281",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic official Act 21 December 2007 NUMAC 2007021149 arts 13–14 not retrieved from official endpoint; public Gazette reproduction independently read; actual activation decree if adopted and old CIR92 arts 402–403 not archived."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Original excerpts and comparative archived passages read; historical public Gazette reproductions distinguished from authentic archived primary texts. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The Belgian Gazette reproduction of RD 3 August 2012 NUMAC 2012003237 explicitly repeals Articles 1–18 from 1 September 2012 (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html). The authentic amending instrument remains unarchived; consolidated Article 6 gives the explicit repeal marker. The consolidated Article 3 is a distinct meat-sector rule restored from 22 December 2015. The old commission routing cannot establish current registration duties.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain historical routing only. Current business registration/other obligations must not be inferred.",
+          "resolutionEvidence": [
+            "p-b4b412cdf72881d38420fedd",
+            "p-5e7b6fdc69fb80c7804dd495",
+            "p-f9936ac6c2a6ecebe4cc5d1d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Original Article 3 §2 correctly distinguishes natural persons, legal persons, temporary or silent partnerships, maatschap, and the Article 2 §5 applicant. Complete former Article 2 §5 qualifications and transitional filing procedure have not been independently reviewed for this item.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Full historical Articles 2 §5, 3 §1 and 32–33 procedural context, authentic repeal instrument."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237 not archived; public Gazette reproduction read. Full historical Article 2 §5 and Article 3 §1 / Article 32 transitional applicability."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Original excerpts and comparative archived passages read; historical public Gazette reproductions distinguished from authentic archived primary texts. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report to the King is explanatory, not an operative current withholding rule. The later archived social-security Article 30bis §4 and Recovery Code Article 55 §§1–3 specify 35% and 15% respectively, excluding VAT, limited where applicable to debts at payment. The title combines several rules.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "proposedCorrection": "Keep original report as contextual history and link separately reviewed binding provisions."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The report's statement that chain joint liability is abandoned is historical. Archived Article 30bis §3/2 and Recovery Code Article 54 §8 provide stepped joint liability for unpaid amounts claimed from subcontractors, subject to their own conditions and distinct notice mechanisms. Do not retain chain abandonment as a current exception.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical statement only; current chain liability separately assessed.",
+          "resolutionEvidence": [
+            "p-95b9dd2baf6dec2ae331e522",
+            "p-01fb4e9221323c1c0ea5c5c8",
+            "p-07a31f6a647d23be01194a45",
+            "p-db38d9a6a5ee242177fc6071",
+            "p-0092b24d6492a5a0f04cfbbd",
+            "p-0efd8e5d3aecc5d521db4e14",
+            "p-ca666b97bb201a4a20e8cb9b",
+            "p-bb3b7b39b51fa15c5cb201df",
+            "p-2bba2ae34f1f7d38f95a79c2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The report does not establish a complete current payment decision: Article 55 §5 and Article 30bis §4 provide database and certificate requirements for invoices of at least EUR7143, with full statutory percentage if debt is confirmed greater than the withholding or the certificate is not supplied within a month. Social Article 30bis §4 also includes a non-Belgian employer exception subject to no Belgian social debts and valid posting certificates. No new rule proposed from this partial reading.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate scope, debt-check, amount, certificate, posting exception and joint-liability rules; independently review applicable current versions and implementation."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines social and fiscal payment withholding, debt caps, contract-conclusion liability, and chain liability. Preserve historical evidence but do not use as a single compliance decision.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current statutory chain including current Article 53 scope, Article 54 §§1–7, historical CIR92 402–403 and amendment instruments, all implementing provisions and subsequent effective versions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Original excerpts and comparative archived passages read; historical public Gazette reproductions distinguished from authentic archived primary texts. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The Belgian Gazette reproduction of RD 3 August 2012 NUMAC 2012003237 explicitly repeals Articles 1–18 from 1 September 2012 (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html). The authentic amending instrument remains unarchived; consolidated Article 6 gives the explicit repeal marker. Original Article 6 §2 is historical and cannot establish a current successor notification duty.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical context only; no current registration requirement inferred.",
+          "resolutionEvidence": ["p-dcae1563bd84283be0609ac2", "p-f9936ac6c2a6ecebe4cc5d1d"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The 15-day notice is triggered by continuation of activities after cessation; the notice counts as an application under Article 3, with original registration deemed valid for the continuer pending decision. Main claim is accurate as historical text, but the actor wording should preserve spouse or one or more heirs/successibles in direct line exactly, and the Article 3 procedural context remains incomplete.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Full historical Article 3 application procedure, succession scope and authentic repeal instrument."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237 not archived; public Gazette reproduction read and archive repeal marker corroborates it. Full historical Article 3 procedure and succession context."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Original excerpts and comparative archived passages read; historical public Gazette reproductions distinguished from authentic archived primary texts. No proposition edit, approval or promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Factory source.passages 017 and 025; source.search 018; bundle.context 019; validate.proposition 024; public Gazette reproduction verification",
+      "result": "PASS",
+      "detail": "Four expected proposition digests match current main, schema/evidence/graph 4 valid zero warnings/errors; bounded semantic findings are not exhaustive current applicability determinations."
+    }
+  ],
+  "notes": "Four independent semantic reviews; no edits or promotions."
+}

@@ -1,0 +1,870 @@
+"""Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
+import base64
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+READY = "queue:ready"
+PRIORITY = "queue:priority"
+CHECK = "Lint, test, build, smoke and browser tests"
+STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
+# Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
+# state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
+QUEUE_LABELS = {READY, PRIORITY} | STATES
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+ROOT = f"/repos/{REPO}"
+PUBLISH_PREFIX = "legal-factory/publish/"
+FACTORY_SESSION = "flie-merge-queue"
+FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
+FACTORY_RESPONSES = "legal-factory/responses"
+FACTORY_WORKFLOW = "legal-factory-requests.yml"
+FACTORY_RETRY_MINUTES = 15
+
+
+def setting(name, default, low, high):
+    """A bounded integer from a repository variable; an unset or invalid value keeps the default."""
+    try:
+        return max(low, min(high, int(os.environ.get(name) or default)))
+    except ValueError:
+        return default
+
+
+# Re-runs of the failed jobs of one CI run after a verified infrastructure failure (repository variable
+# FLIE_MERGE_QUEUE_INFRA_RETRIES, 0 to 5). GitHub's run_attempt counts them, so no state is kept here.
+INFRA_RETRIES = setting("INFRA_RETRIES", 2, 0, 5)
+# workflow_dispatch runs started for one head before the queue stops dispatching and reports instead.
+MAX_DISPATCHES = 3
+# A CI run queued or running longer than this no longer holds the rest of the queue.
+CI_STUCK_MINUTES = setting("CI_STUCK_MINUTES", 120, 30, 1440)
+# An unanswered Factory publish.sync request is given up after this, and no longer holds the queue.
+FACTORY_GIVE_UP_MINUTES = setting("FACTORY_GIVE_UP_MINUTES", 240, 30, 1440)
+INFRA_TITLE = "Infrastructure failure"  # annotation title written by .github/scripts/ci-retry.py
+# Steps whose failure cannot come from the change under test: runner set-up, checkout, toolchain and cache
+# restoration, and system package or browser installation (which use the runner's network, not repository code).
+INFRA_STEPS = {
+    "Set up job", "Complete job", "Check out", "Set up Node.js", "Set up Node.js for reduced checks",
+    "Restore the formatter and type-checker caches", "Find the Playwright version", "Restore the Playwright browsers",
+    "Install Chromium for browser tests", "Run npx playwright install --with-deps chromium",
+    "Ensure PDF text extractor is available", "Restore the pdftotext extraction cache",
+}
+INFRA_STEP_PREFIXES = ("Run actions/checkout@", "Run actions/setup-node@", "Run actions/cache@",
+                       "Run actions/cache/restore@", "Post ")
+RUNNER_LOST = re.compile(r"runner has received a shutdown signal|lost communication with the server|"
+                         r"hosted runner encountered an error|runner .* did not respond|"
+                         r"Failed to (?:download|resolve) action", re.IGNORECASE)
+FAILED = {"failure", "cancelled", "timed_out", "startup_failure"}
+DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
+sleep = time.sleep
+monotonic = time.monotonic
+POLL_SECONDS = 20
+RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def parse_time(value):
+    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
+
+
+def api(method, path, body=None, token=None):
+    data = None if body is None else json.dumps(body).encode()
+    request = urllib.request.Request(
+        os.environ.get("GITHUB_API_URL", "https://api.github.com") + ROOT + path,
+        data=data, method=method, headers={
+            "Authorization": "Bearer " + (token or os.environ["GH_TOKEN"]),
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        raw = response.read()
+        return json.loads(raw) if raw else None
+
+
+def graphql(query, variables):
+    request = urllib.request.Request(
+        os.environ.get("GITHUB_GRAPHQL_URL", "https://api.github.com/graphql"),
+        data=json.dumps({"query": query, "variables": variables}).encode(), method="POST", headers={
+            "Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        answer = json.loads(response.read())
+    if answer.get("errors") or not answer.get("data"):
+        raise RuntimeError(f"GraphQL query failed: {answer.get('errors')}")
+    return answer["data"]
+
+
+THREADS = """query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
+  repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+    reviewThreads(first: 100, after: $cursor) { nodes { isResolved } pageInfo { hasNextPage endCursor } } } } }"""
+
+
+def unresolved_threads(number):
+    """Count unresolved review conversations; fails closed on an incomplete answer."""
+    owner, name = REPO.split("/")
+    count, cursor = 0, None
+    for _ in range(50):
+        threads = graphql(THREADS, {"owner": owner, "name": name, "number": number, "cursor": cursor})[
+            "repository"]["pullRequest"]["reviewThreads"]
+        count += sum(1 for t in threads["nodes"] if not t["isResolved"])
+        if not threads["pageInfo"]["hasNextPage"]:
+            return count
+        cursor = threads["pageInfo"]["endCursor"]
+    raise RuntimeError("Review thread pagination limit exceeded")
+
+
+def pages(path):
+    sep = "&" if "?" in path else "?"
+    for page in range(1, 101):
+        batch = api("GET", f"{path}{sep}per_page=100&page={page}")
+        yield from batch
+        if len(batch) < 100:
+            return
+    raise RuntimeError("Pagination limit exceeded; refusing incomplete queue")
+
+
+def labels(pr):
+    return {item["name"] for item in pr["labels"]}
+
+
+def candidates(pulls):
+    return sorted(
+        (p for p in pulls if READY in labels(p) and not p["draft"]
+         and p["state"] == "open" and p["base"]["ref"] == "main"),
+        key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
+
+
+def protection_ok(rules):
+    status = any(
+        rule["type"] == "required_status_checks"
+        and rule["parameters"].get("strict_required_status_checks_policy") is True
+        and any(c.get("context") == CHECK and c.get("integration_id") == 15368
+                for c in rule["parameters"].get("required_status_checks", []))
+        for rule in rules)
+    review = any(
+        rule["type"] == "pull_request"
+        and rule["parameters"].get("required_approving_review_count", 0) >= 1
+        and all(rule["parameters"].get(k) is True for k in (
+            "dismiss_stale_reviews_on_push", "require_code_owner_review",
+            "require_last_push_approval", "required_review_thread_resolution"))
+        for rule in rules)
+    return status and review
+
+
+def separate_review_rule(rules):
+    # The bypass must be review-only; a single combined rule set is unsafe.
+    ci = {r.get("ruleset_id") for r in rules if r["type"] == "required_status_checks"
+          and r["parameters"].get("strict_required_status_checks_policy") is True
+          and any(c.get("context") == CHECK for c in r["parameters"].get("required_status_checks", []))}
+    review = {r.get("ruleset_id") for r in rules if r["type"] == "pull_request"
+              and r["parameters"].get("required_approving_review_count", 0) >= 1}
+    core = {r.get("ruleset_id") for r in rules if r["type"] == "pull_request"
+            and r["parameters"].get("required_approving_review_count") == 0
+            and r["parameters"].get("required_review_thread_resolution") is True}
+    return bool((ci & core) - {None}) and bool(review - ci - {None})
+
+
+def owner_approved(reviews, owner, head):
+    # A comment does not supersede a decision; a dismissal or change request does.
+    decisions = [r for r in reviews if (r.get("user") or {}).get("login", "").lower() == owner.lower()
+                 and r["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}]
+    if not decisions:
+        return False
+    last = max(decisions, key=lambda r: (r.get("submitted_at") or "", r["id"]))
+    return last["state"] == "APPROVED" and last["commit_id"] == head
+
+
+def owner_authored(pr, owner):
+    return (pr.get("user") or {}).get("login", "").lower() == owner.lower()
+
+
+def owner_merge_allowed(pr, owner, reviews):
+    # No self-approval; still honor outstanding changes requested by any reviewer.
+    decisions = {}
+    for review in sorted(reviews, key=lambda x: (x.get("submitted_at") or "", x["id"])):
+        user = (review.get("user") or {}).get("login", "").lower()
+        if user and review["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
+            decisions[user] = review["state"]
+    return owner_authored(pr, owner) and "CHANGES_REQUESTED" not in decisions.values()
+
+
+def same_repo(pr):
+    return ((pr["head"].get("repo") or {}).get("full_name") or "").lower() == REPO.lower()
+
+
+def update_refused(pr, error, enabled):
+    """Classify a refused update-branch: a moved head is retried, a conflict or a change the workflow
+    token may not push needs the owning agent."""
+    detail = error.read().decode(errors="replace")[:300] if error.fp else str(error)
+    lowered = detail.lower()
+    if "expected head sha" in lowered or error.code == 409:
+        mark(pr, "queue:waiting", "Head moved while synchronizing with main; retry next sweep", enabled)
+        return "busy"
+    if "workflow" in lowered:
+        mark(pr, "queue:blocked", "main changed workflow files the queue may not push into this branch; merge main "
+             "into it by hand", enabled)
+    elif "conflict" in lowered:
+        mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it", enabled)
+    else:
+        mark(pr, "queue:waiting", f"update-branch refused ({error.code}): {detail}; retry next sweep", enabled)
+        return "busy"
+    return "skip"
+
+
+def relevant_runs(runs, head, branch):
+    return [r for r in runs if r["head_sha"] == head and r["head_branch"] == branch
+            and r["event"] in {"pull_request", "workflow_dispatch"}]
+
+
+def latest_run(runs, head, branch):
+    """The CI run that decides this exact head, or None: the newest pull_request run while it is unfinished
+    (GitHub expects the required check from it, and a re-run or an approval keeps its original created_at,
+    so a dispatched run started meanwhile looks newer: #301, 14 Dec 2026), otherwise the newest run."""
+    relevant = relevant_runs(runs, head, branch)
+    pull = max((r for r in relevant if r["event"] == "pull_request"), key=lambda r: (r["created_at"], r["id"]),
+               default=None)
+    if pull and pull["status"] != "completed":
+        return pull
+    return max(relevant, key=lambda r: (r["created_at"], r["id"]), default=None)
+
+
+def ci_state(runs, head, branch):
+    relevant = relevant_runs(runs, head, branch)
+    if not relevant:
+        return "missing"
+    # GitHub keeps expecting the required check while the latest pull_request run of the
+    # head is held for approval, even when a dispatched run passed (#270, 14 Dec 2026).
+    pull = [r for r in relevant if r["event"] == "pull_request"]
+    if pull and max(pull, key=lambda r: (r["created_at"], r["id"])).get("conclusion") == "action_required":
+        return "held"
+    latest = latest_run(runs, head, branch)
+    if latest.get("conclusion") == "action_required":
+        return "held"
+    if latest["status"] != "completed":
+        return "pending"
+    return "success" if latest["conclusion"] == "success" else "failed"
+
+
+def infra_step(name):
+    return name in INFRA_STEPS or name.startswith(INFRA_STEP_PREFIXES)
+
+
+def classify_failure(jobs, annotations):
+    """('infrastructure' | 'not-started' | 'validation', explanation) for a failed CI run.
+
+    jobs are the run's latest-attempt jobs; annotations maps a job id to its check-run annotations. A failure counts
+    as infrastructure only when every failed job is explained by the runner or the network: an "Infrastructure
+    failure" annotation from ci-retry.py, a lost-runner message, a job cancelled before any step failed, or only
+    set-up and installation steps failing. Anything else, including a failure we cannot explain, is validation."""
+    if not jobs:
+        return "not-started", "no job ran (approval expired or the workflow did not start)"
+    failed = [j for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK]
+    if not failed:
+        return "validation", "only the aggregate required check failed"
+    causes = []
+    for job in failed:
+        notes = annotations.get(job["id"], [])
+        steps = [s["name"] for s in job.get("steps") or [] if s.get("conclusion") in FAILED]
+        infra = [n.get("message") or "" for n in notes
+                 if n.get("title") == INFRA_TITLE or RUNNER_LOST.search(n.get("message") or "")]
+        if infra:
+            causes.append(f"{job['name']}: {infra[0][:160]}")
+        elif job["conclusion"] == "cancelled" and not any(s.get("conclusion") == "failure" for s in job.get("steps") or []):
+            causes.append(f"{job['name']}: cancelled before completion")
+        elif steps and all(infra_step(step) for step in steps):
+            causes.append(f"{job['name']}: {', '.join(steps)}")
+        else:
+            return "validation", f"{job['name']}: {', '.join(steps) or job['conclusion']}"
+    return "infrastructure", "; ".join(causes)
+
+
+def run_failure(run):
+    jobs = api("GET", f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
+    annotations = {j["id"]: api("GET", f"/check-runs/{j['id']}/annotations?per_page=50")
+                   for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK}
+    return classify_failure(jobs, annotations)
+
+
+def ci_runs(head):
+    return api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")["workflow_runs"]
+
+
+def dispatch_branch_ci(branch, head):
+    """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
+    after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
+    before = {r["id"] for r in ci_runs(head)}
+    dispatch_ci(branch)
+    for _ in range(6):
+        if {r["id"] for r in relevant_runs(ci_runs(head), head, branch)} - before:
+            return True
+        sleep(5)
+    return False
+
+
+def notice(text):
+    # Annotations are readable through the checks API, so a dry run's decisions can be
+    # verified without access to Actions logs.
+    print(f"::notice title=Flie merge queue::{text}")
+
+
+def mark(pr, state, reason, enabled):
+    number = pr["number"]
+    DECISIONS.append((number, state, reason))
+    notice(f"#{number}: {state} — {reason}")
+    if not enabled:
+        return
+    existing = labels(pr)
+    for old in sorted((existing & STATES) - {state}):
+        api("DELETE", f"/issues/{number}/labels/{urllib.parse.quote(old, safe='')}")
+    if state not in existing:
+        api("POST", f"/issues/{number}/labels", {"labels": [state]})
+
+
+def clear_state(pr, enabled, names=STATES):
+    if enabled:
+        for old in sorted(labels(pr) & names):
+            api("DELETE", f"/issues/{pr['number']}/labels/{urllib.parse.quote(old, safe='')}")
+
+
+def clear_obsolete(pulls, enabled):
+    """Remove queue labels that no longer describe a pull request: state labels on an open PR that left the queue
+    (queue:ready removed, converted to draft, retargeted) and every queue label on a closed or merged PR."""
+    members = {p["number"] for p in candidates(pulls)}
+    stale = [(p, labels(p) & STATES) for p in pulls if p["number"] not in members and labels(p) & STATES]
+    for name in sorted(QUEUE_LABELS):
+        # The newest closed PRs first; one page per label and sweep converges on any backlog.
+        stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
+            "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
+    done = set()
+    for pr, names in stale:
+        if pr["number"] in done:
+            continue
+        done.add(pr["number"])
+        notice(f"#{pr['number']}: removing obsolete queue labels {', '.join(sorted(names))}")
+        clear_state(pr, enabled, names)
+
+
+def dispatch_ci(ref):
+    api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
+
+
+def main_sha():
+    return api("GET", "/git/ref/heads/main")["object"]["sha"]
+
+
+def publication_id(branch):
+    """The Factory publication request ID of a legal-factory/publish/<requestId> branch, else None."""
+    rid = branch[len(PUBLISH_PREFIX):] if branch.startswith(PUBLISH_PREFIX) else ""
+    return rid if REQUEST_ID.fullmatch(rid) else None
+
+
+def sync_request_id(publication, head, base):
+    """A deterministic fr-<UUID v4> per publication, head and main, so a repeated sweep files one request."""
+    digest = list(hashlib.sha256(f"merge-queue:publish.sync:{publication}:{head}:{base}".encode()).hexdigest()[:32])
+    digest[12] = "4"
+    digest[16] = "89ab"[int(digest[16], 16) % 4]
+    h = "".join(digest)
+    return f"fr-{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:32]}"
+
+
+def sync_request(publication, request_id, base, now):
+    return {"schemaVersion": "1.0.0", "requestId": request_id, "sessionId": FACTORY_SESSION,
+            "operation": "publish.sync", "parameters": {"publicationRequestId": publication},
+            "baseCommit": base, "createdAt": now,
+            "note": "Filed by the Flie merge queue for a queued publication that is behind main."}
+
+
+def factory_outcome(response):
+    """(state, reason) for a stored publish.sync response."""
+    status = response.get("status")
+    if status == "OK":
+        if (response.get("result") or {}).get("merged"):
+            return "queue:waiting", "Factory synchronized the publication; waiting for fresh CI"
+        return "queue:blocked", "Factory sync made no change; maintainer must inspect the publication"
+    code = next((e.get("code") for e in response.get("errors") or [] if e.get("code")), status)
+    return "queue:blocked", (f"Factory sync refused ({status} {code}): stale or conflicting legal propositions "
+                             "need a new Factory improvement and independent review")
+
+
+def read_file(path, ref):
+    try:
+        item = api("GET", f"/contents/{urllib.parse.quote(path)}?ref={urllib.parse.quote(ref, safe='')}")
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+    return base64.b64decode(item["content"])
+
+
+def factory_busy():
+    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?status={s}&per_page=1")["total_count"]
+               for s in ("queued", "in_progress"))
+
+
+def factory_recently_started():
+    """True when a Factory request run was created within FACTORY_RETRY_MINUTES (bounds re-dispatches)."""
+    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+    return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
+
+
+def factory_sync(pr, publication, base, enabled):
+    """File or follow one publish.sync request through the existing Factory request workflow.
+    Returns True while the sync is in flight, False once the Factory refused it."""
+    head = pr["head"]["sha"]
+    rid = sync_request_id(publication, head, base)
+    stored = read_file(f"responses/{rid}.json", FACTORY_RESPONSES)
+    if stored is not None:
+        state, reason = factory_outcome(json.loads(stored))
+        mark(pr, state, reason, enabled)
+        return state != "queue:blocked"
+    path = f"factory-requests/{rid}.json"
+    filed = read_file(path, FACTORY_BRANCH)
+    if filed is None:
+        mark(pr, "queue:stale", f"Filing Factory publish.sync {rid} to merge main into the publication", enabled)
+        if not enabled:
+            return True
+        try:
+            api("GET", f"/git/ref/heads/{FACTORY_BRANCH}")
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            api("POST", "/git/refs", {"ref": f"refs/heads/{FACTORY_BRANCH}", "sha": base})
+        created = now().strftime("%Y-%m-%dT%H:%M:%SZ")
+        body = json.dumps(sync_request(publication, rid, base, created), indent=2).encode() + b"\n"
+        api("PUT", f"/contents/{path}", {"message": f"Merge queue: publish.sync for {publication}",
+                                         "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
+        # Pushes made with the workflow token start no workflow; dispatch the Factory sweep.
+        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches", {"ref": "main"})
+        return True
+    age = now() - parse_time(json.loads(filed)["createdAt"])
+    minutes = int(age.total_seconds() // 60)
+    if age > datetime.timedelta(minutes=FACTORY_GIVE_UP_MINUTES):
+        # Bounded: a request the Factory never answers stops holding the queue.
+        mark(pr, "queue:blocked", f"Factory publish.sync {rid} unanswered for {minutes} min; inspect the "
+             f"legal-factory-requests runs, or remove queue:blocked after fixing the Factory", enabled)
+        return False
+    mark(pr, "queue:stale", f"Factory publish.sync {rid} pending for {minutes} min", enabled)
+    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_busy()
+            and not factory_recently_started()):
+        # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
+        notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
+        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches", {"ref": "main"})
+    return True
+
+
+def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
+    """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
+    soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
+    number = pr["number"]
+    if not same_repo(pr):
+        mark(pr, "queue:blocked", "Fork PR requires manual maintainer handling", enabled)
+        return "skip"
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    base = main_sha()
+    comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
+    if comparison["behind_by"] != 0:
+        files = list(pages(f"/pulls/{number}/files"))
+        publication = publication_id(branch)
+        if busy:
+            mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
+            return "skip"
+        if publication and len(files) == pr["changed_files"]:
+            # An earlier speculative request fetches main when it executes. If main moved
+            # while that request is pending, let it finish before filing a replacement.
+            # Its response never substitutes for the ancestry check above.
+            prior = (prefiles or {}).get(number)
+            if prior and prior[1] != base:
+                old_head, old_base, rid = prior
+                filed = read_file(f"factory-requests/{rid}.json", FACTORY_BRANCH)
+                if (filed is not None and read_file(f"responses/{rid}.json", FACTORY_RESPONSES) is None
+                        and now() - parse_time(json.loads(filed)["createdAt"])
+                        <= datetime.timedelta(minutes=FACTORY_GIVE_UP_MINUTES)):
+                    old_pr = dict(pr, head=dict(pr["head"], sha=old_head))
+                    factory_sync(old_pr, publication, old_base, enabled)
+                    return "busy"
+                # A completed (or expired) request for the previous base cannot establish
+                # readiness on this base. Re-file only if the fresh comparison is behind.
+                prefiles.pop(number, None)
+            return "busy" if factory_sync(pr, publication, base, enabled) else "skip"
+        # Every other same-repository branch, legal research included, is synchronized by GitHub's
+        # update merge: main is merged in, no proposition is edited, and the fresh CI (history guard,
+        # evidence and the other required checks) judges the result. An agent is needed only for a
+        # real conflict, a refused update or a failing check.
+        if pr["mergeable"] is False:
+            mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
+                 "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
+            return "skip"
+        if enabled:
+            try:
+                api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
+            except urllib.error.HTTPError as error:
+                return update_refused(pr, error, enabled)
+        mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
+        return "busy"
+    if pr["mergeable"] is not True:
+        # GitHub computes mergeability lazily; an up-to-date branch reporting null is re-read on a follow-up sweep.
+        mark(pr, "queue:waiting", "Mergeability not confirmed yet; re-checked on the next sweep", enabled)
+        return "retry"
+    runs = ci_runs(head)
+    state, run = ci_state(runs, head, branch), latest_run(runs, head, branch)
+    kind, why = None, ""
+    if state == "failed":
+        kind, why = run_failure(run)
+        if kind == "not-started":
+            state = "missing"
+    if state == "held":
+        # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
+        # repository branches only (forks were refused above); approving grants nothing the
+        # pusher lacks, and the merge-queue environment never reaches these runs.
+        if not enabled:
+            mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
+            return "busy"
+        try:
+            for run in api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
+                    "workflow_runs"]:
+                if run["head_sha"] == head and run["head_branch"] == branch and run["event"] == "pull_request":
+                    api("POST", f"/actions/runs/{run['id']}/approve")
+        except urllib.error.HTTPError as error:
+            mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
+                                      "approve the workflow runs on the PR", enabled)
+            return "skip"
+        mark(pr, "queue:waiting", "Approved the held CI runs; waiting for CI", enabled)
+        return "busy"
+    if state == "missing":
+        # Same-repository branches only (forks were refused above): whoever pushed the branch
+        # already has write access, so a dispatched run grants nothing new. The merge-queue
+        # environment and its App key are restricted to main and never reach this run.
+        dispatched = [r for r in relevant_runs(runs, head, branch) if r["event"] == "workflow_dispatch"]
+        if len(dispatched) >= MAX_DISPATCHES:
+            mark(pr, "queue:blocked", f"CI was dispatched {len(dispatched)} times on {head[:12]} without a usable "
+                 "run; inspect the CI runs of this head", enabled)
+            return "skip"
+        cause = "no CI run on this head"
+        if kind == "not-started":
+            cause = f"CI run {run['html_url']} never started: {why}"
+        mark(pr, "queue:waiting", f"{cause}; dispatching CI on the branch head", enabled)
+        if enabled and not dispatch_branch_ci(branch, head):
+            notice(f"#{number}: dispatched CI is not listed yet; the next sweep checks again")
+        return "busy"
+    if state == "pending":
+        age = now() - parse_time(run["created_at"])
+        if age > datetime.timedelta(minutes=CI_STUCK_MINUTES):
+            mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
+                 f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
+            return "skip"
+        mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
+        return "busy"
+    if state == "failed":
+        attempt = run.get("run_attempt") or 1
+        if kind == "infrastructure" and attempt <= INFRA_RETRIES:
+            mark(pr, "queue:waiting", f"Infrastructure failure in {run['html_url']} ({why}); re-running the failed "
+                 f"jobs on the same head (retry {attempt} of {INFRA_RETRIES})", enabled)
+            if enabled:
+                api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
+            return "busy"
+        if kind == "infrastructure":
+            mark(pr, "queue:blocked", f"Infrastructure failure persisted after {attempt} attempt(s) of "
+                 f"{run['html_url']} ({why}); re-run it once the service recovers", enabled)
+        else:
+            mark(pr, "queue:blocked", f"CI failed in {run['html_url']}: {why}; push a fix", enabled)
+        return "skip"
+    threads = unresolved_threads(number)
+    if threads:
+        mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s)", enabled)
+        return "skip"
+    reviews = list(pages(f"/pulls/{number}/reviews"))
+    own = owner_authored(pr, owner)
+    if own:
+        if not owner_merge_allowed(pr, owner, reviews):
+            mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
+            return "skip"
+        if not owner_token:
+            mark(pr, "queue:waiting", "Owner approval exempt; configure review-only merge App", enabled)
+            return "skip"
+        if pr["mergeable_state"] not in {"clean", "blocked"}:
+            mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
+            return "retry" if pr["mergeable_state"] == "unknown" else "skip"
+    else:
+        if not owner_approved(reviews, owner, head):
+            mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
+            return "skip"
+        if pr["mergeable_state"] != "clean":
+            mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
+            return "skip"
+    fresh = api("GET", f"/pulls/{number}")
+    if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+        mark(pr, "queue:waiting", "Head, base or queue membership changed; retry next sweep", enabled)
+        return "busy"
+    if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
+        mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
+        return "skip"
+    if busy:
+        # Main moves only for the PR in flight at the head of the queue. Merging this one first would put the head
+        # behind main again and discard its fresh CI or its Factory publish.sync, whose checks are bound to the
+        # main it merged; this PR merges when the head has merged or stopped holding the queue.
+        mark(pr, "queue:waiting", f"Ready to merge; waits for #{busy}, in flight at the head of the queue", enabled)
+        return "skip"
+    DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
+    notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
+    if not enabled:
+        return "merged"
+    try:
+        result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"},
+                     token=owner_token if own else None)
+    except urllib.error.HTTPError as error:
+        # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
+        # this PR only, never the rest of the queue.
+        detail = error.read().decode(errors="replace")[:300]
+        mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail}", enabled)
+        return "skip"
+    if not result.get("merged"):
+        mark(pr, "queue:blocked", "GitHub did not merge", enabled)
+        return "skip"
+    clear_state(fresh, enabled, QUEUE_LABELS)
+    # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
+    if not own:
+        dispatch_ci("main")
+    return "merged"
+
+
+def main(continuous=False):
+    DECISIONS.clear()
+    enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
+    print("Queue writes enabled" if enabled else "Read-only dry run")
+    rules = api("GET", "/rules/branches/main")
+    owner = REPO.split("/")[0]
+    owner_token = os.environ.get("OWNER_MERGE_TOKEN", "")
+    problem = ("Required strict CI and review rules are not active" if not protection_ok(rules) else
+               "Owner merge App requires separate active review and CI rulesets"
+               if owner_token and not separate_review_rule(rules) else None)
+    if problem:
+        if enabled:
+            raise RuntimeError(problem + "; refusing queue processing")
+        # A read-only run before activation reports instead of failing every five minutes.
+        print(f"::warning title=Flie merge queue::{problem}; no PR was evaluated")
+        return 0
+    # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
+    if enabled and not ci_runs(main_sha()):
+        dispatch_ci("main")
+        request_followup(enabled)
+    try:
+        return (reconcile(owner, owner_token) if continuous and enabled
+                else sweep(owner, owner_token, enabled))
+    finally:
+        summary(enabled)
+
+
+def summary(enabled):
+    """Write every decision of this sweep to the job summary, so a waiting or blocked PR is explained in one place."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", ""]
+    if DECISIONS:
+        lines += ["| PR | State | Reason |", "| --- | --- | --- |"]
+        lines += [f"| #{n} | `{s}` | {r.replace('|', '/')} |" for n, s, r in DECISIONS]
+    else:
+        lines.append("No queued pull request needed a decision.")
+    with open(path, "a", encoding="utf-8") as file:
+        file.write("\n".join(lines) + "\n")
+
+
+def pending_sync(pr, base):
+    """True while a Factory publish.sync of this publication head onto this main is filed and unanswered."""
+    publication = publication_id(pr["head"]["ref"])
+    if not publication:
+        return False
+    rid = sync_request_id(publication, pr["head"]["sha"], base)
+    return (read_file(f"factory-requests/{rid}.json", FACTORY_BRANCH) is not None
+            and read_file(f"responses/{rid}.json", FACTORY_RESPONSES) is None)
+
+
+def in_flight_first(pulls):
+    """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
+    main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
+    each group the queue's own order (queue:priority, then age) holds. Without this, a PR labelled later but older,
+    or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
+    base = main_sha()
+    ranked = []
+    for index, pr in enumerate(pulls):
+        try:
+            if not same_repo(pr):
+                flight = False
+            else:
+                behind = api("GET", f"/compare/{base}...{pr['head']['sha']}?per_page=1")["behind_by"]
+                flight = behind == 0 or pending_sync(pr, base)
+        except Exception:  # noqa: BLE001 - consider() reports the error for this PR
+            flight = False
+        ranked.append((not flight, index, pr))
+    return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
+
+
+def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
+    busy, failures, retry = None, 0, False
+    listed = list(pages("/pulls?state=open&base=main"))
+    try:
+        clear_obsolete(listed, enabled)
+    except Exception as error:  # noqa: BLE001 - label hygiene never stops the queue
+        notice(f"label clean-up failed: {type(error).__name__}: {error}")
+    fresh = []
+    for item in candidates(listed):
+        try:
+            pr = api("GET", f"/pulls/{item['number']}")
+        except Exception as error:  # noqa: BLE001
+            failures += 1
+            DECISIONS.append((item["number"], "error", f"{type(error).__name__}: {error}; retried next sweep"))
+            continue
+        if candidates([pr]):
+            fresh.append(pr)
+    ordered = in_flight_first(candidates(fresh))
+    if progress is not None:
+        progress["ordered"] = ordered
+    for pr in ordered:
+        number = pr["number"]
+        try:
+            outcome = consider(pr, owner, owner_token, enabled, busy, prefiles)
+        except Exception as error:  # noqa: BLE001
+            # Isolate one PR's failure; it never merges and the rest of the queue proceeds. It does not hold later
+            # PRs either: a PR that fails every sweep must not stop the queue.
+            failures += 1
+            DECISIONS.append((number, "error", f"{type(error).__name__}: {error}; retried next sweep"))
+            notice(f"#{number}: error {type(error).__name__}: {error}; retry next sweep")
+            continue
+        if outcome == "merged":
+            # At most one merge per sweep; recompute main on the next sweep.
+            if progress is not None:
+                progress["merged"] = True
+            else:
+                request_followup(enabled)
+            return 0
+        if outcome == "busy" and not busy:
+            busy = number
+            if progress is not None:
+                # The live worker now polls only this reserved head, rather than
+                # repeatedly re-reading all PRs and their checks while CI runs.
+                break
+        retry = retry or outcome == "retry"
+    if progress is not None:
+        progress.update(busy=busy, retry=retry)
+    elif busy or retry:
+        request_followup(enabled)
+    return 1 if failures else 0
+
+
+def prefile_next(head, ordered, prefiles):
+    """Overlap one next Factory publication's sync with the current head's CI.
+
+    The Factory still fetches actual main when executing the request. Never assume
+    its answer applies to a future merge: compare the publication to main again
+    before deciding CI or filing a replacement.
+    """
+    base = main_sha()
+    sha, branch = head["head"]["sha"], head["head"]["ref"]
+    if (api("GET", f"/compare/{base}...{sha}?per_page=1")["behind_by"] != 0
+            or ci_state(ci_runs(sha), sha, branch) != "pending"):
+        return
+    for item in ordered:
+        if item["number"] == head["number"] or not publication_id(item["head"]["ref"]):
+            continue
+        pr = api("GET", f"/pulls/{item['number']}")
+        if (not candidates([pr]) or not same_repo(pr) or "queue:blocked" in labels(pr)
+                or pr["mergeable"] is False):
+            continue
+        publication = publication_id(pr["head"]["ref"])
+        if not publication:
+            continue
+        other_head = pr["head"]["sha"]
+        if pr["number"] in prefiles:
+            return
+        if api("GET", f"/compare/{base}...{other_head}?per_page=1")["behind_by"] == 0:
+            return
+        if main_sha() != base:
+            return
+        rid = sync_request_id(publication, other_head, base)
+        factory_sync(pr, publication, base, True)
+        prefiles[pr["number"]] = (other_head, base, rid)
+        notice(f"#{pr['number']}: pre-filed Factory sync while #{head['number']} runs CI on {base[:12]}")
+        return
+
+
+def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
+    """Drain successive heads in one serialized job, bounded by the job and CI age limits.
+
+    The single-sweep policy remains the source of every decision. A poll always
+    re-reads the PR, its current main ancestry and exact-head CI before merging.
+    No cached green check or speculative Factory result authorizes a merge.
+    """
+    deadline = monotonic() + budget_seconds
+    prefiles = {}
+    failures = 0
+    while monotonic() < deadline:
+        progress = {}
+        failures |= sweep(owner, owner_token, True, progress, prefiles)
+        if progress.get("merged"):
+            continue  # main changed: recompute queue order immediately
+        number = progress.get("busy")
+        if not number and not progress.get("retry"):
+            return failures
+        if not number:
+            sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
+            continue
+        # Reserve this head until it merges, fails, is withdrawn or stops holding
+        # the queue. Do not let a speculative sync overtake it within this run.
+        attempted = set()
+        while monotonic() < deadline:
+            try:
+                pr = api("GET", f"/pulls/{number}")
+                if not candidates([pr]):
+                    break
+                key = (pr["head"]["sha"], main_sha())
+                if key not in attempted:
+                    try:
+                        prefile_next(pr, progress["ordered"], prefiles)
+                    except Exception as error:  # noqa: BLE001 - speculation cannot block the head
+                        notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
+                    # The head may still be updating or dispatching CI; try once CI is pending.
+                    sha, branch = pr["head"]["sha"], pr["head"]["ref"]
+                    if ci_state(ci_runs(sha), sha, branch) == "pending":
+                        attempted.add(key)
+                remaining = deadline - monotonic()
+                if remaining <= 0:
+                    break
+                sleep(min(POLL_SECONDS, remaining))
+                if monotonic() >= deadline:
+                    break
+                fresh = api("GET", f"/pulls/{number}")
+                if not candidates([fresh]):
+                    break
+                outcome = consider(fresh, owner, owner_token, True, None, prefiles)
+                if outcome != "busy":
+                    break
+            except Exception as error:  # noqa: BLE001 - fail closed on this head, retry in a fresh sweep
+                failures = 1
+                notice(f"#{number}: poll failed: {type(error).__name__}: {error}")
+                request_followup(True)
+                return failures
+        # Immediately start another candidate after merge/red/stuck CI; the next
+        # sweep reads current main and every queue member afresh.
+    request_followup(True)
+    return failures
+
+
+def request_followup(enabled):
+    """Ask the workflow to wake the queue again soon. GitHub's schedule is best effort and
+    CI runs started with the workflow token trigger no workflow_run, so work in flight
+    (CI running, a Factory sync, a fresh merge) would otherwise wait for a late cron."""
+    if enabled and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write("followup=true\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main(continuous=True))
