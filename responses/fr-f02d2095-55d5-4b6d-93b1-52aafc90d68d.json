@@ -1,0 +1,90 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:54:23Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "f74ba5a0aff25db23dfbc54fd82da39c8824a5be",
+  "runAttempt": "1",
+  "runId": "49314463953",
+  "startedAt": "2026-12-14T14:54:23Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-f02d2095-55d5-4b6d-93b1-52aafc90d68d",
+ "requestSha256": "542963602b9a859877efc002f5128b34ea7a2fc3de052ad8099bbba6b47bd498",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 9,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-91c3a7d2-8b64-4e51-9a72-3f6b2d8c105e",
+    "lifecycle": "HISTORICAL",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle HISTORICAL",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   }
+  ],
+  "notQueuedTotal": 1,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-e898653753c8eee500e8edbc",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-b5eb7899aa4e1977e837322b",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a001",
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a002",
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a003",
+     "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-dc8a168a015276de45f4ab54",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-a3edc23f-a238-48a3-b443-c1401d6b50d0"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-9b2cfc075a2d8fdf0877a0ef",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-4617663edbe33d7a26031519",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1020-20261214-review",
+ "status": "OK"
+}
