@@ -1,0 +1,181 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T12:30:22Z",
+  "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "requestCommit": "af44ed0a7a4b255d80ed7518900df937833c5db1",
+  "runAttempt": "1",
+  "runId": "49286386851",
+  "startedAt": "2026-12-14T12:30:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-4df93f75-f9da-4493-9e65-7c2d7ea05c20",
+ "requestSha256": "bc4b573b52bbd161190882ce0fcedc6afdd4c8b6d262e6c5218e9c38061322a2",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "bf66865f330b797c5fb22d16f470a92e3517bd08359960a88a150b541c2e67ae",
+   "digestVersion": "2",
+   "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "mainCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "propositionDigests": {
+    "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12": "59dc716484f0ddc9bd7b36d06cc51e5a9630985bb643d1bce0881d3bd7e8c653",
+    "lk-ee26f0d0-675e-4045-af0a-640105c83707": "1ca09f265775fbee5ca94522803b10167d0d2009357a575edd0d0d572c905b0d"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "96bfc8513506b7d21e6391d998612ea2776d36f682e235e48a405e055151c1cd",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+    "diagnostics": [
+     {
+      "action": "the first 381 of 2131 characters match; the quotation has ' 2� landmeter-expert: elke natuurlijke of rechtspersoon die ' where the passage has '\\n2� landmeter-expert: elke natuurlijke of rechtspersoon die '",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e4",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "severity": "ERROR",
+      "sourceId": "construction-liability-insurance-act-2019"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a02b307e13d0; this record has 59dc716484f0",
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59dc716484f0ddc9bd7b36d06cc51e5a9630985bb643d1bce0881d3bd7e8c653",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": false
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a04e18598b0c42384496a347",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+    "valid": false
+   },
+   {
+    "currentDigest": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+    "diagnostics": [
+     {
+      "action": "the first 381 of 2131 characters match; the quotation has ' 2� landmeter-expert: elke natuurlijke of rechtspersoon die ' where the passage has '\\n2� landmeter-expert: elke natuurlijke of rechtspersoon die '",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e2",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "severity": "ERROR",
+      "sourceId": "construction-liability-insurance-act-2019"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c13e8e492aa4; this record has 1ca09f265775",
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1ca09f265775fbee5ca94522803b10167d0d2009357a575edd0d0d572c905b0d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": false
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-70697d083d4a9c116082506a",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a04e18598b0c42384496a347",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+    "valid": false
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "QUOTE_NOT_IN_PASSAGE": 2
+   },
+   "bySeverity": {
+    "ERROR": 2,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 2,
+   "records": 2,
+   "valid": 0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1002-20261214",
+ "status": "OK"
+}
