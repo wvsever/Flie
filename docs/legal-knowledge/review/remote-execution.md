@@ -33,6 +33,7 @@ Claims go through the same ledger as local work (`legal-factory/claims`). Public
 | `source.passages` | **`passageIds`** (up to 50) | `passages/<id>.txt` from `legal-index.py --passage --source` |
 | `source.context` | **`sourceId`**, **`passageIds`**, `budget` | `source-context.md`: surrounding provisions, definitions, amendments, cross-references |
 | `source.search` | **`query`**, `sourceId`, `limit` | `search.txt` |
+| `remediation.plan` | **`packageId`, `selectedIds`, `asOf`**, `queueRequestId` | Explicit LR7-D rejected-record routing; `plan.json` with eligible IMPROVER packages or per-ID blockers |
 | `improvement.plan` | **`packageId`**, `queueRequestId`, `followUp` | IMPROVE, NO_EDIT, RECHECK, EXCLUDED per member; `plan.json` with the improvement package |
 | `submit.result` | **`fence`**, **`result`**, `propositions` | Staged result (and corrected records) on the response branch |
 | `validate.propositions` | `propositionIds` or `propositions` | Digest and validator and graph problems per record (kept for compatibility; prefer `validate.proposition`) |
