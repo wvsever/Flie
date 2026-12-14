@@ -5570,7 +5570,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     ext: 'codex-text',
-    sha256: '7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5',
+    sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
   {
     id: 'flemish-vlarem-chemical-waste-gas-decree-2025-09-12',
@@ -5630,6 +5630,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'codex-text',
     sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
+  },
+  {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-13',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text, versions in force on 13 December 2026 (a third dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5',
   },
   {
     id: 'flemish-vlarel-2010',
