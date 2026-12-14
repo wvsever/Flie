@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e32174de106dd19bd99a9ad3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1020-20261214-review"
+  },
+  "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+  "startedAt": "2026-12-14T17:46:08Z",
+  "completedAt": "2026-12-14T17:48:17Z",
+  "assigned": [
+    "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+    "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+    "lk-2e357e8a-9bf4-41df-8d25-fdf4d0ef631d",
+    "lk-656bcec1-028e-4fd5-893b-60c4cf1f5396",
+    "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+    "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+    "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+    "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+    "lk-c28ed0a5-245d-4c85-8913-53d04132c9a6",
+    "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+      "inputSha256": "4d477cd34860cbdae41ac5bc3804e5135299eb188bb839f94c11915d741b3575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 1.2.2.2, effective 3 November 2026, permits the Flemish minister to authorize a deviation for emerging-technology testing for up to 30 months, including from article 4.1.2.1 §1. The record mentions this in limitations but omits it from structured exceptions; §2 also contains a deeming provision for compliance with the decree/permit conditions.",
+          "proposedCorrection": "Add evidenced conditions for the ministerial deviation and the §2 deeming provision; distinguish the scope of art. 3.1.1 from the extension to unclassified activities within an installation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e40b3557afd0d58a870c6e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db9ae63b00a7360ee7fd3eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cbefc39387747fd40c7c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18589733b5ea6472a6ab6c11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 1.2.2.2, effective 3 November 2026, permits the Flemish minister to authorize a deviation for emerging-technology testing for up to 30 months, including from article 4.1.2.1 §1. The record mentions this in limitations but omits it from structured exceptions; §2 also contains a deeming provision for compliance with the decree/permit conditions. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation."
+    },
+    {
+      "propositionId": "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+      "inputSha256": "7b4ed26f513a423dbee0585ecbe1bb5e1f5b8e55eed0e53dd37a3cd197a28a20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a81824dcea2fa57d8d5fe02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63fd265cf3468851b75d0c71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classified dusty-material installation meeting at least one of the strict art. 4.4.7.2.3 thresholds unless its permit provides otherwise. The maintenance information duty does not prescribe a retention period. Not a general duty for every contractor depot. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation.",
+      "attestation": {
+        "propositionSha256": "7b4ed26f513a423dbee0585ecbe1bb5e1f5b8e55eed0e53dd37a3cd197a28a20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classified dusty-material installation meeting at least one of the strict art. 4.4.7.2.3 thresholds unless its permit provides otherwise. The maintenance information duty does not prescribe a retention period. Not a general duty for every contractor depot.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+      "inputSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The official archived consolidation renders the emission unit as mg/Nm®; the claim supplies mg/Nm³ without fully resolved authoritative evidence. The article is outside the threshold range 4.4.7.2.4–.9, and the record's uncertainty about that range should be corrected.",
+          "proposedCorrection": "Verify the unit against the authentic inserting decree or authoritative version and retain UNKNOWN if not established; expressly distinguish the scope of 4.4.7.2.2bis from 4.4.7.2.3.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9df34378171a26e81b9b36d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87fd1d1174fb9dab07442b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfa05101451144b877e58355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bba69c450484a67ccd845958",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d088c7e86d113785730a343c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae6ff484820d53a326d2261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95b106c96f5ee35348b7ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e88c1571299869c1bd31f039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The official archived consolidation renders the emission unit as mg/Nm®; the claim supplies mg/Nm³ without fully resolved authoritative evidence. The article is outside the threshold range 4.4.7.2.4–.9, and the record's uncertainty about that range should be corrected. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation."
+    },
+    {
+      "propositionId": "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+      "inputSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47a5a6205711e214ab9e730b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex classifications apply to the specified product and moisture examples in the classified-installation regime. The examples are not generic moisture thresholds; the operator-specific classification procedure remains applicable. Existing factory readiness already confirmed. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation.",
+      "attestation": {
+        "propositionSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex classifications apply to the specified product and moisture examples in the classified-installation regime. The examples are not generic moisture thresholds; the operator-specific classification procedure remains applicable. Existing factory readiness already confirmed.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615",
+      "inputSha256": "0dc2913ddbbcb38efdd7a8c06f2e47511ab037af21f4a05afd9ba13ca14f1b52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines category determination, pre-receipt recording and the independently triggered immediate dust-minimization duty when goods arrive in an unexpected category. The pre-receipt wording is located in point 2 concerning unlisted substances; do not extend it unqualified to all cases.",
+          "proposedCorrection": "Separate the receipt-triggered remediation duty and clarify precisely which conditions govern pre-receipt recording; retain original history.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b5f0bc7069130922b381004",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The record combines category determination, pre-receipt recording and the independently triggered immediate dust-minimization duty when goods arrive in an unexpected category. The pre-receipt wording is located in point 2 concerning unlisted substances; do not extend it unqualified to all cases. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation."
+    },
+    {
+      "propositionId": "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+      "inputSha256": "5d5f5fc6f2f3b1e3cb7dcd88b24d7848531362305909588b5ea5ab86dd9ab796",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Annex 4.4.2 point 15 uses the corrupted flow unit mo/uur, while the proposition infers cubic metres per hour. The proposition also combines distinct transport, packaging, handling and demolition obligations.",
+          "proposedCorrection": "Verify the authentic unit and measurement method or preserve UNKNOWN; split independently triggered duties where justified. Distinguish the non-classified environmental regime from federal occupational asbestos rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e15c4e2489ceef55a1caced5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5afd55d03afe5b959d6ec2fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 4.4.2 point 15 uses the corrupted flow unit mo/uur, while the proposition infers cubic metres per hour. The proposition also combines distinct transport, packaging, handling and demolition obligations. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation."
+    },
+    {
+      "propositionId": "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+      "inputSha256": "f5139b71e3066f19fe799a15a2bd7fd6e336fa621586c523e2b428bc08ce8a9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Entry 6 points 2–3 also permit Member States under specified conditions to authorize placing whole legacy articles on the market and impose labelling for permitted exceptions. The national restrictions qualification is only partly supported by the existing e2 quotation.",
+          "proposedCorrection": "Quote the actual national-restrictions, legacy-market and labelling clauses, establish Belgian applicability separately, and keep the expired chrysotile exception historical. Do not equate continued use with new installation or unconditional resale.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Entry 6 points 2–3 also permit Member States under specified conditions to authorize placing whole legacy articles on the market and impose labelling for permitted exceptions. The national restrictions qualification is only partly supported by the existing e2 quotation. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation."
+    },
+    {
+      "propositionId": "lk-656bcec1-028e-4fd5-893b-60c4cf1f5396",
+      "inputSha256": "b5e898b7efa10d259569168480ca6e3eeec9c73cbc70595e9963128fa061a5b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-319024e51a70d8bfa3b292e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01c15d6d8443be15403304",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Outdoor construction, demolition or infrastructure works by a contractor. At least one feasible measure; the exception is total site duration less than one day and does not extinguish art. 6.12.2's general duty. Application from 1 January 2017. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation.",
+      "attestation": {
+        "propositionSha256": "b5e898b7efa10d259569168480ca6e3eeec9c73cbc70595e9963128fa061a5b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor construction, demolition or infrastructure works by a contractor. At least one feasible measure; the exception is total site duration less than one day and does not extinguish art. 6.12.2's general duty. Application from 1 January 2017.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2e357e8a-9bf4-41df-8d25-fdf4d0ef631d",
+      "inputSha256": "494c74c531cad9c573830e0f0e84c2710639a09cdf4d1029e204ce58c8b56881",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6408a60dc5b0bb3d5aa2f9aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22c284daaca7169cae0d0b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Outdoor contractor demolition in dry conditions OR wind causing visible dust. Wetting subject to safety; exception applies to demolition lasting less than one day. Separate general dust duty remains. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation.",
+      "attestation": {
+        "propositionSha256": "494c74c531cad9c573830e0f0e84c2710639a09cdf4d1029e204ce58c8b56881",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor contractor demolition in dry conditions OR wind causing visible dust. Wetting subject to safety; exception applies to demolition lasting less than one day. Separate general dust duty remains.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c28ed0a5-245d-4c85-8913-53d04132c9a6",
+      "inputSha256": "ae5ef862f1119f9da920bd0d4fed81107263e80af570adf798e17346ffc5c84f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5216def3cde0038e31859ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8f8816286a1e81396c42bae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Construction site 20 km/h; roadworks 30 km/h for gross weight at least 3500 kg, 40 km/h below. Does not authorize overriding stricter applicable road rules. No continuous speed tracking. Reviewed against archived wording and surrounding provisions, with current consolidation cross-check. Prior legacy review outcomes were visible; no blind attestation.",
+      "attestation": {
+        "propositionSha256": "ae5ef862f1119f9da920bd0d4fed81107263e80af570adf798e17346ffc5c84f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction site 20 km/h; roadworks 30 km/h for gross weight at least 3500 kg, 40 km/h below. Does not authorize overriding stricter applicable road rules. No continuous speed tracking.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Ten related existing records selected, not the six previously modified by this session. Five PASS and five CORRECT. No formal certification or self-review; no proposition content changed. Authentic amending publications not exhaustively independently reread; source gaps identified explicitly. Existing readiness for the sand classification does not count as a new approval."
+}
