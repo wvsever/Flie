@@ -1,0 +1,58 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T12:18:57Z",
+  "executorCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+  "requestCommit": "738292266d8b78b5b88c543b529abcf40ab54372",
+  "runAttempt": "1",
+  "runId": "49284214514",
+  "startedAt": "2026-12-14T12:18:53Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-0ea71e8a-e957-46d8-9d98-e5fef3affb46",
+ "requestSha256": "60e023272b80128babb37c040accdc6f1ddf7db1ecdc2f2ac6b2ec020d436584",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 2,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-7270102b-30f4-4c97-928b-cb322d346b4f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-a3e46b66961d1bb1241c9634-INITIAL_REVIEW-chatgpt-p1-007-20261212-0951.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-p1-007-20261212-0951: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   }
+  ],
+  "notQueuedTotal": 1,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872"
+    ],
+    "openFindings": 1,
+    "packageId": "lp-6eec2f71d451dd6070df6164",
+    "priority": "P3",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-007-20261212-0951",
+ "status": "OK"
+}
