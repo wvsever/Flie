@@ -1,0 +1,164 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:55:05Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "2cecf3f45c7b9d77bf5c68c8fa3d88c7dc0e2f5e",
+  "runAttempt": "1",
+  "runId": "49314396434",
+  "startedAt": "2026-12-14T14:55:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-0f5ca24c-a7cf-4e16-a283-2d540d100009",
+ "requestSha256": "b1f88e89ec5e43e64fa9947a922e3b11566ed7c3c715b6f937f6e2b46b88bd25",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "6b5a3a79e505f6243adeb14f936f0e7c064f5de6265ee7546f5a1faab4908af8",
+   "digestVersion": "2",
+   "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "mainCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "propositionDigests": {
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005": "6d164716de4f0f19b1a62f64a5ee95af2f935b4dfad13fef56b9dcc7ddb3e8f2",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006": "1454fc44561ef5c4b45f41a7a2871b9f6d36b1fa91e56a0fb237e4c60d25f561"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4383497d87ca561f16556c589c4aa1179b4884806c09b00fe094506f06e1be91",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "84a3a128dadb58b1c7d990714b01d62cf80da516ca0f7601e43280b88e433f54",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 84a3a128dadb; this record has 6d164716de4f",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6d164716de4f0f19b1a62f64a5ee95af2f935b4dfad13fef56b9dcc7ddb3e8f2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4f002fb0ff14e78f12f87843",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6db266901b33ad7e4380dbc3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+    "valid": true
+   },
+   {
+    "currentDigest": "ec13b7b0ce13e19f4ed1c2573f757b50405e888b81ca92ffd1991fe9fa91f2a5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ec13b7b0ce13; this record has 1454fc44561e",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1454fc44561ef5c4b45f41a7a2871b9f6d36b1fa91e56a0fb237e4c60d25f561",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4f002fb0ff14e78f12f87843",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4f002fb0ff14e78f12f87843",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4f002fb0ff14e78f12f87843",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6db266901b33ad7e4380dbc3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4f002fb0ff14e78f12f87843",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-009-20261213-review",
+ "status": "OK"
+}
