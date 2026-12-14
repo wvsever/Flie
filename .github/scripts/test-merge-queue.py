@@ -272,6 +272,25 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.dispatches(), ["main"])
 
+    def test_followup_requested_only_while_work_is_in_flight(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("r+") as output:
+            os.environ["GITHUB_OUTPUT"] = output.name
+            try:
+                self.gh.add(1, ci="failure")
+                self.sweep()
+                self.assertEqual(output.read(), "")
+                self.gh.add(2, ci=None)
+                self.sweep()
+                self.assertIn("followup=true", output.read())
+                output.truncate(0)
+                os.environ["QUEUE_ENABLED"] = ""
+                self.sweep()
+                output.seek(0)
+                self.assertEqual(output.read(), "")
+            finally:
+                os.environ.pop("GITHUB_OUTPUT")
+
     def test_dry_run_writes_nothing(self):
         os.environ["QUEUE_ENABLED"] = ""
         self.gh.add(1)
