@@ -48,6 +48,7 @@
         "publish.prepare",
         "publish.sync",
         "queue.build",
+        "remediation.plan",
         "source.context",
         "source.passages",
         "source.search",
@@ -97,6 +98,49 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "remediation.plan"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "queueRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "selectedIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": ["packageId", "selectedIds", "asOf"]
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
