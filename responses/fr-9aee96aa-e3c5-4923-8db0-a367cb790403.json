@@ -1,0 +1,59 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:53:31Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "d265c32f2370729f4906dd303d93c198038a6e62",
+  "runAttempt": "1",
+  "runId": "49314232835",
+  "startedAt": "2026-12-14T14:53:20Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 15824,
+   "path": "responses/fr-9aee96aa-e3c5-4923-8db0-a367cb790403/review-bundle.md",
+   "sha256": "f624a8aaad30c99de26279a9f3119d3a9b026a9d1557609eec435084f3673cff"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-9aee96aa-e3c5-4923-8db0-a367cb790403",
+ "requestSha256": "453e9b912e02f31db3e757320ab57d17ce51fe8b58ce5e472648b910f5334a03",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 987ad5b2897aca43aa2312251104ed932557e71b",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 7.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 987ad5b2897aca43aa2312251104ed932557e71b",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.4
+   }
+  ],
+  "members": [
+   {
+    "digest": "11c806e61dc4ff036ea1ad5cc86351193ecf29db51fbbb1a3b5d15ad7053e01c",
+    "id": "lk-02aac12d-12e9-43ee-8f26-25f9a8756907"
+   },
+   {
+    "digest": "e432e74a13e1617c7167e80e79250a1ec31f44abcf2ef3c98e67e004c35c3df6",
+    "id": "lk-0b160003-a110-4e16-8016-00000000c8c9"
+   },
+   {
+    "digest": "03b6915a3f7bf22bc04ce14d0f3ea0f23aceaceb088a737d9cf83af0189f43a2",
+    "id": "lk-0b160003-a110-4e16-8016-00000000ccb1"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-016-20261213-1923",
+ "status": "OK"
+}
