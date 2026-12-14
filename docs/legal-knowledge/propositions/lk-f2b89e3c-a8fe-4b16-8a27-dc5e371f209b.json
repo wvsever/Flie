@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
   "kind": "obligation",
   "title": "E-level calculation scope for building extensions",
@@ -25,6 +25,16 @@
       "versionStart": "2023-02-06",
       "versionEnd": "",
       "quote": "In afwijking van het eerste lid wordt bij de ingrijpende energetische renovatie van een gebouw dat eveneens uitgebreid wordt, al dan niet voorafgegaan door sloopwerken, met een bijkomend beschermd volume dat groter is dan 800 m3 en dat in totaal slechts 1 wooneenheid bevat, het E-peil enkel berekend voor de volledige wooneenheid."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-55c8933a5bc2911c750ed602",
+      "versionId": "1545995",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "In dat geval dient het gezamenlijk E-peil te voldoen aan de eis die in § 1 wordt opgelegd."
     }
   ],
   "actor": {
@@ -37,21 +47,35 @@
   },
   "conditions": [
     {
-      "text": "Extension adds one or more dwellings or protected volume above 800 m³.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Extension, with or without prior demolition, adds one or more dwellings OR additional protected volume strictly above 800 m³.",
+      "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [
     {
-      "text": "Major energy renovation with extension above 800 m³ and only one dwelling in total: calculate for entire dwelling.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Major energy renovation with extension above 800 m³ and exactly one dwelling in total: calculate E-level for the entire dwelling, with or without prior demolition.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Under the art. 9.1.17 §3 version from 20 July 2026, the joint E-level must comply with §1 of that article.",
+      "evidenceIds": ["e3"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived article 9.1.11., publisher version 1465049; start metadata 2023-02-06T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
-    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule."
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "The 800 m³ boundary is strict; an extension of exactly 800 m³ without an additional dwelling does not meet the volume trigger. The art. 9.1.17 evidence is the version from 20 July 2026; verify earlier permit cohorts separately. General EPB scope and calculation annexes still require project-specific verification."
   ],
-  "review": null
+  "review": null,
+  "unresolvedReferences": [
+    {
+      "type": "DEPENDS_ON",
+      "citation": "Energiebesluit art. 9.1.17 §1 and §3",
+      "sourceId": "flemish-energy-decree-2010",
+      "evidenceIds": ["e3"],
+      "note": "Select the applicable dated IER E-level target; no numerical target asserted."
+    }
+  ]
 }
