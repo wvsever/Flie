@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ec2e361a-6c8c-4c8f-a725-7cbf3b2ac7a7",
+  "sessionId": "gpt-nearready-20261214-1746-x7",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 175,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-085293c864b16beb72478785",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt-nearready-20261214-1746-x7"
+      },
+      "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+      "startedAt": "2026-12-14T19:22:00Z",
+      "completedAt": "2026-12-14T20:23:02Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-f-gas-regulation-2024-573",
+          "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+        }
+      ],
+      "assigned": [
+        "lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007",
+        "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+        "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+        "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+        "lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006",
+        "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+        "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005",
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+        "lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b",
+        "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007",
+          "inputSha256": "a3e40c52566c725d47c2a006bed1cc9f9381d9cc050b374f45760b2d1cefab6a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Art. 19(3) annual assurance starts 30 April 2025; distinguish this from the submission deadline in Art. 26(7) and state the operative annual deadline for the verification cycle; implementing Regulation (EU) 2025/2155 Art. 3 also addresses accuracy of Art. 26(4) reports. Present text only addresses Art. 26(7), leaving the audit/report distinction incomplete.",
+              "proposedCorrection": "Acquire the official implementing regulation, bind relevant passages and distinguish Art. 19(3) verification, Art. 26(4) reporting, and Art. 26(7) submission threshold and deadlines. Do not equate 10 and 1000 tonnes CO2e.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d02b3ed320151f62d82ea898",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Verified Article 19(3), (6), Article 26(4), (7)-(9) and Article 3(6); 2025/2155 official EUR-Lex text confirms the need to examine Art. 26(4) reporting. Ordinary installer not automatically importer.",
+          "dependencyDigests": {
+            "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005": "95a1c81bc33f85c6049ecaf42e3e129a90c3f582754decac0f80ecf2092bac3f"
+          }
+        },
+        {
+          "propositionId": "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+          "inputSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The actor is expressed as a physical container (holder), not the undertaking responsible for labelling or market supply. Art. 12(1) also prohibits unlabelled placement, subsequent supply or making available; Art. 38 makes Art. 12 applicable from 1 Jan 2025.",
+              "proposedCorrection": "Identify the liable undertaking/role with Article 12(1), (7), Article 38 and the label-format rules in Implementing Regulation 2024/2174; distinguish physical object and accountable person.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Annex I and II coverage and extra batch/facility information for reclamation are supported; recycling does not automatically require reclamation facility information."
+        },
+        {
+          "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+          "inputSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Article 7(1)(a)-(g) prescribes seven field groups; generic reference to the full list and citation to leak-check results alone cannot implement the required register. Article 5(5) also affects the population of covered mobile equipment.",
+              "proposedCorrection": "Bind exact Art. 7(1)(a)-(g) evidence; enumerate fields or link complete canonical field propositions, and verify Article 5(5) and the separate Article 7(2) database/retention rule.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aedb66dee82941a2b87665ca",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Read full Articles 5 and 7. A unit below applicable leak-check thresholds or qualifying for an exemption does not enter this particular register rule simply because it contains F-gas."
+        },
+        {
+          "propositionId": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+          "inputSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "explanation": "Article 11(4) first paragraph expressly makes arrangements binding on distributors supplying end users, while the second requires first placer to make the retained declaration available on request. Record identifies logistics and retention but neither explicit obligation.",
+              "proposedCorrection": "Include binding effect on distributors and availability to competent national authority or Commission on request, or link separate complete canonical propositions; distinguish supplier retention clock.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "First placer and end-user supplier are different legal roles; a mere servicing user is not automatically a first placer."
+        },
+        {
+          "propositionId": "lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006",
+          "inputSha256": "114119aac840c9eed9381f07ebe71f585a36b239e8d5e017eed0fba1f2921f11",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d02b3ed320151f62d82ea898",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Article 19(1),(2),(6) and 3(6) support declaration, quota documentation, five-year retention from placement and authority access. Art. 19(6) strictly below 10 tonnes CO2e, not exactly 10; ordinary purchase after placement not a first-placement trigger. This is the scoped statutory obligation, not a complete declaration template; record already expressly directs verification of 2025/2155 format separately.",
+          "dependencyDigests": {
+            "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005": "95a1c81bc33f85c6049ecaf42e3e129a90c3f582754decac0f80ecf2092bac3f"
+          },
+          "attestation": {
+            "propositionSha256": "114119aac840c9eed9381f07ebe71f585a36b239e8d5e017eed0fba1f2921f11",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation; conditional on the expressly identified product, activity and operator/importer/supplier role, not the Belgian construction sector alone. Negative case tested in item notes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+          "inputSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Article 11(4) second paragraph explicitly requires end-user suppliers to retain proof of binding return arrangements for at least five years from delivery and make it available upon request. Supplier retention remains independently applicable even where first placer is a different undertaking; consuming refrigerant in own service is not by itself supplying a container.",
+          "dependencyDigests": {
+            "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+          },
+          "attestation": {
+            "propositionSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation; conditional on the expressly identified product, activity and operator/importer/supplier role, not the Belgian construction sector alone. Negative case tested in item notes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005",
+          "inputSha256": "95a1c81bc33f85c6049ecaf42e3e129a90c3f582754decac0f80ecf2092bac3f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Article 19(1) explicitly delays metered-dose inhalers to 1 Jan 2025, while other covered products follow entry into force on 11 March 2024 (Article 38; OJ 20 February 2024). The record specifies no start for the construction-relevant refrigeration, air-conditioning and heat pump branch.",
+              "proposedCorrection": "Add Article 38 evidence and separate the effective dates; include inhalers in the title or split distinct scope if needed. Retain the strict less-than-10-tonne Article 19(6) exception.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d02b3ed320151f62d82ea898",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Quota coverage is a prohibition conditional on initial market placement and Annex I Part 1 gas. An already legally placed unit sold onward is not a new first placement solely because of resale."
+        },
+        {
+          "propositionId": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+          "inputSha256": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1",
+                "e7"
+              ],
+              "explanation": "Art. 5(5) excludes operators of mobile equipment in Art. 5(3)(b),(c) from paragraphs 1 and 6 until 12 March 2027, including specified construction machinery. Current record overstates current applicability.",
+              "proposedCorrection": "Bind Art. 5(3),(5) passages and express operator-specific transition; do not extend to manufacturers or Art. 5(3)(a).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "No structured quantities despite the operative inclusive triggers: 5 tonnes CO2e Annex I or 1 kg Annex II section 1.",
+              "proposedCorrection": "Encode both alternative thresholds with units and inclusive bounds; distinguish gas contained in foam.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/1",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "Switchgear exceptions are unspecified, and Art. 5(7) deemed compliance for fire protection and specified mobile equipment is missing.",
+              "proposedCorrection": "Encode switchgear alternatives (tested leakage <0.1% per year plus label, online pressure/density monitoring with automatic warning, or <6kg Annex I) and Art. 5(7) deemed-compliance alternatives, with exact evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Read full Art. 5(1)-(8); labelled hermetic residential <3kg exemption and ordinary <10 t CO2e or <2kg limits retained. Before 12 March 2027, qualifying mobile construction equipment operator is a negative scenario even if threshold met."
+        },
+        {
+          "propositionId": "lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b",
+          "inputSha256": "ad153c6ac5abcac34dd0d97357571c69b4ef6faa5f93d2e98c77ce9ebd97b565",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b108ad28af82be5833c0044f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Article 23(8) specifies customs availability at lodging free-circulation declaration; Art. 19(2),(6) define underlying documents and exception. The separate Art. 23(6) container import duty and other portal/customs duties are not exempted by Article 19(6). Intra-EU purchase does not trigger a free-circulation customs declaration.",
+          "dependencyDigests": {
+            "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005": "95a1c81bc33f85c6049ecaf42e3e129a90c3f582754decac0f80ecf2092bac3f",
+            "lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006": "114119aac840c9eed9381f07ebe71f585a36b239e8d5e017eed0fba1f2921f11"
+          },
+          "attestation": {
+            "propositionSha256": "ad153c6ac5abcac34dd0d97357571c69b4ef6faa5f93d2e98c77ce9ebd97b565",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation; conditional on the expressly identified product, activity and operator/importer/supplier role, not the Belgian construction sector alone. Negative case tested in item notes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+          "inputSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b108ad28af82be5833c0044f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "notes": "Art. 23(6) identifies importer, Annex I or Annex II section 1, refillable container, declaration and return evidence at lodging release-for-free-circulation declaration; Article 11(4) supplies the arrangements. No equivalent declaration is triggered by mere use of another supplier's container; this record is not a complete customs compliance determination.",
+          "dependencyDigests": {
+            "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+          },
+          "attestation": {
+            "propositionSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation; conditional on the expressly identified product, activity and operator/importer/supplier role, not the Belgian construction sector alone. Negative case tested in item notes.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 2.3
+        }
+      ],
+      "notes": "Independent legal reading of current digest-bound proposition fields, archived Dutch consolidated EU 2024/573 text and material surrounding articles; EUR-Lex official 2024/573, 2025/2155 and 2024/2174 consulted for currency and supplementary requirements. No other review conclusions inspected for these ten. PASS scope is the individual statutory proposition, not full compliance. Dependencies with findings must still satisfy existing factory readiness gates. No records edited."
+    }
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "createdAt": "2026-12-14T20:23:02Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
