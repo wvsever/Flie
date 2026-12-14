@@ -1,0 +1,74 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:02:06Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "fd1c9ef630a0e9c8aeb0dc298d0199372c6012df",
+  "runAttempt": "1",
+  "runId": "49270992902",
+  "startedAt": "2026-12-14T11:02:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-61d25f7e-608e-4d16-9013-a7dc1b0ee044",
+ "requestSha256": "6845fa742255b050baf26ed22cc4968415030a1eb364d76c7a510d3e5f8431a6",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "cf90ed2602f2787eb792ed4a39b5919572739d5c8b66e5551ae461593bc6ae55",
+   "digestVersion": "2",
+   "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "mainCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "propositionDigests": {
+    "lk-7016b71a-2f4a-42a2-af92-000000000108": "f066ce30a407cffa77270cce1b76a1f3ec4c8d7665b9ef4cbcf0aca475d7dbc1"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "02d095b4fb65f692268108fa415698ba0a310fb34b4a530d743c77484a8e2bb1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6 and outputSha256 is f066ce30a407cffa77270cce1b76a1f3ec4c8d7665b9ef4cbcf0aca475d7dbc1 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes fc27003f73f5 -> f066ce30a407",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "f066ce30a407cffa77270cce1b76a1f3ec4c8d7665b9ef4cbcf0aca475d7dbc1",
+    "evidence": [],
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "IMPROVEMENT_CHAIN_REQUIRED": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-017-20261213",
+ "status": "OK"
+}
