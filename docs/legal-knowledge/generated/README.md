@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1146. Passage ranges: 150476.
+Sources: 1147. Passage ranges: 150481.
 
 ## Extraction status
 
-- EXTRACTED: 1121
+- EXTRACTED: 1122
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -989,6 +989,7 @@ Sources: 1146. Passage ranges: 150476.
 | [Royal decree of 26 November 2013 implementing art. 191 par. 3 of the Act of 27 December 2006 (risk-group projects for under-26s)](sources/risk-groups-royal-decree-2013-11-26-art-191-3.md) | VERIFIED | EXTRACTED | 93 |
 | [Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works](sources/road-code-1975.md) | VERIFIED | EXTRACTED | 337 |
 | [Ministerial decree of 1 December 1975 setting the characteristics of certain discs, markings and plates prescribed by the road traffic regulation (parking disc), Justel text](sources/road-discs-ministerial-decree-1975-12-01.md) | VERIFIED | EXTRACTED | 14 |
+| [Ministerial decree of 14 May 2002 amending the ministerial decree of 1 December 1975 (parking disc, new annex 1), as published in the Belgian Official Gazette of 31 May 2002, first edition (excerpt: PDF pages 24 and 25)](sources/road-discs-ministerial-decree-2002-05-14-parking-disc-gazette.md) | VERIFIED | EXTRACTED | 5 |
 | [Ministerial decree of 11 October 1976 setting the minimum dimensions and the special placement conditions of road signs, Justel text](sources/road-signs-dimensions-ministerial-decree-1976-10-11.md) | VERIFIED | EXTRACTED | 205 |
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |

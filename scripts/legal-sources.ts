@@ -11788,6 +11788,22 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '5db9360c11d644262b06b57728fbd785ee2fcaec290197633b5977a8fcfadf6c',
   },
   {
+    id: 'road-discs-ministerial-decree-2002-05-14-parking-disc-gazette',
+    title:
+      'Ministerial decree of 14 May 2002 amending the ministerial decree of 1 December 1975 (parking disc, new annex 1), as published in the Belgian Official Gazette of 31 May 2002, first edition (excerpt: PDF pages 24 and 25)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2002/05/31_1.pdf#Page24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2003-01-01',
+    excerptOf: {
+      originalSha256: '5fe285f2bf320da4f52b7ec5236b5c411b2ff1bbd2dfe08c01f49be3237f7d30',
+      pages: '24-25',
+    },
+    ext: 'pdf',
+    sha256: 'e9e1f6ca18d6269468bcdc66fbb32481d5b2b654e7f0d60af76e447cbc9f5814',
+  },
+  {
     id: 'fluvius-gas-connection-regulation-2020',
     title:
       'Fluvius connection regulation for the low-pressure or medium-pressure natural gas distribution network, version 2020 (network operator rule, not law)',
