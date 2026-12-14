@@ -6393,7 +6393,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-2b0d3368-1fd5-49e9-83c4-5f5e211c8021](lk-2b0d3368-1fd5-49e9-83c4-5f5e211c8021.json) | REACH Article 28(2)–(3) — historical preregistration window | REJECTED | ACTIVE |
 | [lk-759dc435-59f9-4737-9187-42d104918eaf](lk-759dc435-59f9-4737-9187-42d104918eaf.json) | REACH Article 28(6) — historical late preregistration | REJECTED | ACTIVE |
 | [lk-e2fe091b-f7bc-4ac4-86ac-7c8e8d128e33](lk-e2fe091b-f7bc-4ac4-86ac-7c8e8d128e33.json) | REACH Article 30(1) — historical SIEF existing-study inquiry | REJECTED | ACTIVE |
-| [lk-a6b0f73e-d5a8-4efb-9480-5b271b139872](lk-a6b0f73e-d5a8-4efb-9480-5b271b139872.json) | REACH Article 31(1)(a) — safety data sheet for hazardous substances and mixtures | RESEARCH_REVIEWED | ACTIVE |
+| [lk-a6b0f73e-d5a8-4efb-9480-5b271b139872](lk-a6b0f73e-d5a8-4efb-9480-5b271b139872.json) | REACH Article 31(1)(a) — safety data sheet for hazardous substances and mixtures | PROPOSED | ACTIVE |
 | [lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b](lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b.json) | REACH Article 31(1)(b) — safety data sheet for PBT or vPvB substances | RESEARCH_REVIEWED | ACTIVE |
 | [lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039](lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039.json) | REACH Article 31(1)(c) — Candidate List safety data sheet trigger | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7270102b-30f4-4c97-928b-cb322d346b4f](lk-7270102b-30f4-4c97-928b-cb322d346b4f.json) | REACH Article 31(2) — safety data sheet consistency | REJECTED | ACTIVE |
