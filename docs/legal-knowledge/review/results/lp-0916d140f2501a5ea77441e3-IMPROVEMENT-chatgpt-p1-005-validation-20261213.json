@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0916d140f2501a5ea77441e3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-005-validation-20261213"
+  },
+  "baseCommit": "0c5592085995272b0d6a09617e57d096a9cf1884",
+  "startedAt": "2026-12-13T19:17:16Z",
+  "completedAt": "2026-12-13T19:17:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+    "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+      "inputSha256": "63dfc1da21e14a2e652c33acd1bdf2883beb4dc5aaceebd9dfd82c0ae9c76a7d",
+      "outputSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Prior sector-only rejection omits conditional roles of a construction undertaking engaged in actual trade in covered HFCs; missing legal conditions and exceptions also limit reliable retrieval.",
+          "proposedCorrection": "Explicit transaction-specific scope, dates and exceptions; require independent review.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 16 quota limit: actual placing on market, pre-blended polyols, five statutory exclusions and conditional Commission implementing-act derogation. No blanket duty or independent approval.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived primary legal wording used for scope or timing of correction."
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived primary legal wording used for scope or timing of correction."
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived primary legal wording used for scope or timing of correction."
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 16 quota limit: actual placing on market, pre-blended polyols, five statutory exclusions and conditional Commission implementing-act derogation. Prior decision retained in history; fresh independent review required."
+    },
+    {
+      "propositionId": "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a",
+      "inputSha256": "1c6de2f901fa5a4f14c2ec48d9277d49993037575103f1250dc97b56e85eaed0",
+      "outputSha256": "7f8ae3a0e292ba295a5194c63b961d2ad35da5995932cbbb6f51ed39a627922f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Prior sector-only rejection omits conditional roles of a construction undertaking engaged in actual trade in covered HFCs; missing legal conditions and exceptions also limit reliable retrieval.",
+          "proposedCorrection": "Explicit transaction-specific scope, dates and exceptions; require independent review.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 25: future prohibition from 1 January 2028, actual trade with non-parties, territorial provisions and specific Commission authorizations. No blanket duty or independent approval.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived primary legal wording used for scope or timing of correction."
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 25: future prohibition from 1 January 2028, actual trade with non-parties, territorial provisions and specific Commission authorizations. Prior decision retained in history; fresh independent review required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Factory validate.proposition fr-5274c6cf-cb6d-4283-af75-d62984a60b57",
+      "result": "PASS",
+      "detail": "Both candidate digests and 18 exact evidence quotations passed schema, evidence, and graph checks against expected current digests."
+    },
+    {
+      "kind": "OTHER",
+      "command": "Factory validate.history fr-6385d7d0-dc7e-4394-b086-e73a95b71c68",
+      "result": "PASS",
+      "detail": "Both candidate history checks passed. Executor must revalidate current digest."
+    }
+  ],
+  "notes": "Reacquired lease fence 75; same conversation as the earlier candidate revisions. Not independent final review. No new propositions."
+}

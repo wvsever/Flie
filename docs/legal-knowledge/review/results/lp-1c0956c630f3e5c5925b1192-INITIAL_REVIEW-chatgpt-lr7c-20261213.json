@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1c0956c630f3e5c5925b1192",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261213"
+  },
+  "baseCommit": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+  "startedAt": "2026-12-13T13:18:35Z",
+  "completedAt": "2026-12-13T13:18:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    }
+  ],
+  "assigned": [
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Supplemental correction: original Article 1 was repealed with Articles 1–18 from 1 September 2012 under RD 3 August 2012, articles 1–2, according to the Gazette reproduction. A different security-sector Article 1 was introduced from 1 September 2013, as the archived consolidated marker confirms. The 2013 introduction is not the repeal date of the former version.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Record repeal and later insertion separately. Acquire authentic repeal instrument before asserting complete source binding.",
+          "missingSource": "Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Original definition is accurately quoted, but full historical VAT and statutory context was not reconstructed. Operational rejection remains appropriate; preserve historical context.",
+          "evidenceIds": ["e1"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical retrieval only; no current scope inference.",
+          "resolutionEvidence": [
+            "p-cf73224791fa23401e836c4a",
+            "p-e66fe06fdaeab2b70c6c0a6d",
+            "p-589fa99b71948c71da8ea551",
+            "p-f9936ac6c2a6ecebe4cc5d1d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.",
+        "Full historical VAT and statutory scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment; non-blind because prior legacy decisions visible. Original and consolidated archive passages read. Gazette reproduction corroborates 2012 repeal; authentic official endpoint inaccessible, missing archive source is explicitly recorded. No approvals or proposition edits."
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Original Article 6 §3 requires the converted single-partner company to notify the competent registration commission within fifteen days of its incorporation deed; the notice counts as a new application under Article 3 and the original registration remains provisionally valid. Consolidation explicitly records Article 6 repeal from 1 September 2012. No current contractor-registration obligation follows.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Original rejection appropriate for current operational retrieval; preserve historical record.",
+          "resolutionEvidence": ["p-f551df350a6a89b7f3ed3d9a", "p-f9936ac6c2a6ecebe4cc5d1d"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Complete original Article 3 registration procedure and surrounding historical company-law context not independently reconstructed.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN",
+          "missingSource": "Historical Article 3 and complete applicable incorporation/registration context.",
+          "proposedCorrection": "Retain as bounded historical reference, not a complete checklist."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.",
+        "Complete historical Article 3 and applicable incorporation context."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment; non-blind because prior legacy decisions visible. Original and consolidated archive passages read. Gazette reproduction corroborates 2012 repeal; authentic official endpoint inaccessible, missing archive source is explicitly recorded. No approvals or proposition edits."
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Articles 32 and 33 remain in the consolidated text but refer to the former Article 3 and Article 12 registration regime, repealed from 1 September 2012. They are spent in that context, not independently established as expressly repealed. The actual platform activation date is unknown.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "No current filing obligation; original operational rejection justified.",
+          "resolutionEvidence": [
+            "p-630755c4783a8d3868fec2d9",
+            "p-7c945e4f62eed0315ba621c9",
+            "p-51f7cd8e1176127c7ea6cd78",
+            "p-67125bb44052a12942a457f1",
+            "p-f9936ac6c2a6ecebe4cc5d1d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 32 filing destination and Article 33 receipt-based two-month decision period are distinct linked claims, joined into a compound proposition.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain a contextual historical summary or split into two linked historical propositions if needed."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The actual end of the transitional quarter cannot be inferred without the historical central platform activation date.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "Historical central IT platform activation record; original Article 3 and Article 12 full text.",
+          "proposedCorrection": "Preserve unknown actual transition date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67125bb44052a12942a457f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.",
+        "Historical IT platform activation record; complete Article 3 and Article 12 text."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment; non-blind because prior legacy decisions visible. Original and consolidated archive passages read. Gazette reproduction corroborates 2012 repeal; authentic official endpoint inaccessible, missing archive source is explicitly recorded. No approvals or proposition edits."
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "inputSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Original Article 2 §1 has thirteen conditions. Summary omits condition 1° on natural-person establishment and legal-person constitution/seat, including equivalent treaty jurisdictions; 5° covers bankruptcy proceedings too; 7° separately restricts directors/managers/authorized representatives; 13° separately covers their five-year serious/repeated misconduct. The foreign VAT number under 3°b applies to §5 applicants without Belgian VAT number and only if such number exists. Condition 12° delegates financial criteria to a ministerial instrument. The partial list cannot be an exhaustive eligibility rule.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN",
+          "proposedCorrection": "If preserving historical checklist, reconstruct all 13 conditions and actor-specific qualifications; bind original provisions, §5 and ministerial criteria. Otherwise label as partial historical summary."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original Article 2 was repealed with Articles 1–18 effective 1 September 2012 according to the Gazette reproduction; the consolidation shows a different meat-sector Article 2 inserted from 1 November 2013. No present contractor registration eligibility rule follows.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical context only; authentic repeal instrument still needs archiving.",
+          "resolutionEvidence": [
+            "p-01d0268de2b5560e05ca3ee9",
+            "p-c3c0428bd2f35442e56d5fdb",
+            "p-f9936ac6c2a6ecebe4cc5d1d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Thirteen separate eligibility criteria, exceptions and multiple actors have been combined; not one atomic legal proposition.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Historical contextual summary or split into individually bounded criteria where research need justifies it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3ad3ac1300f77695d06d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3850be47fa7c1f7de2bd9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ce6fb1c3431e5e1f2d78b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25aae485c36a402d9a2cc375",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01d0268de2b5560e05ca3ee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c0428bd2f35442e56d5fdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette/Justel copy of RD 3 August 2012 NUMAC 2012003237 arts 1–2 not available from official endpoint in this review and absent from archived source registry; public Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html read, corroborated by archived repeal marker.",
+        "Complete Article 2 §§2–5, implementing ministerial financial criteria, historical statutory chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment; non-blind because prior legacy decisions visible. Original and consolidated archive passages read. Gazette reproduction corroborates 2012 repeal; authentic official endpoint inaccessible, missing archive source is explicitly recorded. No approvals or proposition edits."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Read 17 exact archived source passages from request 073 and publicly accessible Gazette reproduction of RD 3 August 2012 NUMAC 2012003237 arts 1–2",
+      "result": "PASS",
+      "detail": "Core historical wording and repeal chronology compared; authentic missing source and remaining historical context not treated as verified."
+    }
+  ],
+  "notes": "Three new propositions plus one supplemental correction on already assessed Article 1; keep original restrictions."
+}

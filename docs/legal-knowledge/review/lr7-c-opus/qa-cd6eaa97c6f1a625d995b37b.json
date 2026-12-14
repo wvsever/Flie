@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-cd6eaa97c6f1a625d995b37b",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-04-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:37:07Z",
+  "completedAt": "2026-12-13T09:44:29Z",
+  "items": [
+    {
+      "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+      "propositionSha256": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 10bis Labour Act: persons below the age limit set in or under art. 6 of the Act of 24 February 1978 may not be employed under a paid-sportsperson contract. Framing the addressee as the employer is a fair reading of the passive prohibition.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-436105e921b38c5a30d79880"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "The quoted passage entails the whole claim; the age limit itself is in another Act, as the record says.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-436105e921b38c5a30d79880"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The age threshold lives in art. 6 of the Act of 24 February 1978 (not archived/read); the record discloses this."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Art. 10bis carries the 1978 insertion marker and no repeal marker in the 1 June 2026 consolidation; later changes not checked."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one prohibition.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Paid-sportsperson contracts; no bearing on a construction company or its workers."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-436105e921b38c5a30d79880", "p-e91eee8a8c761096426c99ac"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Paid-sportsperson employment; outside construction scope. Correct claim, not a legal defect."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Formal note: quote supports the claim but construction companies do not employ paid sportspersons. Verified: legally correct, rejected for product scope only; not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+      "propositionSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Substance matches art. 5bis §§ 2-3 (start and end time per day; hotel and catering: start+end or start only for a day block of 6 h or more). But 'agency work' is overstated: art. 5bis § 1 limits 'occasional workers' to those of RD 1969 arts. 8bis/31ter and Act 1969 art. 2/4, so agency employers are caught only for such occasional workers (and for § 3 only where the user is in the hotel PC). The King's § 4 power to extend or restrict is labelled an exception, which it is not.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-05e73db9aed7743d13a7601d"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "e2 quotes only § 2, 1° (start time); the end-time item (§ 2, 2°, 'het tijdstip van het einde van de prestatie') and the § 3, 1° start+end alternative are not quoted, yet the action claims them. e3 comes from § 3, not § 2.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the art. 5bis § 1 definition of occasional workers and the § 3 extra duty of agency employers to state the user's enterprise number and joint committee."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Text shows amendments to 2018 (in force 1 April 2019). Archived Justel consolidation of the Dimona royal decree is dated 31 March 2022; later amendments (including any by the 2026 flexi-job reform) not verified."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Merges two regimes (§ 2 horticulture/agriculture/funeral/agency; § 3 hotel and catering with day block) with different data options."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Binds only employers of occasional workers in the named non-construction joint committees (and agency employers for those workers); PC 124 employers are not addressed."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-05e73db9aed7743d13a7601d",
+        "p-8995a7bce270b7d6df18d9f5",
+        "p-fc5a7847009e21530bc71243"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Non-construction occasional-worker regime."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "End-time item of § 2, 2° and the § 3, 1° start+end alternative are claimed but not quoted."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "subcode": "INCORRECT_SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Agency work' generally is overstated; only agency employers of occasional workers within art. 5bis § 1 (and for § 3 with a hotel-sector user)."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two distinct paragraphs/regimes in one record."
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "subcode": "MISSING_EXCEPTION",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "The King's delegated power in § 4 is not an exception to the duty; and the § 3 agency duty to state the user's enterprise number and PC is missing."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Formal note: quoted correctly but binds only the named non-construction sectors. Verified as the operative reason; the record also has evidence/compound defects the note did not mention."
+      }
+    },
+    {
+      "propositionId": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+      "propositionSha256": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 9septies §§ 1-2: RSZ to deliver evaluation reports to the ministers and the National Labour Council by 15 October 2007 and, for hotel-sector occasional workers, by 1 March 2009, covering traceability of corrections/cancellations, feedback per employer and inspection of late corrections.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-416033577be867e70ff52c00"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes and the whole article (read) entail the claim.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-416033577be867e70ff52c00"]
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "One-off reporting deadlines of 2007 and 2009 are spent as of 2026-12-12; the article itself carries no repeal marker."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (RSZ), one reporting duty with two dates.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Past RSZ reporting duty; no duty or effect for any employer."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-416033577be867e70ff52c00"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Spent authority reporting duty; correct but historical."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Formal note: past RSZ reporting duties of 2007/2009 with no employer effect. Verified: spent historical provision binding an authority; legally correct."
+      }
+    },
+    {
+      "propositionId": "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+      "propositionSha256": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 41 of the 2016 statutes: on voluntary dissolution the joint committee appoints liquidators, sets their powers and allocates the remaining assets after debts, as close as possible to Constructiv's purposes.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-9c0921929a886304fea38237"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Fragmentary quotes due to the two-column extraction, but read with the full article they support each element.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-9c0921929a886304fea38237"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "2016 Constructiv statutes CAO: entry into force 1 October 2016 stated; royal decree declaring it generally binding not verified. The archived CAO of 19 March 2026 (constructiv-statutes-cao-2026, arts. 1-4 and annex read) amends only art. 4, § 1 (new point 16) and leaves this article untouched, but current force is not otherwise verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one trigger (voluntary dissolution), one set of powers.",
+          "evidenceIds": ["e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Valid knowledge about the PC 124 sector fund, binding the joint committee; no duty of a construction company."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-9c0921929a886304fea38237", "p-ca3e5c94aee5faaab252d0cf"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Joint-committee governance of the construction fund; contextual only."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal note: concerns dissolution of the fund by the joint committee, of no use to a company. Verified: binds the joint committee only; legally correct."
+      }
+    },
+    {
+      "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+      "propositionSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "The quoted text is art. 19 §§ 1, 2, 4 and art. 20 § 5 (mechanically labelled Art. 18/20): the board executes PC 124 directives and answers to it, files an annual report with accounts at the latest six months after year end, has general competence save powers reserved to the joint committee, adopts internal rules approved per art. 20 § 6; directors may be represented by written proxy given to the chair by the start of the meeting, by post or electronically.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "passageIds": [
+            "p-a62d7939690b0942b74c087a",
+            "p-0bc241575d9fb22fe64f77c7",
+            "p-ae7f7f5f33cf77491354c470",
+            "p-4e760f84d31eee6fec111c8f"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Each element is supported by the cited passages read in full.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "2016 Constructiv statutes CAO: entry into force 1 October 2016 stated; royal decree declaring it generally binding not verified. The archived CAO of 19 March 2026 (constructiv-statutes-cao-2026, arts. 1-4 and annex read) amends only art. 4, § 1 (new point 16) and leaves this article untouched, but current force is not otherwise verified."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Bundles four board competences/duties from art. 19 and a proxy rule from art. 20 § 5; the proxy 'condition' is not a condition of the reporting deadline."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Internal governance of the PC 124 fund; no duty of a construction company."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-a62d7939690b0942b74c087a",
+        "p-0bc241575d9fb22fe64f77c7",
+        "p-ae7f7f5f33cf77491354c470",
+        "p-4e760f84d31eee6fec111c8f"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Fund governance; contextual only."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Several competences plus an unrelated proxy rule in one deadline record."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "subcode": "EXTRACTION_ERROR",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Passages are mechanically labelled Art. 18 although the text is art. 19 (and art. 20 § 5); the record's limitation notes this."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal note: concerns the fund's board, annual report and proxies. Verified: binds Constructiv's board only; legally correct. The record is also compound, which the note did not mention."
+      }
+    },
+    {
+      "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+      "propositionSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 11 refers to art. 4 § 3, 3° (financing part of the statutory holiday pay per art. 65 § 2 of the RD of 28 June 1971) and says the intervention follows the legal provisions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-b748051207962f862a5d7edf", "p-07bbb4237d6e59c0e094eba1"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the referral; the record states art. 65 RD 1971 was not read.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The substantive rule is in art. 65 § 2 of the RD of 28 June 1971, not read.",
+          "missingSources": ["Royal decree of 28 June 1971 (annual holidays), art. 65 § 2"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "2016 Constructiv statutes CAO: entry into force 1 October 2016 stated; royal decree declaring it generally binding not verified. The archived CAO of 19 March 2026 (constructiv-statutes-cao-2026, arts. 1-4 and annex read) amends only art. 4, § 1 (new point 16) and leaves this article untouched, but current force is not otherwise verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Single referral.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Sector financing of part of holiday pay by the fund; no employer action derives from this referral."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-b748051207962f862a5d7edf", "p-07bbb4237d6e59c0e094eba1"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Non-substantive referral; contextual."
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Formal note: the text only states that the fund's share in holiday pay follows the law. Verified: a pure referral with no own normative content; correct."
+      }
+    },
+    {
+      "propositionId": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+      "propositionSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 9quinquies (as amended 2016): where a worker is employed for a longer daily period than announced in the Dimona made at the start of the day, the employer must adapt the working-time data at the latest within eight hours after the initially declared end time; if that end time is between 20:00 and 24:00, until 08:00 the next calendar day.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-3279475c267de8638d7e6b0b"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail actor duty and both time limits.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-3279475c267de8638d7e6b0b"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The rule only concerns the working-time data of art. 5bis § 2, 2°, § 3, first para., 1°, art. 6, 6°, 2° and art. 7/1, second para. (occasional workers in the named sectors, agency occasional workers in those user sectors, and flexi-job workers on an oral fixed-term contract declared per day with start and end time); the day-block option (§ 3, 2°) is not referred to. The record leaves this to a vague 'same scope as art. 9ter' limitation."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Insertion 2006, amended 2013 and 2016 (in force 16 December 2016). Archived Justel consolidation of the Dimona royal decree is dated 31 March 2022; later amendments (including any by the 2026 flexi-job reform) not verified."
+        },
+        "applicability": {
+          "value": "PARTIAL",
+          "rationale": "Applies to any employer for the listed declaration types; for a PC 124 employer only through art. 7/1 flexi-job daily declarations. The PC 124 CAO of 15 October 2026 on flexi-jobs (arts. 1-3 read) excludes flexi-job work on temporary or mobile sites for site works but states that for all other activities PC 124 undertakings may conclude flexi-job contracts under the Act of 16 November 2015; its art. 4 derogation, the royal decrees of 30 August and 29 November 2026 on flexi-job scope and the CAO's binding status were not read."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one trigger, one adaptation duty with a time limit.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Since the 2026 flexi-job reform a construction company may employ flexi-job workers for activities other than site works (PC 124 CAO 15 October 2026 art. 3). If such a worker is engaged on an oral fixed-term contract declared per day with start and end time (art. 7/1, second para.), this 8-hour Dimona adaptation deadline binds the construction employer and links directly to Flie's time records (actual end later than declared)."
+          }
+        }
+      },
+      "remediation": "DECISION_REASSESSMENT",
+      "passages": [
+        "p-3279475c267de8638d7e6b0b",
+        "p-05e73db9aed7743d13a7601d",
+        "p-64104650f21c35c487e74712",
+        "p-fb209e0e3006eae1a6e01b1e",
+        "p-54f1db756e22d6cabebb690c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Rejection as irrelevant to construction does not account for the 2026 opening of flexi-jobs to PC 124 undertakings (non-site activities); relevance is CONDITIONAL, not none."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "subcode": "MISSING_CONDITION",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Scope limited to the working-time data listed in art. 9quinquies (5bis § 2, 2°; § 3, 1°; 6, 6°, 2°; 7/1 second para.) is not stated; day-block declarations are outside it."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Consolidation stops at 31 March 2022; whether the Act of 28 June 2026 on flexi-jobs or its implementing decrees changed arts. 7/1 or 9quinquies is unverified."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Formal note: covers only hour-based declarations for occasional workers in named sectors and flexi-job workers, 'so of no use to a construction company'. Verified this is a relevance-only reason, and it is outdated: flexi-job work is (partially) open to PC 124 undertakings from 2026, so the flexi-job branch makes it a conditional obligation of a construction employer. Wrongly rejected as irrelevant; not a legal defect."
+      },
+      "notes": "Possible wrongly rejected conditional construction obligation (flexi-job workers in PC 124 non-site activities). Reassessment should first verify currency of arts. 7/1 and 9quinquies after 31 March 2022 and the 2026 flexi-job scope decrees. Not promoted by this assessment."
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "propositionSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 3 RD 13 March 1985: agreements concluded in the sub-committees set up by art. 1 need not be approved by the Joint Committee for sectors related to metal, machine and electrical construction.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-246b381e39651e662f3c8490"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes and the full one-sentence article entail the claim.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-246b381e39651e662f3c8490"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "No repeal marker in the 13 December 2012 consolidation; later changes not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Single procedural rule.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Procedural rule for joint bodies. Art. 1 sub-committee 1 (electricians: installation and distribution, excluding PC 124 undertakings) covers electrical installers, a likely field-service audience, but the rule binds no employer; which agreements bind follows from the Act of 5 December 1968."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-246b381e39651e662f3c8490",
+        "p-9972530511d59e4ff1b0966e",
+        "p-6ed01121a9eb340ab3b83468"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Joint-body procedure; contextual for electrical-installation companies (PC 149.01), no employer duty."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal note: internal rule for the joint bodies, binds no employer. Verified; legally correct."
+      }
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "propositionSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 10: the bodies referred to in arts. 7 § 1, 8 and 9 are liable for sums advanced by Constructiv and must justify their use. Art. 8 confirms the recognised unemployment-benefit payment institutions as an example.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-4fe161cb23f125011cd3ef8b", "p-eaf5f49bd1f56fee7c7cc262"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 9 bodies are included in the actor but art. 9 was not quoted or read by me; the core duty is fully supported.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "2016 Constructiv statutes CAO: entry into force 1 October 2016 stated; royal decree declaring it generally binding not verified. The archived CAO of 19 March 2026 (constructiv-statutes-cao-2026, arts. 1-4 and annex read) amends only art. 4, § 1 (new point 16) and leaves this article untouched, but current force is not otherwise verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One class of actors, one liability/accounting duty.",
+          "evidenceIds": ["e2", "e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Financing relationship between the sector fund and payment bodies; no duty of a construction company."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-4fe161cb23f125011cd3ef8b",
+        "p-a099c09077e60a8f8d49db6b",
+        "p-eaf5f49bd1f56fee7c7cc262"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds payment institutions only."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal note: binds only the payment institutions towards the fund. Verified; legally correct."
+      }
+    },
+    {
+      "propositionId": "lk-efebddf2-3795-4da6-b062-6448ca7171e1",
+      "propositionSha256": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 18 § 7: by derogation from § 3, § 5 and § 6, at entry into force of the CAO the joint committee designates the directors, chair and vice-chairs for 3 years and 3 months; § 1: fourteen directors.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-2999446db74927468ba49ef2", "p-0ea974cb5eb3b2662720c497"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes with the full article entail the claim.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Transitional one-off designation from 1 October 2016 for 3 years and 3 months, i.e. spent by end 2019; regular three-year terms of § 3 apply since."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one transitional designation.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Spent transitional appointment rule of the fund's board; no bearing on a construction company."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-2999446db74927468ba49ef2", "p-0ea974cb5eb3b2662720c497"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Spent transitional governance provision."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Formal note: joint committee's transitional appointment of the fund's board, of no use. Verified: spent transitional provision binding the joint committee; legally correct."
+      }
+    }
+  ],
+  "notes": "LR7C-04 assessor lr7c-opus-04-a. Judgements formed from archived originals before reading review notes. One record (lk-cdcd3e17) routed to DECISION_REASSESSMENT as a possibly wrongly rejected conditional construction obligation. Legal force kept UNKNOWN where binding status or post-consolidation amendments were not verified."
+}
