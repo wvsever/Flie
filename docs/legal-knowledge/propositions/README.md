@@ -6312,7 +6312,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-47134f61-ecf3-4f82-97c0-7e12309605a3](lk-47134f61-ecf3-4f82-97c0-7e12309605a3.json) | REACH Annex XVII entry 63: recovered PVC traceability evidence | RESEARCH_REVIEWED | ACTIVE |
 | [lk-93cd9fdc-3c88-4194-94a9-49968c8e5098](lk-93cd9fdc-3c88-4194-94a9-49968c8e5098.json) | REACH Annex XVII entry 63: recovered rigid PVC construction derogation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-39007810-0ec8-49e0-8d74-79bdc1754754](lk-39007810-0ec8-49e0-8d74-79bdc1754754.json) | REACH Annex XVII entry 63: recovered rigid PVC lead marking | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | PROPOSED | ACTIVE |
 | [lk-02184638-04e6-420b-9169-c16ce20bef39](lk-02184638-04e6-420b-9169-c16ce20bef39.json) | REACH Annex XVII entry 65: cellulose insulation supplier loading information | RESEARCH_REVIEWED | ACTIVE |
 | [lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad](lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad.json) | REACH Annex XVII entry 65: downstream cellulose insulation loading | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d76f328b-1238-47d1-891f-89ff598e38f2](lk-d76f328b-1238-47d1-891f-89ff598e38f2.json) | REACH Annex XVII entry 68: C9–C14 PFCA manufacturing and supply | REJECTED | ACTIVE |
@@ -6331,7 +6331,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1](lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1.json) | REACH Annex XVII entry 78: industrial microplastic reporting phase-in | REJECTED | ACTIVE |
 | [lk-5d35064e-2b47-4a05-acf5-fdb41a622858](lk-5d35064e-2b47-4a05-acf5-fdb41a622858.json) | REACH Annex XVII entry 78: permanent solid matrix microplastic derogation | REJECTED | ACTIVE |
 | [lk-5eceb366-1c86-4584-b193-6185e497f7e6](lk-5eceb366-1c86-4584-b193-6185e497f7e6.json) | REACH Annex XVII entry 78: synthetic sports surfaces granular infill transition | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | PROPOSED | ACTIVE |
 | [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | PROPOSED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
 | [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
