@@ -1,0 +1,278 @@
+"""LR7-E compact retrieval index and query filters (quality-dimensions.md, "Agent retrieval and metrics").
+
+Built on the LR7-B projection (quality.build) for the query date: one compact row per proposition with ID, title,
+actor, authority, jurisdiction, evidence-backed dates, per-domain relevance, quality and readiness, restrictions,
+relationships and pointers to the original JSON and evidence. It never copies source text. Each row gets a computed
+retrieval mode for the query's domain and as-of date:
+
+- ACTIONABLE: active, factory-ready under the existing gate with evidence validated, in force at the as-of date, no
+  negative or disputed assessment, direct or conditional (or not yet assessed) relevance. Applicability to the
+  user's scenario is never confirmed by retrieval and must still be checked.
+- CONTEXTUAL: verified content whose relevance to the domain is indirect or contextual, or that applies only after
+  the as-of date: not a duty of the user.
+- HISTORICAL: verified content that no longer applies (historical lifecycle, repeal or end date).
+- RESTRICTED: everything else (rejected, unverified, disputed, incorrect, stale, blocked, split or superseded,
+  legal force unknown); reviewer-only or diagnostic, never an affirmative answer.
+- EXCLUDED: verified content assessed as irrelevant to the domain.
+
+Under the existing gate REJECTED stays RESTRICTED. No mode is a compliance certification or permission to create an
+executable rule (ADR 0025); search order never implies applicability. Deterministic; no clock (the as-of date is
+explicit), no network, no model calls."""
+import json
+import pathlib
+import re
+
+from . import quality, queue
+
+VERSION = "1.0.0"
+MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED")
+DEFAULT_MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL")
+EVIDENCE_CACHE = ".cache/legal-quality/evidence-cache.json"
+PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
+# Assessment values that keep a record out of any affirmative mode, whichever assessment states them.
+NEGATIVE = {"correctness": {"INCORRECT", "PARTIALLY_CORRECT", "DISPUTED"},
+            "contextCompleteness": {"MISSING", "PARTIAL"},
+            "evidenceCompleteness": {"MISSING", "PARTIAL", "CONTRADICTORY"},
+            "logicalCompleteness": {"PARTIAL", "AMBIGUOUS"},
+            "atomicity": {"COMPOUND"}, "uniqueness": {"DUPLICATE"}}
+ENDED = {"REPEALED", "EXPIRED", "ANNULLED"}
+NOTICE = ("Research only: no retrieval mode certifies compliance or permits an executable rule (ADR 0025); "
+          "applicability to a scenario must still be confirmed; RESTRICTED records never support an affirmative answer.")
+
+
+def _short(value, n):
+    value = " ".join(str(value or "").split())
+    return value if len(value) <= n else value[:n].rsplit(" ", 1)[0] + "…"
+
+
+def _text(field):
+    return field.get("text", "") if isinstance(field, dict) else field or ""
+
+
+def _validity(p):
+    """Evidence-backed dates only; anything else is reported by status, never as a date."""
+    lv = p.get("legalValidity") or {}
+    out = {}
+    for key in ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal"):
+        d = lv.get(key) or {}
+        if d.get("status") == "KNOWN" and d.get("evidenceIds"):
+            out[key] = {"status": "KNOWN", "value": d["value"]}
+        elif d.get("status"):
+            out[key] = {"status": d["status"]}
+    if lv.get("verifiedOn"):
+        out["verifiedOn"] = lv["verifiedOn"]
+    return out
+
+
+def legal_force(row, as_of):
+    """The assessed legal force when an assessment for the as-of date states it, otherwise the force mechanically
+    derived from evidence-backed legalValidity dates (UNKNOWN without them; publisher dates are never used)."""
+    if row["dimensions"]["legalForce"] != "UNKNOWN":
+        return row["dimensions"]["legalForce"], "assessment"
+    lv = row["legalValidity"]
+
+    def known(key):
+        return (lv.get(key) or {}).get("value")
+
+    repeal, until, start = known("repeal"), known("applicationUntil"), known("applicationFrom") or known("entryIntoForce")
+    if repeal and repeal <= as_of:
+        return "REPEALED", "legalValidity"
+    if until and until <= as_of:
+        return "EXPIRED", "legalValidity"
+    if start and start > as_of:
+        return "FUTURE", "legalValidity"
+    if start and (until or repeal or (lv.get("applicationUntil") or {}).get("status") == "OPEN_ENDED"):
+        return "IN_FORCE", "legalValidity"
+    return "UNKNOWN", "legalValidity"
+
+
+def _negatives(root, record, as_of):
+    """Negative dimension values stated by any current assessment dated on or before the as-of date."""
+    out = []
+    for entry in record["assessments"]:
+        if entry["staleReasons"]:
+            continue
+        a = json.loads((pathlib.Path(root) / quality.ASSESSMENTS / f"{entry['id']}.json").read_bytes())
+        if a["asOf"] > as_of:
+            continue
+        for key, bad in NEGATIVE.items():
+            value = (a["dimensions"].get(key) or {}).get("value")
+            if value in bad:
+                out.append({"assessment": entry["id"], "dimension": key, "value": value})
+    return sorted(out, key=lambda x: (x["dimension"], x["value"], x["assessment"]))
+
+
+def rows_from(root, report, raw, sources):
+    """Compact rows from a quality.build report and the raw propositions."""
+    out = []
+    for r in report["records"]:
+        pid = r["propositionId"]
+        p = raw[pid]
+        authorities = sorted({sources.get(e.get("sourceId"), {}).get("authority", "UNKNOWN") for e in p.get("evidence", [])})
+        out.append({
+            "id": pid, "digest": r["propositionDigest"], "kind": p.get("kind"), "title": _short(p.get("title"), 200),
+            "actor": _short(_text(p.get("actor")), 160), "action": _short(_text(p.get("action")), 160),
+            "jurisdiction": p.get("jurisdiction"), "authorityType": p.get("authorityType", "UNKNOWN"),
+            "sourceAuthorities": authorities, "priority": r["priority"], "regulatoryIds": p.get("regulatoryIds", []),
+            "formalStatus": r["formalStatus"], "lifecycle": r["lifecycle"],
+            "successorIds": sorted((p.get("lifecycle") or {}).get("successorIds", [])),
+            "reviewStatus": r["reviewStatus"], "factoryReady": r["existingFactoryReady"],
+            "gateReasons": [_short(x, 120) for x in r["existingGateReasons"][:3]],
+            "evidenceValidation": r["evidenceValidation"], "graphValidation": r["graphValidation"],
+            "dimensions": r["dimensions"], "productRelevance": r["productRelevance"],
+            "conflicts": sorted({c["dimension"] for c in r["conflicts"]}),
+            "negativeAssessments": _negatives(root, r, report["asOf"]),
+            "assessments": sorted(a["id"] for a in r["assessments"]),
+            "legalValidity": _validity(p),
+            "relationships": sorted(({"type": e["type"], "target": e["target"]} for e in p.get("relationships", [])),
+                                    key=lambda e: (e["type"], e["target"])),
+            "evidence": sorted({f"{e['sourceId']}#{e.get('passageId', '')}" for e in p.get("evidence", [])}),
+            "file": f"{queue.PROP_DIR}/{pid}.json",
+        })
+    return out
+
+
+def build(root, as_of, validate_evidence=True, evidence_cache=None):
+    """(report metadata, rows) for the as-of date. Without evidence validation nothing is factory-ready, so nothing
+    is ACTIONABLE or HISTORICAL: readiness is not assumed."""
+    root = pathlib.Path(root)
+    cache = None
+    if validate_evidence:
+        cache = pathlib.Path(evidence_cache) if evidence_cache else root / EVIDENCE_CACHE
+        cache.parent.mkdir(parents=True, exist_ok=True)
+    report = quality.build(root, as_of, evidence_cache=cache)
+    raw = {p.stem: json.loads(p.read_bytes()) for p in sorted((root / queue.PROP_DIR).glob("lk-*.json"))}
+    rows = rows_from(root, report, raw, queue.read_sources(root))
+    meta = {k: report[k] for k in ("schemaVersion", "baseCommit", "asOf", "policyVersion", "corpusDigest",
+                                   "sourceRegistryDigest", "evidenceValidationPerformed", "domains")}
+    return dict(meta, retrievalVersion=VERSION), rows
+
+
+def mode(row, as_of, domain):
+    """(mode, reasons, legal force, force basis) of a row for the domain at the as-of date."""
+    force, basis = legal_force(row, as_of)
+    life = row["lifecycle"]
+    if life in ("SPLIT", "MERGED", "SUPERSEDED"):
+        return "RESTRICTED", [f"lifecycle {life}: use successors"], force, basis
+    reasons = []
+    if row["formalStatus"] == "REJECTED":
+        reasons.append("formal status REJECTED (restricted until a versioned policy decision on contextual release)")
+    if row["evidenceValidation"] != "PASS":
+        reasons.append(f"evidence validation {row['evidenceValidation']}")
+    if row["graphValidation"] == "FAIL":
+        reasons.append("graph validation FAIL")
+    if row["reviewStatus"] in ("STALE", "FAILED", "IN_REVIEW"):
+        reasons.append(f"review status {row['reviewStatus']}")
+    for n in row["negativeAssessments"]:
+        reasons.append(f"{n['dimension']} {n['value']} ({n['assessment'][:15]})")
+    if row["dimensions"]["correctness"] == "DISPUTED" or row["conflicts"]:
+        reasons.append("unresolved assessment conflict: " + ", ".join(row["conflicts"] or ["correctness"]))
+    historical = life == "HISTORICAL" or force in ENDED
+    if not historical and row["factoryReady"] is not True:
+        reasons.append("not factory-ready" + (": " + "; ".join(row["gateReasons"][:2]) if row["gateReasons"] else ""))
+    if historical and row["formalStatus"] != "RESEARCH_REVIEWED" and row["factoryReady"] is not True:
+        reasons.append("historical record without a passed review")
+    if reasons:
+        return "RESTRICTED", reasons, force, basis
+    if historical:
+        return "HISTORICAL", [f"lifecycle {life}" if life == "HISTORICAL" else f"legal force {force} at {as_of}"
+                              ] + ([f"successors {', '.join(row['successorIds'])}"] if row["successorIds"] else []), force, basis
+    relevance = row["productRelevance"].get(domain, "UNKNOWN")
+    if relevance == "IRRELEVANT":
+        return "EXCLUDED", [f"assessed irrelevant to {domain}; legally verified content is kept as context for other domains"], force, basis
+    if relevance in ("INDIRECT", "CONTEXTUAL"):
+        return "CONTEXTUAL", [f"{domain} relevance {relevance}: context, not a duty of the user"], force, basis
+    if force == "FUTURE":
+        return "CONTEXTUAL", [f"applies after {as_of}"], force, basis
+    if force != "IN_FORCE":
+        return "RESTRICTED", [f"legal force {force} at {as_of}: actionable research needs verified force"], force, basis
+    note = "relevance not yet assessed" if relevance == "UNKNOWN" else f"{domain} relevance {relevance}"
+    return "ACTIONABLE", [f"factory-ready and in force at {as_of}; {note}; confirm applicability to the scenario"], force, basis
+
+
+def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, actor=None, authority=None,
+          jurisdiction=None, priorities=None, registers=None, source=None, where=None, ids=None, limit=50):
+    """Matching rows with their mode. RESTRICTED and EXCLUDED rows are returned only when asked for explicitly."""
+    terms = [t for t in re.split(r"\W+", (text or "").lower()) if t]
+    found = []
+    for r in rows:
+        if ids and r["id"] not in ids:
+            continue
+        if priorities and r["priority"] not in priorities:
+            continue
+        if registers and not set(registers) & set(r["regulatoryIds"]):
+            continue
+        if authority and authority != r["authorityType"] and authority not in r["sourceAuthorities"]:
+            continue
+        if jurisdiction and jurisdiction.lower() not in json.dumps(r["jurisdiction"]).lower():
+            continue
+        if actor and actor.lower() not in r["actor"].lower():
+            continue
+        if source and not any(e.split("#", 1)[0] == source for e in r["evidence"]):
+            continue
+        if where and any(r["dimensions"].get(k, r["productRelevance"].get(k)) != v for k, v in where.items()):
+            continue
+        if terms and not all(t in f"{r['title']} {r['actor']} {r['action']}".lower() for t in terms):
+            continue
+        m, reasons, force, basis = mode(r, as_of, domain)
+        if m not in modes:
+            continue
+        found.append(dict(r, mode=m, modeReasons=reasons, legalForceAtAsOf=force, legalForceBasis=basis,
+                          asOf=as_of, domain=domain))
+    found.sort(key=lambda r: (MODES.index(r["mode"]), PRIORITIES.index(r["priority"]) if r["priority"] in PRIORITIES
+                              else len(PRIORITIES), r["title"].lower(), r["id"]))
+    return found[:limit] if limit else found
+
+
+def counts(rows, as_of, domain="construction"):
+    """Mode counts with their denominator, and the most frequent restriction reasons."""
+    by_mode, reasons = {m: 0 for m in MODES}, {}
+    for r in rows:
+        m, why, _, _ = mode(r, as_of, domain)
+        by_mode[m] += 1
+        if m == "RESTRICTED":
+            key = re.sub(r"\s*[:(].*", "", why[0])
+            reasons[key] = reasons.get(key, 0) + 1
+    return {"asOf": as_of, "domain": domain, "propositions": len(rows), "modes": by_mode,
+            "restrictedFirstReason": dict(sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0])))}
+
+
+def neighbours(rows, pid):
+    """Relationships in both directions, successors, predecessors and evidence pointers of one record."""
+    by = {r["id"]: r for r in rows}
+    if pid not in by:
+        return None
+    me = by[pid]
+
+    def brief(i):
+        r = by.get(i)
+        return ({"id": i, "title": r["title"], "formalStatus": r["formalStatus"], "lifecycle": r["lifecycle"]}
+                if r else {"id": i, "missing": True})
+
+    return {"id": pid, "file": me["file"],
+            "evidence": [dict(zip(("sourceId", "passageId"), e.split("#", 1))) for e in me["evidence"]],
+            "outgoing": [{"type": e["type"], "to": brief(e["target"])} for e in me["relationships"]],
+            "incoming": [{"type": e["type"], "from": brief(r["id"])} for r in rows for e in r["relationships"]
+                         if e["target"] == pid],
+            "successors": [brief(s) for s in me["successorIds"]],
+            "predecessors": [brief(r["id"]) for r in rows if pid in r["successorIds"]]}
+
+
+COMPACT = ("id", "title", "actor", "priority", "formalStatus", "lifecycle", "mode", "modeReasons", "legalForceAtAsOf",
+           "legalForceBasis", "productRelevance", "reviewStatus", "regulatoryIds", "file")
+
+
+def compact(r):
+    """What an agent reads first; follow `file`, `evidence` and neighbours for more."""
+    out = {k: r[k] for k in COMPACT if k in r}
+    out["productRelevance"] = {k: v for k, v in r["productRelevance"].items() if v != "UNKNOWN"}
+    out["dimensions"] = {k: v for k, v in r["dimensions"].items() if v != quality.UNKNOWN[k]}
+    return out
+
+
+def dumps(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode()
+
+
+def jsonl(rows):
+    return "".join(json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for r in rows).encode()

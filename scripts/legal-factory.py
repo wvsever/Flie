@@ -409,6 +409,49 @@ def main(argv=None):
     s.add_argument("--ledger", help="optional read-only claims ledger snapshot")
     s.add_argument("--ledger-at", help="explicit ledger observation timestamp")
     s.add_argument("--validate-evidence", action="store_true", help="run full evidence validation with external cache")
+
+    def cmd_retrieve(args):
+        from legalfactory import retrieval
+        meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)
+        if args.counts:
+            print(retrieval.dumps(dict(meta, **retrieval.counts(rows, args.as_of, args.domain))).decode(), end="")
+            return 0
+        if args.navigate:
+            found = retrieval.neighbours(rows, args.navigate)
+            if found is None:
+                sys.exit(f"unknown proposition {args.navigate}")
+            print(retrieval.dumps(found).decode(), end="")
+            return 0
+        where = dict(w.split("=", 1) for w in args.where or [])
+        found = retrieval.query(rows, args.as_of, args.domain, tuple(args.mode or retrieval.DEFAULT_MODES), args.text,
+                                args.actor, args.authority, args.jurisdiction, args.priority, args.register,
+                                args.source, where, args.id, args.limit)
+        for r in found:
+            print(json.dumps(r if args.full else retrieval.compact(r), ensure_ascii=False, sort_keys=True))
+        print(f"{len(found)} result(s) at {args.as_of} for {args.domain}; modes {args.mode or list(retrieval.DEFAULT_MODES)}. "
+              + retrieval.NOTICE, file=sys.stderr)
+        return 0
+
+    s = add("retrieve", cmd_retrieve, help="LR7-E query propositions by domain, mode, date, actor, authority and quality")
+    s.add_argument("--as-of", required=True, help="explicit ISO query date")
+    s.add_argument("--domain", default="construction")
+    s.add_argument("--mode", nargs="+", choices=("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"),
+                   help="default ACTIONABLE CONTEXTUAL HISTORICAL; RESTRICTED and EXCLUDED only when asked")
+    s.add_argument("--text", help="every word must occur in the title, actor or action")
+    s.add_argument("--actor")
+    s.add_argument("--authority", help="authority type of the record or of a cited source (LEGISLATION, GUIDANCE, ...)")
+    s.add_argument("--jurisdiction")
+    s.add_argument("--priority", nargs="+")
+    s.add_argument("--register", nargs="+")
+    s.add_argument("--source", help="a source ID cited as evidence")
+    s.add_argument("--where", nargs="+", metavar="KEY=VALUE", help="dimension or domain, e.g. correctness=CORRECT construction=DIRECT")
+    s.add_argument("--id", nargs="+")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--navigate", metavar="ID", help="relationships, successors and evidence pointers of one record")
+    s.add_argument("--counts", action="store_true", help="mode counts with denominator and restriction reasons")
+    s.add_argument("--full", action="store_true", help="print full rows")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="faster, but then no record is factory-ready, so nothing is ACTIONABLE or HISTORICAL")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)

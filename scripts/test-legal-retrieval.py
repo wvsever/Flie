@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""LR7-E/F retrieval modes, filters, navigation and the read-only remote operations. Synthetic data only."""
+import copy
+import json
+import pathlib
+import sys
+import tempfile
+import types
+import unittest
+from unittest import mock
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from legalfactory import quality, remote, retrieval  # noqa: E402
+
+AS_OF = "2026-12-14"
+A = "lk-00000001-0000-4000-8000-000000000000"
+B = "lk-00000002-0000-4000-8000-000000000000"
+C = "lk-00000003-0000-4000-8000-000000000000"
+
+
+def row(pid=A, **changes):
+    base = {
+        "id": pid, "digest": "a" * 64, "kind": "OBLIGATION", "title": "Employer registers presence on the worksite",
+        "actor": "Employer of a worker on a construction site", "action": "register presence before work starts",
+        "jurisdiction": "BE", "authorityType": "UNKNOWN", "sourceAuthorities": ["LEGISLATION"], "priority": "P0",
+        "regulatoryIds": ["REG-00000000-0000-4000-8000-000000000001"], "formalStatus": "RESEARCH_REVIEWED",
+        "lifecycle": "ACTIVE", "successorIds": [], "reviewStatus": "PASSED", "factoryReady": True, "gateReasons": [],
+        "evidenceValidation": "PASS", "graphValidation": "PASS", "dimensions": dict(quality.UNKNOWN),
+        "productRelevance": {"construction": "DIRECT", "cleaning": "UNKNOWN"}, "conflicts": [],
+        "negativeAssessments": [], "assessments": [],
+        "legalValidity": {"applicationFrom": {"status": "KNOWN", "value": "2020-01-01"},
+                          "applicationUntil": {"status": "OPEN_ENDED"}},
+        "relationships": [], "evidence": ["example-act#p-000000000000000000000001"],
+        "file": f"docs/legal-knowledge/propositions/{pid}.json"}
+    for key, value in changes.items():
+        if key == "dims":
+            base["dimensions"] = dict(base["dimensions"], **value)
+        else:
+            base[key] = value
+    return base
+
+
+def mode_of(r, as_of=AS_OF, domain="construction"):
+    return retrieval.mode(r, as_of, domain)[0]
+
+
+class Modes(unittest.TestCase):
+    def test_verified_in_force_record_is_actionable_but_applicability_stays_open(self):
+        m, reasons, force, basis = retrieval.mode(row(), AS_OF, "construction")
+        self.assertEqual((m, force, basis), ("ACTIONABLE", "IN_FORCE", "legalValidity"))
+        self.assertIn("confirm applicability to the scenario", reasons[0])
+
+    def test_no_negative_record_supports_an_affirmative_answer(self):
+        cases = {
+            "rejected": row(formalStatus="REJECTED", reviewStatus="FAILED", factoryReady=False),
+            "incorrect": row(negativeAssessments=[{"assessment": "qa-1", "dimension": "correctness", "value": "INCORRECT"}]),
+            "partial context": row(negativeAssessments=[{"assessment": "qa-1", "dimension": "contextCompleteness",
+                                                         "value": "PARTIAL"}]),
+            "disputed": row(dims={"correctness": "DISPUTED"}, conflicts=["correctness"]),
+            "distinct scopes": row(conflicts=["applicability"]),
+            "stale": row(reviewStatus="STALE", factoryReady=False),
+            "in review": row(reviewStatus="IN_REVIEW"),
+            "not ready": row(factoryReady=False, reviewStatus="PENDING", gateReasons=["needs final review"]),
+            "evidence not validated": row(factoryReady=None, evidenceValidation="NOT_VALIDATED"),
+            "split": row(lifecycle="SPLIT", successorIds=[B]),
+            "force unknown": row(legalValidity={}),
+        }
+        for name, r in cases.items():
+            with self.subTest(name):
+                self.assertEqual(mode_of(r), "RESTRICTED")
+                self.assertEqual(retrieval.query([r], AS_OF), [])  # never in the default (affirmative) modes
+                self.assertEqual(len(retrieval.query([r], AS_OF, modes=retrieval.MODES)), 1)
+
+    def test_rejected_stays_restricted_even_when_assessed_irrelevant(self):
+        r = row(formalStatus="REJECTED", reviewStatus="FAILED", productRelevance={"construction": "IRRELEVANT"})
+        self.assertEqual(mode_of(r), "RESTRICTED")
+
+    def test_contextual_historical_and_excluded_are_labelled(self):
+        self.assertEqual(mode_of(row(productRelevance={"construction": "INDIRECT"})), "CONTEXTUAL")
+        self.assertEqual(mode_of(row(productRelevance={"construction": "IRRELEVANT"})), "EXCLUDED")
+        # the same verified record is direct for one domain and excluded for another
+        r = row(productRelevance={"construction": "DIRECT", "cleaning": "IRRELEVANT"})
+        self.assertEqual((mode_of(r), mode_of(r, domain="cleaning")), ("ACTIONABLE", "EXCLUDED"))
+        future = row(legalValidity={"applicationFrom": {"status": "KNOWN", "value": "2027-07-01"},
+                                    "applicationUntil": {"status": "OPEN_ENDED"}})
+        m, reasons, force, _ = retrieval.mode(future, AS_OF, "construction")
+        self.assertEqual((m, force, reasons), ("CONTEXTUAL", "FUTURE", [f"applies after {AS_OF}"]))
+        repealed = row(legalValidity={"applicationFrom": {"status": "KNOWN", "value": "2010-01-01"},
+                                      "repeal": {"status": "KNOWN", "value": "2020-01-01"}},
+                       successorIds=[B])
+        m, reasons, force, _ = retrieval.mode(repealed, AS_OF, "construction")
+        self.assertEqual((m, force), ("HISTORICAL", "REPEALED"))
+        self.assertIn(f"successors {B}", reasons)
+        self.assertEqual(mode_of(repealed, "2015-06-01"), "ACTIONABLE")  # the as-of date decides
+        historical = row(lifecycle="HISTORICAL", factoryReady=False, reviewStatus="BLOCKED")
+        self.assertEqual(mode_of(historical), "HISTORICAL")
+        self.assertEqual(mode_of(dict(historical, formalStatus="PROPOSED")), "RESTRICTED")
+
+    def test_assessed_legal_force_wins_over_dates(self):
+        r = row(dims={"legalForce": "ANNULLED"})
+        self.assertEqual(retrieval.mode(r, AS_OF, "construction")[2:], ("ANNULLED", "assessment"))
+        self.assertEqual(mode_of(r), "HISTORICAL")
+
+
+class Queries(unittest.TestCase):
+    def rows(self):
+        return [row(A, relationships=[{"type": "DEPENDS_ON", "target": B}]),
+                row(B, title="Contractor keeps the declaration", actor="Principal contractor",
+                    productRelevance={"construction": "INDIRECT"}, priority="P1", sourceAuthorities=["GUIDANCE"]),
+                row(C, title="Rejected record", formalStatus="REJECTED", reviewStatus="FAILED", successorIds=[])]
+
+    def test_filters(self):
+        rows = self.rows()
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF)], [A, B])  # mode order, then priority
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, actor="principal")], [B])
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, text="registers presence")], [A])
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, authority="GUIDANCE")], [B])
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, priorities=["P1"])], [B])
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, where={"construction": "DIRECT"})], [A])
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, source="example-act", limit=1)], [A])
+        self.assertEqual(retrieval.query(rows, "2019-06-01", modes=("ACTIONABLE",)), [])  # not yet applicable
+        self.assertEqual([r["id"] for r in retrieval.query(rows, AS_OF, modes=("RESTRICTED",))], [C])
+
+    def test_deterministic(self):
+        rows = self.rows()
+        first = retrieval.jsonl(retrieval.query(rows, AS_OF, modes=retrieval.MODES))
+        self.assertEqual(first, retrieval.jsonl(retrieval.query(list(reversed(copy.deepcopy(rows))), AS_OF,
+                                                                modes=retrieval.MODES)))
+        self.assertEqual(retrieval.counts(rows, AS_OF)["modes"],
+                         {"ACTIONABLE": 1, "CONTEXTUAL": 1, "HISTORICAL": 0, "RESTRICTED": 1, "EXCLUDED": 0})
+
+    def test_navigation_and_compact_rows(self):
+        n = retrieval.neighbours(self.rows(), B)
+        self.assertEqual(n["incoming"], [{"type": "DEPENDS_ON", "from": {"id": A, "title": row()["title"],
+                                                                          "formalStatus": "RESEARCH_REVIEWED",
+                                                                          "lifecycle": "ACTIVE"}}])
+        self.assertIsNone(retrieval.neighbours(self.rows(), "lk-missing"))
+        c = retrieval.compact(retrieval.query(self.rows(), AS_OF)[0])
+        self.assertEqual(c["productRelevance"], {"construction": "DIRECT"})
+        self.assertEqual(c["dimensions"], {})  # unknown dimensions are omitted, never shown as a value
+        self.assertNotIn("evidence", c)
+
+
+class Remote(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.ex = types.SimpleNamespace(root=pathlib.Path(self.dir.name))
+        meta = {"asOf": AS_OF, "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"}, "baseCommit": "a" * 40}
+        rows = Queries().rows()
+        self.patch = mock.patch.object(retrieval, "build", return_value=(meta, rows))
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.dir.cleanup()
+
+    def call(self, params):
+        return remote.op_retrieval_query(self.ex, {}, params)
+
+    def test_query_returns_compact_rows_and_counts(self):
+        summary, files = self.call({"asOf": AS_OF, "actor": "employer"})
+        self.assertEqual(summary["results"], 1)
+        self.assertEqual(summary["modes"]["RESTRICTED"], 1)
+        self.assertIn("never support an affirmative answer", summary["notice"])
+        self.assertEqual(json.loads(files["results.jsonl"])["id"], A)
+        summary, files = self.call({"asOf": AS_OF, "counts": True})
+        self.assertEqual((files, summary["propositions"]), ({}, 3))
+        summary, _ = self.call({"asOf": AS_OF, "navigate": B})
+        self.assertEqual(summary["neighbours"]["incoming"][0]["from"]["id"], A)
+
+    def test_parameters_are_checked(self):
+        for bad in ({}, {"asOf": "14-12-2026"}, {"asOf": AS_OF, "modes": ["ALL"]}, {"asOf": AS_OF, "domain": "retail"},
+                    {"asOf": AS_OF, "where": {"correctness": "correct"}}, {"asOf": AS_OF, "limit": 0},
+                    {"asOf": AS_OF, "navigate": "lk-00000009-0000-4000-8000-000000000000"},
+                    {"asOf": AS_OF, "extra": True}):
+            with self.subTest(bad), self.assertRaises(remote.Refusal):
+                self.call(bad)
+
+    def test_operations_are_read_only(self):
+        self.assertIn("retrieval.query", remote.READ_ONLY)
+        self.assertIn("quality.report", remote.READ_ONLY)
+
+    def test_quality_report(self):
+        report = {"summary": {"propositions": 3, "dimensions": {}}, "invalidAssessments": [], "baseCommit": "a" * 40,
+                  "evidenceValidationPerformed": False, "asOf": AS_OF}
+        with mock.patch.object(quality, "build", return_value=report) as build, \
+                mock.patch.object(quality, "markdown", return_value="# report\n"):
+            summary, files = remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
+        self.assertIsNone(build.call_args.kwargs["evidence_cache"])
+        self.assertEqual(summary["summary"], {"propositions": 3})
+        self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md"})
+        with self.assertRaises(remote.Refusal):
+            remote.op_quality_report(self.ex, {}, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

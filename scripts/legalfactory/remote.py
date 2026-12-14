@@ -1607,6 +1607,68 @@ def op_metrics(ex, request, given):
             "baseCommit": snap["baseCommit"]}, files
 
 
+# ---- operations: LR7 quality and retrieval (read-only) ------------------------------------------------------------
+
+MODE_LIST = id_list(re.compile(r"ACTIONABLE|CONTEXTUAL|HISTORICAL|RESTRICTED|EXCLUDED"), "retrieval modes", high=5)
+DOMAIN = pattern(re.compile(r"[a-z][a-z-]{1,40}\Z"), "a domain name from quality-domains.json")
+WHERE_KEY = re.compile(r"[a-zA-Z][a-zA-Z-]{1,40}\Z")
+WHERE_VALUE = re.compile(r"[A-Z_]{2,40}\Z")
+
+
+def _where(value, name):
+    if (not isinstance(value, dict) or len(value) > 10
+            or not all(WHERE_KEY.fullmatch(k) and isinstance(v, str) and WHERE_VALUE.fullmatch(v) for k, v in value.items())):
+        raise invalid(f"{name} must map up to 10 dimensions or domains to an upper-case value")
+    return value
+
+
+def _quality_cache(ex):
+    path = ex.root / ".cache" / "legal-quality" / "evidence-cache.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def op_quality_report(ex, request, given):
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    from . import quality, rejection_inventory
+    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None)
+    files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+             "quality-baseline.md": quality.markdown(report).encode()}
+    return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
+            "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
+            "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+
+
+def op_retrieval_query(ex, request, given):
+    p = params(given, required={"asOf": date},
+               optional={"domain": DOMAIN, "modes": MODE_LIST, "text": text(200), "actor": text(120),
+                         "authority": pattern(re.compile(r"[A-Z_]{2,40}"), "an authority type"),
+                         "jurisdiction": text(40), "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"), "priorities", high=5),
+                         "registerIds": REGISTER_IDS, "sourceId": pattern(SOURCE_ID, "a registered source ID"),
+                         "where": _where, "propositionIds": PROP_IDS_50, "limit": integer(1, 500),
+                         "navigate": pattern(protocol.PROP_ID, "a proposition ID"), "counts": boolean,
+                         "full": boolean})
+    from . import retrieval
+    meta, rows = retrieval.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex))
+    domain = p.get("domain", "construction")
+    if domain not in meta["domains"]:
+        raise invalid(f"domain must be one of {', '.join(sorted(meta['domains']))}")
+    if p.get("navigate"):
+        found = retrieval.neighbours(rows, p["navigate"])
+        if found is None:
+            raise invalid(f"unknown proposition {p['navigate']}")
+        return dict(meta, neighbours=found), {}
+    summary = dict(meta, **retrieval.counts(rows, p["asOf"], domain), notice=retrieval.NOTICE)
+    if p.get("counts"):
+        return summary, {}
+    modes = tuple(p.get("modes", retrieval.DEFAULT_MODES))
+    found = retrieval.query(rows, p["asOf"], domain, modes, p.get("text"), p.get("actor"), p.get("authority"),
+                            p.get("jurisdiction"), p.get("priorities"), p.get("registerIds"), p.get("sourceId"),
+                            p.get("where"), p.get("propositionIds"), p.get("limit", 50))
+    out = found if p.get("full") else [retrieval.compact(r) for r in found]
+    return dict(summary, results=len(found), modesAsked=list(modes), file="results.jsonl"), {"results.jsonl": retrieval.jsonl(out)}
+
+
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
 OPERATIONS = {
@@ -1642,6 +1704,8 @@ OPERATIONS = {
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
+    "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
+    "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 
 # Operations that change shared state run one at a time in the serialized lane; every other operation only reads
