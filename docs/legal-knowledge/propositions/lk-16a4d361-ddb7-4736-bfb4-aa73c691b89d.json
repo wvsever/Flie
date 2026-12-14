@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
   "kind": "obligation",
   "title": "REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling",
@@ -15,6 +15,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Met ingang van 23 oktober 2026 zorgen gebruikers van PFAS-houdend blusschuim ervoor dat voorraden niet-gebruikt blusschuim evenals PFAS-houdend afval, met inbegrip van afvalwater, afkomstig van het gebruik van blusschuim, overeenkomstig lid 10 worden geëtiketteerd indien de concentratie van de som van alle PFAS 1 mg/l of meer bedraagt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tenzij anders bepaald door de betrokken lidsta(a)t(en), wordt het etiket opgesteld in de officiële taal of talen van de lidsta(a)t(en) waar de voorraden niet-gebruikt blusschuim evenals PFAS-houdend afval, met inbegrip van afvalwater, afkomstig van het gebruik van blusschuim, ontstaan en worden behandeld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "WAARSCHUWING: Bevat per- en polyfluoralkylstoffen (PFAS) met een concentratie van 1 mg/l of meer voor de som van alle PFAS."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze informatie wordt zichtbaar, leesbaar en onuitwisbaar aangebracht."
     }
   ],
   "actor": {
@@ -22,13 +52,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Label unused foam stock and PFAS-containing waste including wastewater from use, in accordance with point 10.",
-    "evidenceIds": ["e1"]
+    "text": "Label unused firefighting foam stocks and PFAS-containing waste, including wastewater originating from foam use, with the paragraph 10 warning identifying the sum of all PFAS as at least 1 mg/L; the information must be visible, legible and indelible.",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "conditions": [
     {
-      "text": "Covered stock or waste from foam use.",
+      "text": "The relevant unused stock or waste from foam use has a verified sum of all PFAS of at least 1 mg/L.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Use the official language(s) of the Member State(s) where the stock or waste arises and is treated, unless those Member States provide otherwise.",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [],
@@ -45,17 +79,8 @@
     }
   ],
   "limitations": [
-    "Entry 82 point 9. Resolve point 10 wording and language requirement, current corrigenda and separate waste treatment rules; no claim that labelling alone permits use or disposal. See https://eur-lex.europa.eu/eli/reg/2025/1988/oj.",
+    "Entry 82 paragraphs 9–10. The portable extinguisher exclusion in paragraph 8 concerns supplier labelling and does not exempt paragraph 9 users. Verified concentration below 1 mg/L is outside this trigger; unknown composition is not. Verify applicable national language provisions and waste treatment rules; labelling does not permit use or disposal. Source: https://eur-lex.europa.eu/eli/reg/2025/1988/oj.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "0b903f400f7f4d48de37b716973a865e5f58448b3ad3ec6b11e785680e172ba6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII, entry 82, points 1 to 11, of REACH were read; from 23 October 2026 users of PFAS firefighting foam label unused stock and PFAS waste at 1 mg/l or more as point 10 says, as quoted. It applies to a company that keeps or uses such foam, for example in extinguishers on site."
-  }
+  "review": null
 }

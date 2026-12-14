@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3da5079720ecb417979ee9cb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-20261213"
+  },
+  "baseCommit": "0b9660d29d02f603ccfa4e577f6408e737628b9c",
+  "startedAt": "2026-12-13T12:50:23Z",
+  "completedAt": "2026-12-13T12:50:43Z",
+  "assigned": [
+    "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd",
+    "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377"
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd",
+      "inputSha256": "ee8a2d903c0d154b9654e6ce475ca04d9e89800843f850787db1cb7a9e6fb210",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "Article 14 was commenced on 13 October 2023 by arts. 1–2 of the 14 September 2023 decree; art. 13 was not in that list. Article 24's repeal was also not commenced by that instrument. The official current authority still cites a mixed 2002/2022 regime. A single unverified commencement limitation obscures materially different legal force.",
+          "proposedCorrection": "Archive the commencement act and prior method, verify later commencement changes and separate the article-specific legal validity.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "NUMAC 2023045404, Brussels decree 14 September 2023, arts. 1–2, official publication https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&lg_txt=f&numac_search=2023045404&sum_date=2023-10-13 ; verified online, not yet archived and bound to passage IDs"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Indoor article 13 and outdoor article 14 are distinct measurement contexts with different commencement. One operational claim cannot represent their different dates.",
+          "proposedCorrection": "Split only after verifying and archiving the applicable instruments; retain original ID and history.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Article 14 requires a configuration-specific correction. The actual factors and figure are not present in the cited extraction or official HTML; cannot confirm completeness.",
+          "proposedCorrection": "Retrieve authentic Gazette p.8554 table and figure, verify factors and scope, and cite the source.",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "missingSource": "NUMAC 2022034553, Official Gazette 20 January 2023 p.8554, original article 14 correction table and figure: official HTML omits image, original PDF not retrieved"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b8ce05b46f172056457545b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fb4b122a1f2746f444497e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d45ed5205f6209f3f536e0f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4101a110fb2b95b090fe8e65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NUMAC 2023045404, Brussels decree 14 September 2023, arts. 1–2, official publication https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&lg_txt=f&numac_search=2023045404&sum_date=2023-10-13 ; verified online, not yet archived and bound to passage IDs",
+        "NUMAC 2002031591, Brussels decree 21 November 2002, remaining noise measurement method; archive and full applicability comparison not verified",
+        "NUMAC 2022034553, Official Gazette 20 January 2023 p.8554, original article 14 correction table and figure: official HTML omits image, original PDF not retrieved"
+      ],
+      "registerLinks": ["REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc"],
+      "notes": "Official 2022 text and 2023 commencement publication read online; Brussels Environment guidance corroborates mixed regime. No full authentic PDF review, no qualifying PASS. Construction relevance indirect/contextual for assessing noise measurement reports, not a universal contractor obligation; exact site scenario requires applicable noise-limit instrument."
+    },
+    {
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "inputSha256": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "Articles 5, 7 and 8 were not commenced by the 14 September 2023 decree. Article 24 repeal likewise absent. Official Brussels Environment still points to the 2002 method with selected 2022 articles. The formula as enacted is not established as applicable current law.",
+          "proposedCorrection": "Archive and verify commencement, later amendments and the 2002 method; label as enacted not yet established in force, no affirmative current guidance.",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "resolution": "OPEN",
+          "missingSource": "NUMAC 2023045404, Brussels decree 14 September 2023, arts. 1–2, official publication https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&lg_txt=f&numac_search=2023045404&sum_date=2023-10-13 ; verified online, not yet archived and bound to passage IDs"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 5 §2 allows starting at 80 Hz under its stated suspicion condition. Article 5 §4 second paragraph requires energetic summation of two adjacent emerging bands differing by less than 1 dB and compares against their outer adjacent bands. Both are missing from structured logic and can alter the result.",
+          "proposedCorrection": "Represent both conditions/exceptions with exact evidence from the whole article before any use of the formula.",
+          "evidenceIds": ["e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Tonal emergence determination and specific-level calculation have distinct inputs and dependencies; art. 7 explicitly depends on arts. 3 and 5.",
+          "proposedCorrection": "Separate atomic claims if needed after verification, preserve original relationship and history.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Article 3 specifies how residual and total levels are derived; it is a required input dependency, not an arbitrary pair of measurements. Article 2 also specifies minimum analysed interval.",
+          "proposedCorrection": "Verify relevant dependency claims and legal force; link definitions and calculation inputs with evidence.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cd404cd51a388ab664f68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-091f182822489117b80173a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e38ffd759fd72fd9e7ce8872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1f37aafac1dfbbbb3abc14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95aafeb92b4adb316ff419d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6021e49340f3b85d0319a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f87aa05fc60a636613fd68a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NUMAC 2023045404, Brussels decree 14 September 2023, arts. 1–2, official publication https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&lg_txt=f&numac_search=2023045404&sum_date=2023-10-13 ; verified online, not yet archived and bound to passage IDs",
+        "NUMAC 2002031591, Brussels decree 21 November 2002, remaining noise measurement method; archive and full applicability comparison not verified"
+      ],
+      "registerLinks": ["REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc"],
+      "notes": "Official Justel text art. 1–8 and 24–25, Gazette 2023 commencement arts. 1–2 and report, and current Brussels Environment guidance read. The 2022 enacted formula and threshold table match the cited text, but omitted conditions and unbound legal force prevent approval. Article 3 image and complete historical/sector context not verified. Indirect/contextual noise measurement relevance, no general construction duty."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 25,
+      "detail": "run by the remote factory executor at 1010f6d86f5121ce6b42cfc43b64b69c545d7df8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run by the remote factory executor at 1010f6d86f5121ce6b42cfc43b64b69c545d7df8"
+    }
+  ],
+  "notes": "Partial independent review of the target digests; official web primary text verified, but source acquisition and complete contextual review remain blocked. No PASS or readiness claimed. Mechanical bundle cross-references include unrelated instruments in the same Gazette issue; those are not treated as legal evidence.",
+  "blocked": []
+}

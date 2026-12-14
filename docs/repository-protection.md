@@ -1,5 +1,7 @@
 # Repository protection
 
+**Merge queue active:** the owner requested an exemption from GitHub approval for owner-authored PRs. The revised ruleset files separate review from mandatory CI and PR integrity. Since 2026-12-14 both rulesets are live and the merge queue is active; the administrator bypass is gone, so the owner's PRs merge through the queue. Follow [merge queue activation](merge-queue.md#owner-activation), which supersedes the older import steps and removes the administrator's direct-push bypass when activated. Independent Legal Factory review is unaffected.
+
 [Back to the documentation index](README.md)
 
 Collaborators cannot push to or merge into `main`. They open a pull request from their own branch. It merges only after the repository owner approves it and CI passes. The owner can still push to `main` directly. This is control [SEC-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23](security-details.md#sec-733f82bd-1c42-4f7c-8a0c-c7d0aaf9ae23).

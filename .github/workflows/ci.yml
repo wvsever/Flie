@@ -7,7 +7,14 @@ on:
   # A merge queue tests each pull request on top of main and the PRs queued before it, so PRs need not be kept up to
   # date by hand while many agents publish at once; it reports the same required check.
   merge_group:
+  # The Legal Factory and the merge queue dispatch CI on publication and queued branches, whose pull-request runs
+  # wait for approval (ADR 0060). Those runs are routed like the pull request: the branch against current main.
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full suite whatever changed
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -18,8 +25,12 @@ concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
-# Select a conservative scope on PRs and pushes; manual dispatch runs full CI.
-# Demo deployment separately requires a successful full CI suite. Preserve the required check name.
+# Select a conservative scope on PRs, pushes and dispatches on branches (.github/scripts/ci-scope.py); a dispatch on
+# main, with the `full` input or with an uncertain classification runs full CI. Demo deployment separately requires
+# a successful full CI suite. Preserve the required check name.
+#
+# Downloads that fail transiently (npm registry, Ubuntu mirrors, browser CDN) are retried with backoff by
+# .github/scripts/ci-retry.py and, when every attempt failed, annotated "Infrastructure failure" for the merge queue.
 jobs:
   scope:
     name: Classify changes and check documentation
@@ -31,13 +42,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '0' }} # push, queue and dispatch guard against history
+          # Every event runs the history guard, which needs the base commit and its merge base. On a pull request the
+          # base can be older than the first parent of the test merge (main moved before the run), so two commits are
+          # not enough there either.
+          fetch-depth: 0
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
+      - name: Test download retries and apt source restriction
+        run: python3 .github/scripts/test-ci-infra.py
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
+      - name: Test merge queue policy
+        run: python3 .github/scripts/test-merge-queue.py
       - name: Classify changes
         id: scope
+        env:
+          CI_FULL: ${{ inputs.full }}
         run: python3 .github/scripts/ci-scope.py
       - name: Guard proposition revisions and append-only review history
         if: github.event_name == 'pull_request' || github.event_name == 'push'
@@ -69,7 +89,7 @@ jobs:
         run: npm run check:repo
       - name: Install locked dependencies for legal JSON formatting
         if: steps.scope.outputs.mode == 'legal'
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
       - name: Format legal JSON
         if: steps.scope.outputs.mode == 'legal'
         run: npm run format:check
@@ -95,25 +115,39 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
+      # Prettier's cache is keyed by file content and tsc's build info by file hashes, so a restored cache only
+      # skips work whose inputs are unchanged. ESLint is not cached: its type-aware rules depend on other files.
+      # Saved from main only, so pull-request pushes do not fill the repository's cache budget.
+      - name: Restore the formatter and type-checker caches
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.cache/prettier
+            node_modules/.cache/tsc
+          key: static-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+          restore-keys: static-${{ hashFiles('package-lock.json') }}-
 
-      - name: Format
-        run: npm run format:check
+      # Independent read-only checks, side by side; each one's log is a group in this step.
+      - name: Audit, format, lint, type check, demo quota tests and repository checks
+        run: >-
+          bash .github/scripts/run-parallel.sh
+          'Audit dependencies::npm audit --audit-level=high'
+          'Format::npm run format:check'
+          'Lint::npm run lint'
+          'Type check::npm run typecheck'
+          'Fast demo quota policy tests::node --test scripts/demo-quota.spec.ts'
+          'Documentation, secret and licence checks::npm run check:repo'
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Type check
-        run: npm run typecheck
-
-      - name: Fast demo quota policy tests
-        run: node --test scripts/demo-quota.spec.ts
-
-      - name: Documentation, secret and licence checks
-        run: npm run check:repo
+      - name: Save the formatter and type-checker caches
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.cache/prettier
+            node_modules/.cache/tsc
+          key: static-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
 
   backend:
     needs: scope
@@ -128,6 +162,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -136,7 +177,7 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
       # Each suite exits non-zero when a test fails or when it finds no tests.
       - name: Backend unit and local D1/R2 tests
@@ -159,6 +200,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -167,7 +215,7 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Angular unit tests
         run: npm run test -w frontend
@@ -185,6 +233,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -193,21 +248,22 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Build PWA and Worker bundle
         run: npm run build
       - name: First-download size
         run: npm run check:bundle
 
-      - name: Local smoke test
-        run: npm run smoke
-
-      # REL1: back up a synthetic installation (D1 export and photo objects), restore it into empty storage and compare.
-      - name: Backup and restore rehearsal
-        run: npm run rehearse:backup
-      - name: First-administrator bootstrap rehearsal
-        run: npm run rehearse:bootstrap
+      # Side by side, as in `npm run check`: each uses its own throwaway directory and only the smoke test opens a
+      # port. REL1: the backup rehearsal backs up a synthetic installation (D1 export and photo objects), restores it
+      # into empty storage and compares.
+      - name: Smoke test and operational rehearsals
+        run: >-
+          bash .github/scripts/run-parallel.sh
+          'Local smoke test::npm run smoke'
+          'Backup and restore rehearsal::npm run rehearse:backup'
+          'First-administrator bootstrap rehearsal::npm run rehearse:bootstrap'
 
   browser:
     needs: scope
@@ -227,6 +283,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -235,13 +298,23 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Build frontend for local Worker
         run: npm run build -w frontend
 
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
       - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+        run: bash .github/scripts/install-chromium.sh
 
       - name: Browser tests
         run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
@@ -268,13 +341,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - name: Install the locked dependency tree
+        run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
-      - run: npx playwright install --with-deps chromium
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium for browser tests
+        run: bash .github/scripts/install-chromium.sh
       - run: npm run e2e:demo
       - name: Generate and rehearse the hosted demo export
         run: |
@@ -303,24 +395,21 @@ jobs:
       - name: Ensure PDF text extractor is available
         id: pdftotext
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            # the runner's package lists usually suffice; update them only if the install fails
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
-          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
+          # Extraction cache entries depend on pdftotext and on Python's html.parser.
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
 
       - name: Restore the pdftotext extraction cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          # Entries are keyed by the hash of pdftotext's version, command line and the PDF bytes, so a restored entry
-          # can only replace an identical extraction; it spares the evidence, index and personal-data checks from
-          # re-extracting every archived PDF.
+          # pdftotext output and extracted sources, each keyed by the hash of its inputs (extraction code, pdftotext
+          # version, content), so a restored entry can only replace an identical extraction. It spares the corpus
+          # checks from re-extracting every archived source. This job saves it on main for legal-json and the
+          # legal factory, which only restore it.
           path: .cache/legal-index
-          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl') }}
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
           restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
 
       - name: Validate relationship graph, review results and run records
@@ -373,6 +462,9 @@ jobs:
       - name: Test remote legal factory execution
         run: python3 scripts/test-legal-factory-remote.py
 
+      - name: Test LR7 retrieval modes and read-only quality operations
+        run: python3 scripts/test-legal-retrieval.py
+
       - name: Test remote structured validation, request lanes and LR7 routing
         run: |
           python3 scripts/test-legal-factory-validation.py
@@ -420,6 +512,12 @@ jobs:
             if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
           done
           exit "$failed"
+
+      # The checks above read every archived source and mark the extracted sources they used; drop the rest before
+      # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
+      # entries are kept: they depend on content only and are read again only when the extraction code changes.
+      - name: Drop extracted sources this run did not use
+        run: find .cache/legal-index -name 'extract-*' -mmin +30 -delete
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
