@@ -1,0 +1,85 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:01:57Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "0dc44bbd1ae36ebb209ee0d918ac82bfbff9a718",
+  "runAttempt": "1",
+  "runId": "49271033556",
+  "startedAt": "2026-12-14T11:01:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-762b7ce0-4b6a-4a81-9a9f-abc458de0123",
+ "requestSha256": "9bd414c06cefb0a398489bb0540cf8532cd05de00f540ab7001d4b01fb520869",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 82,
+    "packageId": "lp-8cc7580661c82890fa5a1769",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 83,
+    "packageId": "lp-98e866ffd614cb75f70b5ca4",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-14T12:22:15Z",
+     "fence": 80,
+     "packageId": "lp-2a1eca15a3c4284dfb298763",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-011-20261212",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T11:02:06Z",
+     "fence": 93,
+     "packageId": "lp-7c05ec0425aa562ee387d6d3",
+     "role": "IMPROVER",
+     "session": "chatgpt-astrid236-20261213",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T12:01:43Z",
+     "fence": 94,
+     "packageId": "lp-f520ba7e378308cb0a45adee",
+     "role": "REVIEWER",
+     "session": "gpt-p1019-sync2-20261213",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "membersBlocked": 2,
+   "membersCompleted": 31,
+   "revision": 113,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 3,
+    "COMPLETE": 10,
+    "IMPROVING": 0,
+    "QUEUED": 80,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-016-20261213-1923",
+ "status": "OK"
+}
