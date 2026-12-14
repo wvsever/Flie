@@ -19,3 +19,24 @@ This is infrastructure, not legal execution completion. The entire population st
 ## Construction-first routing refinement
 
 A current, non-conflicted assessment that establishes construction relevance and material findings can route those findings even when future-domain dimensions remain UNKNOWN or unassessed. Do not spend resources filling future-domain dimensions just to route construction defects. Unknown core dimensions remain explicit, and missing evidence, dependency problems, conflicts and existing review gates are not waived. The report distinguishes improvement disposition (CORRECT, SPLIT, MERGE, SUPERSEDE) from change kind (SUBSTANTIVE, NON_MATERIAL, STALE_LIMITATION); neither is a readiness attestation.
+
+
+## Explicit remote rejected-record handoff
+
+The proposed `remediation.plan` operation accepts a pinned package ID, explicit
+`selectedIds`, the assessment date `asOf`, and the prior package response
+`queueRequestId` when needed. It constructs the LR7-A inventory and LR7-B
+projection from main rather than trusting caller-supplied findings. Only ACTIVE,
+REJECTED records with current independently reviewed material construction
+findings, compatible assessments, validated evidence and graph, no unresolved
+source/dependency or review blockers, and no live or current blocked claims can
+be routed. The normal `improvement.plan` still excludes rejected records.
+Unassessed, scope-only, disputed and stale records receive explicit blockers.
+
+The output is a read-only proposal: use its response ID and resulting package ID
+with `claims.claim` (IMPROVER). Eligibility is checked again at acquisition.
+Use the normal fenced improvement submission, publication and independent
+final-digest review. Neither planning nor claiming resets a legacy rejection,
+changes retrieval, or constitutes approval. No source acquisition or correction
+is implied by a plan. Execution and CI evidence are required before marking the
+handoff implemented.
