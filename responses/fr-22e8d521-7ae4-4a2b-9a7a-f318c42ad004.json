@@ -1,0 +1,68 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T09:58:02Z",
+  "executorCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+  "requestCommit": "398b5d43a6d45e74cfe83b151bd721e804fcf16b",
+  "runAttempt": "1",
+  "runId": "49259699548",
+  "startedAt": "2026-12-14T09:58:01Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad004",
+ "requestSha256": "cc7d0063b52658640d01909fca356197e3e27c228a41c26eaaeee387b5480b3c",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-14T12:22:15Z",
+     "fence": 80,
+     "packageId": "lp-2a1eca15a3c4284dfb298763",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-011-20261212",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T10:26:12Z",
+     "fence": 90,
+     "packageId": "lp-cfa9bda8e0675df2e96ec456",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-v2-20261213",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T10:56:58Z",
+     "fence": 91,
+     "packageId": "lp-5b591d2994fab7f6abfd7bb8",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-v2-20261213",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "membersBlocked": 2,
+   "membersCompleted": 31,
+   "revision": 110,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 3,
+    "COMPLETE": 10,
+    "IMPROVING": 0,
+    "QUEUED": 77,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr237-fix-20261214",
+ "status": "OK"
+}
