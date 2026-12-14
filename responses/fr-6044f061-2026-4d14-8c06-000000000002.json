@@ -1,0 +1,577 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T17:30:13Z",
+  "executorCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "requestCommit": "e40f9a4ab9eaa2472b810bd2ed3613a0b07fd08a",
+  "runAttempt": "1",
+  "runId": "49348241620",
+  "startedAt": "2026-12-14T17:30:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6044f061-2026-4d14-8c06-000000000002",
+ "requestSha256": "cfea9025c7b8395c0b9ae5aa87e1dfdd592d3ac9b45c77008cd623b09ae17d5f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "bba93b2767982b210551eb55f9529889fa6ba60f555642393376093044c74389",
+   "digestVersion": "2",
+   "executorCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+   "mainCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+   "propositionDigests": {
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+    "lk-4957b17a-810f-436a-8b11-9a31ba667785": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+    "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+    "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+    "lk-631d9121-aeec-4d2e-9507-653e896cea07": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+    "lk-7d67a560-96d0-4bf9-847d-2d2765587650": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+    "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+    "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 77d3633d7f0e; main is 9e49014a40d0",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+    "diagnostics": [],
+    "digest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-44781ddc99bef33ea9477538",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "valid": true
+   },
+   {
+    "currentDigest": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+    "diagnostics": [],
+    "digest": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-50257cbc9555c43d957381b9",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4e9883341f0130ad1473d921",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4e9883341f0130ad1473d921",
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+    "valid": true
+   },
+   {
+    "currentDigest": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+    "diagnostics": [],
+    "digest": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1e784e4c92e42ce37f2befa9",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1e784e4c92e42ce37f2befa9",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1e784e4c92e42ce37f2befa9",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+    "valid": true
+   },
+   {
+    "currentDigest": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+    "diagnostics": [],
+    "digest": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2cee66137e5ca52693218e00",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-05ba3d8551e74c232a8fca81",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+    "valid": true
+   },
+   {
+    "currentDigest": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+    "diagnostics": [],
+    "digest": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0ae2b8e0962989afd5062595",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-80346f13bf1ce086400c9e79",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b9822e81cd3467c3e96dd8c3",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-83cc2f4d52fb3f634ae36861",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+    "valid": true
+   },
+   {
+    "currentDigest": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+    "diagnostics": [],
+    "digest": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-703c7f8145ff1a2b35f861e6",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-74af18caec36e0f8648a9ff1",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-74af18caec36e0f8648a9ff1",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74af18caec36e0f8648a9ff1",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-90bb5697c77a526a3d608f02",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+    "valid": true
+   },
+   {
+    "currentDigest": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+    "diagnostics": [],
+    "digest": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9e4b5916c26f7e22be69899c",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9e4b5916c26f7e22be69899c",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9e4b5916c26f7e22be69899c",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9e4b5916c26f7e22be69899c",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8e32747f3e3f6c9302f61dd5",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8e32747f3e3f6c9302f61dd5",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "valid": true
+   },
+   {
+    "currentDigest": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+    "diagnostics": [],
+    "digest": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8be5beafe9774b5a31875a07",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8be5beafe9774b5a31875a07",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8be5beafe9774b5a31875a07",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+    "valid": true
+   },
+   {
+    "currentDigest": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+    "diagnostics": [],
+    "digest": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3aa6f72235f2b6fa595c84bb",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3aa6f72235f2b6fa595c84bb",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fea356e9abe17aa11a6d6035",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-505b2baa3a161f6dea333327",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-505b2baa3a161f6dea333327",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-505b2baa3a161f6dea333327",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6ee93de0fd9f67172d9ab109",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-505b2baa3a161f6dea333327",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "valid": true
+   },
+   {
+    "currentDigest": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+    "diagnostics": [],
+    "digest": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87bd590fedb882b5dcb8ad75",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-14e19e4fa305f7ce6439158d",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-15673ff26b9dec068acb87b7",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1d011a9824134d693136fb56",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7c06-20261214",
+ "status": "OK"
+}
