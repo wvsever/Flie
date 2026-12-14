@@ -1,0 +1,480 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T08:52:41Z",
+  "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "requestCommit": "e5ae76e3e3e81919196677ac442133c8bfc8b145",
+  "runAttempt": "1",
+  "runId": "49248288454",
+  "startedAt": "2026-12-14T08:52:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.branch",
+ "requestId": "fr-5acadb06-c78d-448e-ad4a-9b88d4467460",
+ "requestSha256": "2af737b59bfc0cc78d8befff5f89e2edb8045681da839f3e538b6d51f700bf7e",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "8ef17f1b65036218336670c917742c2f4669b29840a5261a4630ff9e1d6ad674",
+   "digestVersion": "2",
+   "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "mainCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "propositionDigests": {
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6": "982df191918c495507f0dc9598cdffa6c94899d582b38eb8ed309538b267c67a",
+    "lk-1a816371-209e-4a16-9ce1-baeef27d87e8": "e4e55e040ce640b70b635249d3f37c0dd0e313d00c5707455a828ed9b46c97fe"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph",
+     "results",
+     "history"
+    ],
+    "commit": "19143b0edecc01f72205338111eda7f61a620934",
+    "kind": "branch",
+    "mergeBase": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+    "ref": "refs/pull/233/head"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "changeKinds": [
+   "propositions"
+  ],
+  "changedFiles": 2,
+  "changedPropositions": 2,
+  "deletedPropositions": [],
+  "diagnostics": [
+   {
+    "action": "merge the latest main and validate again",
+    "check": "binding",
+    "code": "MAIN_CHANGED_SAME_FILE",
+    "message": "main also changed docs/legal-knowledge/propositions/lk-1a816371-209e-4a16-9ce1-baeef27d87e8.json since the merge base",
+    "path": "docs/legal-knowledge/propositions/lk-1a816371-209e-4a16-9ce1-baeef27d87e8.json",
+    "severity": "WARNING"
+   },
+   {
+    "action": "start from main's current revision and add the IMPROVEMENT result that reads it",
+    "check": "history",
+    "code": "STALE_OVERWRITE",
+    "message": "(c) lk-0002198c-1858-4b39-aae4-e1b225b203d6: digest changed e24cee6d6fe4 -> 982df191918c without an IMPROVEMENT result added in this change that read e24cee6d6fe4 and wrote 982df191918c; a stale improver may have overwritten a newer revision",
+    "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "severity": "ERROR"
+   },
+   {
+    "action": "start from main's current revision and add the IMPROVEMENT result that reads it",
+    "check": "history",
+    "code": "STALE_OVERWRITE",
+    "message": "(c) lk-1a816371-209e-4a16-9ce1-baeef27d87e8: digest changed e8a22a9087e6 -> e4e55e040ce6 without an IMPROVEMENT result added in this change that read e8a22a9087e6 and wrote e4e55e040ce6; a stale improver may have overwritten a newer revision",
+    "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "severity": "ERROR"
+   }
+  ],
+  "historyOk": false,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e24cee6d6fe4; this record has 982df191918c",
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "982df191918c495507f0dc9598cdffa6c94899d582b38eb8ed309538b267c67a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dd329d209ce47abc3168075b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dd329d209ce47abc3168075b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-518950a2ee62ab0e96a44a73",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7669e636baf40268e7dd5617",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7669e636baf40268e7dd5617",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-efa125f589d9348593c551e1",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-99d22f97f8c4baa3b5863ec3",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-211ef79f446aac98e1f4a1ab",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a2558c21d2d67dfdad41813b",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-efa125f589d9348593c551e1",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-a30738163014614f6839f9d0",
+      "sourceId": "economic-law-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-fe3f9ceedadfcfb69e47f634",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-3da133a76294cf5c57e173ae",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "valid": true
+   },
+   {
+    "currentDigest": "fdfdc7212618a13a8c5dca80454b0313102c5486d9772630f8576a08e15f29eb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fdfdc7212618; this record has e4e55e040ce6",
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e4e55e040ce640b70b635249d3f37c0dd0e313d00c5707455a828ed9b46c97fe",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d623cdda17108103f282c994",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dfc37636bab688fa50722423",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e4b315befbfbf3ab1d7d950a",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9803644a99f0b72d98f36d15",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e08f862c7f013d3a4d28f6b4",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-356e4580729d5ee2b332649f",
+      "sourceId": "astrid-act-1998",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f42e4f4d9f717333bb3a32a9",
+      "sourceId": "programme-act-2006-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4b162989cfa9a7cfda08c0d4",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-dbcef822b7fc835adab00540",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-2070678e1514a4aed5aef86c",
+      "sourceId": "astrid-safety-commission-royal-decree-2008-07-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-5b36e98e446acc5d5384b31e",
+      "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "valid": true
+   }
+  ],
+  "results": [],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "MAIN_CHANGED_SAME_FILE": 1,
+    "STALE_OVERWRITE": 2
+   },
+   "bySeverity": {
+    "ERROR": 2,
+    "INFO": 2,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  },
+  "truncated": 0
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-mq-20261214",
+ "status": "OK"
+}
