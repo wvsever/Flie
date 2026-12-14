@@ -1,0 +1,255 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:56:24Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "2e56f73b7dfae9667491f742503e853a1f3f88e3",
+  "runAttempt": "1",
+  "runId": "49314831814",
+  "startedAt": "2026-12-14T14:56:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-605983e4-d38e-4297-8fa9-c8ef49e6b98a",
+ "requestSha256": "5825d30ba9607b4feca52aa2d9aa06e3a045b198f7093aa843e0f4880c8a48c2",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "58fa46b1e51d25109b7af9f38888ffff16971ecb03cac1bb472c55b073e6d1bb",
+   "digestVersion": "2",
+   "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "mainCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+   "propositionDigests": {
+    "lk-dae56257-38df-4e84-a29b-b8e484ffa029": "f0a9f6871df3d78989d0c31829c536b44457e3adafe372ed8d60e236a7a566bf",
+    "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168": "87d77856845a2c9d3548dae4222854f0a1ab63cc55248e359274a32f32a3b218"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8189992252511d366c7e433eb957579b874f5ae44154e8d0d0bbb3d1b85fc444",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "39d3d72f7345c6423491d899e9543f09998335f6775e7e5418d0676b83a3d061",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 39d3d72f7345; this record has 87d77856845a",
+      "propositionId": "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "87d77856845a2c9d3548dae4222854f0a1ab63cc55248e359274a32f32a3b218",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4cac420ae39a5a34e8d4111",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4cac420ae39a5a34e8d4111",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f4cac420ae39a5a34e8d4111",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7ef7e4bc8a2a7ad4d2eb612c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168",
+    "valid": true
+   },
+   {
+    "currentDigest": "edf0981614ba39fb9facaef9c94155c9ea15d542f020018294ec24d1c437220c",
+    "diagnostics": [
+     {
+      "action": "no part of the quotation's start occurs in the passage; check sourceId and passageId",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e6",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "the first 2 of 21 characters match; the quotation has '1,2-Trichloorethaan' where the passage has ' 2 of 3, ontvlambare vaste stoffen van categorie 1 of 2, sto'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e7",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "the first 2 of 25 characters match; the quotation has '1,2,2-Tetrachloorethaan' where the passage has ' 2 of 3, ontvlambare vaste stoffen van categorie 1 of 2, sto'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e8",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "the first 2 of 25 characters match; the quotation has '1,1,2-Tetrachloorethaan' where the passage has ' 2 of 3, ontvlambare vaste stoffen van categorie 1 of 2, sto'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e9",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "no part of the quotation's start occurs in the passage; check sourceId and passageId",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e10",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "the first 2 of 18 characters match; the quotation has '1-Dichlooretheen' where the passage has ' 2 of 3, ontvlambare vaste stoffen van categorie 1 of 2, sto'",
+      "check": "evidence",
+      "code": "QUOTE_NOT_IN_PASSAGE",
+      "evidenceId": "e11",
+      "message": "the quotation is not verbatim in the re-extracted passage",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "ERROR",
+      "sourceId": "eu-reach-regulation-1907-2006"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest edf0981614ba; this record has f0a9f6871df3",
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f0a9f6871df3d78989d0c31829c536b44457e3adafe372ed8d60e236a7a566bf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-824673088abcc42e390eb13c",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": false
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+    "valid": false
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "QUOTE_NOT_IN_PASSAGE": 6
+   },
+   "bySeverity": {
+    "ERROR": 6,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 1,
+   "records": 2,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-008-20261212-b",
+ "status": "OK"
+}
