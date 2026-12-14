@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5a90c012-721d-4c8b-9ea1-6f047db9c232",
+  "sessionId": "chatgpt-p1012-20261213-1922",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 117,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-4f4f646613260bf6b134af41",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1012-20261213-1922"
+      },
+      "baseCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+      "startedAt": "2026-12-14T11:19:00Z",
+      "completedAt": "2026-12-14T12:30:16Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-energy-ministerial-decision",
+          "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+        }
+      ],
+      "assigned": [
+        "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+        "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+        "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+        "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+        "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+        "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+          "inputSha256": "69e13eed1a451f8884c61559a62e2ed031f5f0791e63fc1ed2db597854381884",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The exact quote confines the delegation to application of calculation methods in annexes V–XIII; the actor/action alone omits this qualifier.",
+              "proposedCorrection": "Add an evidence-bound condition for the calculation-method context and distinguish reporter requirements under §9.1.32/2 from contractor requirements under art. 9.1.32/1. This is a discretionary ministerial power, not a standalone certification mandate.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added exact Annex V–XIII calculation-method scope; distinguished reporter power from contractor power, without inferring mandatory certification.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-306f98a9b89c289a9f38de43",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-b6510ac1d79bfd4a053b6b23",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Distinct contractor-specific power"
+            }
+          ],
+          "unreadSources": [
+            "Implementing quality-control decisions and annexes not exhaustively examined."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "6ea6f9df4680f1fe658e09b6c90b5ccf95bfc6aa8e1a1975bfcad8b268c36efb",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+          "inputSha256": "39e6552989eb54442812443899853d7bd8d67987b8885849c9c34bf216c31aeb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "The 2013 trigger concerns notification or permit application for newly erected offices and schools of public organisations, not construction commencement or all public buildings. Section 1 gives the 2014 general trigger and legacy amount; later EPN cohorts require separate treatment.",
+              "proposedCorrection": "Express the exact trigger in structured conditions and timing; link the legacy paragraph 1 requirement separately from subsequent EPN cohorts; retain historical applicability and verify the authentic historical text.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added public organisation, new office/school and notification/application trigger, legacy amount and date distinction. Historical authentic amendment and transitions remain unresolved; this is historical context, not a current compliance determination.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The referenced paragraph 1 obligation and eligible systems in art. 9.1.12/2 are not linked; the amended EPN threshold proposition is not by itself a complete legacy office/school requirement.",
+              "proposedCorrection": "Locate or create the correct legacy prerequisite; use an unresolved reference if no matching record exists.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Recorded explicit unresolved reference to legacy paragraph 1 and eligible systems; did not substitute the later EPN cohort record.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-69297d33c7b22397b5547641",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-423535d35efda6188f7b01cc",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-b86ba39bec7667f1b17f483d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Separate early E-level tightening trigger, not same obligation"
+            }
+          ],
+          "unreadSources": [
+            "Authentic 2012/2013 amending publication and historical permit transitions not independently read."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "fc19e12e471a129f223594b2378259a9ab0f8a1937a7488efae8c13e89024fb1",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+          "inputSha256": "e1588f85191d3f401036ff59f83b6e3839f3eda85bc7a0e1e122a6bbaf037b90",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Correct delegated specification, but the implementing instrument is not identified beyond a generic limitation. VEKA identifies the ministerial decision of 28 December 2018 and a non-exhaustive list; the actual implementing provision must be located in the binding text, not inferred from guidance.",
+              "proposedCorrection": "Add a first-class implementing-instrument reference and scope as a contextual enabling provision; keep actual document duties separate. Explicitly distinguish minister's specification role from reporter's submission duty.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Identified and quoted archived ministerial decision of 28 December 2018 art. 88; clarified minister's specification role and separate reporter upload procedure. Actual detailed checklist and applicable declaration date remain outside this reference proposition.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-178946586d0394fad5f95734",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-4ec5adbee88f494fa282b8ec",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Distinct §1 municipal data rules"
+            },
+            {
+              "passageId": "p-f169496f18afcd46bead69bf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            }
+          ],
+          "unreadSources": [
+            "Exact applicable implementing article/annex in MB 28 December 2018, including later changes, not fully resolved."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "7db13f3e332e7b247a0b6bbf893a80994bcfa8f6901ed4d4eb2d5e00ca6680a1",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+          "inputSha256": "9e998095356e1597d0c2d1cd78719c1a0cc8c558abc7e8186d9bebcb1d926143",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 9.1.11 §3 and §3/1 specify different exemptions. The current record's scope is not self-contained: §3 refers to §1 as written, while §3/1 explicitly concerns new EPN units and applications from 2017, with industrial or non-residential agricultural location and a distinct denominator. The generic title and action risk applying §3 to modern EPN units.",
+              "proposedCorrection": "State the exact §3 scope and unresolved §1 cross-reference; separate and link §3/1 as applicable, preserving distinct denominators and permit cohort. Neither exemption is a blanket EPB exemption.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Restricted title and operative claim to archived §3; preserved its exact §1 cross-reference, cumulative conditions and denominator; distinguished §3/1's 2017 EPN cohort. Historical applicability remains unresolved, so no current exemption may be inferred.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-21aeef9c97b6f61d83299a37",
+              "outcome": "CONTEXT_ONLY",
+              "note": "EPN/public organisation context"
+            },
+            {
+              "passageId": "p-b86ba39bec7667f1b17f483d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Separate tightening consequences"
+            }
+          ],
+          "unreadSources": [
+            "Historical amendment establishing §3 and original transition between office and EPN classification not independently retrieved."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "515393af8af9cf8c29e4dd03822a3a9368834ca26a774121ba295396b0b3ee1d",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+          "inputSha256": "1f727a63573c71eed61cc61a08d1c58b8962f8883be30c5d419be4ae8f646341",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The exception correctly states the whole-dwelling calculation, but omits the linked consequence in art. 9.1.17 §3: the joint E-level must comply with §1 of that article, not the new-build target for the added volume.",
+              "proposedCorrection": "Link the IER target provision with the applicable permit cohort. Keep ordinary extension calculation and the single-dwelling IER exception distinct. Make the actor the EPB calculation/reporting role with appropriate legal evidence.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added explicit joint E-level consequence and reference to art. 9.1.17 §1/§3 version from 20 July 2026. Earlier permit cohorts, numerical target and project-specific applicability remain unresolved; no new numeric target asserted.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The source explicitly allows prior demolition, which is not stated in the current condition.",
+              "proposedCorrection": "Clarify that the rule covers extensions with or without prior demolition.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Expressly included extensions with or without prior demolition in both the ordinary condition and the single-dwelling exception.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-73851119b8901827a81f2cb6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-b86ba39bec7667f1b17f483d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Adjacent E-level conditions"
+            },
+            {
+              "passageId": "p-55c8933a5bc2911c750ed602",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            }
+          ],
+          "unreadSources": [
+            "Full permit-date applicability and all general EPB exclusions/annex calculation dependencies not resolved."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+          "inputSha256": "ec36bf8d6230d80ff9e932852adbe7b06636191acc4dd103780038acfa521aff",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Articles 9.1.23 and 9.1.24 expressly derogate from art. 9.1.15 for existing, non-rebuilt parts of protected or inventoried heritage. The blanket condition 'renovation of a building' loses material exemptions.",
+              "proposedCorrection": "Record the protected-monument/landscape rule for renewed and post-insulated parts other than roofs and floors, conditional roof/floor derogation, and inventoried heritage rule for visible facade parts. Cite the applicable versions; link existing exception records where present.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added exact archived art. 9.1.23/24 evidence for existing non-rebuilt parts, roof/floor derogation and public-road-visible facade scope from 20 July 2026; earlier versions and permit transitions remain explicitly unresolved.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The ordinary-renovation provision can be displaced by art. 9.1.17 (IER) and two discretionary VEKA routes stated in the same article. General EPB scope/exclusions are not specified.",
+              "proposedCorrection": "Limit the default rule to EPB-covered ordinary renovation and link IER, discretionary motivated-request routes and general EPB exclusions. Do not equate any renovation with EPB scope.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Limited default to ordinary EPB-covered renovation, added both VEKA discretionary routes and IER derogation with evidence. General scope and exemptions require project-specific verification; explicit unresolved reference maintained.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e10"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Annex VII is the operative component-specific table; no structured dependency or date cohort is recorded.",
+              "proposedCorrection": "Bind applicable Annex VII and identify table/permit version before evaluating numeric compliance.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Recorded explicit Annex VII dated-table dependency and limitation against numeric compliance decisions until table and permit cohort are verified.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-934b696d12b08179bd6f16da",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-d6b6c7e2cea067d78e571d59",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-8e9d81d8ca86855053b497fa",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            },
+            {
+              "passageId": "p-08a8560d341315166bbe3d52",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Evidence in corrected record"
+            }
+          ],
+          "unreadSources": [
+            "Annex VII complete dated tables not read; general exemption and authentic amending publication comparison not exhaustive."
+          ],
+          "notes": "Improvement only; retains historical and unresolved applicability limitations. Requires independent final review of output digest.",
+          "registerLinks": [
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "outputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+          "changeKind": "SUBSTANTIVE"
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.proposition request fr-5a90c012-721d-4c8b-9ea1-6f047db9c224",
+          "result": "PASS",
+          "detail": "Six corrected drafts validated; zero errors, five unresolved-reference warnings."
+        },
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.history request fr-5a90c012-721d-4c8b-9ea1-6f047db9c229",
+          "result": "PASS",
+          "detail": "Six current input and output digests verified; IMPROVEMENT chain required."
+        }
+      ],
+      "notes": "All ten findings addressed by corrections or explicit evidence-bound limitations; no independent PASS or formal approval asserted. Remaining unresolved references are research gaps, not a basis for affirmative compliance."
+    },
+    "propositions": {
+      "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+        "kind": "reference",
+        "title": "EPB reporter quality requirements delegated power",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-306f98a9b89c289a9f38de43",
+            "versionId": "1407461",
+            "versionStart": "2020-11-07",
+            "versionEnd": "",
+            "quote": "De minister kan in het kader van de toepassing van de berekeningsmethode, vermeld in bijlage V tot en met bijlage XIII, kwaliteitseisen opleggen aan verslaggevers. De minister kan nadere regels bepalen betreffende hoe die eisen worden uitgevoerd. De minister kan tevens bepalen hoe de controles op die eisen worden uitgevoerd alsmede eisen bepalen waaraan de personen of organisaties die de controles uitvoeren moeten voldoen."
+          }
+        ],
+        "actor": {
+          "text": "Minister",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May specify quality requirements for reporters, implementation and control procedures, and requirements for inspectors",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "In the context of applying the calculation method referred to in Annexes V through XIII of the Energiebesluit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 9.1.32/2., publisher version 1407461; start metadata 2020-11-07T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Enabling provision, not itself a mandatory certification scheme.",
+          "This concerns EPB reporters as such; contractor-specific delegated powers are in art. 9.1.32/1. No implementing scheme or mandatory certification is inferred."
+        ],
+        "review": null
+      },
+      "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+        "kind": "exception",
+        "title": "Archived public office and school renewable energy early trigger",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-69297d33c7b22397b5547641",
+            "versionId": "1454275",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "§ 2. In afwijking van § 1 geldt de verplichting voor nieuw op te richten kantoor- en schoolgebouwen van publieke organisaties waarvoor de melding gedaan wordt, of de stedenbouwkundige vergunning of de omgevingsvergunning voor stedenbouwkundige handelingen aangevraagd wordt vanaf 1 januari 2013."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-423535d35efda6188f7b01cc",
+            "versionId": "1454275",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "§ 1. Nieuw op te richten kantoor- en schoolgebouwen waarvoor de melding gedaan wordt of de stedenbouwkundige vergunning of de omgevingsvergunning voor stedenbouwkundige handelingen aangevraagd wordt vanaf 1 januari 2014, halen minimaal 10 kWh/jaar energie per m2 bruikbare vloeroppervlakte uit hernieuwbare energiebronnen door middel van een of meerdere van de systemen, vermeld in artikel 9.1.12/2."
+          }
+        ],
+        "actor": {
+          "text": "Public organisation constructing a new office or school building",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Apply the legacy paragraph 1 renewable-energy requirement at the earlier public-office/school application trigger.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Newly erected office or school building of a public organisation; notification made or planning/environmental planning permit applied for.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Special public-office/school trigger from 1 January 2013, rather than the ordinary office/school trigger from 1 January 2014.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Legacy paragraph 1 requirement is at least 10 kWh/year per m² usable floor area from renewable sources through referenced systems.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived article 9.1.12/3., publisher version 1454275; start metadata 2023-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Historical early applicability provision only; read paragraph 1 and successor versions.",
+          "The 2013/2014 dates are notification or application triggers, not construction commencement dates. Later EPN regimes must be assessed separately; authentic historical amendment and transition remain unresolved. Historical context only, no current compliance determination."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Energiebesluit art. 9.1.12/3 §1 first paragraph and art. 9.1.12/2 eligible systems",
+            "sourceId": "flemish-energy-decree-2010",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Legacy office/school requirement; do not substitute the later EPN cohort record."
+          }
+        ]
+      },
+      "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+        "kind": "reference",
+        "title": "EPB declaration supporting documents: ministerial specification",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-178946586d0394fad5f95734",
+            "versionId": "1454279",
+            "versionStart": "2022-09-10",
+            "versionEnd": "",
+            "quote": "§ 2. De minister bepaalt welke individuele stavingstukken de verslaggever bij de opmaak van de EPB-aangifte moet indienen en die in de energieprestatiedatabank worden bijgehouden.."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-f169496f18afcd46bead69bf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De epba-file wordt ingediend via de website die hiervoor werd aangeduid door het VEKA. Vervolgens worden de volgende stavingsstukken opgeladen op diezelfde website."
+          }
+        ],
+        "actor": {
+          "text": "Flemish minister",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Specify the individual supporting documents that the EPB reporter must submit when preparing the EPB declaration and that are retained in the energy performance database.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The implementing upload procedure is specified by article 88 of the ministerial decision of 28 December 2018: after submission of the epba-file through the designated VEKA site, supporting documents are uploaded through that site.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 9.1.32., publisher version 1454279; start metadata 2022-09-10T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Enabling provision; identify the implementing decision for an actual document checklist.",
+          "This record is the ministerial specification provision, not a complete reporter or contractor checklist. Article 88 is the binding implementation; verify applicable declaration date and later amendments before determining an actual upload obligation."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Ministerial decision of 28 December 2018, art. 88 (supporting documents)",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Context for delegated power only; individual duties and document categories require a separate proposition."
+          }
+        ]
+      },
+      "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+        "kind": "exception",
+        "title": "Archived legacy office E-level exemption under article 9.1.11 §3",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "§ 3. In afwijking van de bepalingen van paragraaf 1 gelden voor een kantoorgebouw geen eisen op het vlak van het E-peil als het aan elk van de volgende voorwaarden voldoet :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "1° het heeft een beschermd volume dat kleiner is dan 800 m3"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "2° het maakt deel uit van een gebouw met een andere specifieke bestemming of van een industrieel gebouw;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "3° alle kantoordelen samen omvatten ten hoogste 40 % van het totale beschermde volume van de delen kantoor en industrie samen of van de delen kantoor en andere specifieke bestemming samen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "§ 3/1. In afwijking van paragraaf 2/1 gelden voor een nieuw op te richten EPN-eenheid waarvan de melding gedaan wordt of de stedenbouwkundige vergunning of de omgevingsvergunning voor stedenbouwkundige handelingen aangevraagd wordt vanaf 1 januari 2017, geen eisen op het vlak van het E-peil als ze aan elk van de volgende voorwaarden voldoet :"
+          }
+        ],
+        "actor": {
+          "text": "Office building subject to the archived provision",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "The archived §3 provides exemption from E-level requirements by derogation from §1, only if all three office conditions hold.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Legacy office building: protected volume strictly below 800 m³, part of an industrial or other specific-purpose building, and combined office protected volume no more than 40% of the combined office and industrial or other specific-purpose protected volume.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Do not apply this legacy §3 exemption as the separate §3/1 exemption for new EPN units with notification or application from 1 January 2017; §3/1 derogates from §2/1 and has its own conditions.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 9.1.11., publisher version 1465049; start metadata 2023-02-06T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "The paragraph cross-reference and current applicability require independent review; do not implement an exemption yet.",
+          "Only an E-level exemption, not an exemption from all EPB requirements. The legacy cross-reference and operative permit cohort remain uncertain; do not use as a current EPN exemption."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Energiebesluit art. 9.1.11 §1",
+            "sourceId": "flemish-energy-decree-2010",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The archived cross-reference is reproduced as written; historical applicability is unresolved."
+          }
+        ]
+      },
+      "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+        "kind": "obligation",
+        "title": "E-level calculation scope for building extensions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-73851119b8901827a81f2cb6",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "§ 6. Als een gebouw uitgebreid wordt, al dan niet voorafgegaan door sloopwerken, met een of meer wooneenheden of met een bijkomend beschermd volume dat groter is dan 800 m3, wordt het E-peil alleen berekend voor het door de uitbreiding toegevoegde deel van het gebouw."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-73851119b8901827a81f2cb6",
+            "versionId": "1465049",
+            "versionStart": "2023-02-06",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid wordt bij de ingrijpende energetische renovatie van een gebouw dat eveneens uitgebreid wordt, al dan niet voorafgegaan door sloopwerken, met een bijkomend beschermd volume dat groter is dan 800 m3 en dat in totaal slechts 1 wooneenheid bevat, het E-peil enkel berekend voor de volledige wooneenheid."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-55c8933a5bc2911c750ed602",
+            "versionId": "1545995",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "In dat geval dient het gezamenlijk E-peil te voldoen aan de eis die in § 1 wordt opgelegd."
+          }
+        ],
+        "actor": {
+          "text": "Party responsible for EPB calculation",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Calculate E-level for the extension alone when qualifying enlargement occurs",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Extension, with or without prior demolition, adds one or more dwellings OR additional protected volume strictly above 800 m³.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Major energy renovation with extension above 800 m³ and exactly one dwelling in total: calculate E-level for the entire dwelling, with or without prior demolition.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Under the art. 9.1.17 §3 version from 20 July 2026, the joint E-level must comply with §1 of that article.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 9.1.11., publisher version 1465049; start metadata 2023-02-06T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "The 800 m³ boundary is strict; an extension of exactly 800 m³ without an additional dwelling does not meet the volume trigger. The art. 9.1.17 evidence is the version from 20 July 2026; verify earlier permit cohorts separately. General EPB scope and calculation annexes still require project-specific verification."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Energiebesluit art. 9.1.17 §1 and §3",
+            "sourceId": "flemish-energy-decree-2010",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Select the applicable dated IER E-level target; no numerical target asserted."
+          }
+        ]
+      },
+      "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+        "kind": "obligation",
+        "title": "Ordinary EPB renovation: thermal performance of changed components",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-934b696d12b08179bd6f16da",
+            "versionId": "1414528",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "Bij de renovatie van een gebouw gelden de volgende EPB-eisen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-934b696d12b08179bd6f16da",
+            "versionId": "1414528",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "1° de nieuwe, vernieuwde en na-geïsoleerde constructieonderdelen voldoen aan de maximale warmtedoorgangscoëfficiënt of aan de minimale warmteweerstand zoals vastgelegd in bijlage VII, die bij dit besluit is gevoegd;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-934b696d12b08179bd6f16da",
+            "versionId": "1414528",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid kan de administrateur-generaal van het VEKA na gemotiveerde vraag van een aangifteplichtige de eisen, vermeld in artikel 9.1.17, van toepassing maken op renovaties waarbij de opwekkers om een specifiek binnenklimaat te realiseren volledig worden vervangen maar waarbij minder dan 75% van de bestaande en nieuwe scheidingsconstructies die het beschermd volume omhullen en die grenzen aan de buitenomgeving, worden geïsoleerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-934b696d12b08179bd6f16da",
+            "versionId": "1414528",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid kan de administrateur-generaal van het VEKA na gemotiveerde vraag van een aangifteplichtige de eisen, vermeld in artikel 9.1.17, van toepassing maken op renovaties waarbij minstens 75% van de bestaande en nieuwe scheidingsconstructies die het beschermd volume omhullen en die grenzen aan de buitenomgeving, worden geïsoleerd maar waarbij de opwekkers om een specifiek binnenklimaat te realiseren maximaal 5 jaar geleden werd vervangen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d6b6c7e2cea067d78e571d59",
+            "versionId": "1545998",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.1.15, gelden voor de bestaande, niet herbouwde delen van renovaties van beschermde monumenten en bestaande gebouwen die deel uitmaken van een beschermd cultuurhistorisch landschap, stads- of dorpsgezicht, de volgende vrijstellingen :"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d6b6c7e2cea067d78e571d59",
+            "versionId": "1545998",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "1° andere vernieuwde en na-geïsoleerde constructieonderdelen dan daken en vloeren, hoeven niet te voldoen aan de maximale U-waarden en minimale R-waarden, vermeld in bijlage VII."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-d6b6c7e2cea067d78e571d59",
+            "versionId": "1545998",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.1.15, 1°, kan van die eisen voor daken en vloeren worden afgeweken als de toepassing van die eisen het karakter of aanzicht van het gebouw op onaanvaardbare wijze zou veranderen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8e9d81d8ca86855053b497fa",
+            "versionId": "1545999",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "De bestaande, niet herbouwde delen van gebouwen die vastgesteld zijn in de inventaris van het bouwkundige erfgoed worden vrijgesteld van de volgende eisen, vermeld in artikel 9.1.15 :"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-8e9d81d8ca86855053b497fa",
+            "versionId": "1545999",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "1° het voldoen aan de maximale warmtedoorgangscoëfficiënt of aan de minimale warmteweerstand, vermeld in bijlage VII die bij dit besluit is gevoegd, voor de gevelonderdelen die zichtbaar zijn vanaf de openbare weg;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-08a8560d341315166bbe3d52",
+            "versionId": "1545995",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "Bij de ingrijpende energetische renovatie van een EPW-eenheid gelden in afwijking van artikel 9.1.15 de volgende EPB-eisen:"
+          }
+        ],
+        "actor": {
+          "text": "Party responsible for building renovation",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Ensure new, renewed and newly insulated components satisfy maximum thermal transmittance or minimum thermal resistance in annex VII",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Ordinary building renovation within EPB scope; apply the default thermal requirement to new, renewed and post-insulated components, subject to the stated derogations.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "VEKA administrator-general may apply art. 9.1.17 on a motivated request where all indoor-climate generators are replaced and less than 75% of existing and new exterior-envelope separating structures are insulated, or at least 75% are insulated and generators were replaced at most five years earlier.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Art. 9.1.23 version from 20 July 2026: existing non-rebuilt parts of renovations of protected monuments and existing buildings within protected cultural-historical landscapes, townscapes or village views: renewed and post-insulated components other than roofs and floors are exempt from Annex VII maximum U/minimum R values. Roof/floor derogation may be granted where compliance would unacceptably change character or appearance.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "Art. 9.1.24 version from 20 July 2026: existing non-rebuilt parts of inventoried architectural heritage are exempt from this U/R requirement for facade components visible from the public road.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Major energy renovation of an EPW unit is governed by art. 9.1.17 in derogation from art. 9.1.15; use the relevant separate IER requirements.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived article 9.1.15., publisher version 1414528; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Other requirements and exceptions in the rest of the article and annex must be assessed separately.",
+          "Heritage exception evidence is dated 20 July 2026; earlier versions and permit transitions must be checked for historical projects. Annex VII numeric tables and other general scope/exemption rules not exhaustively assessed. Do not treat unknown exemption facts as false."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Energiebesluit Annex VII dated component tables",
+            "sourceId": "flemish-energy-decree-2010",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "type": "DEPENDS_ON",
+            "citation": "Energiebesluit arts. 9.1.17, 9.1.20–30 general scope, derogations and application procedure",
+            "sourceId": "flemish-energy-decree-2010",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e7",
+              "e10"
+            ],
+            "note": "Verify applicable version and procedure, including art. 9.1.30 for individual roof/floor derogations; not automatic."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "createdAt": "2026-12-14T12:30:16Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
