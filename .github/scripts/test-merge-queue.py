@@ -87,6 +87,10 @@ class QueuePolicy(unittest.TestCase):
         self.assertEqual(q.ci_state([run, dict(run, id=2, conclusion="failure")], "abc", "feature"), "failed")
         self.assertEqual(q.ci_state([dict(run, conclusion="action_required")], "abc", "feature"), "held")
         self.assertEqual(q.ci_state([dict(run, status="in_progress", conclusion=None)], "abc", "feature"), "pending")
+        # A passing dispatched run does not hide a held pull_request run.
+        held = dict(run, conclusion="action_required")
+        dispatched = dict(run, id=2, event="workflow_dispatch", created_at="2026-12-13T11:00:00Z")
+        self.assertEqual(q.ci_state([held, dispatched], "abc", "feature"), "held")
 
 
 OWNER = "wvsever"
@@ -110,6 +114,7 @@ class FakeGitHub:
         self.main = "m0"
         self.pulls, self.files, self.reviews, self.threads, self.runs = {}, {}, {}, {}, {}
         self.contents, self.calls, self.refuse_merge, self.rules = {}, [], set(), CI_RULES
+        self.refuse_approve = False
         self.behind = {}
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -140,6 +145,13 @@ class FakeGitHub:
         if path.startswith("/compare/"):
             head = path.split("...")[1]
             return {"behind_by": 0 if self.main == "m0" else self.behind.get(head, 0) or 1}
+        if path == "/actions/runs":
+            return {"workflow_runs": [r for runs in self.runs.values() for r in runs
+                                      if r.get("conclusion") == "action_required"]}
+        if path.startswith("/actions/runs/") and path.endswith("/approve"):
+            if self.refuse_approve:
+                raise q.urllib.error.HTTPError(path, 403, "forbidden", {}, None)
+            return None
         if path.startswith("/actions/workflows/ci.yml/runs"):
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs]}
         if path.endswith("/dispatches"):
@@ -172,6 +184,8 @@ class FakeGitHub:
                 return {"content": self.contents[name]}
             raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
         if parts[0] == "git":
+            if method == "GET" and getattr(self, "branch_exists", False):
+                return {"object": {"sha": "r1"}}
             if method == "GET":
                 raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
             return {}
@@ -209,7 +223,12 @@ class QueueSimulation(unittest.TestCase):
             os.environ.pop(key, None)
 
     def sweep(self):
-        return q.main()
+        # Capture output: in the workflow, a "::warning" printed by a test would become a
+        # misleading annotation on the real run.
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            return q.main()
 
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)
@@ -259,6 +278,21 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.merges(), [])
         self.assertIn("feature/1", self.gh.dispatches())
+
+    def test_held_ci_is_approved_not_merged(self):
+        self.gh.add(1, ci="action_required")
+        self.gh.runs["h1"].append(dict(self.gh.runs["h1"][0], id=2, event="workflow_dispatch",
+                                       conclusion="success", created_at="2026-12-13T11:00:00Z"))
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertIn(("POST", "/actions/runs/1/approve"), [(c[0], c[1]) for c in self.gh.calls])
+        self.gh.refuse_approve = True
+        self.sweep()
+        self.assertTrue(any("approve the workflow runs" in n for n in self.notices))
+
+    def test_second_factory_request_reuses_branch(self):
+        self.gh.branch_exists = True
+        self.test_stale_publication_files_one_factory_sync_and_stale_answer_blocks()
 
     def test_merge_refusal_blocks_only_that_pr(self):
         self.gh.add(1)
