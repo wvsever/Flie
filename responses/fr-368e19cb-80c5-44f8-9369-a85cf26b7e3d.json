@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:44:19Z",
+  "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "requestCommit": "1343946baf7897142c546f8d70d544745bd8abfd",
+  "runAttempt": "1",
+  "runId": "49376055760",
+  "startedAt": "2026-12-14T19:44:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 72590,
+   "path": "responses/fr-368e19cb-80c5-44f8-9369-a85cf26b7e3d/review-bundle.md",
+   "sha256": "cdb67884e89745d9dc95940f44d5bc0b45bd944359d581fdee22fbdc04888893"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-368e19cb-80c5-44f8-9369-a85cf26b7e3d",
+ "requestSha256": "a159e2b9510947a6c4bc44340f845d04e53942a685541507006f30c8d71dcef1",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 7.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.3
+   }
+  ],
+  "members": [
+   {
+    "digest": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+    "id": "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008"
+   },
+   {
+    "digest": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+    "id": "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006"
+   },
+   {
+    "digest": "469c6eb0587b598955c82f6ce3dbcc1199add2856e3dc19f79e8ca01fedd869c",
+    "id": "lk-8e2c7a9b-e8d2-4c71-9a3b-f1e7a9c20007"
+   },
+   {
+    "digest": "d40a196ab52d961b5a544c74048b33878767aa9d25ea6b0ea1b9f2156cf41011",
+    "id": "lk-9a3d8f1c-e8d2-4c71-9a3b-f1e7a9c20008"
+   },
+   {
+    "digest": "36c6c6edccda4121939af2d915a6ca453c0d33e12c274371df590e22c1864aee",
+    "id": "lk-a1c9b7e4-e8d2-4c71-9a3b-f1e7a9c20009"
+   },
+   {
+    "digest": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+    "id": "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002"
+   },
+   {
+    "digest": "18c1d29339f1c011ec3227afb4f67ddaab155b6abd8e2f65e445e0b50e3a4336",
+    "id": "lk-b7f2e8a1-e8d2-4c71-9a3b-f1e7a9c2000a"
+   },
+   {
+    "digest": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+    "id": "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007"
+   },
+   {
+    "digest": "511b08cd9667cbd9244747f8766613d0d4f7aeacc2190561fb695dd8869f955c",
+    "id": "lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006"
+   },
+   {
+    "digest": "35e02bc93524d2a01f3e638a59e8a2ed72032519e00e1b8848655df57c9e59ff",
+    "id": "lk-a7e3c9b2-e4b7-4a2d-9f31-c1b8d7a20003"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-005-readiness-20261214",
+ "status": "OK"
+}
