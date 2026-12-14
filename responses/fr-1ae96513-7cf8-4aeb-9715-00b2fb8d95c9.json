@@ -1,0 +1,72 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T12:27:58Z",
+  "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "requestCommit": "ebd54d04e56d044fbc1933dedfabc754294ef34a",
+  "runAttempt": "1",
+  "runId": "49285935495",
+  "startedAt": "2026-12-14T12:27:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-1ae96513-7cf8-4aeb-9715-00b2fb8d95c9",
+ "requestSha256": "fcc4c456677c9f6f034214a228aaeab302bb65d59a435e871a3e1b445316350e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d3346d8ee07c16d2bc435b3bac613e6bad48d0793dc4b829f2c83083baefb7b6",
+   "digestVersion": "2",
+   "executorCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "mainCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+   "propositionDigests": {
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+    "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "66f303ebc5b61333c98d677c418ac14f994ace6fb5d8f349161821e093f3cfca",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1fa5cadacb0374b6236778e37a6541ada9094adea5b543dccc0dadcf9777c692",
+    "diagnostics": [],
+    "digest": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+    "evidence": [],
+    "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "valid": true
+   },
+   {
+    "currentDigest": "622c92d945f6b2b1a353ea4351b57ff7600f979494ab58940aa83c5eee4cc040",
+    "diagnostics": [],
+    "digest": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578",
+    "evidence": [],
+    "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-008-20261212-b",
+ "status": "OK"
+}
