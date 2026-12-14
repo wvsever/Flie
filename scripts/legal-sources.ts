@@ -5632,6 +5632,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
   },
   {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-13',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text, versions in force on 13 December 2026 (a third dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5',
+  },
+  {
     id: 'flemish-vlarel-2010',
     title:
       'Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text',
@@ -11682,6 +11693,160 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1',
+  },
+  {
+    id: 'ciw-sewer-code-part-3-source-measures-2024-12-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 3, source measures, version of 18 December 2024 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_deel3_bronmaatregelen_actualisatie20142.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '2743b231f0d3aa4761df68fcb6c93d168b553647f61529769fcd2727a29867a1',
+  },
+  {
+    id: 'ciw-sewer-code-part-6-sizing-2016-12',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 6, sizing of rainwater and combined sewers, version of December 2016 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_rioleringen_uitgebreid_deel6.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '212038871e2986c567bbf58672e8381cbd67523303cf6efece919ce20423bc1a',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-inspection-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, standards and minimum conditions for sewer inspection, version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-met-betrekking-tot-inspectie',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '0de4c7c7d20bf6b99fc76fb6f523d681cb31f1283b7445001493ff0a288b2632',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-annex-1-condition-classes-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, annex 1, classification of the structural condition class (EN 13508-2), version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-m-b-t-inspectie-classificatie-structurele-toestandsklasse',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6dee14300c89db971740bf74750b11ade60cf7a5b6609b24a91e5c6cd9900905',
+  },
+  {
+    id: 'vvsg-code-infrastructure-utility-works-municipal-roads-2016-10-18',
+    title:
+      'VVSG, Code voor infrastructuur- en nutswerken langs gemeentewegen (code for infrastructure and utility works along municipal roads, Code Nuts), version of 18 October 2016 (agreement framework, not law)',
+    url: 'https://www.vvsg.be/media/1701/download',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9ae59271db3f5fa8e3d55424992dff613efe02603ef0c8965a9998f25858dd35',
+  },
+  {
+    id: 'awv-worksite-signalling-category-1-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 1st category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%201%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '70d6cd68ccce360be79916b7771fe5f91a6d0ce650c90218aaab6dd762f45771',
+  },
+  {
+    id: 'awv-worksite-signalling-category-5-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on motorways, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%205%20autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '63705a974a7112f144e158c2d62ea356ce3b492d7a7f86afb7cbbcc6a948b910',
+  },
+  {
+    id: 'awv-worksite-signalling-category-5-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%205%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fa54161db8ccdc56cef0ef99b9ef083eaaf61b5f2bd682d46f001a448bc214c2',
+  },
+  {
+    id: 'awv-worksite-signalling-category-6-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 6th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%206%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '006181f2eceefeb91cd7ea115d1b684cc9f77279c967a70e1b3efe1accd617c2',
+  },
+  {
+    id: 'awv-worksite-signalling-categories-1-to-4-non-motorways-2007',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling on roads other than motorways, works of the 1st to 4th category, speed limit up to 90 km/h, 2007 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/Werfsignalisatie%20op%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fd2f37c01082e6525699f3af4c4abc0ca6f6b94042fc742b052f46b24a5a4799',
+  },
+  {
+    id: 'awv-worksite-signalling-training-proof-criteria-2019-10-11',
+    title:
+      'Agentschap Wegen en Verkeer, criteria for the proof of training in worksite signalling (Standard specification 250 v4.1, section 10-4.1.3), version of 11 October 2019 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/criteria%20bewijs%20van%20opleiding.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '7a17481188b101bd7054476721dc52f2788e4a186901f36f9f173bf4ff3f202a',
+  },
+  {
+    id: 'sb250-v5-0-chapter-17-sewers',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 17, sewers and drainage of water (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751966713/repositories-prd/SB250-Hoofdstuk17-versie5.0_elcuid.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'dd3504d83b9a9c578f9306a4d2d8331620ecfaa45ae4bb9c431efc2dd58b15dc',
+  },
+  {
+    id: 'sb250-v5-0-chapter-20-signalling',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 20, signalling (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751971986/repositories-prd/SB250-Hoofdstuk20-versie5.0_edekrq.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6f6464f63b8eaedede3c5589ec0de23014a38c53f1e06288516e6d3313787f3a',
+  },
+  {
+    id: 'sb250-v5-0-chapter-22-maintenance-and-repair',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 22, maintenance and repair works (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751973427/repositories-prd/SB250-Hoofdstuk22-versie5.0_bnrjs5.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ef7f7dd55a191de884a1af63f7cf97dd4292205996676e0879df0a536f670677',
   },
   {
     id: 'recycled-granulates-unit-regulation-ministerial-decree-2011-07-25',

@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1148. Passage ranges: 150544.
+Sources: 1163. Passage ranges: 158483.
 
 ## Extraction status
 
-- EXTRACTED: 1123
-- EXTRACTED_WITH_GAPS: 13
+- EXTRACTED: 1135
+- EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
 
@@ -191,6 +191,12 @@ Sources: 1148. Passage ranges: 150544.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [Agentschap Wegen en Verkeer, worksite signalling on roads other than motorways, works of the 1st to 4th category, speed limit up to 90 km/h, 2007 (guidance, not law)](sources/awv-worksite-signalling-categories-1-to-4-non-motorways-2007.md) | VERIFIED | EXTRACTED | 190 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 1st category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-1-non-motorways-2015.md) | VERIFIED | EXTRACTED | 35 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on motorways, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-5-motorways-2015.md) | VERIFIED | EXTRACTED | 24 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-5-non-motorways-2015.md) | VERIFIED | EXTRACTED | 11 |
+| [Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 6th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)](sources/awv-worksite-signalling-category-6-non-motorways-2015.md) | VERIFIED | EXTRACTED | 22 |
+| [Agentschap Wegen en Verkeer, criteria for the proof of training in worksite signalling (Standard specification 250 v4.1, section 10-4.1.3), version of 11 October 2019 (guidance, not law)](sources/awv-worksite-signalling-training-proof-criteria-2019-10-11.md) | VERIFIED | EXTRACTED | 3 |
 | [FOD Financien, Belcotax-on-web brochure, income 2026 (not law)](sources/belcotax-on-web-brochure-income-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 302 |
 | [FOD Financien, Belcotax-on-web pre-opening brochure, version 2.0 of 3 November 2026 (not law)](sources/belcotax-on-web-preopening-brochure-2026-11-03.md) | VERIFIED | EXTRACTED | 231 |
 | [Beswic (FOD WASO), Check Out at Work implementing decree published, 9 October 2026 (not law)](sources/beswic-check-out-at-work-2026-10-09.md) | VERIFIED | EXTRACTED | 10 |
@@ -213,6 +219,10 @@ Sources: 1148. Passage ranges: 150544.
 | [Income tax circular 2026/C/102 of 3 December 2026 on the yearly indexation of the amounts for assessment years 2024, 2025 and 2026, its annexes (the circular itself is a cover note linking to them), FisconetPlus](sources/circular-2026-c-102-yearly-indexation.md) | VERIFIED | EXTRACTED | 63 |
 | [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Circular 2026/C/88 on the tax exemption of voluntary overtime and overtime in the hospitality sector, FisconetPlus (not law)](sources/circular-2026-c-88-overtime-voluntary-horeca.md) | VERIFIED | EXTRACTED | 30 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, annex 1, classification of the structural condition class (EN 13508-2), version of 18 June 2021 (guidance, not law)](sources/ciw-sewer-code-part-10-annex-1-condition-classes-2021-06-18.md) | VERIFIED | EXTRACTED | 42 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, standards and minimum conditions for sewer inspection, version of 18 June 2021 (guidance, not law)](sources/ciw-sewer-code-part-10-inspection-2021-06-18.md) | VERIFIED | EXTRACTED | 21 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 3, source measures, version of 18 December 2024 (guidance, not law)](sources/ciw-sewer-code-part-3-source-measures-2024-12-18.md) | VERIFIED | EXTRACTED | 78 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 6, sizing of rainwater and combined sewers, version of December 2016 (guidance, not law)](sources/ciw-sewer-code-part-6-sizing-2016-12.md) | VERIFIED | EXTRACTED | 38 |
 | [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, combined PDF of August 2012 (guidance published by the authority, not the Gazette text)](sources/ciw-sewer-systems-code-of-good-practice-2012.md) | VERIFIED | EXTRACTED | 110 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
 | [Constructiv web page on construction growth jobs (BouwIngroeiBanen, BIB), Dutch; advertises EUR 1,000 support per hired worker without a contract-date limit; guidance, not a legal text; page last modified 2 June 2025](sources/constructiv-bib-growth-jobs-page.md) | VERIFIED | EXTRACTED | 11 |
@@ -645,6 +655,7 @@ Sources: 1148. Passage ranges: 150544.
 | [Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust](sources/flemish-vlarem-dust-amendment-decree-2013-01-18.md) | VERIFIED | EXTRACTED | 77 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
 | [VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)](sources/flemish-vlarem-ii-1995-codex-2026-12-10.md) | VERIFIED | EXTRACTED | 6621 |
+| [VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text, versions in force on 13 December 2026 (a third dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)](sources/flemish-vlarem-ii-1995-codex-2026-12-13.md) | VERIFIED | EXTRACTED | 6351 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text](sources/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 209 |
 | [VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
@@ -1238,7 +1249,11 @@ Sources: 1148. Passage ranges: 150544.
 | [ORES sheet G-02 on preparing the indoor gas meter location, version 06 of 30 July 2021 (not law)](sources/ores-gas-meter-location-g02.md) | VERIFIED | EXTRACTED | 4 |
 | [ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)](sources/ores-gas-meter-room-g04.md) | VERIFIED | EXTRACTED | 4 |
 | [Peppol BIS Billing 3.0 specification, version 3.0.22 (not law)](sources/peppol-bis-billing-3.md) | VERIFIED | EXTRACTED | 288 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 17, sewers and drainage of water (technical specification, not law)](sources/sb250-v5-0-chapter-17-sewers.md) | VERIFIED | EXTRACTED_WITH_GAPS | 471 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 20, signalling (technical specification, not law)](sources/sb250-v5-0-chapter-20-signalling.md) | VERIFIED | EXTRACTED_WITH_GAPS | 342 |
+| [Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 22, maintenance and repair works (technical specification, not law)](sources/sb250-v5-0-chapter-22-maintenance-and-repair.md) | VERIFIED | EXTRACTED_WITH_GAPS | 217 |
 | [Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force; no installer rules)](sources/sibelga-gas-technical-regulation-proposal-2024.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 68 |
 | [STS 71-1 Na-isolatie van spouwmuren door in situ vullen van een luchtspouw met een nominale breedte van ten minste 50 mm (cavity-wall insulation), version October 2025, FOD Economie (technical specification, not law)](sources/sts-71-1-cavity-wall-insulation-2025-10.md) | VERIFIED | EXTRACTED | 75 |
 | [Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)](sources/synergrid-g6-02-gas-non-conformity-2005.md) | VERIFIED | EXTRACTED | 15 |
 | [Synergrid G6/02 (French), procedure for a non-conforming customer gas installation when a meter is opened, version of 11 April 2005](sources/synergrid-g6-02-gas-non-conformity-2005-fr.md) | VERIFIED | EXTRACTED | 15 |
+| [VVSG, Code voor infrastructuur- en nutswerken langs gemeentewegen (code for infrastructure and utility works along municipal roads, Code Nuts), version of 18 October 2016 (agreement framework, not law)](sources/vvsg-code-infrastructure-utility-works-municipal-roads-2016-10-18.md) | VERIFIED | EXTRACTED | 94 |
