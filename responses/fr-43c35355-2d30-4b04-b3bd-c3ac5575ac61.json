@@ -1,0 +1,89 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:54:20Z",
+  "executorCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "requestCommit": "f74ba5a0aff25db23dfbc54fd82da39c8824a5be",
+  "runAttempt": "1",
+  "runId": "49314463953",
+  "startedAt": "2026-12-14T14:54:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2660,
+   "path": "responses/fr-43c35355-2d30-4b04-b3bd-c3ac5575ac61/plan.json",
+   "sha256": "164b8518ab7e3bae0aa94afafbc007460617c796cffda2e2a44c2f7b0f1a3f36"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-43c35355-2d30-4b04-b3bd-c3ac5575ac61",
+ "requestSha256": "60cc7736dda2cd19d0f81097684b3f0d967c0be7072c05636241044a41cfd46f",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 2
+  },
+  "items": [
+   {
+    "currentDigest": "23b6701a0d84f7fff32f0758afcb9208668b0ad3c77a5fa7acbcc1c11ac7a4a9",
+    "id": "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213",
+    "pinnedDigest": "23b6701a0d84f7fff32f0758afcb9208668b0ad3c77a5fa7acbcc1c11ac7a4a9",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "not a clean, independently reviewed current revision",
+    "reviewResults": [],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+    "id": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+    "pinnedDigest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "6530bf9c57e33faa510009e7e2e6623956fafff73f1fde55aa396db1f2f853d5",
+    "id": "lk-a3edc23f-a238-48a3-b443-c1401d6b50d0",
+    "pinnedDigest": "6530bf9c57e33faa510009e7e2e6623956fafff73f1fde55aa396db1f2f853d5",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "not a clean, independently reviewed current revision",
+    "reviewResults": [],
+    "route": "RECHECK"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+      "id": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8"
+     }
+    ],
+    "packageId": "lp-7f079c4311ce43ae63cf3ee2",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-fc9653b9d2431a82efd0c670"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1020-20261214-review",
+ "status": "OK"
+}
