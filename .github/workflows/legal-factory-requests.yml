@@ -13,8 +13,9 @@
 # - read-only: validation, bundles, sources, queue views and metrics. One run per request branch at a time, branches in
 #   parallel, so a session's validation never waits behind another session's publication. Only the pushed branch is
 #   answered; responses are write-once, so a race with another run stores one answer.
-# - serialized: claims, submissions and publication. One run at a time over all request branches, as before; on a push
-#   it first counts unanswered state-changing requests and skips its setup when there are none.
+# - serialized: claims, submissions and publication. One run at a time over all request branches, as before.
+# A lightweight read-only router counts both lanes on the pushed branch before scheduling either execution job.
+# A failed or incomplete routing check falls back to both lanes. The serialized sweep rechecks the global backlog.
 # The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
@@ -30,9 +31,37 @@ permissions:
   contents: read
 
 jobs:
+  route:
+    name: Classify unanswered factory requests
+    if: github.event_name == 'push' && github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      read_only: ${{ steps.pending.outputs.read_only }}
+      serialized: ${{ steps.pending.outputs.serialized }}
+    steps:
+      - name: Check out main, not the request branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: Count unanswered requests of both lanes on the pushed branch
+        id: pending
+        env:
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH"
+
   read-only:
     name: Answer read-only legal factory requests
-    if: github.event_name == 'push' && github.event.deleted != true
+    needs: route
+    # Fail open for an infrastructure failure or missing output, never for a deleted branch.
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' && github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.read_only != '0')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -106,7 +135,12 @@ jobs:
 
   execute:
     name: Answer legal factory requests
-    if: github.event_name != 'push' || github.event.deleted != true
+    needs: route
+    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    if: >-
+      always() && !cancelled() &&
+      (github.event_name != 'push' || (github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     concurrency:
@@ -206,7 +240,11 @@ jobs:
     # publication branch. Start CI on each such branch head through workflow_dispatch, which the token may trigger.
     name: Start CI on publication branches
     needs: execute
-    if: always()
+    # A skipped/cancelled pending executor cannot have published anything. Recover partial failures and manual sweeps.
+    if: always() && !cancelled() && (needs.execute.result == 'success' || needs.execute.result == 'failure')
+    concurrency:
+      group: legal-factory-publication-ci
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
