@@ -1781,11 +1781,11 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270005](lk-98bdb417-219e-4e16-a98c-53cfbd270005.json) | Direct wall-hung toilet connection type solution | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006.json) | EPS and XPS restriction in medium-rise continuous cavity type solution | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017.json) | Evacuation door swing and clear-width calculation | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | PROPOSED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441ba](lk-f9011f22-d116-4de8-b33a-c13dc73441ba.json) | Facade fire barrier purpose | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005.json) | Facade small equipment and decoration exception | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | PROPOSED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015.json) | Fire brigade staging positions for industrial buildings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008.json) | Fire classification of balcony gallery and terrace coverings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441be](lk-f9011f22-d116-4de8-b33a-c13dc73441be.json) | Fire resistance at service penetrations | RESEARCH_REVIEWED | ACTIVE |
@@ -1848,7 +1848,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-c5ab9bf2-05cc-42a4-83d9-42f603672546](lk-c5ab9bf2-05cc-42a4-83d9-42f603672546.json) | Pneumatic pellet silo loading and bonding | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007.json) | Raised floor exposed surface classification | RESEARCH_REVIEWED | ACTIVE |
 | [lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e](lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e.json) | Reaction to fire for evacuation route finishes | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | PROPOSED | ACTIVE |
 | [lk-b92c750e-51e4-4a87-b6ca-0e319a72000e](lk-b92c750e-51e4-4a87-b6ca-0e319a72000e.json) | Room lining reaction-to-fire requirements table | PROPOSED | ACTIVE |
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270008](lk-98bdb417-219e-4e16-a98c-53cfbd270008.json) | Smoke damper classification for multiple parking subcompartments | PROPOSED | ACTIVE |
 | [lk-b0e631a5-f81c-44b0-b46b-a66395a71d09](lk-b0e631a5-f81c-44b0-b46b-a66395a71d09.json) | Solid fuel transport protection against flame flashback | RESEARCH_REVIEWED | ACTIVE |
