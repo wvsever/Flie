@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1146. Passage ranges: 150476.
+Sources: 1148. Passage ranges: 150544.
 
 ## Extraction status
 
-- EXTRACTED: 1121
+- EXTRACTED: 1123
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -35,7 +35,7 @@ Sources: 1146. Passage ranges: 150476.
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
 - [Electrical installations: AREI / RGIE (P1)](topics/reg-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.md) (2 explicitly linked sources)
 - [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
-- [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (2 explicitly linked sources)
+- [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (4 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
 - [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
 - [Wallonia: soil and excavated soil traceability (Walterre) (P1)](topics/reg-a72cab9c-7b96-411c-93f5-a0770ae45bca.md) (0 explicitly linked sources)
@@ -510,6 +510,8 @@ Sources: 1146. Passage ranges: 150476.
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
 | [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
+| [Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original](sources/eu-clp-amending-regulation-2024-2865.md) | VERIFIED | EXTRACTED | 62 |
+| [Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original](sources/eu-clp-application-dates-regulation-2025-2439.md) | VERIFIED | EXTRACTED | 6 |
 | [Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)](sources/eu-clp-regulation-1272-2008.md) | VERIFIED | EXTRACTED | 902 |
 | [Regulation (EU) 2024/3110, construction products, Dutch text as published](sources/eu-construction-products-regulation-2024-3110.md) | VERIFIED | EXTRACTED | 471 |
 | [Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026](sources/eu-construction-products-regulation-305-2011.md) | VERIFIED | EXTRACTED | 59 |

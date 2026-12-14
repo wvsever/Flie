@@ -10427,6 +10427,26 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c',
   },
+  {
+    id: 'eu-clp-amending-regulation-2024-2865',
+    title: 'Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20',
+  },
+  {
+    id: 'eu-clp-application-dates-regulation-2025-2439',
+    title: 'Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
