@@ -8,6 +8,7 @@ import copy
 import datetime
 import importlib.util
 import json
+import os
 import shutil
 import pathlib
 import subprocess
@@ -16,6 +17,7 @@ import tempfile
 import threading
 import unittest
 import uuid
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -181,6 +183,43 @@ class Fixture(unittest.TestCase):
 
     def digest(self, n):
         return DIGEST(prop(n))
+
+
+class PendingLaneRoutingTest(Fixture):
+    def test_one_scan_counts_both_lanes_and_ignores_answered_requests(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        answered = self.request("unknown.operation", {})
+        self.send(self.runner(), answered)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        for body in (answered, self.request("metrics.report", {}), self.request("claims.claim", {})):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "mixed requests")
+        git(self.seed, "push", "origin", branch)
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", self.seed), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            for lane, expected in (("all", 2), ("read-only", 1), ("serialized", 1)):
+                output.write_text("")
+                self.assertEqual(cli.main(["--lane", lane, "pending", "--branch", branch]), 0)
+                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\n")
+
+            # A read-only-only push should not queue a serialized job; an empty branch queues neither.
+            for session, bodies, expected in ((SESSION_B, [self.request("metrics.report", {}, SESSION_B)],
+                                                "pending=1\nread_only=1\nserialized=0\n"),
+                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\n")):
+                other = remote.REQUEST_PREFIX + session
+                git(self.seed, "checkout", "-b", other, "main")
+                for body in bodies:
+                    write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+                git(self.seed, "add", "-A")
+                git(self.seed, "commit", "--allow-empty", "-m", "route requests")
+                git(self.seed, "push", "origin", other)
+                output.write_text("")
+                self.assertEqual(cli.main(["pending", "--branch", other]), 0)
+                self.assertEqual(output.read_text(), expected)
 
 
 class RequestValidationTest(Fixture):
