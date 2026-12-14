@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-38770912433921d485766f09",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-05-20261214"
+  },
+  "baseCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "startedAt": "2026-12-14T17:27:00Z",
+  "completedAt": "2026-12-14T17:35:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+  ],
+  "assigned": [
+    "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+    "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+    "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+    "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+    "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+    "lk-ecb35ede-df15-407e-b77d-40b916fa75a4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+      "inputSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "e7 quotes only the time of commencement, not the agency's Dimona declaration predicate. e10 stops before the legal presumption's object and e13 before the completed repeal wording. Full p-e04a92885deedab6ceea2b3f and p-ddac4ba095c1cfb9a5c6b7ed support the bounded propositions, but the fragments and U+FFFD extraction are inadequate for exact legal evidence.",
+          "evidenceIds": ["e7", "e10", "e13"],
+          "proposedCorrection": "Re-extract authentic Dutch text and cite complete operative predicates; preserve original evidence and its archive history.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 8 §4 requires copy storage, access for the worker, free access/storage for that worker, minimum five years, registered notice three months before expiry, transfer to SIGeDIS on request, immediate access for inspectors and qualified archiving. The five-year summary omits these distinct obligations and e8 does not establish free storage.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Split the archival obligations and qualify the beneficiary; cite full §4 and binding archiving requirements.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The qualified electronic seal is separately permitted in the statutory wording (e2); the action only describes signatures.",
+          "evidenceIds": ["e2", "e11"],
+          "proposedCorrection": "Include qualified electronic seal alongside qualifying signatures.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Multiple actors, predicates, temporal and consequence rules are combined.",
+          "evidenceIds": ["e1", "e4", "e8", "e12"],
+          "proposedCorrection": "Split through LR7-D, preserving identity and successors.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The agency is the actor, not the ordinary construction user; relevant contextual employment evidence, not an ordinary construction employer duty. Scope-only rejection does not establish legal falsity.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain contextual classification without promoting.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1bc6233da001780d4fc2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic complete current Act 24 July 1987 including arts. 2, 3, 5 and 17 and later amendments; eIDAS and qualified e-archiving requirements, Dimona decree and relevant binding CAOs. Official Justel amending Act 18 May 2026, art. 26 checked externally (NUMAC 2026201467)."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "inputSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 9bis adds the user-provided previous agency-worker count for the insertion motive in art. 1 §1bis; the agency inserts it in the contract. Art. 8ter addresses corresponding mission-letter particulars but its regime depends on binding CAOs (§5). The art. 9 text itself is supported; these are distinct conditional contexts, not additional universal particulars.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Link the conditional context and separately establish the effective CAOs and user agreement under art. 17.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "e4 is a Justel amending note, not the operative commencement clause of the Act 7 October 2022.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Acquire authentic amending act and applicable commencement.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Correct agency contract particulars may matter to construction users indirectly/contextually; original actor-scope rejection should not erase valid agency-sector knowledge.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep agency actor and contextual classification.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1be59d853ac438320f9e79d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136acb4e7fc0f1e45e27952e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a9fc93e6cefcc431efdb4f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 7 October 2022 art. 12 and commencement clause, later amendments; Act 24 July 1987 art. 17 and applicable binding CAOs for arts. 8ter and 9bis. Official FOD guidance is corroborative, not binding law."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+      "inputSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "e3 ends at 'op een ge' and does not establish account in child's name, financial institution or capitalised interest. e6 does not establish the withdrawal exception; e1 only introduces the wage-definition list. Full archived p-3263da25f47b8d74d8508dc5 and p-7b7b4e6eb61a3da721b2ce49 support the narrower text.",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Re-extract complete passages and quote the operative details without U+FFFD.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.12 includes guardian and both prohibited labour and art. 7.2 activities without a derogation. Wage Protection Act applies without prejudice to arts. 7.13 and 7.14; the latter also regulates customary gifts.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Specify categories and statutory qualifications, keep protective rules distinct.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.13(3) preserves the Act of 30 April 1958 and allows the King to define withdrawal by father, mother or guardian solely in child's interest. Not a generic right to withdraw.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Acquire applicable binding savings/withdrawal rules and preserve conditions.",
+          "missingSource": "Act 30 April 1958 and implementing rules.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.2(1.2–1.3) explicitly permits individual derogations for specified recording and photo sessions including advertising. Construction industry is not an exclusion for a qualifying promotional activity.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Classify conditionally, not as ordinary construction labour.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263da25f47b8d74d8508dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ff48c2827cfa21a54d20e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act 30 April 1958 on minors' savings and binding withdrawal rules; Act 12 April 1965 on wage protection and later amendments; Labour Act art. 7.15 and RD 19 April 2026 for separate light-work regime (not an extension of art. 7.2)."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+      "inputSha256": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The King may apply/disapply the provisions wholly or partly, if necessary subject to conditions set by him. The action omits the conditional power expressly contained in e2.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Include conditional nature and verify actual implementing decrees before deriving worker obligations.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Quorum and unanimity are quoted, but the decisive-vote-only rule is omitted from e3/e4. e1 ends mid-word because of extraction.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Acquire legible text and cite complete council voting requirement.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Institutional power, not a direct company obligation. Possible indirect legal effect requires specific implementing decree.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retain as legal context without inferring sector exemption.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current Labour Act art. 3 scope and applicable implementing royal decrees; authentic versions and subsequent amendments of art. 4."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 30 is without prejudice to fixed fees under arts. 28–29 and contribution surcharges/interest. The King determines amount and conditions and waiver/reduction conditions; appeal of waiver/reduction decision within three months of notification on pain of forfeiture.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Represent cumulative nature and separately capture remission/appeal; establish implementing instrument.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "e1 stops immediately after 'fixed fee due' and omits the amount/conditions clause. Full archived article corroborates delegation, not actual fee.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the full clause and acquire binding decree for amount/conditions.",
+          "missingSource": "Applicable royal decree under Act 27 June 1969 art. 30.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Future art. 30 version changes art. 28 cross-reference, annotated as 1 January 2027. Annotation does not substitute for operative amendment and entry provision.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Acquire enacted 30 May 2026 amendment and commencement; keep future version separate.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Mandatary actor—not a construction employer merely appointing a payroll provider.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Contextual classification; assess actual mandate if relevant.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847566d99cea4f6023123711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 30 May 2026 art. 118 and commencement; implementing royal decree setting fixed fee, conditions, waiver and reduction; current arts. 28–29 and later amendments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+      "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 21ter §2 makes regularisation conditional on filing a detailed inventory with competent VAT office, in duplicate, identifying goods/services, invoice/import document date and number, taxable base and regularisation amount. p-efd438a3e1d9b1405cd8b5fd expressly says so. Both archived reviewers identify this defect; scope limitation does not cure it.",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add binding inventory precondition and details with full primary evidence; preserve historical restriction.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "§1 restricts other goods/services to unused/unconsumed items subsequently used for qualifying activity, and capital goods to an unexpired art. 48 §2 revision period. §3 bars refund/equivalent payment for first eleven monthly or three quarterly 2019 periods.",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Record eligibility and no-refund limits separately; verify referenced historical law.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Annual 1/5 or 1/15 reduction depends on nature/use and the calculation period from statutory starting year to end of year preceding commencement of letting.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Include formula's start/end and applicable category; retain historical scope.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The FisconetPlus heading gives insertion date. The reproduced enacted decree art. 6 confirms substantive §2, but official publication and operative commencement still need authentic archive; do not use explanatory report as law.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Acquire authentic Gazette and distinguish report from decree.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392b49c77b42e956c50feb21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de2d5b6548d8408aeefc9434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f75a697a916dd686ccc6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47642cb974816a28d4d756e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb248562aa689b69141f5ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3580d28231d604597bce8926",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette 27 May 2019, NUMAC 2019012606, RD 12 May 2019 art. 6 and commencement; historical VAT Code arts. 44, 45–49 and implementing ministerial modalities; current successor/amendment check. Enacted text independently read in secondary reproduction; explanatory report not binding."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+      "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "e4 omits the preconditions of expert valuation under art. 59 §2 and insufficient taxable base. e5 omits the next sentence that the foreign taxable supplier is jointly liable. The full archived §§2–3 confirm these distinctions.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Acquire complete historical text, cite the supplier's liability sentence and valuation conditions.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Separate the specific art. 21 §3(7) place-of-service predicate from the recipient liability and the art. 59 §2 insufficient taxable base trigger; neither applies to every foreign service or valuation.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Link historically applicable cross-references; split the three rules.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "e6/e8 are FisconetPlus historical headings, not promulgated amending acts or commencement provisions.",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Acquire authentic cited amending acts and dates; no current-law inference.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Three distinct tax rules and actors combined.",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Separate historical propositions while preserving history.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b6bc511c2674667e1628ab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb2125737c8db6ba3b6075f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f472cdf9aad9d7dcca40b304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ca8ad68f1afd1350e766b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb38ce2692132d9bb30299fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Acts 8 August 1980 art. 62, 22 December 1989 art. 117 and 28 December 1992 art. 58 and commencement clauses; then-effective VAT Code arts. 21 §3(7), 50, 52 and 59 §2; current successor art. 51bis not independently assessed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+      "inputSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The full text of art. 7.11 supports the actual claim. Article 7.2 includes advertising recordings and photo sessions; the original categorical sector rejection is overbroad if a construction company acts as intermediary for such an activity. Do not equate ordinary advertising with intermediary conduct.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain conditional applicability for actual intermediary role; no ordinary child construction work authorisation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.11 concerns absence of a requested derogation, while art. 7.9 separately prohibits making/letting a child perform before written grant. Do not conflate.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link art. 7.2 and distinguish art. 7.9.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current art. 7.2, possible royal changes to listed activities, authentic later amendments; separate 7.15 light-work regime not assessed here."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    },
+    {
+      "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+      "inputSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Quoted e2 omits preparation/waiting/rest/travel; none of e1–e5 establishes supervision/care, expert examination/guidance or protective measures; e5 omits due weight to child's view by age and maturity. Full p-45521bacb179f4b394b39679 establishes these elements, with extraction defects.",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Re-extract and quote all operative paragraphs 2.1–2.7 in legible source.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.8(2.7) requires age/maturity-appropriate weight to child's opinion; art. 7.3(1.4) applicant undertakes compliance with special conditions. Do not reduce to binary consent or confuse actor.",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Separate official and applicant obligations; include child-opinion qualifier and parent consent framework.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 7.2 includes advertising recordings and photo sessions. A qualifying promotional activity may make the special conditions relevant for a construction organiser, without allowing ordinary child construction work.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Conditional product relevance, restricted pending correction.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45521bacb179f4b394b39679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current arts. 7.2–7.5, binding general conditions and competent official designation, later amendments; distinct art. 7.15 and RD 19 April 2026 not fully reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 semantic reassessment, non-blind because archived assessments and legacy rejection were visible. No proposition changes, no approval. Exact archived target passages and listed surrounding passages read; later/current authority and scope gaps remain explicit."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 7.6,
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374"
+    },
+    {
+      "command": "Factory validate.proposition request fr-9b09029e-2026-4d14-8f05-000000000002",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "All ten original package digests validated structurally at base; nine outstanding members separately claimed under fence 146. Mechanical evidence matching does not imply semantic completeness."
+    }
+  ],
+  "notes": "LR7C-05 original package lp-9b09029ef4b580b83fa3fdac; nine unassessed members after reuse of published assessment for lk-883752e0. Archived lr7c-opus-05-a/b reconciled without impersonation. Historical and contextual knowledge preserved, explicit unknowns, no readiness promotion. Only this package reviewed."
+}
