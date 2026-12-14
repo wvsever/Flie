@@ -6304,7 +6304,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-ca658c83-c5d3-4fdb-b7a1-771ba976d130](lk-ca658c83-c5d3-4fdb-b7a1-771ba976d130.json) | REACH Annex XVII entry 55: DEGBE consumer aerosol paints and cleaners | REJECTED | ACTIVE |
 | [lk-8d942c69-f078-437f-90b2-a2e4adebe345](lk-8d942c69-f078-437f-90b2-a2e4adebe345.json) | REACH Annex XVII entry 55: DEGBE non-spray paint warning | REJECTED | ACTIVE |
 | [lk-0c129510-b685-4d54-bd99-046fb6dbce6a](lk-0c129510-b685-4d54-bd99-046fb6dbce6a.json) | REACH Annex XVII entry 59: dichloromethane paint stripper professional-use restriction | RESEARCH_REVIEWED | ACTIVE |
-| [lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430](lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430.json) | REACH Annex XVII entry 5: benzene concentration restriction | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430](lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430.json) | REACH Annex XVII entry 5: benzene concentration restriction | PROPOSED | ACTIVE |
 | [lk-2abf39a1-6a24-4882-acee-d232f47e28b6](lk-2abf39a1-6a24-4882-acee-d232f47e28b6.json) | REACH Annex XVII entry 60: acrylamide for grouting | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107](lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107.json) | REACH Annex XVII entry 62: supply of articles containing listed phenylmercury compounds | PROPOSED | ACTIVE |
 | [lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111](lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111.json) | REACH Annex XVII entry 62: use of mixtures containing listed phenylmercury compounds | PROPOSED | ACTIVE |
@@ -6332,10 +6332,10 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-5d35064e-2b47-4a05-acf5-fdb41a622858](lk-5d35064e-2b47-4a05-acf5-fdb41a622858.json) | REACH Annex XVII entry 78: permanent solid matrix microplastic derogation | REJECTED | ACTIVE |
 | [lk-5eceb366-1c86-4584-b193-6185e497f7e6](lk-5eceb366-1c86-4584-b193-6185e497f7e6.json) | REACH Annex XVII entry 78: synthetic sports surfaces granular infill transition | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
-| [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | RESEARCH_REVIEWED | ACTIVE |
+| [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | PROPOSED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
 | [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
-| [lk-c1fc9b76-17f2-4979-b969-6c134df986a0](lk-c1fc9b76-17f2-4979-b969-6c134df986a0.json) | REACH Annex XVII entry 82: site-specific PFAS foam management plan | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c1fc9b76-17f2-4979-b969-6c134df986a0](lk-c1fc9b76-17f2-4979-b969-6c134df986a0.json) | REACH Annex XVII entry 82: site-specific PFAS foam management plan | PROPOSED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb02](lk-f52c9128-6e8d-4c45-8847-1da915c0bb02.json) | REACH Annex XVII entry 83: articles already placed on the Union market | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f52c9128-6e8d-4c45-8847-1da915c0bb01](lk-f52c9128-6e8d-4c45-8847-1da915c0bb01.json) | REACH Annex XVII entry 83: future restriction for 2,4-dinitrotoluene in articles | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8](lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8.json) | REACH Annex XVII petroleum listing: heavy hydrocracked base oil CAS 64741-76-0 | RESEARCH_REVIEWED | ACTIVE |
