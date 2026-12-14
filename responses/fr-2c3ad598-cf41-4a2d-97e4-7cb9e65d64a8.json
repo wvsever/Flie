@@ -1,0 +1,256 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:03:28Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "25593218340ab21230c8d7c388c726b763614ac6",
+  "runAttempt": "1",
+  "runId": "49271205744",
+  "startedAt": "2026-12-14T11:03:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-2c3ad598-cf41-4a2d-97e4-7cb9e65d64a8",
+ "requestSha256": "21ba21022c103240bcd84686e9582212f305bcf1ef5ac1623f2e6147b8a69d86",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "07d582d61c448898a108ab6796b639e1d2b52cd9d86f3b8ab75c5b66c8dd921f",
+   "digestVersion": "2",
+   "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "mainCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+   "propositionDigests": {
+    "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76": "2912642c1f07e9fe48c4d42965ec1726906dd258c2535f1c97c42c0a4f60d6f6",
+    "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b": "398c1fcaeccd54f725cc528b046088a8f7abd619a8c5e9a07edcede195483321",
+    "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e": "932ba256b16a4057fb2ac834f94d46697283d839cb1ab3994f3dd384e4ab413b"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "74fa4de385979a3fa9dc8ec23f60df3579c9a2124a56e0701ad11ed84a264819",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "324dd886d2cb096560c62ce327339999d09fb9d63f5911ff7632150e6ad06872",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 324dd886d2cb; this record has 2912642c1f07",
+      "propositionId": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2912642c1f07e9fe48c4d42965ec1726906dd258c2535f1c97c42c0a4f60d6f6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b31cb4cab469d51deb5f5793",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c8a4a3d264a87226098f1907",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-22bf7b174dcee510fb97a0a9",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+    "valid": true
+   },
+   {
+    "currentDigest": "68700c3449ef0cfbc0e75e0570c15048305f5cecbc2fcece9cd3f8a0ae35d268",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 68700c3449ef; this record has 398c1fcaeccd",
+      "propositionId": "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "398c1fcaeccd54f725cc528b046088a8f7abd619a8c5e9a07edcede195483321",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c287c84370d725990e92141d",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c287c84370d725990e92141d",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b31cb4cab469d51deb5f5793",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c8a4a3d264a87226098f1907",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-22bf7b174dcee510fb97a0a9",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+    "valid": true
+   },
+   {
+    "currentDigest": "4256da7c376e39dfca597c043ed6df1ffba301f921cc1c6d85fce3308a7b3e07",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4256da7c376e; this record has 932ba256b16a",
+      "propositionId": "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "932ba256b16a4057fb2ac834f94d46697283d839cb1ab3994f3dd384e4ab413b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-95941c6eabb820cc45d941a7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-95941c6eabb820cc45d941a7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-95941c6eabb820cc45d941a7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c8a4a3d264a87226098f1907",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-49750c41df18e486690dea3e",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-22bf7b174dcee510fb97a0a9",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-22bf7b174dcee510fb97a0a9",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-22bf7b174dcee510fb97a0a9",
+      "sourceId": "flemish-heritage-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-015-20261213-1823",
+ "status": "OK"
+}
