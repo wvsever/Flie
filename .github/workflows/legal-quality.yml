@@ -78,12 +78,8 @@ jobs:
         id: pdftotext
         run: |
           # LR7-D validates evidence; without pdftotext every PDF-sourced record silently fails that check.
-          if ! command -v pdftotext >/dev/null; then
-            # Skip the man-db index rebuild, the slowest part of a package install on the runner.
-            sudo rm -f /var/lib/man-db/auto-update
-            sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null 2>&1 \
-              || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
           echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
 
