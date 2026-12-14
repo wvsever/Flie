@@ -15,6 +15,9 @@ READY = "queue:ready"
 PRIORITY = "queue:priority"
 CHECK = "Lint, test, build, smoke and browser tests"
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
+# Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
+# state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
+QUEUE_LABELS = {READY, PRIORITY} | STATES
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 ROOT = f"/repos/{REPO}"
 PUBLISH_PREFIX = "legal-factory/publish/"
@@ -322,10 +325,28 @@ def mark(pr, state, reason, enabled):
         api("POST", f"/issues/{number}/labels", {"labels": [state]})
 
 
-def clear_state(pr, enabled):
+def clear_state(pr, enabled, names=STATES):
     if enabled:
-        for old in sorted(labels(pr) & STATES):
+        for old in sorted(labels(pr) & names):
             api("DELETE", f"/issues/{pr['number']}/labels/{urllib.parse.quote(old, safe='')}")
+
+
+def clear_obsolete(pulls, enabled):
+    """Remove queue labels that no longer describe a pull request: state labels on an open PR that left the queue
+    (queue:ready removed, converted to draft, retargeted) and every queue label on a closed or merged PR."""
+    members = {p["number"] for p in candidates(pulls)}
+    stale = [(p, labels(p) & STATES) for p in pulls if p["number"] not in members and labels(p) & STATES]
+    for name in sorted(QUEUE_LABELS):
+        # The newest closed PRs first; one page per label and sweep converges on any backlog.
+        stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
+            "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
+    done = set()
+    for pr, names in stale:
+        if pr["number"] in done:
+            continue
+        done.add(pr["number"])
+        notice(f"#{pr['number']}: removing obsolete queue labels {', '.join(sorted(names))}")
+        clear_state(pr, enabled, names)
 
 
 def dispatch_ci(ref):
@@ -437,7 +458,8 @@ def factory_sync(pr, publication, base, enabled):
 
 
 def consider(pr, owner, owner_token, enabled, busy):
-    """Decide one candidate. Returns 'merged', 'busy' (in flight; hold later syncs) or 'skip'."""
+    """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
+    soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
     number = pr["number"]
     if not same_repo(pr):
         mark(pr, "queue:blocked", "Fork PR requires manual maintainer handling", enabled)
@@ -469,8 +491,9 @@ def consider(pr, owner, owner_token, enabled, busy):
         mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
         return "busy"
     if pr["mergeable"] is not True:
-        mark(pr, "queue:waiting", "Mergeability not confirmed", enabled)
-        return "skip"
+        # GitHub computes mergeability lazily; an up-to-date branch reporting null is re-read on a follow-up sweep.
+        mark(pr, "queue:waiting", "Mergeability not confirmed yet; re-checked on the next sweep", enabled)
+        return "retry"
     runs = ci_runs(head)
     state, run = ci_state(runs, head, branch), latest_run(runs, head, branch)
     kind, why = None, ""
@@ -549,7 +572,7 @@ def consider(pr, owner, owner_token, enabled, busy):
             return "skip"
         if pr["mergeable_state"] not in {"clean", "blocked"}:
             mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
-            return "skip"
+            return "retry" if pr["mergeable_state"] == "unknown" else "skip"
     else:
         if not owner_approved(reviews, owner, head):
             mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
@@ -563,6 +586,12 @@ def consider(pr, owner, owner_token, enabled, busy):
         return "busy"
     if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
         mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
+        return "skip"
+    if busy:
+        # Main moves only for the PR in flight at the head of the queue. Merging this one first would put the head
+        # behind main again and discard its fresh CI or its Factory publish.sync, whose checks are bound to the
+        # main it merged; this PR merges when the head has merged or stopped holding the queue.
+        mark(pr, "queue:waiting", f"Ready to merge; waits for #{busy}, in flight at the head of the queue", enabled)
         return "skip"
     DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
     notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
@@ -580,7 +609,7 @@ def consider(pr, owner, owner_token, enabled, busy):
     if not result.get("merged"):
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
-    clear_state(fresh, enabled)
+    clear_state(fresh, enabled, QUEUE_LABELS)
     # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
     if not own:
         dispatch_ci("main")
@@ -628,14 +657,56 @@ def summary(enabled):
         file.write("\n".join(lines) + "\n")
 
 
-def sweep(owner, owner_token, enabled):
-    busy, failures = False, 0
-    for item in candidates(pages("/pulls?state=open&base=main")):
-        number = item["number"]
+def pending_sync(pr, base):
+    """True while a Factory publish.sync of this publication head onto this main is filed and unanswered."""
+    publication = publication_id(pr["head"]["ref"])
+    if not publication:
+        return False
+    rid = sync_request_id(publication, pr["head"]["sha"], base)
+    return (read_file(f"factory-requests/{rid}.json", FACTORY_BRANCH) is not None
+            and read_file(f"responses/{rid}.json", FACTORY_RESPONSES) is None)
+
+
+def in_flight_first(pulls):
+    """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
+    main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
+    each group the queue's own order (queue:priority, then age) holds. Without this, a PR labelled later but older,
+    or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
+    base = main_sha()
+    ranked = []
+    for index, pr in enumerate(pulls):
         try:
-            pr = api("GET", f"/pulls/{number}")
-            if not candidates([pr]):
-                continue
+            if not same_repo(pr):
+                flight = False
+            else:
+                behind = api("GET", f"/compare/{base}...{pr['head']['sha']}?per_page=1")["behind_by"]
+                flight = behind == 0 or pending_sync(pr, base)
+        except Exception:  # noqa: BLE001 - consider() reports the error for this PR
+            flight = False
+        ranked.append((not flight, index, pr))
+    return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
+
+
+def sweep(owner, owner_token, enabled):
+    busy, failures, retry = None, 0, False
+    listed = list(pages("/pulls?state=open&base=main"))
+    try:
+        clear_obsolete(listed, enabled)
+    except Exception as error:  # noqa: BLE001 - label hygiene never stops the queue
+        notice(f"label clean-up failed: {type(error).__name__}: {error}")
+    fresh = []
+    for item in candidates(listed):
+        try:
+            pr = api("GET", f"/pulls/{item['number']}")
+        except Exception as error:  # noqa: BLE001
+            failures += 1
+            DECISIONS.append((item["number"], "error", f"{type(error).__name__}: {error}; retried next sweep"))
+            continue
+        if candidates([pr]):
+            fresh.append(pr)
+    for pr in in_flight_first(candidates(fresh)):
+        number = pr["number"]
+        try:
             outcome = consider(pr, owner, owner_token, enabled, busy)
         except Exception as error:  # noqa: BLE001
             # Isolate one PR's failure; it never merges and the rest of the queue proceeds. It does not hold later
@@ -648,8 +719,10 @@ def sweep(owner, owner_token, enabled):
             # At most one merge per sweep; recompute main on the next sweep.
             request_followup(enabled)
             return 0
-        busy = busy or outcome == "busy"
-    if busy:
+        if outcome == "busy" and not busy:
+            busy = number
+        retry = retry or outcome == "retry"
+    if busy or retry:
         request_followup(enabled)
     return 1 if failures else 0
 

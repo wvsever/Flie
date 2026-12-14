@@ -1,0 +1,36 @@
+name: Flie merge queue wake-up
+
+# Wakes the merge queue as soon as a person or agent enqueues, withdraws or readies a pull request. GitHub's
+# five-minute schedule is best effort (it skipped hours on 13 and 14 December 2026) and labels start no queue run
+# by themselves, so a PR labelled queue:ready could wait from minutes to hours before its first sweep.
+#
+# pull_request_target runs this file as it is on main, never the pull request's. The job checks out nothing, reads
+# no pull-request content and holds no secret: it only dispatches the trusted merge-queue.yml on main, which
+# re-reads the whole durable queue itself. Labels written by the queue (workflow token) start no workflow.
+on:
+  pull_request_target:
+    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened]
+
+permissions: {}
+
+concurrency:
+  group: flie-merge-queue-wake
+  cancel-in-progress: true
+
+jobs:
+  wake:
+    if: >-
+      github.event.pull_request.base.ref == 'main' && (
+        ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+          (github.event.label.name == 'queue:ready' || github.event.label.name == 'queue:priority')) ||
+        ((github.event.action == 'ready_for_review' || github.event.action == 'converted_to_draft' ||
+          github.event.action == 'reopened') && contains(github.event.pull_request.labels.*.name, 'queue:ready')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch a merge-queue sweep on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main
