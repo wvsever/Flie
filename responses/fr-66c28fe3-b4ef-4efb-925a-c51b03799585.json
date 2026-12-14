@@ -1,0 +1,136 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T13:55:59Z",
+  "executorCommit": "11e940c1c67dac2d8731b0578f562756e192fddb",
+  "requestCommit": "68fcb01cc92d2312537329729774ee0659b88d45",
+  "runAttempt": "1",
+  "runId": "49302521820",
+  "startedAt": "2026-12-14T13:55:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-66c28fe3-b4ef-4efb-925a-c51b03799585",
+ "requestSha256": "54ea126be73074b89df89b3a7bff3c924d98e44a7e6de6915990a2b89dbb6d4d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "90fcd2e9d4e2b083a2f28221f6548fcfacda0532671c449d0e780962b0f60adb",
+   "digestVersion": "2",
+   "executorCommit": "11e940c1c67dac2d8731b0578f562756e192fddb",
+   "mainCommit": "11e940c1c67dac2d8731b0578f562756e192fddb",
+   "propositionDigests": {
+    "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32": "357bb967570882d68546eebfd9fe6225048783703b46e126419064dc5e21d4f3",
+    "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+    "lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e": "2f0da6c5eb1aaf978cd6e61fd84dd685d106559ca62af6a940c00a2b7e8df0c1"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+    "diagnostics": [],
+    "digest": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c",
+    "valid": true
+   },
+   {
+    "currentDigest": "2f0da6c5eb1aaf978cd6e61fd84dd685d106559ca62af6a940c00a2b7e8df0c1",
+    "diagnostics": [],
+    "digest": "2f0da6c5eb1aaf978cd6e61fd84dd685d106559ca62af6a940c00a2b7e8df0c1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e",
+    "valid": true
+   },
+   {
+    "currentDigest": "357bb967570882d68546eebfd9fe6225048783703b46e126419064dc5e21d4f3",
+    "diagnostics": [],
+    "digest": "357bb967570882d68546eebfd9fe6225048783703b46e126419064dc5e21d4f3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87a45f3b3b6510e099eb0a9e",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-87a45f3b3b6510e099eb0a9e",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-87a45f3b3b6510e099eb0a9e",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-007-20261212-0951",
+ "status": "OK"
+}
