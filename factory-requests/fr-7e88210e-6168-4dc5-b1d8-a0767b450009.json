@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-7e88210e-6168-4dc5-b1d8-a0767b450009",
+  "sessionId": "chatgpt-p1-009-20261213-review",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 128,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1405756f2fe4f40b82456725",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-009-20261213-review"
+      },
+      "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "startedAt": "2026-12-14T14:54:52Z",
+      "completedAt": "2026-12-14T17:41:00Z",
+      "assigned": [
+        "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+        "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+        "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+        "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+          "inputSha256": "37a4727f174a9525ae1c301213954f1dac892cc1fe26835154fc63e7c9184c0b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+              "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added evidence-backed Annex 5/1 and Article 1 scope. Specific permit regime, exclusions and Article 2 equivalence remain project-specific and explicitly reserved; no blanket compliance conclusion.",
+              "resolutionEvidence": [
+                "p-6db266901b33ad7e4380dbc3",
+                "p-cf0feb19503e93013f112731"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/quantities",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The 10% limit is correctly translated in action but absent from structured quantities; the denominator is each individual visible wall, ceiling or floor, not the combined room surface.",
+              "proposedCorrection": "Preserve the per-surface denominator in a structured quantity.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Structured per-surface maximum 10% quantity.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Existing cited claim inspected; no new proposition created."
+            },
+            {
+              "passageId": "p-6db266901b33ad7e4380dbc3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-82402def7f88840bbc03af64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            }
+          ],
+          "dependencyDigests": {},
+          "registerLinks": [
+            "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+          ],
+          "unreadSources": [
+            "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+            "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+          ],
+          "notes": "Correction candidate validated by remote schema, evidence, graph and history checks. No independent PASS claimed; final review on new digest is required.",
+          "outputSha256": "4430399b2c5004696ad56685e0a6a30a5f2f302c281854e9c80866931fecafe7",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+          "inputSha256": "f50b84d2b0e22f0a038cc0a6589f3d0e60810fb94cb6604f6ada20aaac83659b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+              "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added evidence-backed Annex 5/1 and Article 1 scope. Specific permit regime, exclusions and Article 2 equivalence remain project-specific and explicitly reserved; no blanket compliance conclusion.",
+              "resolutionEvidence": [
+                "p-6db266901b33ad7e4380dbc3",
+                "p-cf0feb19503e93013f112731"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The conditional E30 exception is correctly present in prose but absent from the exceptions array. It applies only when each subdivided volume's horizontal projection fits in a square of side at most 10 m.",
+              "proposedCorrection": "Separate the obligation and its evidence-backed geometric exception.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Separated E30 exception and square-side constraint.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Existing cited claim inspected; no new proposition created."
+            },
+            {
+              "passageId": "p-6db266901b33ad7e4380dbc3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-82402def7f88840bbc03af64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            }
+          ],
+          "dependencyDigests": {},
+          "registerLinks": [
+            "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+          ],
+          "unreadSources": [
+            "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+            "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+          ],
+          "notes": "Correction candidate validated by remote schema, evidence, graph and history checks. No independent PASS claimed; final review on new digest is required.",
+          "outputSha256": "2147cc1b07acae78ce68518544177db1353dad71744fab0444730f5fe5462d2e",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+          "inputSha256": "4b3cf799ea508e3fdfaee80ac8ce431e5055d5e09b33ca81c339ab132b819318",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+              "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added evidence-backed Annex 5/1 and Article 1 scope. Specific permit regime, exclusions and Article 2 equivalence remain project-specific and explicitly reserved; no blanket compliance conclusion.",
+              "resolutionEvidence": [
+                "p-6db266901b33ad7e4380dbc3",
+                "p-cf0feb19503e93013f112731"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The limitation describes the point 6.2 testing alternative without expressly requiring corresponding performance criteria; the pre-1-July-2022 alternative in point 6.4 is conditional on cladding classes and the bounded 5% exemption, not date alone.",
+              "proposedCorrection": "Encode both alternatives with original evidence; point 6.2 requires eligible test plus performance criteria, point 6.4 requires the date and the building-height-specific cladding requirements. Keep Table V and section 6.3 dependencies explicit; do not generalize to all facades.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added explicit alternative test and performance criteria and pre-July 2022 conditional cladding classes and 5% exemption.",
+              "resolutionEvidence": [
+                "p-f9a8ad2f57d010c53215eb33",
+                "p-4a78e8f2a68352b36815597f"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d947975155735b1b0def7a2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Existing cited claim inspected; no new proposition created."
+            },
+            {
+              "passageId": "p-6db266901b33ad7e4380dbc3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-82402def7f88840bbc03af64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-4f002fb0ff14e78f12f87843",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-f9a8ad2f57d010c53215eb33",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-4a78e8f2a68352b36815597f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            }
+          ],
+          "dependencyDigests": {},
+          "registerLinks": [
+            "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+          ],
+          "unreadSources": [
+            "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+            "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+          ],
+          "notes": "Correction candidate validated by remote schema, evidence, graph and history checks. No independent PASS claimed; final review on new digest is required.",
+          "outputSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+          "inputSha256": "d047a04cefbb34e1687532c12cd9eb8829e0eaa9ecbb5ac465df58ebb058e785",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+              "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Added evidence-backed Annex 5/1 and Article 1 scope. Specific permit regime, exclusions and Article 2 equivalence remain project-specific and explicitly reserved; no blanket compliance conclusion.",
+              "resolutionEvidence": [
+                "p-6db266901b33ad7e4380dbc3",
+                "p-cf0feb19503e93013f112731"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The footnote (5) exemption is from Table V requirements, not other fire-safety obligations or the distinct footnote (6) exception for doors and other elements.",
+              "proposedCorrection": "Make the limitation explicit in the operative claim.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Restricted the exemption explicitly to Table V.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4f002fb0ff14e78f12f87843",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Existing cited claim inspected; no new proposition created."
+            },
+            {
+              "passageId": "p-6db266901b33ad7e4380dbc3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-82402def7f88840bbc03af64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-0d947975155735b1b0def7a2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-f9a8ad2f57d010c53215eb33",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            },
+            {
+              "passageId": "p-4a78e8f2a68352b36815597f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Scope, definition or exception context inspected."
+            }
+          ],
+          "dependencyDigests": {},
+          "registerLinks": [
+            "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+          ],
+          "unreadSources": [
+            "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+            "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+          ],
+          "notes": "Correction candidate validated by remote schema, evidence, graph and history checks. No independent PASS claimed; final review on new digest is required.",
+          "outputSha256": "62295618a074908dd5b087db75f34447385c2a3c2cf9ff0668c8004bc4777cc1",
+          "changeKind": "SUBSTANTIVE"
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.proposition fr-eac72282-0ce6-4b79-9f2d-c86784b30009",
+          "result": "PASS",
+          "detail": "4/4 candidates valid"
+        },
+        {
+          "kind": "OTHER",
+          "command": "Factory validate.history fr-3ae0d177-d6d1-4385-9d51-464e3ce00009",
+          "result": "PASS",
+          "detail": "4/4 candidates valid; final publication history checks required"
+        }
+      ],
+      "notes": "Remediation of eight accepted initial findings, with project-specific scope bounded. No PASS claimed and no self-review."
+    },
+    "propositions": {
+      "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+        "kind": "exception",
+        "title": "Reaction-to-fire small surface exception",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een maximum van 10 % van de zichtbare oppervlakte van elke verticale wand, elk plafond of elke vloer is niet onderworpen aan de vereisten van tabellen I, II, III en IV voor deze verticale wand, plafond en vloer."
+          },
+          {
+            "id": "e2",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-6db266901b33ad7e4380dbc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn van toepassing op de gebouwen bedoeld in de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+          },
+          {
+            "id": "e3",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de op te richten gebouwen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+          }
+        ],
+        "actor": {
+          "text": "Building finish designer",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Under Annex 5/1 point 5, up to 10% of the visible area of each individual vertical wall, ceiling or floor is exempt from the applicable requirements of Tables I to IV for that surface.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The applicable building or extension falls within the Royal Decree's Annex 5/1 scope, including the relevant Annex 2/1, 3/1 or 4/1 and Article 1 scope. Establish the applicable permit regime.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Maximum 10% of visible area, assessed separately per vertical wall, ceiling or floor.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images require authentic publication. Not a design certificate.",
+          "Candidate revision; verify exact applicable annex, permit-date rules including Article 2, any derogation and source version before project use. Independent reviews of the revised digest remain required."
+        ],
+        "review": null
+      },
+      "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+        "kind": "obligation",
+        "title": "Exposed surfaces above suspended ceilings in escape routes",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In de evacuatiewegen vertonen de blootgestelde oppervlakken boven de verlaagde plafonds klasse B-s1, d0. Deze vereiste is echter niet van toepassing wanneer deze ruimtes tussen het plafond en het verlaagd plafond onderbroken zijn door verticale scheidingen E30 zodanig dat ze volumes vormen waarvan de horizontale projectie kan ingeschreven worden in een vierkant van maximum 10 m zijde."
+          },
+          {
+            "id": "e2",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-6db266901b33ad7e4380dbc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn van toepassing op de gebouwen bedoeld in de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+          },
+          {
+            "id": "e3",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de op te richten gebouwen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+          }
+        ],
+        "actor": {
+          "text": "Building finish designer",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Under Annex 5/1 point 4.3, exposed surfaces above suspended ceilings in evacuation routes must exhibit class B-s1,d0.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The applicable building or extension falls within the Royal Decree's Annex 5/1 scope, including the relevant Annex 2/1, 3/1 or 4/1 and Article 1 scope. Establish the applicable permit regime.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "This requirement does not apply when E30 vertical partitions subdivide the space between the ceiling and suspended ceiling into volumes whose horizontal projections each fit within a square of side at most 10 m.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images require authentic publication. Not a design certificate.",
+          "Candidate revision; verify exact applicable annex, permit-date rules including Article 2, any derogation and source version before project use. Independent reviews of the revised digest remain required."
+        ],
+        "review": null
+      },
+      "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+        "kind": "reference",
+        "title": "Facade product reaction-to-fire requirements",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-0d947975155735b1b0def7a2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6.1.1 De vereisten inzake brandreactie die van toepassing zijn op de producten die worden gebruikt voor de bekleding van gevels worden vermeld in tabel V."
+          },
+          {
+            "id": "e2",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-6db266901b33ad7e4380dbc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn van toepassing op de gebouwen bedoeld in de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+          },
+          {
+            "id": "e3",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de op te richten gebouwen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+          },
+          {
+            "id": "e5",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-f9a8ad2f57d010c53215eb33",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "en die voldeed aan de prestatiecriteria gedefinieerd in de volgende documenten:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-f9a8ad2f57d010c53215eb33",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het punt 6.1 is niet van toepassing op een gevel die werd getest volgens"
+          },
+          {
+            "id": "e7",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-4a78e8f2a68352b36815597f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1 juli 2022 als het voldoet aan de volgende voorwaarden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-4a78e8f2a68352b36815597f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De gevelbekledingen van de lage gebouwen vertonen klasse D-s3, d1."
+          },
+          {
+            "id": "e9",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-4a78e8f2a68352b36815597f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De gevelbekledingen van de middelhoge en hoge gebouwen vertonen klasse B-s3, d1."
+          },
+          {
+            "id": "e10",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-4a78e8f2a68352b36815597f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een maximum van 5 % van de zichtbare oppervlakte van de gevels is niet onderworpen aan deze vereiste."
+          }
+        ],
+        "actor": {
+          "text": "Building facade designer",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Consult Table V for applicable reaction-to-fire requirements for facade cladding products.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The applicable building or extension falls within the Royal Decree's Annex 5/1 scope, including the relevant Annex 2/1, 3/1 or 4/1 and Article 1 scope. Establish the applicable permit regime.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Point 6.1 does not apply to a facade tested under an eligible standard in point 6.2 and meeting the corresponding performance criteria for the applicable building height.",
+            "evidenceIds": [
+              "e6",
+              "e5"
+            ]
+          },
+          {
+            "text": "Under point 6.4, for applications filed before 1 July 2022, points 6.1–6.3 do not apply if the alternative cladding requirements are met: low buildings D-s3,d1; medium and high buildings B-s3,d1; at most 5% of the visible facade area is exempt from that requirement.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex 5/1 point 6.3 governs buildings of different heights. Table V footnotes (5) and (6) specify distinct exemptions; consult the complete table, including its conditions and type-solution references. This reference is not a universal material classification or approval.",
+          "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images require authentic publication. Not a design certificate.",
+          "Candidate revision; verify exact applicable annex, permit-date rules including Article 2, any derogation and source version before project use. Independent reviews of the revised digest remain required."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+        "kind": "exception",
+        "title": "Facade window and door profiles and glazing",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-4f002fb0ff14e78f12f87843",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(5) de raam- en deurprofielen en de beglazing van de gevel zijn niet onderworpen aan de eisen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-6db266901b33ad7e4380dbc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn van toepassing op de gebouwen bedoeld in de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+          },
+          {
+            "id": "e3",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de op te richten gebouwen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "fire-safety-royal-decree-1994",
+            "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+            "passageId": "p-cf0feb19503e93013f112731",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+          }
+        ],
+        "actor": {
+          "text": "Building facade designer applying Table V",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Under Annex 5/1 Table V footnote (5), window and door profiles and facade glazing are exempt from the requirements of that table; the exemption does not waive other applicable fire-safety obligations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The applicable building or extension falls within the Royal Decree's Annex 5/1 scope, including the relevant Annex 2/1, 3/1 or 4/1 and Article 1 scope. Establish the applicable permit regime.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images require authentic publication. Not a design certificate.",
+          "Candidate revision; verify exact applicable annex, permit-date rules including Article 2, any derogation and source version before project use. Independent reviews of the revised digest remain required."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+  "createdAt": "2026-12-14T17:41:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
