@@ -1,0 +1,76 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:27:07Z",
+  "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "requestCommit": "b33c6106bec826c42530e5dfefba2151718badfc",
+  "runAttempt": "1",
+  "runId": "49372445091",
+  "startedAt": "2026-12-14T19:26:52Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 16972,
+   "path": "responses/fr-61d13c6b-0743-46cf-a3af-22e56bdf6cbb/results.jsonl",
+   "sha256": "866b1cf81c619fb18e57844683c753c2f3225a1cf1c645f019bfd0b6e4e6f0ab"
+  }
+ ],
+ "operation": "retrieval.query",
+ "requestId": "fr-61d13c6b-0743-46cf-a3af-22e56bdf6cbb",
+ "requestSha256": "2957c045318f20ea0c9e5ade4367054c49ed48fe1d4333039a2d4cc1c626346f",
+ "result": {
+  "asOf": "2026-12-14",
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "committedDomains": [
+   "construction"
+  ],
+  "corpusDigest": "4b53145cbe05f90b425bd4fc7fb23d216f8bcd540a81946e8840a97758072f41",
+  "domain": "construction",
+  "domains": {
+   "cleaning": "CANDIDATE",
+   "construction": "CURRENT",
+   "employment-agencies": "CANDIDATE",
+   "logistics": "CANDIDATE",
+   "maintenance": "CANDIDATE",
+   "manufacturing": "CANDIDATE"
+  },
+  "evidenceValidationPerformed": true,
+  "file": "results.jsonl",
+  "modes": {
+   "ACTIONABLE": 23,
+   "CONTEXTUAL": 1,
+   "EXCLUDED": 0,
+   "HISTORICAL": 3,
+   "RESTRICTED": 7215
+  },
+  "modesAsked": [
+   "ACTIONABLE",
+   "CONTEXTUAL",
+   "RESTRICTED",
+   "EXCLUDED",
+   "HISTORICAL"
+  ],
+  "notice": "Research only: no retrieval mode certifies compliance or permits an executable rule (ADR 0025); applicability to a scenario must still be confirmed; RESTRICTED records never support an affirmative answer.",
+  "policyVersion": "2.1.0",
+  "propositions": 7242,
+  "restrictedFirstReason": {
+   "formal status REJECTED": 1187,
+   "historical record without a passed review": 18,
+   "legal force UNKNOWN at 2026-12-14": 2195,
+   "lifecycle MERGED": 2,
+   "lifecycle SPLIT": 139,
+   "lifecycle SUPERSEDED": 8,
+   "not factory-ready": 3534,
+   "review status FAILED": 26,
+   "review status STALE": 106
+  },
+  "results": 20,
+  "retrievalVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "sourceRegistryDigest": "d34abb4f730b6bf3ce59280225b85ab2877c80a3b831ff30c580bd9219de522e"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr328-followup-20261214",
+ "status": "OK"
+}
