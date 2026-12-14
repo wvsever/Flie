@@ -1,0 +1,85 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T10:00:35Z",
+  "executorCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+  "requestCommit": "c806d9e9a78c6c01ba37795991bef759f4f4705c",
+  "runAttempt": "1",
+  "runId": "49260107653",
+  "startedAt": "2026-12-14T10:00:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2109,
+   "path": "responses/fr-8c7339b4-c59a-4a56-b983-00c85fda8902/plan.json",
+   "sha256": "2087556488942206f9227bb6478ec22078136a07ab04161ad141c0c1e35b745a"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-8c7339b4-c59a-4a56-b983-00c85fda8902",
+ "requestSha256": "8f5218edf89151fb3afc5e807602646e7569cc3e21c35f2f56f7b659c32893b5",
+ "result": {
+  "counts": {
+   "EXCLUDED": 2,
+   "IMPROVE": 0,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "ee8a2d903c0d154b9654e6ce475ca04d9e89800843f850787db1cb7a9e6fb210",
+    "id": "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd",
+    "pinnedDigest": "ee8a2d903c0d154b9654e6ce475ca04d9e89800843f850787db1cb7a9e6fb210",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7d-20261213: INCOMPLETE with 3 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-3da5079720ecb417979ee9cb-INITIAL_REVIEW-chatgpt-lr7d-20261213.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+    "id": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+    "pinnedDigest": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7d-20261213: INCOMPLETE with 4 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "result": "lp-3da5079720ecb417979ee9cb-INITIAL_REVIEW-chatgpt-lr7d-20261213.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   }
+  ],
+  "packages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-v2-20261213",
+ "status": "OK"
+}
