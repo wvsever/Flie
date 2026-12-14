@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T11:01:30Z",
+  "executorCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "requestCommit": "a20fe7e9869121daafad8685dca8e51ebf43e1fb",
+  "runAttempt": "1",
+  "runId": "49270680126",
+  "startedAt": "2026-12-14T11:01:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 74781,
+   "path": "responses/fr-3e748f90-1a2b-4c3d-974e-6f8091a2b3c4/review-bundle.md",
+   "sha256": "c95f2e5506884feb5cdb061fe58c5236c3d6191e6b799256ae63bc3874d63a59"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-3e748f90-1a2b-4c3d-974e-6f8091a2b3c4",
+ "requestSha256": "45a4b1c17cea76bbf5a532180f66af939495dbfd319dd1c14a8ff82aed1fab5e",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 10.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.4
+   }
+  ],
+  "members": [
+   {
+    "digest": "482452a94eebb6279e8fc1057b8c1546e98e4b04803d2a50b765c40c19c38058",
+    "id": "lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005"
+   },
+   {
+    "digest": "68b187450294617fb316d23df43f8806867de90de596e04e67a40c074da0b757",
+    "id": "lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003"
+   },
+   {
+    "digest": "326cf2ad21937ee4642928f2da3433739bec2258f092a41596012960f9dfc7e5",
+    "id": "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000"
+   },
+   {
+    "digest": "7cec91c339ac4253c83ba542229cce09b6829f919ccf9b4f540a8abc7d2b306f",
+    "id": "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-005-readiness-20261214",
+ "status": "OK"
+}
