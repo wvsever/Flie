@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bee34fe762132a47057c9a1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-ten-20261214"
+  },
+  "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+  "startedAt": "2026-12-14T17:49:37Z",
+  "completedAt": "2026-12-14T17:52:34.843Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-019a77dd-79b3-484e-91dd-b17b8a074d06",
+    "lk-0d49028c-48ef-4efb-8499-abd8483ae572",
+    "lk-119de7ef-edb0-4bba-b3e9-c9c699f8fc93",
+    "lk-294a2dcf-b8c9-44f0-81d0-77d24e5787ae",
+    "lk-42f9a694-b225-4a23-a74e-fd06fcb02bfb",
+    "lk-7eaa04e3-ff32-4232-9946-605172e05bd7",
+    "lk-9972e52d-3d6c-4c75-9e44-4c104986450e",
+    "lk-aa3b3147-055a-469b-85b9-7ab4f0e03ad6",
+    "lk-b93525b3-a0bc-44a7-891a-c26d8455f3c1",
+    "lk-bf65dc14-4a63-4c11-b974-b3abdc5e87f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d49028c-48ef-4efb-8499-abd8483ae572",
+      "inputSha256": "82590615f451bf8aa0ac3292b9a3dcd7b6e69c0d0cbf60d5d5022494bd1f342e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The regional delegation still appears in the current Codex consolidation, but its embedded reference to Directive 2010/31/EU needs successor context: Directive (EU) 2024/1275's repeal provision repeals 2010/31/EU from 30 May 2026. Do not equate repeal of the EU directive with repeal of the Flemish delegation.",
+          "proposedCorrection": "Retain the exact archived quotation; bind the EU repeal/correlation and relevant Flemish implementing and transitional provisions. Do not silently substitute the statutory wording.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The power to allow alternative calculation is accurately quoted, but innovative design alone does not establish entitlement. Official VEKA guidance describes an approval procedure with additional eligibility requirements and application timing; art. 11.1.8 §1 supplies the deadline context.",
+          "proposedCorrection": "Separate the delegation from the implementing eligibility/approval procedure; verify ministerial decree of 28 December 2018 arts. 64–65, Energiebesluit and current art. 11.1.8 §1 before using this as an operational rule.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The mandatory government methodology, optional alternative method and optional deadline derogation are distinct legal acts.",
+          "proposedCorrection": "Retain as a bounded reference or split if separately operationalised.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EU successor primary-source binding and complete Flemish implementation/transitional chain not completed; current Codex and EUR-Lex consulted, VEKA guidance corroborates procedure."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-019a77dd-79b3-484e-91dd-b17b8a074d06",
+      "inputSha256": "bb83ed1273d478307f3a7ffe47f7691e3c47438ed182660c86109a4cf78012ea",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The statutory wording accurately delegates requirements to the Flemish Government; it does not itself fix any EPB threshold or impose a universal contractor obligation.",
+          "proposedCorrection": "Retain the rejected reference as restricted context; link actual implementing conditions when separately verified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Distinguish a wholly permit-exempt project from individually exempt works within an otherwise EPB-covered project. Official EPB-pedia confirms the latter can fall within the total works.",
+          "proposedCorrection": "Record the distinction and bind the actual implementing provision and exemption conditions before giving project-specific advice.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current Energiebesluit rules, VCRO arts. 4.2.1/4.2.2 and project-specific exemptions not independently verified in full."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-9972e52d-3d6c-4c75-9e44-4c104986450e",
+      "inputSha256": "ad04bd56961a7f89391b604e250754a3c9d7fdd322cb7963850112bcfd939a97",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 11/1.1.1 §4 is a discretionary technical standard-setting power, not a technical specification or a direct duty on every installer.",
+          "proposedCorrection": "Retain as restricted contextual reference; actual technical requirements belong to the relevant implementing rules.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Paragraphs 1–3 distinguish building and parking categories and allow exceptions; the responsible person is determined separately. Government guidance identifies the owner or relevant right-holder, not universally the installer.",
+          "proposedCorrection": "Cross-reference the applicable Energiebesluit provisions, building category, permit date, exemptions and AREI separately; do not infer applicability from §4 alone.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ece2138c7fba1978dc5c6c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c1666eff56d1bbe1a20e1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current detailed charging-infrastructure implementing provisions and AREI technical rules not comprehensively verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-42f9a694-b225-4a23-a74e-fd06fcb02bfb",
+      "inputSha256": "cc3a54f9ab1224372834d7ca7b1f8792d11e6c5abd8d605e5147590a472ef14d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The formula itself matches annex part 2 §2.7.11: declared less observed dimensionless efficiency multiplied by declared gross floor area. It is an enforcement calculation for inaccurate EPB reporting, not an installer efficiency target.",
+          "proposedCorrection": "Retain restricted technical context. Do not interpret the formula as a monetary fine or installer obligation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "explanation": "Current art. 13.4.7 §1, 25° links the deviation to a fine with a specific cap; the parent article was amended effective 21 March 2026. The narrow claim correctly says deviation is not the fine but does not bind that parent context.",
+          "proposedCorrection": "Link the current parent provision and distinguish the reporter penalty from declarant non-compliance under part 1; retain caps and time conditions in the penalty record.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53ef370658e8681c41bc845a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and transitional applicability of the 2026 parent enforcement amendment, together with independent technical verification of the full penalty context, not completed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-b93525b3-a0bc-44a7-891a-c26d8455f3c1",
+      "inputSha256": "b24d70e490768f61c6125c3a348ebcfa2b24a42221eb1aa4639f1869bbbd31af",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8"],
+          "explanation": "The source itself switches between supply and exhaust wording in §2.4.3; the current official Codex HTML repeats that wording. The heading and variables support exhaust but a legal/technical reviewer must resolve the apparent internal drafting inconsistency before executable use.",
+          "proposedCorrection": "Check authentic publication, amendment/erratum and authoritative technical interpretation; retain the discrepancy as unresolved rather than silently normalising.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e16", "e17", "e18", "e19", "e20", "e21"],
+          "explanation": "The action only refers generically to room-selection exceptions and does not expressly exclude adjustable transfer openings, distinguish door-gap pressure alternatives, or state the residential room and adjacency exception. Those facts change the calculated result.",
+          "proposedCorrection": "Make each exclusion, door-gap rule and room-specific branch explicit and independently test boundary scenarios.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7", "e8", "e10", "e11", "e21"],
+          "explanation": "Deviation calculation, measurement/selection of exhaust devices, duct minimum and room exceptions are separate logic components.",
+          "proposedCorrection": "Separate calculation from input-selection rules or use explicit dependencies; no operational use until ambiguity resolved.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d084547c0ac56381162fe3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe6395be419e2e5ca84d71dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette layout, any correction of the source wording and authoritative technical interpretation of the supply/exhaust discrepancy remain unverified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-294a2dcf-b8c9-44f0-81d0-77d24e5787ae",
+      "inputSha256": "f7544841d407202603800a945026175b3cbfc43051ecfa84619907fffdd8b0f2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e3", "e9", "e10", "e11"],
+          "explanation": "Annex part 2 §§2.1.2 and 2.1.3 cover separate K-level reporting corrections and building-junction control calculations. The current record combines allocation, area correction, boundary correction and default-value treatment.",
+          "proposedCorrection": "Split multi-unit allocation and correction of K inputs from the building-junction calculation; bind dependencies and preserve original ID/history.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e7", "e8"],
+          "explanation": "The pro-rata rule is triggered by observed K-level exceeding declared K-level, and excludes adjacent unheated rooms and common parts from the EPB-unit allocation. The structured condition does not state the direction of the K deviation or those exclusions explicitly.",
+          "proposedCorrection": "Represent the trigger, eligible units and denominator (total observed loss area less common-part loss area); preserve W/K and verify mathematical layout.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2a362024e5a3027fd87faa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete technical definition and calculation of junction defaults, authentic mathematical layout and current parent-penalty/transitional context not independently verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-119de7ef-edb0-4bba-b3e9-c9c699f8fc93",
+      "inputSha256": "f785af3c3460c64886e3a8da3180910115aeba1fdb03b2d8043863dbe402509c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The ban on commercial proposals is correctly quoted. Article 11.1.6/1 §1 starts with the appointment of a reporter for works subject to art. 11.1.1 §1; the structured record only states contact with the declarant and omits the statutory scenario.",
+          "proposedCorrection": "Bind the first sentence of §1 and explicitly restrict the proposition to the covered EPB reporting role and contact context.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The same paragraph independently bars combining the reporter role with contractor work or any activity in service of a contracting company, directly or indirectly. Paragraph 2 requires independent nonbinding technical advice in the stated situation; that is not a forbidden commercial offer.",
+          "proposedCorrection": "Cross-reference these distinct obligations without conflating them with the narrower commercial-proposal prohibition.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full recognition implementation, exceptions and current authentic amendment chain not exhaustively examined."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-aa3b3147-055a-469b-85b9-7ab4f0e03ad6",
+      "inputSha256": "34e3257a3c6a0a7f755d61fbcccc0c77b1fd00811f5a4d8ef6a36d02ccfb95e6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The diploma condition attaches to the individual who acts as an EPB reporter, including the qualifying manager, director or employee of a legal person. It is not a generic construction worker qualification.",
+          "proposedCorrection": "Retain restricted contextual knowledge of reporter recognition; verify actual applicability to any specialised reporter scenario.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e8", "e9"],
+          "explanation": "Point 7 is expressly represented by an ellipsis in both the archived passage and current Codex, not an unseen listed diploma. Do not infer the existence of an omitted qualification.",
+          "proposedCorrection": "Clarify that the consolidated point is an ellipsis; consult historical amendment only if historical entitlement matters.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e19"],
+          "explanation": "A qualifying diploma is only one part of recognition. Official VEKA guidance also requires training, exam and ongoing conditions; art. 10.1.3 allows delegated recognised qualifications and independence conditions.",
+          "proposedCorrection": "Keep the narrow diploma criterion separate from full recognition, verify current qualification equivalence and delegated conditions before onboarding a reporter.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2a7d9c97fd201e67b1907c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current recognition implementing rules, equivalence decisions and historical amendment removing point 7 not reviewed exhaustively."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-7eaa04e3-ff32-4232-9946-605172e05bd7",
+      "inputSha256": "2bf945f84239b05b738516d82f9f95729e2c2321528d9958d3741c5361b7a1e5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e11", "e15", "e19"],
+          "explanation": "The gross-area underreporting direction for direct electric heating/water heating and the net-area over-discrepancy direction for four distinct system groups use different inputs and conditions.",
+          "proposedCorrection": "Split gross and net area branches, then retain system-specific definitions/links; do not treat all as one generic area calculation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e6", "e19", "e21", "e22"],
+          "explanation": "For lighting, the relevant net floor area is the room where the maximum equivalent specific installed power is exceeded, not simply a generic served area. Heating, cooling and ventilation use system-specific served areas.",
+          "proposedCorrection": "Represent the lighting condition and each system definition explicitly; retain the strict >5% threshold and direction, with exact 5% not triggering this deviation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2", "e6"],
+          "explanation": "The calculation is an enforcement deviation, not an installation requirement or fine itself; current art. 13.4.7 §1, 19° provides separate penalty and cap.",
+          "proposedCorrection": "Bind the current parent provision and note that monetary penalties, cumulation and procedural conditions are distinct.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53ef370658e8681c41bc845a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-791d3810c9b2ef9d3faff237",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic formula layout, current parent enforcement context and technical definition dependencies not completely verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    },
+    {
+      "propositionId": "lk-bf65dc14-4a63-4c11-b974-b3abdc5e87f5",
+      "inputSha256": "c9537a035e5db8df04587636a5aac832b4cf566b31802b61f471875c4454c901",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 11.1.3 grants government power to set a renewable minimum for new buildings and major renovations. The provision does not itself specify the quantity or universal contractor duty.",
+          "proposedCorrection": "Retain restricted contextual reference; the applicable implementing requirements belong to a separate date- and building-specific rule.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Current VEKA guidance differentiates requirements by application date and renovation/building category; a numerical minimum or alternate compliance route cannot be inferred from this delegation alone.",
+          "proposedCorrection": "Verify current Energiebesluit conditions and transitional rules for the specific permit year before any operational claim.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95fcd55aa066ad48c1b4f0ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete date-specific implementing measures, exemptions and transition rules not reviewed exhaustively."
+      ],
+      "dependencyDigests": {},
+      "notes": "Read original archived quotations and relevant surrounding passages in blind bundle; compared current official Codex https://codex.vlaanderen.be/Portals/Codex/documenten/1018092.html and applicable official guidance. This is a bounded reassessment, not a PASS or reversal of rejection. No other review notes read for these digests."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "LR7-D ten rejected P2 EPB propositions. Archived source and relevant provisions read; deterministic validation request fr-3b4e89c1-24cf-4cb0-9da2-7438ea621004 passed all ten. Official EU successor reference: https://eur-lex.europa.eu/eli/dir/2024/1275/oj (repeal provision; verify binding article numbering against the official version). Official guidance: https://www.vlaanderen.be/epb-pedia/rekenmethode/gelijkwaardigheid/innovatieve-gebouwen ; https://www.vlaanderen.be/epb-pedia/epb-plichtig-toepassing-en-eisen/wijzigingen-en-regularisaties/vergunde-werken ; https://www.vlaanderen.be/mobiliteit-en-openbare-werken/auto-en-motor/milieuvriendelijke-voertuigen/een-elektrische-wagen-laden/verplichtingen-voor-laadpunten-bij-parkings ; https://www.vlaanderen.be/epb-pedia/werken-als-verslaggever/erkenningsvoorwaarden-voor-verslaggever ; https://www.vlaanderen.be/epb-pedia/epb-plichtig-toepassing-en-eisen/epb-eisen/verplicht-aandeel-hernieuwbare-energie/hernieuwbare-energie-overzicht-van-de-eisen-huidig . External guidance not substituted for binding legislation. Preserve original rejections and all unread-source limitations."
+}
