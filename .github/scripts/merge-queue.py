@@ -162,6 +162,11 @@ def ci_state(runs, head, branch):
                 and r["event"] in {"pull_request", "workflow_dispatch"}]
     if not relevant:
         return "missing"
+    # GitHub keeps expecting the required check while the latest pull_request run of the
+    # head is held for approval, even when a dispatched run passed (#270, 14 Dec 2026).
+    pull = [r for r in relevant if r["event"] == "pull_request"]
+    if pull and max(pull, key=lambda r: (r["created_at"], r["id"])).get("conclusion") == "action_required":
+        return "held"
     latest = max(relevant, key=lambda r: (r["created_at"], r["id"]))
     if latest.get("conclusion") == "action_required":
         return "held"
@@ -277,7 +282,7 @@ def factory_sync(pr, publication, base, enabled):
             if error.code != 404:
                 raise
             api("POST", "/git/refs", {"ref": f"refs/heads/{FACTORY_BRANCH}", "sha": base})
-            now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         body = json.dumps(sync_request(publication, rid, base, now), indent=2).encode() + b"\n"
         api("PUT", f"/contents/{path}", {"message": f"Merge queue: publish.sync for {publication}",
                                          "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
@@ -330,11 +335,29 @@ def consider(pr, owner, owner_token, enabled, busy):
         mark(pr, "queue:waiting", "Mergeability not confirmed", enabled)
         return "skip"
     state = ci_state(ci_runs(head), head, branch)
-    if state in {"missing", "held"}:
+    if state == "held":
+        # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
+        # repository branches only (forks were refused above); approving grants nothing the
+        # pusher lacks, and the merge-queue environment never reaches these runs.
+        if not enabled:
+            mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
+            return "busy"
+        try:
+            for run in api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
+                    "workflow_runs"]:
+                if run["head_sha"] == head and run["head_branch"] == branch and run["event"] == "pull_request":
+                    api("POST", f"/actions/runs/{run['id']}/approve")
+        except urllib.error.HTTPError as error:
+            mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
+                                      "approve the workflow runs on the PR", enabled)
+            return "skip"
+        mark(pr, "queue:waiting", "Approved the held CI runs; waiting for CI", enabled)
+        return "busy"
+    if state == "missing":
         # Same-repository branches only (forks were refused above): whoever pushed the branch
         # already has write access, so a dispatched run grants nothing new. The merge-queue
         # environment and its App key are restricted to main and never reach this run.
-        mark(pr, "queue:waiting", f"CI {state}; dispatching CI on the branch head", enabled)
+        mark(pr, "queue:waiting", "CI missing; dispatching CI on the branch head", enabled)
         if enabled:
             dispatch_ci(branch)
         return "busy"
@@ -411,6 +434,7 @@ def main():
     # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
     if enabled and not ci_runs(main_sha()):
         dispatch_ci("main")
+        request_followup(enabled)
     busy, failures = False, 0
     for item in candidates(pages("/pulls?state=open&base=main")):
         number = item["number"]
@@ -427,9 +451,21 @@ def main():
             continue
         if outcome == "merged":
             # At most one merge per sweep; recompute main on the next sweep.
+            request_followup(enabled)
             return 0
         busy = busy or outcome == "busy"
+    if busy:
+        request_followup(enabled)
     return 1 if failures else 0
+
+
+def request_followup(enabled):
+    """Ask the workflow to wake the queue again soon. GitHub's schedule is best effort and
+    CI runs started with the workflow token trigger no workflow_run, so work in flight
+    (CI running, a Factory sync, a fresh merge) would otherwise wait for a late cron."""
+    if enabled and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write("followup=true\n")
 
 
 if __name__ == "__main__":
