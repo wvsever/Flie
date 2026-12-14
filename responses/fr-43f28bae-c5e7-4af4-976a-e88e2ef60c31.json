@@ -1,0 +1,4270 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T16:49:04Z",
+  "executorCommit": "870729248b88fb40ea8223980031d27576fe5d52",
+  "requestCommit": "9b04011c1e6c6e583488cab16a18d0941d8e09e2",
+  "runAttempt": "1",
+  "runId": "49339213707",
+  "startedAt": "2026-12-14T16:48:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-43f28bae-c5e7-4af4-976a-e88e2ef60c31",
+ "requestSha256": "5a2714d460c9c1614c1106dc3b6713ea37ce6360e3c7b282eb729aa976840e90",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 3238,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f3",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f4",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-gpsr-fin-a: SPLIT with 1 open material finding(s)",
+     "Opus run-lr5-opus-gpsr-fin-b: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0003a711-91dd-4d16-91db-ebebeb2476a0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0072f1ca-a56a-49c7-a17d-b0a4f136dc88",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00aad776-3a1a-43c2-b588-30e70139cd08",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00b63d79-caa6-485a-a2cf-d518d1bc842d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4719a1ed67840d5d07e27303-INITIAL_REVIEW-run-lr5-opus-r25-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-4d521a4f8f15af59b25450dc-FINAL_REVIEW-run-lr5-opus-fullctx-w5p53-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00f50b69-98a6-436a-ae73-c3bbc167de0e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-012f3666-1a8b-4ede-b652-bfac6ad3360c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-01595f6c-06c7-4e49-8c6b-c4f72997d6b9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-f44988a9ad65d082903ae6de-INITIAL_REVIEW-run-lr5-opus-n13-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f44988a9ad65d082903ae6de-INITIAL_REVIEW-run-lr5-opus-n13-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-017aaee7-dbd6-45d5-86a8-58ba02875f4a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-01ccaee2-8800-4514-92e7-5422b6920a2f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-01d082d6-267c-4c42-9c57-a0dc5d7b3d49",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-01d1e553-8c05-4534-b4a5-2415e51cf5a6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-01eeb078-a384-4b05-b058-91b4961e1e67",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-020cdcb6-e8f2-4397-b781-e212327b8346",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-021841b3-b280-41bf-a585-b52795f6cd1c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-3e7a22d1863313ef0dff4aa8-INITIAL_REVIEW-run-lr5-opus-r92-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-021bdd9d-86ad-4c09-98bd-d284b15f484f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-6295b1cadf3ddf3c5d1fd291-INITIAL_REVIEW-run-lr5-opus-r89-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": [
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-74ae4506d45289dfc7db2306-FINAL_REVIEW-run-lr5-opus-w3-finF4-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0271c6df-04f6-4219-82e5-e9bf71922bf7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-875d7685fb1288f07c13934b-INITIAL_REVIEW-run-lr5-opus-n47-a.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-069bb620e13e32b1c114f41b-FINAL_REVIEW-run-lr5-opus-fullctx-w1p01-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-069bb620e13e32b1c114f41b-FINAL_REVIEW-run-lr5-opus-fullctx-w1p01-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-02e5c0de-3190-48c0-a1ce-fd436148e27a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-b18d3f6f428fb613ef84b00c-FINAL_REVIEW-run-lr5-opus-b18d-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-b18d3f6f428fb613ef84b00c-FINAL_REVIEW-run-lr5-opus-b18d-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-030d6808-eb3e-4e6d-b681-86201c0065db",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-03457308-3e95-4256-86b9-7162b3060927",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-034c640c-bef9-4e25-9bad-abce8ba6ad13",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0398cacc-5802-4960-892e-c7904b2fd767",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-550d457e342a27c0bf7fbc60-FINAL_REVIEW-run-lr5-opus-w2-finF1-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-220b7786661607f72ac8cb74-INITIAL_REVIEW-run-lr5-opus-n29-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-7bcddf2ae32c2e9a1f70c9f9-FINAL_REVIEW-run-lr5-opus-fullctx-w2p22-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-03df5a3f-6303-4628-8b26-47e441be332f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-10744219928e66e6a8b66ae5-INITIAL_REVIEW-run-lr5-opus-1074-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-10744219928e66e6a8b66ae5-INITIAL_REVIEW-run-lr5-opus-1074-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-10744219928e66e6a8b66ae5-INITIAL_REVIEW-run-lr5-opus-1074-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-36d12dd0cf726f83bfec7959-INITIAL_REVIEW-run-lr5-opus-36d1-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-36d12dd0cf726f83bfec7959-INITIAL_REVIEW-run-lr5-opus-36d1-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-36d12dd0cf726f83bfec7959-INITIAL_REVIEW-run-lr5-opus-36d1-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-36d12dd0cf726f83bfec7959-INITIAL_REVIEW-run-lr5-opus-36d1-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-a4967f8b1d6a749298f0adf2-FINAL_REVIEW-run-lr5-opus-spot-36d12dd0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-a4967f8b1d6a749298f0adf2-FINAL_REVIEW-run-lr5-opus-spot-36d12dd0-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-042bdc67-3661-43d1-91a6-9181240af3f3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-b59955bc8e217a167dafd535-FINAL_REVIEW-run-lr5-opus-b599-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-f7a676fb188adfa1f9732fd2-FINAL_REVIEW-run-lr5-opus-fullctx-w8p91-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-47e8b52d672ad8f96b319e15-INITIAL_REVIEW-run-lr5-opus-r37-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-96e7a55074d53056f6a0a6ec-FINAL_REVIEW-run-lr5-opus-fullctx-w1p08-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0441d431-ac3f-4106-88b9-5710788cd5b3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-dfc7af1ed4f922354ff329c7-INITIAL_REVIEW-run-lr5-opus-w1-dfc7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-dfc7af1ed4f922354ff329c7-INITIAL_REVIEW-run-lr5-opus-w1-dfc7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0449aa30-2e2b-4a11-9fec-35d0a74d18ad",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-6b3b828cb8e021be762e747d-INITIAL_REVIEW-run-lr5-opus-w2-6b3b-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-6b3b828cb8e021be762e747d-INITIAL_REVIEW-run-lr5-opus-w2-6b3b-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-04523751-5894-47a2-b9ed-f4882673993e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-e17b9b4c9998e2331430d976-INITIAL_REVIEW-run-lr5-opus-r13-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-04559dc2-1b22-4905-9e33-2eeda0221d35",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-a.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f2",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f3",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-w1-ca34-a: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-04bd344e-be10-4605-959a-2175a960d902",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-04d6f150-79c4-439e-beda-f3322143847b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4da97a7601c739e3652718b6-FINAL_REVIEW-run-lr5-opus-fullctx-w7p72-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-4da97a7601c739e3652718b6-FINAL_REVIEW-run-lr5-opus-fullctx-w7p72-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-04ed0e39-fbf6-49f3-8e99-9a749f069387",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-f9beecb6af4ec3415e54d3c9-FINAL_REVIEW-run-lr5-opus-w4-rr2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-f9beecb6af4ec3415e54d3c9-FINAL_REVIEW-run-lr5-opus-w4-rr2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-81d8dc068db206b73fb5248f-FINAL_REVIEW-run-lr5-opus-fullctx-w7fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0558e72e-2d66-410d-a1da-62e6d02c86f1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0580c936-4ac0-4f5c-b8c7-36d7e9934e96",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-f44988a9ad65d082903ae6de-INITIAL_REVIEW-run-lr5-opus-n13-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f1",
+      "result": "lp-f44988a9ad65d082903ae6de-INITIAL_REVIEW-run-lr5-opus-n13-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-05976d4a-d82e-4fa0-b3f1-6109f75a474a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-05ced5ff-a279-4e80-94a2-ef5cfd722cf1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-05d3cb71-2149-4869-a045-a379854792ff",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-05d437e1-cc45-4f66-b178-1580205c754c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-05fa116e-3194-4051-a634-b02ab553cb53",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06028ed3-7348-42f0-bd77-b0923562beae",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "AUTHORITY",
+      "finding": "f1",
+      "result": "lp-a0121c220448e197599cd33d-INITIAL_REVIEW-run-lr5-opus-a012-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f1",
+      "result": "lp-a0121c220448e197599cd33d-INITIAL_REVIEW-run-lr5-opus-a012-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d97825ac339ce62869c5c704-FINAL_REVIEW-run-lr5-opus-spot2-a0121c22-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0602dc92-17be-460f-8854-f7408f3052c4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-2da5169ddd688dc4031b3a4e-INITIAL_REVIEW-run-lr5-opus-r83-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-06116ccd-4c63-45b6-a713-6ced03e0113a",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-065097bf-9f3f-43ce-acb5-ca36382dd900",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06568953-81fa-433e-a50f-d0e96f0af424",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06622683-8fe8-435f-9497-52d3f0bf22d9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-c4307d20e1e561083232f4e0-FINAL_REVIEW-run-fin-fable-c4307d20-7a4d.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06cf2b14-2d3a-488d-a90b-e5e403a4812d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-675650b7abfef936161f0e64-INITIAL_REVIEW-run-lr5-opus-6756-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-675650b7abfef936161f0e64-INITIAL_REVIEW-run-lr5-opus-6756-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06dcbc67-54ba-4c67-bff5-e5abfce56883",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-25c47cba7182998c788e8067-FINAL_REVIEW-run-lr5-opus-fullctx-w1p06-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06fb7ff5-6abb-43d3-a52f-6e9fe93c9496",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-07072692-523a-4e06-b749-a34be7e14a85",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-077899a7-dee1-4cd0-a5bf-de027c56ea6e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-299a4c063661aa0f8ff9b136-INITIAL_REVIEW-run-lr5-opus-n34-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0779cf71-3265-4015-9623-866e26f582de",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-375792035f2cfa0d87f24cd9-INITIAL_REVIEW-run-58c3ceb4-4c77-4be0-a066-06bc57c73d7e.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-375792035f2cfa0d87f24cd9-INITIAL_REVIEW-run-58c3ceb4-4c77-4be0-a066-06bc57c73d7e.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-375792035f2cfa0d87f24cd9-INITIAL_REVIEW-run-58c3ceb4-4c77-4be0-a066-06bc57c73d7e.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-375792035f2cfa0d87f24cd9-INITIAL_REVIEW-run-c16a915d-301a-4c13-a012-5d7dd3fea3a8.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-375792035f2cfa0d87f24cd9-INITIAL_REVIEW-run-c16a915d-301a-4c13-a012-5d7dd3fea3a8.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-eb0bc022a897c77a0e7e138b-FINAL_REVIEW-run-lr5-opus-fullctx-w7p77-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0785a505-3094-4340-92d2-c7e59897953d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-b931d1fe5142c6859b72a9c8-FINAL_REVIEW-run-lr5-opus-w3-finF1-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-b931d1fe5142c6859b72a9c8-FINAL_REVIEW-run-lr5-opus-w3-finF1-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-07d042c8-9ab0-43dc-ba51-e224fb7afa8e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-07e85093-fcf1-4d76-a40d-89dca013610e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-830c134b183acdbaf8a10cbe-FINAL_REVIEW-run-lr5-opus-w2-finF2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-07f5495b-721d-4cfd-8f84-aa61708acfed",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-ca9b294ecdaa81bb710e3227-INITIAL_REVIEW-run-lr5-opus-ca9b-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-ca9b294ecdaa81bb710e3227-INITIAL_REVIEW-run-lr5-opus-ca9b-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f2",
+      "result": "lp-ca9b294ecdaa81bb710e3227-INITIAL_REVIEW-run-lr5-opus-ca9b-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0851aac6-c506-487d-bf36-f503d7821adf",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+    "lifecycle": "HISTORICAL",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle HISTORICAL"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-08a92606-5648-4f8a-9d6f-f45694b72200",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-f85ab36e8622fc60101042e9-FINAL_REVIEW-run-lr5-opus-w3-finF2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f85ab36e8622fc60101042e9-FINAL_REVIEW-run-lr5-opus-w3-finF2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-092a37fd-953c-44e3-9bc1-cbb80ca68b6f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-438db7628bec4f049307a330-INITIAL_REVIEW-run-lr5-opus-438d-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-063cdec900fab02cfa6408f0-FINAL_REVIEW-run-lr5-opus-fullctx-w2p23-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-063cdec900fab02cfa6408f0-FINAL_REVIEW-run-lr5-opus-fullctx-w2p23-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-220b7786661607f72ac8cb74-INITIAL_REVIEW-run-lr5-opus-n29-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-220b7786661607f72ac8cb74-INITIAL_REVIEW-run-lr5-opus-n29-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-09a5383a-cda6-4f87-96c4-98c2b6022850",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f3",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f4",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-gpsr-fin-a: SPLIT with 1 open material finding(s)",
+     "Opus run-lr5-opus-gpsr-fin-b: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-a1b6d251a681a45fbcd46c17-INITIAL_REVIEW-run-lr5-opus-r62-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f2",
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f2",
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f3",
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Opus run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875: SPLIT with 1 open material finding(s)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-20722b6b35f076577557ca5e-FINAL_REVIEW-run-lr5-opus-fullctx-w7p75-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-e9ee93a245fe797d352ab9f4-INITIAL_REVIEW-run-lr5-opus-r29-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0a70e30b-8d2a-43a2-93ac-f3c48cd0979b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0a89f633-336a-4599-b2ab-2599b32dfd97",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0a960278-e03e-40bf-b1be-f538ef987416",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0ac401d0-cad6-48d7-9e97-6e86fc4b7769",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b368dc0-484d-4dcb-b7a1-ec681cc72079",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b3eabc5-2d86-477b-baf5-c404c5b473dc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b410ead-f5eb-43e2-b75e-7a0a378fbfca",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-df5c0bcc64afb62d6058ce74-INITIAL_REVIEW-run-3c2b0c3d-f45c-4d1d-bc5e-09d2e78ba05e.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-df5c0bcc64afb62d6058ce74-INITIAL_REVIEW-run-3c2b0c3d-f45c-4d1d-bc5e-09d2e78ba05e.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f3",
+      "result": "lp-df5c0bcc64afb62d6058ce74-INITIAL_REVIEW-run-3c2b0c3d-f45c-4d1d-bc5e-09d2e78ba05e.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f4",
+      "result": "lp-df5c0bcc64afb62d6058ce74-INITIAL_REVIEW-run-3c2b0c3d-f45c-4d1d-bc5e-09d2e78ba05e.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b610e80-943b-4a63-99c8-f0cfd95cb4c8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b72c0f0-890f-4950-abb2-ea496b4bfc63",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-6b3b828cb8e021be762e747d-INITIAL_REVIEW-run-lr5-opus-w2-6b3b-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-6b3b828cb8e021be762e747d-INITIAL_REVIEW-run-lr5-opus-w2-6b3b-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d9629834337ced9916f504df-FINAL_REVIEW-run-lr5-opus-fullctx-w6p65-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d9629834337ced9916f504df-FINAL_REVIEW-run-lr5-opus-fullctx-w6p65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0bc81173-def5-421b-a095-a279504447f4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f3",
+      "result": "lp-54f79ecdd2b6cbb274a8ddab-INITIAL_REVIEW-run-lr5-opus-w1-54f7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-67c29b922d72014004307fc3-INITIAL_REVIEW-run-lr5-opus-r88-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-830c134b183acdbaf8a10cbe-FINAL_REVIEW-run-lr5-opus-w2-finF2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-830c134b183acdbaf8a10cbe-FINAL_REVIEW-run-lr5-opus-w2-finF2-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-830c134b183acdbaf8a10cbe-FINAL_REVIEW-run-lr5-opus-w2-finF2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-7045fc4a239ad46f81b4370a-INITIAL_REVIEW-run-lr5-opus-r79-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-dd83ad549c0128437080bd4b-FINAL_REVIEW-run-lr5-opus-spot2-7045fc4a-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-dd83ad549c0128437080bd4b-FINAL_REVIEW-run-lr5-opus-spot2-7045fc4a-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0c189256-cd1e-469b-989d-e667ebd481ed",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-7e9aa120c9d502ed50ef15ae-FINAL_REVIEW-run-fin-fable-7e9aa120-b3a6.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0c7c8c6f-773b-4d1b-b073-f89c86892b2c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-85e3587ca2fd23ed1195ac5d-INITIAL_REVIEW-run-lr5-opus-p102-a.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0cf5b9fc-8893-47ee-9453-cc79cd861603",
+    "lifecycle": "HISTORICAL",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle HISTORICAL"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0d5d26f8-c107-4a13-a7c5-77442d2e64d0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0d5fa656-2cbc-4d84-8a74-4aa6e8160d7d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0d8c6b51-09f7-482a-a25d-91b728be43f0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-aef28cdbb564cd0b151509c9-FINAL_REVIEW-run-lr5-opus-spot2-12560a54-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-aef28cdbb564cd0b151509c9-FINAL_REVIEW-run-lr5-opus-spot2-12560a54-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-8af1d4eb2dc421a1edc7eae0-FINAL_REVIEW-run-lr5-opus-fullctx-w1p05-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f1",
+      "result": "lp-8f718259585129eacf873272-INITIAL_REVIEW-run-lr5-opus-n10-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0e6ad764-6242-4598-99ea-52cab5addb45",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0ee34613-8427-48ba-ae0b-81862d433e75",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-8f718259585129eacf873272-INITIAL_REVIEW-run-lr5-opus-n10-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0f4cdebe-8a22-4955-8226-21d8258280b7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-8ccb31e66ff8d5701d41ad12-INITIAL_REVIEW-run-lr5-opus-r15-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0f7f8acd-f12d-4440-b129-834dd5e1dc25",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-438db7628bec4f049307a330-INITIAL_REVIEW-run-lr5-opus-438d-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0fb3477e-1155-485b-aac4-057b328f258f",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-ca343eeac825b97c7d014882-INITIAL_REVIEW-run-lr5-opus-w1-ca34-a.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-100b766f-8a76-4127-8099-a83883f2299d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-108078b3-fac7-4d31-a02e-d41ebea25fdf",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-109ac083-a305-425a-a366-743a8d0f4081",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-8486916e33f30f0ec4b1ff61-INITIAL_REVIEW-run-lr5-opus-8486-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-8486916e33f30f0ec4b1ff61-INITIAL_REVIEW-run-lr5-opus-8486-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-11177a4b-92b9-4ac8-8d68-ce708e0aed9d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-02134273e517dfde6417e8a9-FINAL_REVIEW-run-lr5-opus-fullctx-w3p27-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-02134273e517dfde6417e8a9-FINAL_REVIEW-run-lr5-opus-fullctx-w3p27-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-299a4c063661aa0f8ff9b136-INITIAL_REVIEW-run-lr5-opus-n34-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-299a4c063661aa0f8ff9b136-INITIAL_REVIEW-run-lr5-opus-n34-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-118ac8a1-9d76-4463-944f-abb3d7fa735f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-3bf864d0abd4faffd9d6e02d-INITIAL_REVIEW-run-lr5-opus-r32-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-a17d37432162b5d0e53abc8f-FINAL_REVIEW-run-lr5-opus-fullctx-w6p70-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-11f7fa4a-050f-4528-a949-15d338adf9cb",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-74eaee39be98c4f4cb1508f1-FINAL_REVIEW-run-lr5-opus-spot2-a589fe7e-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-74eaee39be98c4f4cb1508f1-FINAL_REVIEW-run-lr5-opus-spot2-a589fe7e-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-d9629834337ced9916f504df-FINAL_REVIEW-run-lr5-opus-fullctx-w6p65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-121ae916-3334-48d7-bfa4-7f65469b22a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-97ba0a3d-083a-481e-84d5-29c20dd2c844.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f2",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-97ba0a3d-083a-481e-84d5-29c20dd2c844.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f3",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-97ba0a3d-083a-481e-84d5-29c20dd2c844.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f4",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-97ba0a3d-083a-481e-84d5-29c20dd2c844.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-fdb7c6f1-3775-4251-8ab6-20f58dd86aaf.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-c4307d20e1e561083232f4e0-INITIAL_REVIEW-run-fdb7c6f1-3775-4251-8ab6-20f58dd86aaf.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Fable run-97ba0a3d-083a-481e-84d5-29c20dd2c844: SPLIT with 1 open material finding(s)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1240fad8-feaa-4723-9656-4d4d684df986",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-8f70c80444ed7189f7b8eefb-FINAL_REVIEW-run-lr5-opus-p116-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-8f70c80444ed7189f7b8eefb-FINAL_REVIEW-run-lr5-opus-p116-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f2",
+      "result": "lp-8f70c80444ed7189f7b8eefb-FINAL_REVIEW-run-lr5-opus-p116-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-125c40eb-b386-405a-9584-104d13e65065",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-ca517a059cc11b9ff83d0fda-FINAL_REVIEW-run-lr5-opus-spot-fin3-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-779e7fd39232dc7f4c275290-INITIAL_REVIEW-run-lr5-opus-r63-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-779e7fd39232dc7f4c275290-INITIAL_REVIEW-run-lr5-opus-r63-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-12652118-1aff-4fa8-9e1b-4f04c856b794",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": [
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-dfe4663dc702360c092a165a-FINAL_REVIEW-run-lr5-opus-spot-44776aec-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-dfe4663dc702360c092a165a-FINAL_REVIEW-run-lr5-opus-spot-44776aec-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-12876869-2618-4a65-aa22-7713c85a11f2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-12c0618a-796c-41e1-ab13-be9ff7674e12",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-133d59f1-62ad-4916-9fea-162b34de40c2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-18cdf44170ef5fceb56d5be9-FINAL_REVIEW-run-lr5-opus-fullctx-w7p81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-13632503-244f-46d4-846c-91f7e6b62084",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-13b1c926-bba4-4a4f-a08b-6c931c884baa",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-13f33fdc-3eba-49c4-aeeb-a0848542bcbb",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-13f83b20-7a98-4a63-a650-fdba87fe650d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-14062e7f-e05c-424e-ae14-b3b95c7adb14",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-60984008cdfb63eff0a2ea0c-INITIAL_REVIEW-run-lr5-opus-r7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-60984008cdfb63eff0a2ea0c-INITIAL_REVIEW-run-lr5-opus-r7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-14553973-172a-405f-8052-d792e3b71d08",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-04b16a22434df5abab2fc7db-FINAL_REVIEW-run-lr5-opus-fullctx-w2p17-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "AUTHORITY",
+      "finding": "f1",
+      "result": "lp-259747fbef52ab201ca9d6cd-INITIAL_REVIEW-run-lr5-opus-n22-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-259747fbef52ab201ca9d6cd-INITIAL_REVIEW-run-lr5-opus-n22-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-259747fbef52ab201ca9d6cd-INITIAL_REVIEW-run-lr5-opus-n22-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-1469fa6f-c39b-44ec-a482-bf17205865ee",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-2b9a015a6c5f9100476f5c2b-INITIAL_REVIEW-run-lr5-opus-2b9a-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-2b9a015a6c5f9100476f5c2b-INITIAL_REVIEW-run-lr5-opus-2b9a-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1496ae6b-3eb7-4a2f-98ef-ce9afb892b0b",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-14a97316-9355-43da-8d01-170daf9fd85a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-d80b8731159b31b8c9034de7-FINAL_REVIEW-run-lr5-opus-spot2-cef6440b-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-d80b8731159b31b8c9034de7-FINAL_REVIEW-run-lr5-opus-spot2-cef6440b-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-85f724dace9276bd77da0dd0-INITIAL_REVIEW-run-lr5-opus-n35-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-85f724dace9276bd77da0dd0-INITIAL_REVIEW-run-lr5-opus-n35-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-ac14ab3d627b617919cb98fc-FINAL_REVIEW-run-lr5-opus-fullctx-w3p29-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-a1b6d251a681a45fbcd46c17-INITIAL_REVIEW-run-lr5-opus-r62-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-a1b6d251a681a45fbcd46c17-INITIAL_REVIEW-run-lr5-opus-r62-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-4da97a7601c739e3652718b6-FINAL_REVIEW-run-lr5-opus-fullctx-w7p72-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-4da97a7601c739e3652718b6-FINAL_REVIEW-run-lr5-opus-fullctx-w7p72-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f2",
+      "result": "lp-c695582d0ee222c8f7394ae9-INITIAL_REVIEW-run-lr5-opus-c695-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-c7e40938bf29d8de995f994e-INITIAL_REVIEW-run-lr5-opus-r84-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f3",
+      "result": "lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f4",
+      "result": "lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-v2-20261213: CORRECT with 3 open material finding(s)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-4d394c3ca2ba272038445398-INITIAL_REVIEW-run-lr5-opus-4d39-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-37c355db40375956c3fb0917-INITIAL_REVIEW-run-lr5-opus-37c3-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-d9629834337ced9916f504df-FINAL_REVIEW-run-lr5-opus-fullctx-w6p65-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-d9629834337ced9916f504df-FINAL_REVIEW-run-lr5-opus-fullctx-w6p65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-15866e64-2c30-4afc-839d-72366e2b3635",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-15934573-18dc-469b-a8f9-f0729e81531d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-15a44e4c-c083-4291-b67d-60a442cdf41d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "RELEVANCE",
+      "finding": "f1",
+      "result": "lp-12560a5472e2b9c7b5aad253-INITIAL_REVIEW-run-lr5-opus-n2-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-15dbf51a-9b06-43b8-809e-5c39be5b0916",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-321be8f4d752333dca4772fe-FINAL_REVIEW-run-lr5-opus-fullctx-w4p45-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-321be8f4d752333dca4772fe-FINAL_REVIEW-run-lr5-opus-fullctx-w4p45-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1613e42d-8905-475c-8a15-abc902afe187",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1651a4c6-42e9-4ca3-9d7f-f8ff4b6435d7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-165ff16d-bc12-4516-9835-7966322a51f2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ab14ad4aa24a19495fb0302b-INITIAL_REVIEW-run-lr5-opus-r82-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-ab14ad4aa24a19495fb0302b-INITIAL_REVIEW-run-lr5-opus-r82-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 2386,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+     "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+     "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+     "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+     "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+     "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+     "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+     "lk-cb91a56d-c94c-49b7-8435-434980794716",
+     "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+     "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+     "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+     "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+     "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+     "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+     "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+     "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+     "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+     "lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e",
+     "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+     "lk-e27e32ef-d8a4-48d7-ad97-669173a34162"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-ea7284fb1f90142547409339",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0b854c15-4ac4-4ebc-976f-31588df5be0b",
+     "lk-0e443b7a-a838-49e6-bc39-aef11b96edf0",
+     "lk-8ed02982-9ce2-4a39-8fc7-c392d497b816",
+     "lk-ae0c4bc8-a025-4702-8470-fcfec68322f5",
+     "lk-b6a379b0-eb2e-47df-8de0-b213b58d9dc6",
+     "lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd",
+     "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+     "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+     "lk-e93bac25-ee41-4fca-823f-d263d14c4fde",
+     "lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9",
+     "lk-ee420971-18f2-4316-b777-1be575aa8d5b",
+     "lk-ef3a086a-563d-4c56-a5d2-4463642efaf5",
+     "lk-f07901f4-cd33-49ca-a4f6-964a92526589",
+     "lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853",
+     "lk-f6653f1d-29de-428d-b31f-56057c575e06",
+     "lk-f80c5fb1-8cee-4461-be64-869526d3313d",
+     "lk-f89020c7-0ca1-42de-965b-4dc183b8b4a2",
+     "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+     "lk-fc8470d3-445c-40ab-ad04-af41a2d36a16",
+     "lk-fe3964d1-2b42-46cd-a935-c5e8ba366b4e"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-536e9d555a181fe4e1746a74",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+     "lk-02ac03a7-a9e6-4d9a-aeb8-0ea53d99161f",
+     "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
+     "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+     "lk-20000f1c-4ffe-4f7d-a42f-8f83679af2a8",
+     "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+     "lk-3ddf9ab8-e5b4-4660-aa9e-28b8768b073e",
+     "lk-6253dc63-19ac-4932-a764-d0196ec083a6",
+     "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+     "lk-783f2b62-4941-4511-ad1e-85980b5cb46f",
+     "lk-8652cf55-7bc9-4fd3-a7af-2e8f43ed8be8",
+     "lk-8bb6576f-b951-46df-8d1e-95e647f9642d",
+     "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
+     "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
+     "lk-a67a7e79-18ab-4b84-90b7-ff16961afdae",
+     "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+     "lk-cfbfe2ea-9948-478e-9756-07f9d9106222",
+     "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+     "lk-e71445b9-af84-4c09-9ae4-c15bd8e10b55",
+     "lk-f609458e-9777-4328-9e48-8ac0de0e48f4"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-c73921d659c05a9fcbacb9d7",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+     "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+     "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
+     "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
+     "lk-1464aa10-68ab-4407-8952-221fb8885297",
+     "lk-1bfe0267-d76a-4f32-a836-84054f5bf2e1",
+     "lk-1c56c10c-1a84-4bcf-b455-712f2840d74d",
+     "lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9",
+     "lk-252b781d-e992-47f0-a5d8-201f9ad1a263",
+     "lk-272079a2-7018-435d-83d3-c07b83c3affe",
+     "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9",
+     "lk-39f0b999-7cf9-497e-869b-12b17770078d",
+     "lk-3da13a0c-099f-4b26-89b2-5c2a4006fd92",
+     "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
+     "lk-4d5b82ac-534d-4181-af60-a68009b434b2",
+     "lk-52d6593d-9b7f-4240-98e7-340757f083f1",
+     "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
+     "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
+     "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+     "lk-66823804-3150-4460-9b0c-8e13b858e6f9"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-008f88ebbeb1f52b215d8025",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1",
+     "lk-717a402e-0d99-4892-babf-6faaeb108460",
+     "lk-7b74b769-6d8f-4b83-95ba-0341dd17c20b",
+     "lk-804f0903-4b0e-42ef-95a6-c45529efe058",
+     "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad",
+     "lk-8dbdc1a0-bb51-4252-8787-9b54b655f040",
+     "lk-9227684c-39b8-4a3c-8250-b70f43ada861",
+     "lk-93d0ec9f-e042-44c8-8b2f-f861305f3c77",
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+     "lk-9db3e2db-4232-487c-a2da-6b2cab3605d1",
+     "lk-aec4f73e-f35d-4156-94b4-cc11f86743fa",
+     "lk-b41805ad-658b-48e7-9833-2a7f554db564",
+     "lk-b6328a49-490d-431f-84b7-39466726c698",
+     "lk-b65b87f3-1a92-4099-9191-f7e6df2c5020",
+     "lk-c3acfe3f-c5af-4a23-9299-4e6a274328e9",
+     "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+     "lk-cdb4c753-d822-49eb-856c-689ebf9df9ff",
+     "lk-cf8c6ccb-622e-4ea6-a1dd-349166794efa",
+     "lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483",
+     "lk-de557c70-7e07-4158-83a1-c55b6ebec0b9"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-478ae4baeff53934a30dcf03",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-12408587-962e-4ca1-8bf1-39f9f5f39d2d",
+     "lk-16cc5f78-7f0c-44c9-87e2-77f391f39c91",
+     "lk-1b318abc-476d-4c28-a902-0282c603ec68",
+     "lk-1bb038fa-e822-4352-a57b-f2bc7427ebd2",
+     "lk-3efbdb56-5f90-4baa-ac2f-b08ae1b688ae",
+     "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+     "lk-6ff7b6b8-2504-448e-ace4-a48263d69851",
+     "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+     "lk-8e38aa24-6c90-4263-b3a7-ee04442d472b",
+     "lk-a5d9e936-896b-4368-b21a-0b9ddb38a598",
+     "lk-b274a4e3-922b-4d48-bdec-4021ce266825",
+     "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+     "lk-deb5acad-1ee4-4256-906a-17370f0b9c32",
+     "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+     "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+     "lk-e23a6171-b337-4873-a967-581abc9516aa",
+     "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+     "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+     "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+     "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-d361ed722523969f17636097",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081",
+     "lk-0fe14d8b-0acf-4175-b6b9-23524c64c44e",
+     "lk-1761ec88-5fae-4839-a30b-a4c8fb167fec",
+     "lk-1dd3ba16-2e28-4179-b41f-d13a10535a2a",
+     "lk-32c76dd9-1bb5-4aad-a715-42663af570fe",
+     "lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035",
+     "lk-507778ca-42e4-4900-b1de-a0cce6384acb",
+     "lk-5a15df81-77e4-4258-b70d-6a43778176b4",
+     "lk-77255c5e-829a-4584-860d-03ed29af54b1",
+     "lk-88cd17b8-af1b-4376-9920-c7f5c3916a5c",
+     "lk-93286b32-1176-41db-aac3-28ccd3a8aab5",
+     "lk-b3d03b98-3111-4f0a-8224-e8ae9573a91b",
+     "lk-b7e51807-37d5-4cee-aa1a-cb377db4cd8a",
+     "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+     "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+     "lk-e03f1d26-d2d1-4660-a107-abad6710afed",
+     "lk-e0c3e9b5-0436-4135-9d36-bc5bde1cca36",
+     "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73",
+     "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+     "lk-fd49b6e1-0f9a-433a-87cc-2c16d5ff9b76"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-5866fbac0cef46e76b4a07d3",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-080081fe-ee96-480e-831f-e59fa3bcdfb8",
+     "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+     "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+     "lk-16dc3810-a96d-4289-b17c-1d82ea145608",
+     "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+     "lk-53074c95-58c2-4970-970c-8e5bb341ef64",
+     "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
+     "lk-79a455e3-dc0d-4c75-9c13-96a653825e52",
+     "lk-7a1e42a3-1564-4ff3-90da-949e99797935",
+     "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+     "lk-8358b731-31ee-4504-bbce-3f9c6daf4210",
+     "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+     "lk-9097b2d7-dbef-44c8-a1a9-cac55e632ef2",
+     "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+     "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+     "lk-9deeb08f-2672-4a03-b198-f6e936ca3aa6",
+     "lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf",
+     "lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df",
+     "lk-e94a1114-409c-495b-a225-4cc82c50d931",
+     "lk-ee26f0d0-675e-4045-af0a-640105c83707"
+    ],
+    "openFindings": 13,
+    "packageId": "lp-87f06af59daa884ce3d61e57",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-06fbea06-e6de-4830-a49d-6fa645542488",
+     "lk-223bf4d6-3cd2-4cd0-bfc7-6005d2a498aa",
+     "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
+     "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+     "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+     "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
+     "lk-70f18cd8-da87-47a4-8275-6c86bba0512d",
+     "lk-755302d4-db31-4a41-b8cb-31e602d80f32",
+     "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+     "lk-9e3aa2f3-67bf-46f3-9ffc-158b4140a7a6",
+     "lk-a2753752-ef05-4b24-bd5a-4ba04c269e3a",
+     "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+     "lk-a7907ff2-51c7-4b95-87b9-811e282340ba",
+     "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+     "lk-c11455a0-1a9b-483b-ac87-b9e30d4e4ebf",
+     "lk-d6208447-05da-497f-95d0-631e827147ba",
+     "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+     "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37",
+     "lk-df0a6604-138b-4fbf-a41b-a28bf468b24a",
+     "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-a13cd0f7690a944dd4f76bca",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0c30a70d-b226-4898-bf95-6765cbe23d9b",
+     "lk-15b54cc4-97b4-4570-ace1-be833d1d4b97",
+     "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+     "lk-34ddb63c-4703-4e0b-983a-14a533d74292",
+     "lk-3f57af74-06d6-482e-9566-c7792ef97b34",
+     "lk-573e3c92-f3ac-4383-9f73-841c575b00a9",
+     "lk-8247b33f-3c3e-4661-b495-cd5a0385b81f",
+     "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
+     "lk-9cc308c2-6940-439e-bc0b-caa4951d488a",
+     "lk-9cd4c355-ef74-4eb4-b2c6-3d860faef08d",
+     "lk-b4fbb1e8-e82f-412a-bba3-23d1d3bb4831",
+     "lk-c1f62b96-9e66-4f21-a493-e8c95417569e",
+     "lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3",
+     "lk-e21cfd72-188c-456c-ab96-95b1081397e3",
+     "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+     "lk-e6d64d43-6f53-4109-ad7b-543ae07abe7b",
+     "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
+     "lk-ee2fdccf-2707-4742-9e85-d90d6bc56818",
+     "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+     "lk-f66d9fd2-8a51-405e-afbc-b6a55a031ff9"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-ffadf2527ca264404d494e58",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0a883273-37d9-490a-a30a-62a41e58c923",
+     "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+     "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
+     "lk-1a8955ac-5ba5-4e6b-b3b2-d00046b7a288",
+     "lk-25769ff8-76f7-45fd-9077-567a0a36c191",
+     "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+     "lk-41f0b5ca-dc34-4f7d-8d1b-9594722497ff",
+     "lk-4b71406f-a559-411c-ab40-e11efdfc1626",
+     "lk-545ae02c-d685-4fcb-b13c-8eb39eb0ab51",
+     "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
+     "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d",
+     "lk-776f7191-26d8-44e7-9830-186e8c9e38c8",
+     "lk-794f37c9-aa17-490b-9e13-e82b9633f68a",
+     "lk-7c0a6e9e-5550-49d9-92c5-4e21baeb1ed4",
+     "lk-81389cd7-8777-46cc-98e1-5074811f14f6",
+     "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
+     "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123",
+     "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5",
+     "lk-b8c59b20-7de7-41e8-b508-db17001361f0",
+     "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-3e6b1de27e0419b8d8e3317f",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0071098e-ff0b-40b7-a598-2c57e0caad04",
+     "lk-142fa403-95e3-4391-9e4e-a3a2968f2441",
+     "lk-1cc2ef67-b729-4ef5-bb0e-8c14b1de7d2c",
+     "lk-261a2229-2819-4343-94b3-bc999ebed9bf",
+     "lk-28e6b2d8-8bfd-44c8-81a0-02700936c515",
+     "lk-2ced9cc1-d2ab-4ca5-933e-0d3cfa70bd51",
+     "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
+     "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
+     "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
+     "lk-82df3ad6-dbea-4886-a9a6-5a00ab9a89a6",
+     "lk-8853bc0c-2501-434c-a01f-bb22eb503ae5",
+     "lk-b4ca452e-8c8a-4aac-95e8-e483073d0252",
+     "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
+     "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
+     "lk-d3e7ffa5-568f-4e6f-acac-27c70791e6c2",
+     "lk-d48cb7f4-44df-4ead-af1f-4f5d3162810d",
+     "lk-e151a26d-fa5d-40b4-ba11-b8dc04def22e",
+     "lk-e20323f8-2496-4353-b62f-5a0ef3e6d2b2",
+     "lk-f4231580-20b5-4193-9461-b37fdce3c23d",
+     "lk-f76f70a3-75b1-4f6e-b857-27248f4df733"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-0a01cc9b29468ed6e6790b9f",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
+     "lk-08a66e31-37d4-4c63-b12f-cf0fc2a1fbca",
+     "lk-1df9fe0e-fbe2-4ac6-a187-d0961180ffb0",
+     "lk-20fdcc56-ce42-4057-807e-322f59266859",
+     "lk-2928359a-caf4-4c31-990c-69e26a6c9ffa",
+     "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+     "lk-360bef21-eb84-495e-b2e5-418eebb527c7",
+     "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+     "lk-64dceb38-dd6c-4a42-8b50-61b78a2ce557",
+     "lk-6d292207-ef99-486d-8fdc-0b5d02c312dc",
+     "lk-87beb1df-83aa-4dc1-ab8b-8edf4a5fd535",
+     "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
+     "lk-a4f22ad5-c7f6-420f-8b39-d91a5b6e0297",
+     "lk-a7163e7d-c744-4b58-a599-e08dcae2f116",
+     "lk-c82961ca-ba58-4409-bff8-a6cc7439d1ed",
+     "lk-d0f07ffa-df76-4c30-a0ca-c5223fd30a1b",
+     "lk-d381f601-52f4-4f51-a519-d5ce1a64a1a3",
+     "lk-f20d15c1-325d-4ce2-960e-08ce52ca636f",
+     "lk-fda0a9ac-fc50-4710-bcd8-fb5612f637be",
+     "lk-fdca32d6-5665-49d0-aff7-d1cba01f51fc"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-dbaca79fa3aac006112d28b9",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+     "lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef",
+     "lk-037c6a7b-2363-4721-8eb9-8310879371a6",
+     "lk-0c3efb1e-5dfb-4ded-a6df-d9e78987e9c9",
+     "lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539",
+     "lk-1590aa2c-e766-4598-9c57-77c7824d1bd4",
+     "lk-38d3ed9c-04d3-4f8d-89c8-54badfa78c06",
+     "lk-4cd487d3-0983-4dd9-97e8-487b74031e9d",
+     "lk-5185076a-058d-4816-91ce-ef9da00ce6ad",
+     "lk-51863153-0c46-4add-9423-9da8c84a920e",
+     "lk-57e4f983-b001-41ef-90f2-f01e94f64314",
+     "lk-5f3b6ba2-2372-4310-9154-24081fcd08af",
+     "lk-697654f3-8aba-4d93-9154-b6f50db7991f",
+     "lk-8dfdc77c-ba6c-492f-9aac-196c675cff8c",
+     "lk-9db876a9-04bf-4bee-8904-f39fead8f0bb",
+     "lk-afb1b28c-d748-4508-a0f5-7b222e2dc117",
+     "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+     "lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d",
+     "lk-b6932e6f-7d7b-41a5-a124-476c1b65ac26",
+     "lk-fe57db13-9747-4483-a23e-db2dc311976f"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-bbf36093234d334da2b5aec1",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-1034cfc3-efc6-4378-b8fb-66d242f7b641",
+     "lk-1629af6b-4e51-4a54-92de-beff1820d0aa",
+     "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+     "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+     "lk-467d1302-13b3-40a2-809a-61b16b5cea63",
+     "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+     "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+     "lk-73e38075-a369-497f-b5eb-86b263971eba",
+     "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+     "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+     "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+     "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+     "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+     "lk-a7fba81f-8741-4c54-a1f7-d5ad0d52d921",
+     "lk-ab3eb85b-2935-4956-a6a0-714978a8f76e",
+     "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058",
+     "lk-bf11d1e8-488c-4681-af12-16e987d768f6",
+     "lk-caaac4ec-e6ac-45c0-8b49-7e3a3190a542",
+     "lk-d3eaa748-87dd-45b5-b718-b1dafbaefb15",
+     "lk-ee0f18b1-f3d3-44c9-9c52-ee87ecd749c6"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-2bef0a9dcc62273e382db754",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-075caa73-7776-484e-91f7-f97c601844ad",
+     "lk-0b0fc21e-e5ea-4f4e-8963-6eb1ff9b0e19",
+     "lk-0cb01daa-a9a8-4219-8502-3ca91545ca3c",
+     "lk-1304f507-8dac-4801-93ef-e01956c58dd0",
+     "lk-145898ea-629c-4368-b0c0-7ba52fdaf3e3",
+     "lk-1750ba1d-9e45-4cb7-89bf-26b420f4d0a6",
+     "lk-1dc44907-8b5d-4c0c-94e3-6cd6b7b927e6",
+     "lk-24ac21db-4c48-432e-9ef0-c2d8ed5d95a2",
+     "lk-285fa024-8cda-420a-af41-42a764199370",
+     "lk-2bd51a70-5039-4be9-8c11-bcb8be5f963d",
+     "lk-2ce15afc-2a7f-4d82-b6e8-fefc5424848b",
+     "lk-31700e89-e85b-416e-9f8d-566d7e10f03a",
+     "lk-3d215e39-0f10-40df-af6a-9c13d01216db",
+     "lk-3ef73eaf-5cc4-45f1-b5ec-2e5e8e41d568",
+     "lk-466e3159-65c2-42ba-98e3-7bfc553d166a",
+     "lk-4d8c8dac-f9e2-40c8-8b44-8e02f53f4b65",
+     "lk-529cfda0-645e-49af-a70d-5da9a3301793",
+     "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
+     "lk-be18b731-4734-456b-b56a-167beb541261",
+     "lk-c2ebf3c4-7a89-4765-aa5d-9f624fea63d3"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-6824ff388a69ffa17375933c",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-54e6b07f-541e-4e42-9d65-1570c6c32d70",
+     "lk-57d445f9-0ccd-4da5-8e4d-af88230ee35e",
+     "lk-5c060fc2-3025-4538-8985-d561027aa259",
+     "lk-5fcdab4b-d78d-4c58-b2f4-7291c08e087e",
+     "lk-676edce7-7de4-41e5-b939-fbdc1ed3e0bb",
+     "lk-69ea994f-f521-46cf-bf77-f6f62635cc34",
+     "lk-743ab79a-980a-4a56-9cf7-0da252fe58f7",
+     "lk-8279c7d1-cdda-4fbb-875e-55f904d51832",
+     "lk-89538ccb-d10c-4c98-9af7-4a43e0734165",
+     "lk-8c23e7a9-ae43-49b0-8458-18902ac15eb3",
+     "lk-8fd76d2a-0e91-44a7-a6a1-f9e52cda9098",
+     "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+     "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+     "lk-9d4086ee-0c64-492a-bce1-93bc9b313072",
+     "lk-9d771bca-737b-4488-a038-4612b1d13d34",
+     "lk-a28b4d5a-006d-434e-ab09-86e4a0f27966",
+     "lk-a4977b38-06b9-4aa3-8db7-9c2c9548a0d4",
+     "lk-a665119a-eb45-4fd8-86c7-b68edb0c9549",
+     "lk-a8b6402d-7fb7-43ce-b0fc-dd814429fb2f",
+     "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-d44f730d5281f44a55669920",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa",
+     "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+     "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+     "lk-b44c371c-9b96-4f90-bd7f-118fcb32e420",
+     "lk-b4ca03c1-8c63-4e31-b389-fcb01e01e7cb",
+     "lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7",
+     "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+     "lk-bfc3841a-a46f-4e47-928b-824b4d083c39",
+     "lk-c1db1e2b-84e8-4547-9bf8-e01862392425",
+     "lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc",
+     "lk-cc236136-87c2-4939-ae54-49b0db80ec77",
+     "lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b",
+     "lk-d301834d-c711-4cd7-884a-a63e6df79f18",
+     "lk-d3d8e35e-0b0b-4590-b93b-d21561e227d4",
+     "lk-d747d269-9367-4188-8f29-99c8dc0c33c0",
+     "lk-e5d650be-9a9f-45b7-9e90-d5fd922fe508",
+     "lk-f4092829-3cf6-408b-adc7-21b44f5d01ef",
+     "lk-f41eb78a-5ec3-4f2c-aae6-a713d7959f04",
+     "lk-f55c6a9c-a14c-47ac-a9a2-c2915f840ba0",
+     "lk-f55c731a-e42e-4109-94c9-a8f76d824cb5"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-d4a453e83e22bdcf7118cf61",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-039e11d8-561d-4d4a-9bce-75c298cb312f",
+     "lk-0825683e-1d02-4eb3-a2b6-fff9a9ebe0b0",
+     "lk-0a62b2bf-2bf0-46eb-ac97-31151188cd76",
+     "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+     "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+     "lk-1b98cbb2-ca12-4162-acda-0f14be0f3169",
+     "lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a",
+     "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+     "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+     "lk-56ea8a0e-9c28-4456-9e0b-bbd03b207404",
+     "lk-64e32f38-fad2-4c0d-b2af-5f8da725b59a",
+     "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+     "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+     "lk-c8263887-57f2-4f81-82ee-6de2a588b3b2",
+     "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22",
+     "lk-f1c7b67a-1867-4826-a0ee-1caa1d406800",
+     "lk-f55fc324-e960-438a-96dc-a22cc6045f67",
+     "lk-f6b794cf-a866-45b7-9353-66b28c87f1ad",
+     "lk-fac24a10-fd84-4bfc-83cb-12d07c9df8b1",
+     "lk-fd674bb9-3e6e-43c9-a247-6f9a05231a54"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-4fb559fbc5eb695588d5d8ff",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+     "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+     "lk-a44e4890-285f-4c21-b672-bd07dcd46028",
+     "lk-a49141bb-7d26-480d-bab4-30cbac559f8d",
+     "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
+     "lk-b2ef6fd4-3161-41b4-b65a-624d09ea7830",
+     "lk-b93b0dce-e4fa-4463-9ce4-dc10fd16015f",
+     "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
+     "lk-c2bbe524-2668-4e03-b520-33d2b4285f01",
+     "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
+     "lk-d626c736-0065-4664-bf0a-78f6a80de9c4",
+     "lk-d88fc745-93ff-4101-8a8c-4db10ba9586f",
+     "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+     "lk-da3115be-7ccf-4538-b9ff-1d31323a2f15",
+     "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+     "lk-e0725af2-ec2d-4281-a50c-d75289a66a8b",
+     "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+     "lk-fbf291b9-9e19-4d46-b6c9-bba040904668",
+     "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+     "lk-ff8353eb-d786-4c3f-afae-d46744de8718"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-5fb31c3dbe20204b037ddc8b",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-039dd4be-7068-40e8-89fb-a361560272f4",
+     "lk-0a7645d9-aedb-4ab5-a721-1fad8c5c0cef",
+     "lk-0b30386d-b797-4cc3-8e74-a25d1d89b371",
+     "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
+     "lk-16c0c153-cbda-4a83-9c57-65cd1dba6df6",
+     "lk-1daf7393-9e67-464e-bec5-c29d7a57374e",
+     "lk-3cdebe15-ee10-495a-9a62-18f18cd34e55",
+     "lk-4bb0ca0d-63fe-48b4-ab75-47435e5b0e62",
+     "lk-5a1885e3-2288-401c-9292-3ac30e689ff8",
+     "lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4",
+     "lk-78264fa1-cccc-4809-8702-18c766507328",
+     "lk-8694ca27-760f-4dab-af84-84a330b93bf9",
+     "lk-877ae1d6-dfbe-4383-b8d7-4b723de7b4ce",
+     "lk-88a36eb3-8812-423e-8ad3-d6a9476b5c72",
+     "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
+     "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+     "lk-90eb83fd-6c7a-4222-8140-c5cf29fd7b19",
+     "lk-93a0c282-ef62-45c2-8205-ab7f57e73365",
+     "lk-9f8a076b-3603-4a90-a431-c50606d984b6",
+     "lk-a9d84fae-47ea-4832-a99c-6c176e589bcd"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-eb5ac22bce81a0d4edaab017",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-00a6cbea-3f45-4702-9a08-c0b27bfcbb57",
+     "lk-21bc765f-e615-4abd-a257-d3775ca82f8b",
+     "lk-3f45e2c8-7f0b-4aef-86c2-b22cda5a9aef",
+     "lk-724f8835-1a7f-4b2e-9f39-d13a4644afe0",
+     "lk-73313a0c-13d8-46cb-ac3e-7db3486c5590",
+     "lk-a8027026-dfe7-4b46-a5a1-ddf92f2b22f0",
+     "lk-ae93570c-ac8a-493a-81d2-38d25835c325",
+     "lk-afb3d2b8-af9f-4999-b641-c770ad23b1e4",
+     "lk-b49a7243-381b-4893-a43b-523055cc0a17",
+     "lk-b59ab2f2-a9f2-46b3-8a45-54d6f13dd2f6",
+     "lk-ba84c5a5-395e-476f-94b1-af3f48ea459e",
+     "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+     "lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b",
+     "lk-d6a72485-8e76-48fb-9e1d-f4da92a61d07",
+     "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca",
+     "lk-e0d7d39f-078d-457f-ad0b-6feefbd2a561",
+     "lk-e88d9151-760b-42ed-b9a7-e920d6fd85a1",
+     "lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e",
+     "lk-fc09a5e5-51d0-4c05-9e08-074c41fc56d2",
+     "lk-ff57c2ff-4f86-4a79-abbc-eb96e6bb407f"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-ccef68243486ec3a71647518",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
+     "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+     "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+     "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
+     "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+     "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+     "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+     "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+     "lk-7a38237a-2898-4f42-a740-cb3138384436",
+     "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
+     "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+     "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+     "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373",
+     "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c",
+     "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
+     "lk-c4245c9f-0e74-4480-99f2-46ae73d1eca5",
+     "lk-d40665f3-a040-437d-a65b-93d4e8a15f80",
+     "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
+     "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+     "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-1cc1ff6331d06041577aa393",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0faa9958-ab8f-4b8a-87b9-e38424403c71",
+     "lk-107e8672-5649-445c-bbf9-30a9d115cf9a",
+     "lk-22ee3c05-a395-4cff-b881-735c7c51d416",
+     "lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319",
+     "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+     "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+     "lk-389c1a2a-f445-48ea-a916-1dbb5573abab",
+     "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+     "lk-4e4f2021-b636-4185-85aa-66294586b02f",
+     "lk-5e70cf8a-9726-48f0-932a-58a519136e87",
+     "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+     "lk-7e119de4-6724-4461-b5b0-c13e317367c0",
+     "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3",
+     "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+     "lk-c519893b-b944-4256-9149-e4e7bdd47a1c",
+     "lk-cb021da8-9626-4c37-bd24-00a2e51e8e4c",
+     "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
+     "lk-e1d28ea6-6901-4394-be84-b8454e5e3e75",
+     "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106",
+     "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-87497237171ac997cdc55f78",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+     "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+     "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+     "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+     "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+     "lk-b2d63abd-529a-45d6-b7fe-6457fe605ca7",
+     "lk-c6551a35-e746-449d-97b1-056aa1a05aed"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-35c37ebb992638dd410e9c55",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+     "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+     "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e",
+     "lk-64b49540-c033-409d-b884-0088894ec8db",
+     "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+     "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+     "lk-740ab86e-8196-485b-976e-24d3c712254e",
+     "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+     "lk-784a90e1-53f9-476e-b18d-0a7068b32789",
+     "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+     "lk-8c045b57-94f1-419e-8484-f4e25b2c3195",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270003",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270004",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270005",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270006",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270007",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270008",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270009",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000a"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-9345ae65e9453c3e51e8c609",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000b",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000e",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd27000f",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270010",
+     "lk-98bdb417-219e-4e16-a98c-53cfbd270011",
+     "lk-9d842d55-f914-4555-907d-9084fca6c153",
+     "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+     "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+     "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+     "lk-ace55480-b20f-4709-9634-dd265e061228",
+     "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+     "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+     "lk-b0e631a5-f81c-44b0-b46b-a66395a71d09",
+     "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000a",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000b",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000c",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-b338bd9ea4e56a8fa5e80827",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+     "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+     "lk-b92c750e-51e4-4a87-b6ca-0e319a72000c",
+     "lk-b92c750e-51e4-4a87-b6ca-0e319a72000d",
+     "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+     "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+     "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+     "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+     "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+     "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+     "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+     "lk-e6e17ae8-9482-4c63-80e8-0e61a460d88e",
+     "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+     "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+     "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+     "lk-f39acfe4-2022-43de-8c38-4e8d897dccae"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-75c00ea35200eeeb042fc769",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-12fa203e-d537-43c4-8766-c13eb69386a3",
+     "lk-14428a5f-f7db-4233-bcae-ab21da44d9ca",
+     "lk-315c22c2-4a64-4d23-b9e8-e05b77206714",
+     "lk-425a87be-a8ac-4ccd-9a59-175121c07f55",
+     "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+     "lk-6ed49fe0-faf8-4338-92f7-d6603ea719a2",
+     "lk-77edb521-139f-45c3-bff5-2ade20cb3cca",
+     "lk-881c85ba-575a-4fef-896d-6300ef72825e",
+     "lk-9c098f56-e6c8-47a2-aeed-903ccefa8c05",
+     "lk-ab9a427d-16ac-467c-8019-c12e9df2997e",
+     "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+     "lk-c79f43a2-fceb-4829-bf96-500f48c9c39e",
+     "lk-eeb175ae-8e4e-4f0a-be28-8488160ab6ec",
+     "lk-f239fd15-b5ab-4a70-9dc7-3ca8a3c8eaec",
+     "lk-f9011f22-d116-4de8-b33a-c13dc73441ba",
+     "lk-f9011f22-d116-4de8-b33a-c13dc73441bb",
+     "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+     "lk-f9011f22-d116-4de8-b33a-c13dc73441bd",
+     "lk-f9011f22-d116-4de8-b33a-c13dc73441be",
+     "lk-fd5fc5ff-b118-408c-870b-a93032328133"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-55bff2e4d9faa237a51fad28",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+     "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+     "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+     "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+     "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+     "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+     "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+     "lk-6eb2b105-6b63-4789-91b1-6568a98c72a6",
+     "lk-7549aa6e-797a-4b00-8a50-637f785a7e1e",
+     "lk-7775bc63-3f0b-4634-85dd-cd4c66f39246",
+     "lk-81af1b60-17ac-432a-8eee-9c835fbd3900",
+     "lk-ad14ddab-ac00-4ff3-af9f-a121fc88fd63",
+     "lk-b3b8422c-4edf-4698-9e51-db878f51130a",
+     "lk-c7cd0d76-b5c0-45ad-b238-59490300ef4a",
+     "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+     "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+     "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+     "lk-f0c4e8d9-b254-4b95-8dc0-064b0dfbaa80",
+     "lk-f7e4af62-1b3d-4171-9607-d319da58ddbb",
+     "lk-f8963d75-a18c-48ba-ac62-115169a0138b"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-01433862e678a5f504732c62",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32",
+     "lk-293d35e4-72e3-423f-ad1d-48a9e376bc96",
+     "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+     "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+     "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+     "lk-64f26606-534d-467d-889d-16e7930340c6",
+     "lk-8829ebd6-9366-4e65-a2e2-ddbc86b49a03",
+     "lk-88bfb069-9fc6-4654-89cf-681963ecfae8",
+     "lk-99b7f10a-841d-49bc-8c25-5127eca62621",
+     "lk-9e090a82-f863-4b13-b302-12c5aa2e9160",
+     "lk-ab43e406-813f-435f-b551-730099501a93",
+     "lk-ac6788d8-052b-4e64-b381-feec20085732",
+     "lk-b5fd6e9b-9860-4351-823a-9b48f0683885",
+     "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+     "lk-bf2d3057-78d6-42a9-af4b-28b21dd8ed4d",
+     "lk-c7486630-dbc0-4832-9b73-f623106b4560",
+     "lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b",
+     "lk-e538e99d-32a1-400a-b9d1-b32695636658",
+     "lk-f77164ce-01a4-4c8a-b8c7-1229f386296f",
+     "lk-fe943985-511c-4fdb-a958-933ecbef7313"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-5b6af024959d5415916f26d0",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-11dc8418-077c-4f9c-9db6-a45460f0712c",
+     "lk-13331255-48a8-434a-a8c1-879138db2b42",
+     "lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0",
+     "lk-3c848726-9eb3-4028-9c32-4d22393f8743",
+     "lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc",
+     "lk-4daf0e00-26ba-4ffb-b3a3-feac3e3ea07f",
+     "lk-5d9897ee-ea6c-487d-8a94-b506aebe3dd0",
+     "lk-63e46081-3f7b-4017-bb03-0f8e1ba26855",
+     "lk-68807b89-6824-4d1a-b598-95191d8e276a",
+     "lk-82acd996-f8be-4a10-b711-21845e15ffd7",
+     "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+     "lk-a6a08644-4b09-4c2b-8ba4-7183a911db60",
+     "lk-ad11ec94-8c45-427a-b96a-bfea4de21a26",
+     "lk-ba69f4f9-81ea-41b5-97fb-b9134c2900ea",
+     "lk-bb2a8ea5-786a-40c5-acbc-217c96a833bb",
+     "lk-c1d6b229-c603-43d4-9e7a-64babc6a332c",
+     "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+     "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+     "lk-f57fc8ab-0571-4fa8-8cc7-2d1a5b574567",
+     "lk-f6ab9fb8-392a-4eb3-8786-0f7312e17667"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-39fa47c96658b472a88e89cc",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-09695e3d-577d-4202-abe7-f8eab2559607",
+     "lk-137138b9-cb27-43c5-898e-6c69539b14be",
+     "lk-14e72688-266a-47f4-b127-7fffcce29fb2",
+     "lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059",
+     "lk-50e9b568-8562-4504-98b6-404548468cab",
+     "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+     "lk-757e2ca5-bd6a-4c0c-a228-4eec1f89d570",
+     "lk-7c7f1efd-1e66-497b-a94e-923ab02cf187",
+     "lk-7cefa671-f189-4ecf-8a5a-80f3b3461a59",
+     "lk-89ebde17-7ce6-4715-8725-7c7fadb50c44",
+     "lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8",
+     "lk-a49056dc-2674-4780-a926-ef016473d693",
+     "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41",
+     "lk-c9abec78-fad5-4339-a7fd-a30c30c47662",
+     "lk-caac5b82-d939-4477-ad5a-7b805e347ec7",
+     "lk-cff172e2-abb3-4b0d-b08c-8d51a9719f61",
+     "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150",
+     "lk-de112538-ae54-4ca6-b5eb-a4967b4fc480",
+     "lk-eb12383d-ec40-4de4-ba39-55bdb01eaeef",
+     "lk-f7d6b631-6ac4-474f-8ac6-eda3389e37af"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-df467ef0e950367cb01814f4",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0393a23b-7f1b-493c-850a-2df217395d3d",
+     "lk-0d20bd67-a5a6-449a-b193-8618cb802d34",
+     "lk-10096441-f577-4486-884b-4d409f9979d0",
+     "lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d",
+     "lk-39faef93-3381-4c7b-913d-b8d620f0baeb",
+     "lk-3ad3a46a-0797-443a-bddd-b2c1509bcb4d",
+     "lk-3fdbe3de-5f4b-4d85-9808-9691dbb646c0",
+     "lk-45ef0346-b226-421a-89c4-8ce468b4e970",
+     "lk-4bde2fc1-593a-466c-8eb6-6e8ba4f6f8b7",
+     "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+     "lk-538b2bc3-781a-4a02-b451-c88c7e40ad35",
+     "lk-6890bb75-0889-4020-958f-b45d3035f6e9",
+     "lk-95e303d4-7fe2-488e-a09b-9ff48893daf9",
+     "lk-99682bc1-b7b5-4f2a-813f-e53919a07747",
+     "lk-b0e2051f-15bd-4db2-b6f0-27bf867cafb2",
+     "lk-c4b16ab1-699a-455c-933d-455f0c233db2",
+     "lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b",
+     "lk-e664fe26-1f00-492b-8355-15b65f8a2cb6",
+     "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16",
+     "lk-f203e795-d969-4b8b-bfec-b35b75026c94"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-b56a15557232de806a38588e",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+     "lk-0048ee3a-e913-4bc0-8b63-905b3aff4370",
+     "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+     "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+     "lk-368b19e2-0ae9-4bf8-9d4f-760ca1b92c75",
+     "lk-4189f158-e208-4aa3-81af-86896a052397",
+     "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+     "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+     "lk-5a37d7d7-c3be-41b7-8ca4-05985ef10b23",
+     "lk-5c2742c9-023d-49e8-8a2d-9e0c0ff8f2ac",
+     "lk-78103a57-1304-479a-b292-e7564c989d7c",
+     "lk-92d528b7-9e95-4a11-836b-95be4c6942df",
+     "lk-a1937daa-f687-42d0-a662-ea1e46788ed1",
+     "lk-c27752f7-6f7d-46a2-9655-2d63a4255c03",
+     "lk-ccae8034-e05a-44a7-a8c2-deedc0826118",
+     "lk-db3c5d8c-bf1c-4cc7-b857-c27ee46c9575",
+     "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
+     "lk-ec8cfca1-076f-4c2f-9b7a-7951b6af3f1f",
+     "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1",
+     "lk-faf5d50e-6e8f-4bf5-baf4-e0a83c190e8b"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-3b0caa3abbbc811e5b0e526a",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+     "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
+     "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+     "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+     "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+     "lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5",
+     "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+     "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+     "lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7",
+     "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+     "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+     "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+     "lk-b17259fe-1183-4441-9840-0b82273009de",
+     "lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d",
+     "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+     "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+     "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+     "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180",
+     "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+     "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-ecb24ea8d023e592de18ed95",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+     "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+     "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+     "lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35",
+     "lk-56619d5f-c887-43d4-827d-4817ea504a58",
+     "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+     "lk-5faf40a4-f323-467b-9632-b78afd09f78b",
+     "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+     "lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771",
+     "lk-742b6ea0-c85c-451b-a551-3b5b56f56587",
+     "lk-7c821843-028c-41f9-a81f-43ee4a858532",
+     "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+     "lk-8635ea07-6f3a-409a-822e-9314a02154ac",
+     "lk-91db312c-7e82-47f5-b6bf-7979e68665cc",
+     "lk-a3d5adf2-e7da-41ae-bc18-5b277cfe6d57",
+     "lk-a6280b58-3113-428d-9920-2a4757b43f3b",
+     "lk-c7485b53-e114-4f85-a32a-6d1af727f898",
+     "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+     "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1",
+     "lk-fe69c734-cfe8-414c-8b1e-836d986c038c"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-0de3792e08f5da6e1a279695",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-31cb6313-9bcf-4014-a376-e54a1fa8383d",
+     "lk-46324cef-6b91-4dcf-a04c-cf2e72078f71",
+     "lk-490a6f73-3365-4d57-982e-7c2f09d66f73",
+     "lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90",
+     "lk-4e3d8b9b-0aa4-4be8-9410-f202f464bc0e",
+     "lk-70f10500-b052-48d8-abb9-aaa47da89cef",
+     "lk-7807b663-3b08-4768-997a-bc91aacc326b",
+     "lk-7e93aa8b-de37-4004-b965-2ad849022154",
+     "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+     "lk-86a57bd3-b162-4802-890d-6788f9fc1cbd",
+     "lk-9047bf29-c6ba-420c-8609-79c2e8075e31",
+     "lk-94307ac6-7940-423b-8bad-ac8f807a4cf3",
+     "lk-96bf31d2-148c-4192-9eff-ae43cac2b492",
+     "lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e",
+     "lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191",
+     "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+     "lk-bfbd0225-bb93-442b-95d5-973ccccebf13",
+     "lk-cc65784d-7b19-48dd-9930-6096e4fa28c7",
+     "lk-cfa2967a-2bad-44e0-9f25-93198a7047d2",
+     "lk-d27b431e-b206-4143-ad17-4e28168e7b5e"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-bdd9e83a36657a50b0fb80da",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+     "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+     "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
+     "lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3",
+     "lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433",
+     "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+     "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+     "lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4",
+     "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+     "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
+     "lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155",
+     "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+     "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+     "lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4",
+     "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0",
+     "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+     "lk-e632ade7-0feb-42ef-800d-b927f381e9c9",
+     "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+     "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
+     "lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-99137539892b98fedf294eeb",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-00ca6925-c12f-4d2f-960b-8e49241dd029",
+     "lk-1323b870-295d-4a5f-ab72-4932fc739805",
+     "lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143",
+     "lk-55c65946-622d-4ba9-9b56-c83e8742cd9c",
+     "lk-649c172c-57cb-4e2e-8685-69b1e5680b80",
+     "lk-6ed06e9e-ebb8-4ee9-a708-ac393040338b",
+     "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+     "lk-8994bcc6-b175-4334-a44b-29014b85400e",
+     "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+     "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+     "lk-ad9687e8-ce70-4159-9fb9-dda3eeb6f16b",
+     "lk-af5f303f-f287-42eb-adf9-a284fbb4363a",
+     "lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c",
+     "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+     "lk-c164663d-c2a2-4d51-8e31-41daa4c64d78",
+     "lk-ca4d676b-10f0-4cda-a787-e1b6fc23dae1",
+     "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+     "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+     "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+     "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-d401a69f7837fb10249c8218",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+     "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+     "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+     "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+     "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+     "lk-619c8837-a564-4965-909c-52318a047e40",
+     "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+     "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+     "lk-6da8e97e-1165-4022-873b-e67a73a71ffc",
+     "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+     "lk-738beed9-6f69-4973-aead-9f81d02d25f7",
+     "lk-73ea291b-f7e4-450e-b882-361e03090dac",
+     "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+     "lk-8659edb3-2f01-4f72-ad55-65078dd96266",
+     "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+     "lk-ab054304-95f8-4a0c-bf06-5ed5f10ee800",
+     "lk-c11ee2b7-9c98-4fec-93d2-335594655ebc",
+     "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+     "lk-e49a8c7c-febb-443c-9f8c-b3232db75b2c",
+     "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-46497bef78701ae4bb1d024a",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-04ea1487-e057-4f5e-896b-e3db58107a57",
+     "lk-18865864-784f-4fad-b28b-00cc1b85655b",
+     "lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957",
+     "lk-7710ef61-015a-4fb2-be14-de71231966e1",
+     "lk-82be730d-22cb-4c07-b5a9-6385be482921",
+     "lk-8ad73718-709b-419a-9d63-ccd02e910c52",
+     "lk-914e81db-7aee-4955-b564-b46b9425c11c",
+     "lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b",
+     "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+     "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+     "lk-a4c3b6d1-3dfa-4286-a019-26a11aa59431",
+     "lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97",
+     "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+     "lk-d314cbe7-8df9-4606-bcd1-ac80bf777835",
+     "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+     "lk-e24d6632-194c-424b-be32-4824ecd43e66",
+     "lk-e444775a-755b-4395-b6bf-274d1e920f87",
+     "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
+     "lk-f5ba7c1a-048e-4168-8beb-e26e3fb1b73e",
+     "lk-fe56980c-06a5-413e-b617-f2e78240fda6"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-1af543582cac57866a317752",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+     "lk-3f775134-dcf6-4787-8cf4-d1fb863163e4",
+     "lk-64c686ca-3ed1-4067-ba0e-c794d5f7b280",
+     "lk-aa7e2664-c016-42f2-bcfd-b9c71bdb9524",
+     "lk-bbad4485-bf29-4399-bd96-ea200047f577",
+     "lk-c6759173-97d9-4c97-9921-50997b765daf",
+     "lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930",
+     "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+     "lk-f1b73b2c-49c0-480e-b11e-b46c1d59cf46",
+     "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+     "lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5",
+     "lk-fec0c2b8-a81c-4fb9-8938-0a900c0476b7"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-3ec4f25a7e39d1b48a338a18",
+    "priority": "P1",
+    "size": 12
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-near-ready-20261214-1746",
+ "status": "OK"
+}
