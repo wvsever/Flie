@@ -1,0 +1,75 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T08:42:36Z",
+  "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "requestCommit": "7b88fe25a9d8f5ec7c4526d976b757226135ced0",
+  "runAttempt": "1",
+  "runId": "49246502426",
+  "startedAt": "2026-12-14T08:42:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-2ed8ba46-dc17-44aa-a095-26842a1d2335",
+ "requestSha256": "111279c8643bfbbb935f0a63b5d1067b749aed9f51309ee5733b1642cc31a9cd",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "89e3e898364efd244587d931fb2f1a4189c15887a83102bc359c242b381ca7f0",
+   "digestVersion": "2",
+   "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "mainCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+   "propositionDigests": {},
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "commit": "19143b0edecc01f72205338111eda7f61a620934",
+    "kind": "branch",
+    "mergeBase": "86d2b3a20c7b1037adfa36c189209fa0634c0625",
+    "ref": "refs/pull/233/head"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "changedFiles": 2,
+  "diagnostics": [
+   {
+    "action": "start from main's current revision and add the IMPROVEMENT result that reads it",
+    "check": "history",
+    "code": "STALE_OVERWRITE",
+    "message": "(c) lk-0002198c-1858-4b39-aae4-e1b225b203d6: digest changed e24cee6d6fe4 -> 982df191918c without an IMPROVEMENT result added in this change that read e24cee6d6fe4 and wrote 982df191918c; a stale improver may have overwritten a newer revision",
+    "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "severity": "ERROR"
+   },
+   {
+    "action": "start from main's current revision and add the IMPROVEMENT result that reads it",
+    "check": "history",
+    "code": "STALE_OVERWRITE",
+    "message": "(c) lk-1a816371-209e-4a16-9ce1-baeef27d87e8: digest changed e8a22a9087e6 -> e4e55e040ce6 without an IMPROVEMENT result added in this change that read e8a22a9087e6 and wrote e4e55e040ce6; a stale improver may have overwritten a newer revision",
+    "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "severity": "ERROR"
+   }
+  ],
+  "historyOk": false,
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [],
+  "summary": {
+   "byCode": {
+    "STALE_OVERWRITE": 2
+   },
+   "bySeverity": {
+    "ERROR": 2,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 0,
+   "valid": 0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-pr233-20261214",
+ "status": "OK"
+}
