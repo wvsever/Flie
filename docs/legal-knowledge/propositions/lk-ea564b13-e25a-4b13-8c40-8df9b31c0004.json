@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004",
   "kind": "prohibition",
   "title": "CRA importer nonconformity hold",
@@ -15,32 +15,85 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer een importeur van mening is of redenen heeft om aan te nemen dat een product met digitale elementen of de door de fabrikant ingestelde processen niet in overeenstemming zijn met deze verordening, brengt de importeur het product niet in de handel voordat dat product of de door de fabrikant ingestelde processen in overeenstemming zijn gebracht met deze verordening."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van lid 2 van dit artikel zijn de in artikel 14 vastgestelde verplichtingen van toepassing op alle producten met digitale elementen die binnen het toepassingsgebied van deze verordening vallen en die vóór 11 december 2027 in de handel zijn gebracht."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een in de Unie gevestigde natuurlijke of rechtspersoon die een product met digitale elementen in de handel brengt dat de naam of het merk van een buiten de Unie gevestigde natuurlijke of rechtspersoon draagt;"
     }
   ],
   "actor": {
-    "text": "Importer",
-    "evidenceIds": ["e1"]
+    "text": "EU-established importer as defined in Article 3(16) of a covered product bearing the name or trademark of a person established outside the EU.",
+    "evidenceIds": ["e1", "e6"]
   },
   "action": {
-    "text": "Do not place product on the market where there are grounds to believe product or manufacturer processes are noncompliant, until brought into conformity.",
+    "text": "Do not place the product on the market until the product or manufacturer's processes are brought into conformity.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The importer considers or has reason to believe the covered product or manufacturer's processes do not comply with the CRA; assess before placing on the market.",
+      "evidenceIds": ["e1", "e6"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "General application from 11 December 2027; Article 14 reporting applies from 11 September 2026 and Chapter IV from 11 June 2026. Article 69(2)-(3) separately addresses products placed on the market before 11 December 2027.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions; no conclusion on Flie itself.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance for Belgian construction and maintenance undertakings that actually market, import, distribute, repair or modify covered connected equipment, for example building automation or smart controls. Mere use of Flie or a connected device does not establish an economic operator role. Verify transaction, product scope and the applicable legal date; do not treat the future general duties as current on 13 December 2026.",
+    "Research only: CRA Regulation (EU) 2024/2847, https://eur-lex.europa.eu/eli/reg/2024/2847/oj. Check Article 2 exclusions, Article 3 definitions, Articles 69 and 71 and any current amendments or sector-specific legislation. Independent final-digest review required.",
+    "Article 19(3) separately requires notification for significant cybersecurity risk; this proposition covers the nonconformity hold only. Ordinary purchase of a product already placed on the EU market is not itself first placement by an importer."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "622a9a0a7f54f04c3131aac1261d78d5049fbc03006ef83b8c2e8dcb2f945d5b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 19 of Regulation (EU) 2024/2847 was read and the quote is accurate, but it binds importers placing third-country products on the market. Rejected as of no use to a company running Flie."
-  }
+  "review": null,
+  "relationships": []
 }

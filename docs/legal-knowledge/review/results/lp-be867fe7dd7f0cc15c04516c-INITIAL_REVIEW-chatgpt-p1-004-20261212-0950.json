@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-be867fe7dd7f0cc15c04516c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-004-20261212-0950"
+  },
+  "baseCommit": "d6d9fa18af05978ecbda3c087d79506221d20627",
+  "startedAt": "2026-12-12T09:22:55Z",
+  "completedAt": "2026-12-12T09:30:00Z",
+  "assigned": [
+    "lk-ef496290-482c-45ee-a93f-370c657108b8",
+    "lk-ff0826a1-c398-4426-8f6e-4047a42c6754"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ef496290-482c-45ee-a93f-370c657108b8",
+      "inputSha256": "a053c292046ea3c763d502cd0531319c21b1534cb7ce24121bbf08abd98a908c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 26(1)(a) is correctly stated but omits alternatives (b–e), and paragraph 2 adds market operators placing specified used or remanufactured products on the market. These are material triggers for the same manufacturer obligations.",
+          "proposedCorrection": "Retain own-brand trigger; add OR alternatives in Article 26(1)(b–e) and conditional paragraph 2 actor/trigger cases, with exact archived evidence and explicit logical grouping. If atomicity requires separate records, document why rather than duplicating the current claim.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Paragraph 3 explicitly excludes translation-only and qualifying outer-repackaging activities from paragraph 1, subject to paragraph 4 duties. Empty exceptions and a generic limitation do not capture this boundary.",
+          "proposedCorrection": "Record paragraph 3 exceptions and paragraph 4 notification and preservation boundaries with exact evidence. Do not equate ordinary installation or any product modification with a manufacturer role.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 20(1) restricts Chapter III to products covered by harmonised technical specifications or CE-marked on the basis of an ETA; Article 95(9) adds product-family activation and early voluntary use. Current generic limitations do not encode these operative gates.",
+          "proposedCorrection": "Add evidence-bound applicability conditions, keep product-specific commencement unknown until the relevant act is verified, distinguish Article 96 general application date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0fe084b3a4294199c4de02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family-specific Article 5(8)/6(1) implementing acts not verified for any individual product; no live date asserted."
+      ],
+      "notes": "Non-blind targeted follow-up: previous review conclusions were seen during earlier research. No PASS or independent blind attestation claimed."
+    },
+    {
+      "propositionId": "lk-ff0826a1-c398-4426-8f6e-4047a42c6754",
+      "inputSha256": "01c4491bb63bb111b9b1aa9953f80610e49007d795d569d617d7525cc89bdf11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 25(2)(a–b) is correct but the pre-market checks are materially incomplete: (c) requires accompanying product information, instructions and safety information understandable in the destination Member State; (d) checks manufacturer Article 22(5),(7) and importer Article 24(6).",
+          "proposedCorrection": "Add (c–d) to the same pre-market verification claim with exact quotations and qualified cross-reference context; do not extend to other distributor duties without separately verifying scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 22(7), cited by Article 25(2)(d), triggers passport availability only 18 months after entry into force of the Article 75(1) delegated act. Article 22(9) labelling also depends on family-specific delegated acts. A universal immediate passport or sustainability label check would be incorrect.",
+          "proposedCorrection": "Record the conditional timing and family-specific nature of the referenced checks with Article 22 evidence; retain the unknown actual start date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Chapter III scope Article 20(1) and Article 95(9) product-family activation are operative limits, not merely generic reminders.",
+          "proposedCorrection": "Add exact evidence-bound scope and timing conditions, including optional early application procedure and conditional applicability to distributor role.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3eda4c6eea7433151e5a475c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc15bd1e9519519555fa95ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family-specific implementing/delegated acts and Article 75(1) delegated act current applicability not independently established for individual products."
+      ],
+      "notes": "Non-blind targeted follow-up. Existing scope deliberately limited to Article 25(2), not paragraphs 3–6."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d6d9fa18af05978ecbda3c087d79506221d20627",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 76.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d6d9fa18af05978ecbda3c087d79506221d20627",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.2
+    }
+  ],
+  "notes": "Restricted to two current CPR records. Findings only, not a PASS; prior conclusions seen. Operative articles recovered from the original archive after context bundle concordance-label defect. No new propositions or executable rules."
+}

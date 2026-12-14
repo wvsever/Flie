@@ -799,3 +799,22 @@ Proposition [lk-0344dcf5](legal-knowledge/propositions/lk-0344dcf5-87c4-4df9-9f9
 
 **Evidence that closes it** — An amendment of annex 1 of the enforcement decree that names Regulation 2024/573, or a published decision of the enforcement authority or a court on the point.
 
+## Q-2a6b60cd-e758-456e-a6e3-1cd6f2507341
+
+**Public-sector PV exemption: less than 10% or more than 10% below the withdrawal threshold**
+
+**Question** — Under Energiebesluit art. 6.7.10/1, §1, does the later public-sector PV exemption require an annual withdrawal below 10% of the applicable threshold, or below 90% of it? The second paragraph uses both formulations, for eligibility and the start of the exemption respectively; the third paragraph refers back to the former.
+
+**Readings and sources** —
+
+- Strict reading: apply the literal eligibility threshold (less than 10% of the threshold), even if the second sentence sets an earlier start date using a different criterion. At a 100 MWh threshold that means below 10 MWh for eligibility.
+- Harmonized reading: interpret the qualification and start criterion consistently as more than 10% below the applicable threshold (below 90 MWh at a 100 MWh threshold). The private-sector parallel in art. 6.7.5/1 and the public restart average condition support considering this interpretation, but do not amend the published words.
+
+Both formulations appear in the Dutch text of art. 53 of the BVR of 12 December 2025, [Belgian Official Gazette of 29 December 2025, p. 97727](https://emis.vito.be/sites/emis/files/legislation/91/2026/sb291225-2.pdf#page=16) (numac 2025009778), visually checked, and in the current [consolidated Energiebesluit](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1019755). Archived source `flemish-energy-decree-2010`, passage `p-fa40354d5502996fdc06b9ba`, version 1536396 from 8 January 2026. Targeted searches did not locate an erratum; absence is not established. See [P1-011 context review](legal-knowledge/research-results/p1-011-context-review-2026-12-12.md#f4--public-pv-later-exemption-wording-major-unresolved-interpretation).
+
+**Status** — Open, recorded 12 December 2026. **Kind** — Internal statutory wording ambiguity with a potentially material scope consequence ([D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)). **Owner** — Each company's administrator with its own advisor; the project keeps the record.
+
+**Flie behaviour** — Documentation only today. The disputed interpretation is *unknown*. Do not silently substitute 90% for 10%, equate the separate initial and later exemptions, or certify an exemption. If a later project slice uses it, show both readings; preserve the company's own unvalidated choice and audit trail without blocking workers or reporting it as legal fact. Synthetic distinguishing case: 50 MWh against a 100 MWh threshold (assuming other conditions met); 10 and 90 MWh are strict-boundary cases.
+
+**Evidence that closes it** — A binding correction, amendment or applicable authoritative adjudication clarifying both the eligibility and start clauses, with dates. Guidance can clarify the practical reading but is not a legislative amendment.
+
