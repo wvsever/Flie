@@ -85,6 +85,18 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.latest_run([new, old, dict(old, head_sha="x", id=3)], "h", "b")["id"], 2)
         self.assertIsNone(q.latest_run([], "h", "b"))
 
+    def test_running_pull_request_run_decides_over_a_newer_dispatch(self):
+        # #301: the approved pull_request run (original created_at) was still running when the queue saw a newer,
+        # green dispatched run, tried to merge and was refused because the required check was still expected.
+        approved = {"head_sha": "h", "head_branch": "b", "event": "pull_request", "id": 1, "run_attempt": 2,
+                    "created_at": "2026-12-14T07:08:00Z", "status": "in_progress", "conclusion": None}
+        dispatched = dict(approved, event="workflow_dispatch", id=2, run_attempt=1,
+                          created_at="2026-12-14T07:09:00Z", status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "pending")
+        self.assertEqual(q.latest_run([approved, dispatched], "h", "b")["id"], 1)
+        approved.update(status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "success")
+
     def test_settings_are_bounded(self):
         os.environ["INFRA_RETRIES_TEST"] = "99"
         self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 5)
@@ -100,12 +112,6 @@ class QueuePolicy(unittest.TestCase):
                  pr(4, [q.READY], True), pr(5, [q.READY], base="other"),
                  pr(6, [q.READY])]
         self.assertEqual([p["number"] for p in q.candidates(items)], [3, 2, 6])
-
-    def test_factory_boundary(self):
-        self.assertTrue(q.needs_factory(["docs/legal-knowledge/propositions/x.json"], "research/x"))
-        self.assertTrue(q.needs_factory(["frontend/x.ts"], "legal-factory/publish/x"))
-        self.assertTrue(q.needs_factory([".github/workflows/ci.yml"], "infra/x"))
-        self.assertFalse(q.needs_factory(["frontend/x.ts"], "feature/x"))
 
     def test_protection(self):
         rules = [
@@ -278,6 +284,10 @@ class FakeGitHub:
                 del self.pulls[number]
                 return {"merged": True}
             if parts[2] == "update-branch":
+                refusal = getattr(self, "refuse_update", None)
+                if refusal:
+                    code, text = refusal
+                    raise q.urllib.error.HTTPError(path, code, "refused", {}, __import__("io").BytesIO(text))
                 return {}
         if parts[0] == "issues":
             return None
@@ -589,6 +599,50 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertIn("no longer holding the queue", self.decisions(1)[0][1])
         self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_legal_research_branch_behind_main_is_synchronized(self):
+        # Regression (#164, #188 on 14 Dec 2026): research branches that touch legal files stayed
+        # queue:stale for ever because only the Factory or a maintainer was allowed to sync them.
+        self.gh.add(1, branch="research/p1-004-quality-audit", behind=1,
+                    files=("docs/legal-knowledge/propositions/lk-x.json", "docs/legal-knowledge/research-results/r.md"))
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+        self.assertEqual(self.decisions(1)[0][0], "queue:stale")
+        self.assertIn("Synchronizing with main", self.decisions(1)[0][1])
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_unknown_mergeability_is_not_a_conflict(self):
+        # GitHub answers mergeable: null until it has computed it; that is not a conflict.
+        self.gh.add(1, behind=1, mergeable=None, files=("docs/legal-knowledge/propositions/lk-x.json",))
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+        self.assertNotEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_conflicting_branch_is_blocked_and_does_not_hold_the_queue(self):
+        self.gh.add(1, behind=1, mergeable=False, files=("docs/legal-knowledge/propositions/lk-x.json",))
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("conflict", self.decisions(1)[0][1].lower())
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_refused_updates_are_classified(self):
+        self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (422, b'{"message":"refusing to allow a GitHub App to create or update workflow"}')
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("workflow", self.decisions(1)[0][1])
+        self.gh.refuse_update = (422, b'{"message":"expected head sha didn\'t match current head ref"}')
+        self.sweep()
+        self.assertNotEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.gh.refuse_update = (422, b'{"message":"merge conflict between base and head"}')
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
 
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)

@@ -1,6 +1,6 @@
 # ADR 0062 — Change routing for dispatched CI and recovery from infrastructure failures
 
-Status: accepted by the agent on 2026-12-14. Implemented in `.github/scripts/ci-scope.py`, `ci-retry.py`, `apt-sources.py`, `install-chromium.sh`, `apt-install.sh` and `merge-queue.py`; hosted results in [merge queue → acceptance](../merge-queue.md#acceptance).
+Status: accepted by the agent on 2026-12-14. Implemented in `.github/scripts/ci-scope.py`, `ci-retry.py`, `apt-sources.py`, `install-chromium.sh`, `apt-install.sh` and `merge-queue.py`; hosted results in [merge queue → acceptance](../merge-queue.md#acceptance): a legal-only Factory publication (#301) ran 3 jobs in 3.3 runner minutes instead of 14 jobs in 24.8 to 31.7.
 
 ## Context
 

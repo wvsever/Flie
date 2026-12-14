@@ -194,11 +194,23 @@ def same_repo(pr):
     return ((pr["head"].get("repo") or {}).get("full_name") or "").lower() == REPO.lower()
 
 
-def needs_factory(paths, branch):
-    return branch.startswith("legal-factory/") or any(
-        p.startswith(("docs/legal-knowledge/", "legal-sources/", "scripts/legal",
-                      "scripts/test-legal", ".github/", "docs/adr/006"))
-        or p == "AGENTS.md" for p in paths)
+def update_refused(pr, error, enabled):
+    """Classify a refused update-branch: a moved head is retried, a conflict or a change the workflow
+    token may not push needs the owning agent."""
+    detail = error.read().decode(errors="replace")[:300] if error.fp else str(error)
+    lowered = detail.lower()
+    if "expected head sha" in lowered or error.code == 409:
+        mark(pr, "queue:waiting", "Head moved while synchronizing with main; retry next sweep", enabled)
+        return "busy"
+    if "workflow" in lowered:
+        mark(pr, "queue:blocked", "main changed workflow files the queue may not push into this branch; merge main "
+             "into it by hand", enabled)
+    elif "conflict" in lowered:
+        mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it", enabled)
+    else:
+        mark(pr, "queue:waiting", f"update-branch refused ({error.code}): {detail}; retry next sweep", enabled)
+        return "busy"
+    return "skip"
 
 
 def relevant_runs(runs, head, branch):
@@ -207,8 +219,15 @@ def relevant_runs(runs, head, branch):
 
 
 def latest_run(runs, head, branch):
-    """The newest CI run of this exact head, or None."""
-    return max(relevant_runs(runs, head, branch), key=lambda r: (r["created_at"], r["id"]), default=None)
+    """The CI run that decides this exact head, or None: the newest pull_request run while it is unfinished
+    (GitHub expects the required check from it, and a re-run or an approval keeps its original created_at,
+    so a dispatched run started meanwhile looks newer: #301, 14 Dec 2026), otherwise the newest run."""
+    relevant = relevant_runs(runs, head, branch)
+    pull = max((r for r in relevant if r["event"] == "pull_request"), key=lambda r: (r["created_at"], r["id"]),
+               default=None)
+    if pull and pull["status"] != "completed":
+        return pull
+    return max(relevant, key=lambda r: (r["created_at"], r["id"]), default=None)
 
 
 def ci_state(runs, head, branch):
@@ -434,22 +453,21 @@ def consider(pr, owner, owner_token, enabled, busy):
             return "skip"
         if publication and len(files) == pr["changed_files"]:
             return "busy" if factory_sync(pr, publication, base, enabled) else "skip"
-        if len(files) != pr["changed_files"] or needs_factory(
-                [p for f in files for p in (f["filename"], f.get("previous_filename", f["filename"]))], branch):
-            mark(pr, "queue:stale", "Factory or maintainer must synchronize and revalidate", enabled)
+        # Every other same-repository branch, legal research included, is synchronized by GitHub's
+        # update merge: main is merged in, no proposition is edited, and the fresh CI (history guard,
+        # evidence and the other required checks) judges the result. An agent is needed only for a
+        # real conflict, a refused update or a failing check.
+        if pr["mergeable"] is False:
+            mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
+                 "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
             return "skip"
-        if pr["mergeable"] is True:
-            mark(pr, "queue:stale", "Synchronizing ordinary branch; fresh CI (and approval for other authors) required",
-                 enabled)
-            if enabled:
-                try:
-                    api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
-                except urllib.error.HTTPError as error:
-                    # GitHub rejects a changed head; the next sweep reads the new one.
-                    notice(f"#{number}: update-branch refused ({error.code}); retry next sweep")
-            return "busy"
-        mark(pr, "queue:blocked", "Conflict or mergeability unknown; synchronize manually", enabled)
-        return "skip"
+        if enabled:
+            try:
+                api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
+            except urllib.error.HTTPError as error:
+                return update_refused(pr, error, enabled)
+        mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
+        return "busy"
     if pr["mergeable"] is not True:
         mark(pr, "queue:waiting", "Mergeability not confirmed", enabled)
         return "skip"
