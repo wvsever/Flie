@@ -1,0 +1,38 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T13:55:27Z",
+  "executorCommit": "25ed7c8cf70c923ef7fc8442973a7d2b6595aa7e",
+  "requestCommit": "0de3a803d8c8e67cc1809f8f1a52beb9b3558add",
+  "runAttempt": "1",
+  "runId": "49302372015",
+  "startedAt": "2026-12-14T13:55:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "checks.precheck",
+ "requestId": "fr-3e189c4e-e60b-444d-8fe1-e386286c987e",
+ "requestSha256": "011bb035846aa8feebc1fe6fe8b9e6f85b7d85fc6b10b3fe785273c842703460",
+ "result": {
+  "allPassed": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 25ed7c8cf70c923ef7fc8442973a7d2b6595aa7e",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 9.0
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 25ed7c8cf70c923ef7fc8442973a7d2b6595aa7e",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.8
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1020-20261214-review",
+ "status": "OK"
+}
