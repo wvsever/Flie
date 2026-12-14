@@ -1,0 +1,135 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:58:35Z",
+  "executorCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+  "requestCommit": "245fdc1ef4da3e65eaf8a615b5756c2dae9e41c1",
+  "runAttempt": "1",
+  "runId": "49315161727",
+  "startedAt": "2026-12-14T14:58:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-4be2dc1d-7d5c-40ee-bb04-a4cd9d62ab13",
+ "requestSha256": "353d69d01ca457b78cb42425365ce60c6ec053163bd1d1f3571734f53dc2127e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "052b9d70cca7ba81c9ae31fdb3036f5ab3bd6e75d49ee105e4e55caa552f8b18",
+   "digestVersion": "2",
+   "executorCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+   "mainCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+   "propositionDigests": {
+    "lk-60a7e8f4-c6bb-48af-a1dd-ff28aee9b01c": "dd273865b1c470189fbc2f0c3d53857c17c66170532a0a1d95fc748f1c251afe",
+    "lk-9e29ba7e-45c5-4588-9d0d-171c7d7e8fa7": "82dfc17099bf3ed30380795b961371a3b9ec1597808199512117d1a2b04dc566",
+    "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "9567ae5e179fda8e133273d6e0da88e84552c39898b6045c435cea613c9f68cc",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 987ad5b2897a; main is 761a013fb92a",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+    "diagnostics": [],
+    "digest": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4aec2381511715f1ff53368",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7e631734c5de845c07153c18",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "dd273865b1c470189fbc2f0c3d53857c17c66170532a0a1d95fc748f1c251afe",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4aec2381511715f1ff53368",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-60a7e8f4-c6bb-48af-a1dd-ff28aee9b01c",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "82dfc17099bf3ed30380795b961371a3b9ec1597808199512117d1a2b04dc566",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7e631734c5de845c07153c18",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9e29ba7e-45c5-4588-9d0d-171c7d7e8fa7",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1020-20261214-review",
+ "status": "OK"
+}
