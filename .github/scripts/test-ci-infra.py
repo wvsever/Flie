@@ -1,0 +1,140 @@
+"""Network-free tests for CI retry classification and the apt source restriction."""
+import contextlib
+import importlib.util
+import io
+import pathlib
+import tempfile
+import unittest
+
+HERE = pathlib.Path(__file__).parent
+
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, HERE / file)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+retry = load("ci_retry", "ci-retry.py")
+apt = load("apt_sources", "apt-sources.py")
+
+# The failing step of CI run 49164526632 (PR 268), abridged.
+RUN_49164526632 = """\
+Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Err:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+  403  Forbidden [IP: 13.107.246.40 443]
+Reading package lists...
+E: Failed to fetch https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease  403  Forbidden [IP: 13.107.246.40 443]
+E: The repository 'https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease' is no longer signed.
+Failed to install browsers
+Error: Installation process exited with code: 100
+"""
+
+
+class Transient(unittest.TestCase):
+    def test_infrastructure_failures(self):
+        for output in (RUN_49164526632,
+                       "npm error code ECONNRESET\nnpm error network aborted",
+                       "npm ERR! code E503\nnpm ERR! 503 Service Unavailable - GET https://registry.npmjs.org/x",
+                       "npm error errno ETIMEDOUT",
+                       "Err:1 http://archive.ubuntu.com noble InRelease\n  Temporary failure resolving 'archive'",
+                       "E: Failed to fetch http://x/y.deb  Hash Sum mismatch",
+                       "Error: Download failed: server returned code 503. URL: https://cdn.playwright.dev/x.zip",
+                       "curl: (6) Could not resolve host: example.invalid"):
+            self.assertIsNotNone(retry.transient(output), output)
+        self.assertIn("403", retry.transient(RUN_49164526632))
+
+    def test_validation_failures_are_not_retried(self):
+        for output in ("npm error code EUSAGE\nnpm error `npm ci` can only install packages when your "
+                       "package.json and package-lock.json are in sync",
+                       "npm error code EINTEGRITY\nnpm error sha512-abc integrity checksum failed",
+                       "E: Unable to locate package poppler-utilz",
+                       "E: The repository 'https://x noble InRelease' is not signed.",
+                       "1 failed\n  tests/e2e/shell.spec.ts:10 navigation",
+                       "AssertionError: 403 != 200", ""):
+            self.assertIsNone(retry.transient(output), output)
+
+
+class Retry(unittest.TestCase):
+    def run_main(self, results, attempts=3):
+        calls, sleeps = [], []
+
+        def run(command):
+            calls.append(command)
+            return results[len(calls) - 1]
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = retry.main(["--attempts", str(attempts), "--delay", "5", "--", "npm", "ci"], run, sleeps.append)
+        return code, len(calls), sleeps, out.getvalue()
+
+    def test_transient_then_success_backs_off_exponentially(self):
+        code, calls, sleeps, out = self.run_main([(1, "ECONNRESET"), (1, "ETIMEDOUT"), (0, "")])
+        self.assertEqual((code, calls, sleeps), (0, 3, [5, 10]))
+        self.assertIn("Recovered after retry", out)
+
+    def test_validation_failure_is_returned_at_once(self):
+        code, calls, sleeps, out = self.run_main([(1, "npm error code EINTEGRITY")])
+        self.assertEqual((code, calls, sleeps), (1, 1, []))
+        self.assertNotIn(retry.INFRA_TITLE, out)
+
+    def test_bounded_and_annotated_as_infrastructure(self):
+        code, calls, sleeps, out = self.run_main([(100, RUN_49164526632)] * 3)
+        self.assertEqual((code, calls, sleeps), (100, 3, [5, 10]))
+        self.assertIn(f"::error title={retry.INFRA_TITLE}::", out)
+        self.assertNotIn("\n", out.split(f"title={retry.INFRA_TITLE}::")[1].rstrip("\n"))
+
+    def test_attempts_are_capped(self):
+        code, calls, _, _ = self.run_main([(1, "ECONNRESET")] * 6, attempts=99)
+        self.assertEqual((code, calls), (1, 6))
+
+    def test_usage(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(retry.main(["--"]), 2)
+            self.assertEqual(retry.main(["--bogus", "--", "true"]), 2)
+
+
+class AptSources(unittest.TestCase):
+    def test_ubuntu_only(self):
+        self.assertTrue(apt.ubuntu_only("deb mirror+file:/etc/apt/apt-mirrors.txt noble main"))
+        self.assertTrue(apt.ubuntu_only(
+            "Types: deb\nURIs: http://azure.archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates\n"
+            "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n"))
+        self.assertTrue(apt.ubuntu_only("deb http://security.ubuntu.com/ubuntu noble-security main"))
+        self.assertTrue(apt.ubuntu_only("# deb https://packages.microsoft.com/ubuntu/24.04/prod noble main\n"))
+        self.assertFalse(apt.ubuntu_only(
+            "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] "
+            "https://packages.microsoft.com/ubuntu/24.04/prod noble main"))
+        self.assertFalse(apt.ubuntu_only("deb http://archive.ubuntu.com.evil.example.invalid/ubuntu noble main"))
+        self.assertFalse(apt.ubuntu_only("deb mirror+file:/tmp/mirrors.txt noble main"))
+        self.assertFalse(apt.ubuntu_only("deb https://ppa.launchpadcontent.net/git-core/ppa/ubuntu noble main"))
+
+    def test_restrict_disables_only_foreign_files_and_keeps_keys(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = pathlib.Path(root, "etc/apt")
+            (base / "sources.list.d").mkdir(parents=True)
+            (base / "apt.conf.d").mkdir()
+            (base / "trusted.gpg.d").mkdir()
+            (base / "trusted.gpg.d/microsoft.gpg").write_bytes(b"key")
+            (base / "sources.list").write_text("deb mirror+file:/etc/apt/apt-mirrors.txt noble main\n")
+            (base / "sources.list.d/ubuntu.sources").write_text("URIs: http://archive.ubuntu.com/ubuntu/\n")
+            (base / "sources.list.d/microsoft-prod.list").write_text(
+                "deb https://packages.microsoft.com/ubuntu/24.04/prod noble main\n")
+            (base / "sources.list.d/notes.txt").write_text("https://packages.microsoft.com\n")
+            self.assertEqual(apt.restrict(root), ["microsoft-prod.list"])
+            self.assertEqual(sorted(p.name for p in (base / "sources.list.d").iterdir()),
+                             ["notes.txt", "ubuntu.sources"])
+            self.assertTrue((base / "sources.list.d.disabled/microsoft-prod.list").is_file())
+            self.assertTrue((base / "trusted.gpg.d/microsoft.gpg").is_file())
+            self.assertTrue((base / "sources.list").is_file())
+            conf = (base / "apt.conf.d/80-ci-retries").read_text()
+            self.assertIn("Acquire::Retries", conf)
+            self.assertNotIn("AllowUnauthenticated", conf)
+            self.assertNotIn("AllowInsecure", conf)
+            # Idempotent.
+            self.assertEqual(apt.restrict(root), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
