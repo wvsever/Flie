@@ -605,6 +605,19 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("remediation:"):
+        if p["role"] != "IMPROVER":
+            raise invalid("LR7-D remediation packages require an IMPROVER claim")
+        # Re-evaluate the authoritative assessment and claims at acquisition time.
+        try:
+            recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
+                                                [m["id"] for m in package["members"]],
+                                                package["assessmentAsOf"], led.load(), ex.now())
+        except ValueError as error:
+            raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+        if recheck["counts"]["RECHECK"]:
+            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records",
+                          {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"])
@@ -817,6 +830,20 @@ def op_improvement_plan(ex, request, given):
         plan = improvement.plan(ex.snapshot(True), package, p.get("followUp", []))
     except ValueError as error:
         raise Refusal("FAILED", "PLAN_REFUSED", str(error)) from None
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+
+
+def op_remediation_plan(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "selectedIds": id_list(protocol.PROP_ID, "IDs"),
+                               "asOf": date}, optional={"queueRequestId": REQUEST_REF})
+    if p["asOf"] > ex.now().date().isoformat():
+        raise invalid("asOf cannot lie in the future")
+    package = ex.find_package(request, p)
+    try:
+        plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
+                                         p["asOf"], ex.ledger(request).load(), ex.now())
+    except ValueError as error:
+        raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
 
 
@@ -1258,7 +1285,8 @@ def op_validate_history(ex, request, given):
 def op_submit_result(ex, request, given):
     """Validate and stage one review or improvement result (and, for an improvement, the corrected propositions).
     Staging does not change main; publish.prepare turns staged submissions into a pull-request branch."""
-    p = params(given, required={"fence": FENCE, "result": obj}, optional={"propositions": obj})
+    p = params(given, required={"fence": FENCE, "result": obj},
+               optional={"propositions": obj, "assessments": assessment_list})
     result = p["result"]
     try:
         protocol.validate_result(result)
@@ -1305,7 +1333,11 @@ def op_submit_result(ex, request, given):
         if own:
             raise Refusal("CONFLICT", "SELF_REVIEW", "a reviewer may not review a digest it wrote: "
                                                      + ", ".join(sorted(own)))
-    else:
+        for qa_id, a in check_assessments(ex, snap, result, name, known, p.get("assessments") or []):
+            files[f"/submissions/{request['requestId']}/assessments/{qa_id}.json"] = pretty(a)
+    elif p.get("assessments"):
+        raise invalid("assessments describe a review; an IMPROVEMENT result carries none")
+    if phase not in REVIEW_PHASES:
         corrections = p.get("propositions") or {}
         changed = {i["propositionId"]: i["outputSha256"] for i in result["items"]
                    if i["outputSha256"] != i["inputSha256"]}
@@ -1325,8 +1357,62 @@ def op_submit_result(ex, request, given):
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
-            "corrections": sorted(p.get("propositions") or {}), "staged": sorted(f[1:] for f in files),
+            "corrections": sorted(p.get("propositions") or {}),
+            "assessments": sorted(pathlib.PurePosixPath(f).stem for f in files if "/assessments/" in f),
+            "staged": sorted(f[1:] for f in files),
             "next": "publish.prepare with submissionRequestIds to open a pull request branch"}, files
+
+
+def assessment_list(value, name):
+    if not isinstance(value, list) or not 1 <= len(value) <= 50 or not all(isinstance(a, dict) for a in value):
+        raise invalid(f"{name} must list 1 to 50 LR7 assessment objects")
+    return value
+
+
+def check_assessments(ex, snap, result, name, known, assessments):
+    """LR7 quality assessments of the submitted review (quality-assessment.schema.json). Each must name this result
+    (resultReference, resultSha256), its reviewer session and a reviewed digest, and be fresh against main: the
+    same checks the projection applies. A refusal for a stale binding carries the expected digests."""
+    if not assessments:
+        return []
+    from . import policy, quality
+    schema, domains = quality.load_contract(ex.root)
+    reference = f"{queue.RESULTS}/{name}"
+    indexed = {reference: result}
+    policies = policy.load(ex.root / quality.REVIEW / "policy")
+    registry = queue.read_sources(ex.root)
+    passages = quality.index_passages(ex.root)
+    raw = snap["raw"]
+    digests = {i: r["digest"] for i, r in snap["records"].items()}
+    out, seen = [], set()
+    for n, a in enumerate(assessments):
+        where = f"assessments[{n}]"
+        try:
+            if a.get("resultReference") != reference:
+                raise ValueError(f"resultReference must be {reference}")
+            pid = a.get("propositionId")
+            writers = protocol.writers(known, pid, a.get("propositionDigest")) if pid in raw else set()
+            stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
+                                                passages, writers=writers)
+        except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+            raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
+        if stale:
+            item = next(i for i in result["items"] if i["propositionId"] == pid)
+            expected = quality.dependencies(raw, digests, pid, [x for x in [
+                a["dimensions"].get("uniqueness", {}).get("canonicalId")] if x] + list(item.get("dependencyDigests", {})))
+            refs = {e for d in list(a["dimensions"].values()) + list(a["productRelevance"].values())
+                    for e in d["evidenceRefs"] if e.startswith("p-")}
+            sources = (quality.source_binding(raw, registry, {pid, *expected}, result, refs, passages)
+                       if refs <= passages.keys() else None)
+            raise Refusal("STALE", "ASSESSMENT_NOT_FRESH", f"{where}: {', '.join(stale)}",
+                          {"propositionId": pid, "reasons": stale, "expectedDependencyDigests": expected,
+                           "expectedSourceDigests": sources})
+        qa_id = quality.assessment_id(a)
+        if qa_id in seen or (ex.root / quality.ASSESSMENTS / f"{qa_id}.json").exists():
+            raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{where}: {qa_id} is already submitted")
+        seen.add(qa_id)
+        out.append((qa_id, a))
+    return out
 
 
 # ---- operations: publication --------------------------------------------------------------------------------------
@@ -1342,7 +1428,15 @@ def default_publish_checks(ex, worktree, base_ref):
             run_check(ex, worktree, "results", "legal-factory.py", "validate"),
             run_check(ex, worktree, "graph", "legal-factory.py", "graph"),
             run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check"),
-            run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind")]
+            run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind"),
+            assessment_check(ex, worktree)]
+
+
+def assessment_check(ex, worktree):
+    """Every committed LR7 assessment must stay valid with the published results (exit 1 on an invalid one)."""
+    with tempfile.TemporaryDirectory() as out:
+        return run_check(ex, worktree, "quality assessments", "legal-factory.py", "quality-assessment", "--as-of",
+                         ex.now().date().isoformat(), "--output", out)
 
 
 EXTRACTION_CACHE = ".cache/legal-index"
@@ -1439,7 +1533,7 @@ def op_publish_prepare(ex, request, given):
             return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
                 {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
-    staged = []
+    staged, assessments = [], []
     for rid in p["submissionRequestIds"]:
         response = ex.stored_response(rid)
         if response is None or response.get("operation") != "submit.result" or response.get("status") != "OK":
@@ -1453,6 +1547,9 @@ def op_publish_prepare(ex, request, given):
         props = {}
         for path in ex.store.list(f"submissions/{rid}/propositions"):
             props[pathlib.PurePosixPath(path).stem] = ex.store.read(path)
+        for path in ex.store.list(f"submissions/{rid}/assessments"):
+            assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
+                                ex.store.read(path)))
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
     ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
                                                        f"{ex.main_ref}")
@@ -1480,6 +1577,13 @@ def op_publish_prepare(ex, request, given):
                 path = wt / queue.PROP_DIR / f"{pid}.json"
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
+        for rel, blob in assessments:  # append-only history; content-addressed names
+            path = wt / rel
+            if path.exists():
+                raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{rel} is already in main")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(blob)
+            written.append(rel)
         format_files(ex, wt, written)
         steps = []
         if any(props for _, _, _, props in staged):
@@ -1518,7 +1622,7 @@ def generated_index(path):
 
 
 PUBLISHABLE = ("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/results/",
-               "docs/legal-knowledge/research-results/")
+               "docs/legal-knowledge/review/assessments/", "docs/legal-knowledge/research-results/")
 
 
 def publishable(path):
@@ -1607,6 +1711,69 @@ def op_metrics(ex, request, given):
             "baseCommit": snap["baseCommit"]}, files
 
 
+# ---- operations: LR7 quality and retrieval (read-only) ------------------------------------------------------------
+
+MODE_LIST = id_list(re.compile(r"ACTIONABLE|CONTEXTUAL|HISTORICAL|RESTRICTED|EXCLUDED"), "retrieval modes", high=5)
+DOMAIN = pattern(re.compile(r"[a-z][a-z-]{1,40}\Z"), "a domain name from quality-domains.json")
+WHERE_KEY = re.compile(r"[a-zA-Z][a-zA-Z-]{1,40}\Z")
+WHERE_VALUE = re.compile(r"[A-Z_]{2,40}\Z")
+
+
+def _where(value, name):
+    if (not isinstance(value, dict) or len(value) > 10
+            or not all(WHERE_KEY.fullmatch(k) and isinstance(v, str) and WHERE_VALUE.fullmatch(v) for k, v in value.items())):
+        raise invalid(f"{name} must map up to 10 dimensions or domains to an upper-case value")
+    return value
+
+
+def _quality_cache(ex):
+    path = ex.root / ".cache" / "legal-quality" / "evidence-cache.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def op_quality_report(ex, request, given):
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    from . import quality, rejection_inventory
+    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None)
+    files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+             "quality-baseline.md": quality.markdown(report).encode()}
+    return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
+            "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
+            "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+
+
+def op_retrieval_query(ex, request, given):
+    p = params(given, required={"asOf": date},
+               optional={"domain": DOMAIN, "modes": MODE_LIST, "text": text(200), "actor": text(120),
+                         "authority": pattern(re.compile(r"[A-Z_]{2,40}"), "an authority type"),
+                         "jurisdiction": text(40), "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"), "priorities", high=5),
+                         "registerIds": REGISTER_IDS, "sourceId": pattern(SOURCE_ID, "a registered source ID"),
+                         "where": _where, "propositionIds": PROP_IDS_50, "limit": integer(1, 500),
+                         "navigate": pattern(protocol.PROP_ID, "a proposition ID"), "counts": boolean,
+                         "full": boolean})
+    from . import retrieval
+    meta, rows = retrieval.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex))
+    domain = p.get("domain", "construction")
+    if domain not in meta["domains"]:
+        raise invalid(f"domain must be one of {', '.join(sorted(meta['domains']))}")
+    if p.get("navigate"):
+        found = retrieval.neighbours(rows, p["navigate"])
+        if found is None:
+            raise invalid(f"unknown proposition {p['navigate']}")
+        return dict(meta, neighbours=found), {}
+    committed = tuple(meta.get("committedDomains", retrieval.COMMITTED))
+    summary = dict(meta, **retrieval.counts(rows, p["asOf"], domain, committed), notice=retrieval.NOTICE)
+    if p.get("counts"):
+        return summary, {}
+    modes = tuple(p.get("modes", retrieval.DEFAULT_MODES))
+    found = retrieval.query(rows, p["asOf"], domain, modes, p.get("text"), p.get("actor"), p.get("authority"),
+                            p.get("jurisdiction"), p.get("priorities"), p.get("registerIds"), p.get("sourceId"),
+                            p.get("where"), p.get("propositionIds"), p.get("limit", 50), committed)
+    out = found if p.get("full") else [retrieval.compact(r) for r in found]
+    return dict(summary, results=len(found), modesAsked=list(modes), file="results.jsonl"), {"results.jsonl": retrieval.jsonl(out)}
+
+
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
 OPERATIONS = {
@@ -1625,6 +1792,7 @@ OPERATIONS = {
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
+    "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
@@ -1642,6 +1810,8 @@ OPERATIONS = {
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
+    "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
+    "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 
 # Operations that change shared state run one at a time in the serialized lane; every other operation only reads

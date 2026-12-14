@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-378cb5e4e5ab8a0a5a179815",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-004-20261212-0950"
+  },
+  "baseCommit": "d44285ae181572f19e917830e26ed7d9d43a577d",
+  "startedAt": "2026-12-13T18:23:23Z",
+  "completedAt": "2026-12-13T19:16:55Z",
+  "assigned": [
+    "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+    "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+    "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+      "inputSha256": "2cdf863b06282f622ebcfc2e903d38a748ea9bcbbb48d127bbedc30ce3e5602e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 78 opening makes the technical design and operation of the digital product passport the subject of the essential requirements; points (a) and (b) do not impose an undifferentiated duty on all participants. The original actor is overbroad.",
+          "proposedCorrection": "Recast as a technical system requirement and recipient-access boundary, citing the opening clause and (a),(b). Preserve contextual relevance, not a general contractor obligation.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 77(1)(d),(g) ties interoperability and access to the system-specific access levels; the technical-document exception in point (d) must not be generalized to Article 78 itself. An ordinary contractor is a potential recipient, not necessarily a passport system designer or operator.",
+          "proposedCorrection": "Record access-right conditions and the system-design scope; retain the restriction until independent review and verification of the system-specific delegated framework.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e4b2a9fa920e1cc462ede42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-837bd4e773f8dbb4470ac5e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdda08d5f4ea468f5408a29f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual Article 75(1) delegated framework and applicable launch date not established for a particular product; no universal current contractor duty inferred."
+      ],
+      "notes": "Non-blind follow-up. Original rejection is justified as a company duty but the underlying technical requirements can be contextual knowledge after correction and independent assessment. Do not blanket release."
+    },
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex VIII A 2.1 and 3.1 restrict the notification regime to market actors and mixtures classified hazardous for health or physical effects. A professional end user is not automatically a notification submitter. Empty conditions do not establish this boundary.",
+          "proposedCorrection": "Bind actor and product scope to A 2.1, 2.2, 2.2bis and 3.1, including exemption boundaries; distinguish ordinary users from importers and downstream users placing mixtures on the market.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "A 5.2 is correct as a presentation rule, but A 5.3 permits inner packaging, outer packaging when inner packaging cannot carry it, SDS or Article 29(3) copy for unpackaged mixtures and SDS option for packaged industrial-site mixtures.",
+          "proposedCorrection": "Retain format requirements; add legally conditional placement alternatives with exact evidence. No universal label requirement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 45(1b),(1c) and Annex VIII amendments under Regulation 2024/2865 apply from 1 January 2027, with optional early application under Article 2(5). Distributor cross-border/rebranding/relabeling notification obligations are conditional; same information already received is an exception. Do not infer this from the July 2026 archive alone.",
+          "proposedCorrection": "Acquire primary amendment and timing passages; distinguish current and future/early-application scope and preserve uncertainty for unverified scenarios.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability.",
+        "Article 29(3) and Article 25(8) full context not yet bound to the reviewed record."
+      ],
+      "notes": "Non-blind targeted reassessment. Conditional relevance to construction importers/formulators/qualifying distributors; no general end-user duty and no approval."
+    },
+    {
+      "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+      "inputSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "A 2.1 and 3.1 restrict submission to qualifying market actors and hazardous mixtures; A 2.2 excludes research mixtures and mixtures classified solely for specified hazards. A 2.2bis allows bespoke paint submitters to opt out of notification and UFI creation subject to Article 25(8).",
+          "proposedCorrection": "Bind scope and exceptions with exact quotations; distinguish ordinary use from placing on the market and retain Article 25(8) dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "A 5.1 requires a new UFI for qualifying composition changes and provides exceptions for grouped fragrances and already-notified interchangeable component groups. The record covers initial creation only and must not be treated as a complete UFI lifecycle rule.",
+          "proposedCorrection": "Preserve initial creation claim, bind the scope and cross-reference or incorporate verified new-UFI triggers and exceptions after reading Part B 4.1 and checking duplication; do not broaden without evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The revised Article 45 and Annex VIII introduce certain distributor notification duties from 1 January 2027 with optional earlier application. Current archived Annex A 2.1 is not sufficient evidence for the successor scope.",
+          "proposedCorrection": "Acquire amendment and transitional passages and preserve predecessor/future applicability; no unconditional distributor duty.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, standalone indexed archive source not found; acquire and bind exact passages before correcting post-2026 applicability.",
+        "Part B 4.1 and Article 25(8) full operative cross-references require follow-up before complete correction."
+      ],
+      "notes": "Non-blind follow-up. Initial UFI creation quotation correct; conditional construction relevance does not justify unconditional promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 74.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.2
+    }
+  ],
+  "notes": "Review of three existing rejected records, not a blind or PASS attestation. Current input digests confirmed; deterministic checks refer to the prior executor commit as supplied. EUR-Lex amendment text and application dates consulted; no unarchived quotations inserted as evidence. Route through LR7-C/D, preserve restrictions and original rejection history; no proposition growth."
+}
