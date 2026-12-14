@@ -924,5 +924,75 @@ class ImprovementRoutingTests(unittest.TestCase):
             improvement.plan(snap, package)
 
 
+class RejectedRemediationRoutingTests(unittest.TestCase):
+    def make(self):
+        from legalfactory import quality, queue
+        import datetime
+        p, digest = pid(1), "a" * 64
+        finding = {"id": "f1", "severity": "MAJOR", "resolution": "OPEN", "code": "MODALITY"}
+        item = {"propositionId": p, "inputSha256": digest, "disposition": "CORRECT", "findings": [finding]}
+        result = {"phase": "INITIAL_REVIEW", "items": [item], "blocked": []}
+        ref = "review/result.json"
+        a = {"propositionId": p, "propositionDigest": digest, "resultReference": ref,
+             "resultSha256": queue.sha(result), "dimensions": {}, "productRelevance": {}}
+        aid = quality.assessment_id(a)
+        q = {"propositionId": p, "propositionDigest": digest, "conflicts": [],
+             "dimensions": {"correctness": "INCORRECT"}, "productRelevance": {"construction": "DIRECT"},
+             "assessments": [{"id": aid, "asOf": "2026-12-14", "staleReasons": [],
+                              "resultReference": ref, "findingSubcodes": [{"findingId": "f1", "subcode": "INCORRECT_INTERPRETATION"}]}]}
+        rec = {"digest": digest, "lifecycle": "ACTIVE", "status": "REJECTED", "structural": "PASS",
+               "graph": "PASS", "sourceDrift": []}
+        snap = {"baseCommit": "c" * 40, "records": {p: rec}, "raw": {p: {}},
+                "results": [(ref, result)], "resultErrors": []}
+        package = {"packageId": "lp-" + "0" * 24, "members": [{"id": p, "digest": digest}]}
+        projection = {"baseCommit": snap["baseCommit"], "asOf": "2026-12-14",
+                      "invalidAssessments": [], "invalidResults": [], "records": [q]}
+        inv = {"baseCommit": snap["baseCommit"], "summary": {"invalidResultFiles": 0, "reconciled": True},
+               "records": [{"propositionId": p, "currentDigest": digest, "sourceRegistryIssues": [],
+                            "unresolvedDependencies": [], "missingEvidence": {"noEvidenceRecorded": False}}]}
+        files = {ref: result, quality.ASSESSMENTS + "/" + aid + ".json": a}
+        return snap, package, [p], projection, inv, files.__getitem__, {"claims": []}, datetime.datetime(2026, 12, 14, tzinfo=datetime.timezone.utc)
+
+    def test_explicit_material_finding_routes_without_mutation(self):
+        from legalfactory import improvement
+        import copy
+        args = self.make()
+        before = copy.deepcopy(args[0])
+        plan = improvement.remediation_plan(*args)
+        self.assertEqual(plan["counts"], {"IMPROVE": 1, "RECHECK": 0})
+        self.assertEqual(plan["packages"][0]["members"], args[1]["members"])
+        self.assertEqual(args[0], before)
+        self.assertEqual(plan, improvement.remediation_plan(*args))
+
+    def test_refuses_stale_conflicting_scope_only_missing_source_and_claims(self):
+        from legalfactory import improvement
+        for defect in ("stale", "conflict", "scope", "missing", "claim", "unassessed", "blocked", "scope_finding"):
+            with self.subTest(defect=defect):
+                args = self.make()
+                snap, package, selected, projection, inv, read, ledger, now = args
+                q = projection["records"][0]
+                if defect == "stale":
+                    package["members"][0]["digest"] = "b" * 64
+                elif defect == "conflict":
+                    q["conflicts"] = [{"dimension": "correctness"}]
+                elif defect == "scope":
+                    q["productRelevance"]["construction"] = "CONTEXTUAL"
+                elif defect == "missing":
+                    inv["records"][0]["sourceRegistryIssues"] = ["missing"]
+                elif defect == "claim":
+                    ledger["claims"] = [{"state": "CLAIMED", "expiresAt": "2026-12-15T00:00:00Z",
+                                         "members": package["members"]}]
+                elif defect == "unassessed":
+                    q["assessments"][0]["staleReasons"] = ["POLICY_CHANGED"]
+                elif defect == "blocked":
+                    snap["results"].append(("blocked", {"phase": "INITIAL_REVIEW", "items": [],
+                                                         "blocked": [{"propositionId": selected[0]}]}))
+                elif defect == "scope_finding":
+                    q["assessments"][0]["findingSubcodes"][0]["subcode"] = "OUTSIDE_PRODUCT_SCOPE"
+                plan = improvement.remediation_plan(*args)
+                self.assertEqual(plan["counts"]["RECHECK"], 1)
+                self.assertEqual(plan["packages"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
