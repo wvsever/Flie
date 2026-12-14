@@ -462,6 +462,9 @@ jobs:
       - name: Test remote legal factory execution
         run: python3 scripts/test-legal-factory-remote.py
 
+      - name: Test LR7 retrieval modes and read-only quality operations
+        run: python3 scripts/test-legal-retrieval.py
+
       - name: Test remote structured validation, request lanes and LR7 routing
         run: |
           python3 scripts/test-legal-factory-validation.py
