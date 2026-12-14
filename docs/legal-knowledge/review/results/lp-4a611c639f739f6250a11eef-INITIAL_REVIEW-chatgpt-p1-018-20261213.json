@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a611c639f739f6250a11eef",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-018-20261213"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:04:00Z",
+  "completedAt": "2026-12-14T11:07:00Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000001",
+    "lk-7016b71a-2f4a-42a2-af92-000000000002",
+    "lk-7016b71a-2f4a-42a2-af92-000000000006",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103"
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+      "inputSha256": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 17 second paragraph directs the specific zero-fee housing certificate to OVAM; the third paragraph requires professionals to use VIP. The unconditional 'other method is inadmissible' fails to bound the special route. OVAM's current application guidance confirms the special OVAM route.",
+          "proposedCorrection": "Qualify the general professional rule; explicitly preserve and link the second-paragraph exception to record 002 on its current digest. Do not silently settle the interaction for all cases; verify the authoritative wording and document the specific exception. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html; guidance https://ovam.vlaanderen.be/hoe-vraag-ik-een-bodemattest-aan",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The term professional applicant is defined by VIP decree art. 2, 18° and is not confined to construction companies or particular real-estate professions. The original cites only the cross-reference.",
+          "proposedCorrection": "Add the four statutory applicant categories and the actual cited definition from the archive or acquire it. Cite the full first-paragraph 1° channel and effective date 1 January 2026. Non-trigger: private citizen not acting professionally, for whom art. 17 first paragraph provides the ordinary alternatives.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1039162"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5344f5a063f5d258635c2b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amending instrument and archive-bound VIP definition not independently reconciled; current Codex definition and OVAM guidance read."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Relevant to a construction/real-estate company only when it is a professional applicant for a certificate; not a duty of every contractor."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000002",
+      "inputSha256": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The cross-reference alone omits the material qualifying transfer types, eight categories of eligible recipient, permitted consideration/transferor alternatives and first-100-transfers limit in art. 4.160/1 of Besluit Vlaamse Codex Wonen. Current consolidation is version 3 December 2022.",
+          "proposedCorrection": "Bind the housing article's exact text; encode the listed recipients and qualifying transfer classes and the alternative conditions, including first hundred transfers to the same transferee where applicable. Ordinary private construction/real-estate transfer outside these groups is a negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1033919"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 4.160/1 limits the zero-rate to applications submitted to OVAM before 1 January 2028; the record has no timing.",
+          "proposedCorrection": "Add the exclusive cutoff and distinguish it from the effective date of VLAREBO art. 17 (1 January 2026). Do not extend the zero-rate to 1 January 2028 without a later legal instrument.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1033919"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5344f5a063f5d258635c2b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette texts underlying housing art. 4.160/1 and 2025 VLAREBO amendment not yet reconciled; the current full Codex art. 4.160/1 was read, including the last paragraph."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Contextual/conditional relevance for qualifying housing transfers, not a generic fee exemption."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+      "inputSha256": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Tussentijdse opslagplaats is an intermediate storage installation; the historical 31 May 2015 VLAREM I annex 1 rubric 61 parent note explicitly describes permanent installations operating longer than one year for soil batches stored temporarily. A 'temporary storage site' can be mistaken for an art. 21 excluded temporary activity. Visual inspection of OVAM's official historical consolidation, printed p.197/198, confirms both the note and category O for >10,000 m³.",
+          "proposedCorrection": "Acquire/bind the historical parent note and distinguish permanent intermediate storage from temporary soil batches and qualifying temporary site activities; retain strictly >10,000 m³ installation capacity, not quantity excavated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I is for exploitation begun before 1 June 2015; art. 21 excludes defined temporary and mobile activities, inter alia. Later activities use the relevant column 8. The record's generic limitation is not a self-contained applicability guard.",
+          "proposedCorrection": "Add art. 21 and the annex footnotes with exact evidence. Scope title, actor and conditions to pre-June 2015 installations, explicit exclusions and check subsequent activities. Negative scenario: a one-off qualifying temporary worksite or a facility begun after 31 May 2015 cannot be classified by this historical row. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html; historical definition https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d4e61040bc680532b01e772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amending instruments and DABM definitions not fully reconciled; official archived historical VLAREM I PDF page 197 read externally but not yet bound as proposition evidence; current column 8 not used to classify later facilities."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct construction relevance for an earthmoving contractor operating a qualifying intermediate storage installation, not merely storing earth at a worksite."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "inputSha256": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I footnotes (1)-(4) are about the pre-1 June 2015 list. Footnote (2) freezes referred legislation at 31 May 2015 unless expressly otherwise; (3) and (4) separately freeze rubric references and incorporate corresponding remarks/exceptions. The phrase 'references, explanations and exceptions use the classification list ... unless expressly stated otherwise' collapses those distinct rules and does not state the temporal scope of the annex.",
+          "proposedCorrection": "Make the reference self-contained: identify Annex I and art. 21 pre-June-2015 scope; separate the four footnote functions accurately. Apply the expressly-otherwise qualifier to (2), and explain that numbered rubric correspondence is indicative, not a change to soil obligations. Link this context to affected threshold records, including 006. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93534e04d61af0f79f95de41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amending instruments and all historic rubric-specific exceptions not reconciled; the historical VLAREM I consolidation was consulted at rubric 61, not across the whole list."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Reference knowledge useful to construction companies assessing historical risk land. No application of historic footnotes to a later-start activity."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Targeted independent assessment of four unmodified records; relevant archived passages and current external primary sources checked, but not a full legal-force verification; no PASS asserted. All findings require correction and independent final review."
+}
