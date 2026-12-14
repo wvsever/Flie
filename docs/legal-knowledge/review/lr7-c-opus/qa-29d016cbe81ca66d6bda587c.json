@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-29d016cbe81ca66d6bda587c",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-07-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:38:33Z",
+  "completedAt": "2026-12-13T09:52:30Z",
+  "items": [
+    {
+      "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+      "propositionSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Read art. 5.2.4.1.9 §§ 1, 5 and 6 in the original archive. § 5 (stable non-reactive, relevant acceptance criteria, not in biodegradable cells; landfill requirements 1° to 7°) and § 6 (category 1-type landfills or parts with permit-relaxable fitting-out/closure conditions but category 3 fitting-out in any case; asbestos cement without the tests of art. 5.2.4.1.7 § 3; plastic packaging allowing easy control) are stated accurately; actor is the landfill operator.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ],
+          "passageIds": [
+            "p-e3e2f212336cc5af7e07b22e",
+            "p-d19519476fa43ea7b7859d92",
+            "p-e69e5ce90cac69c18c5c68d3"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Every material claim has an exact quote from §§ 1, 5 and 6 (complete for the scope read).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "§ 6, 2° requires other (non-asbestos-cement) asbestos building materials to go through acceptance procedure A and meet the category 3 criteria of art. 5.2.4.1.7 § 4; § 6 conditions 1° to 8° are only partly reproduced; the limitation flags the scheme for checking."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "The archived Codex consolidation and the later 2026-12-10 Codex consolidation both show the article version '(vanaf 2019-10-01)' open-ended, but these are publisher version headers; no authentic Gazette text or amendment check up to the as-of date 2026-12-12 was made, so force stays UNKNOWN."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Bundles two regimes (§ 5 non-hazardous landfills; § 6 category 1-type landfills) with acceptance criteria, operating duties, closure duties and a packaging derogation."
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Addressed to the operator of a Flemish landfill (subsection 5.2.4.1 acceptance of waste; § 1 category 2 landfill as far as the permit allows), as the proposition states.",
+          "evidenceIds": ["e1", "e6", "e12"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds landfill operators only; a contractor delivering bonded-asbestos waste has no duty under these paragraphs (packaging/transport duties come from other rules). Useful context on disposal routes, not a company obligation."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-e3e2f212336cc5af7e07b22e",
+        "p-d19519476fa43ea7b7859d92",
+        "p-e69e5ce90cac69c18c5c68d3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Landfill-operator rules; no duty of a construction company. Relevance-only, not a legal defect.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two distinct landfill regimes and many operator duties in one record.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "§ 6, 2° also requires non-asbestos-cement materials to undergo procedure A and meet art. 5.2.4.1.7 § 4 criteria; not stated.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Force on the as-of date not verified beyond Codex version headers."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal decision states the quotes are exact and the content correct but the rules bind only landfill operators, not the contractor; verified: the paragraphs address the landfill operator. Relevance-only; not wrongly rejected as a construction obligation."
+      }
+    },
+    {
+      "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+      "propositionSha256": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Arts. 2, 27, 38, 5° and 42 of the decree of 1 October 2026 read in full: art. 2.5.1.1 § 1 phrase replaced by 'bijlage 2.5.1 en 2.5.3', section 2.5.7 repealed, annex 2.5.8 repealed, entry into force 11 December 2026. A text search of the whole archived decree finds no amendment of annex 2.5.1 or 2.5.2 (only the art. 2 phrases mention 2.5.1), supporting the 'not replaced' statement. The 2026-12-10 Codex consolidation shows the new art. 2.5.1.1 version from 2026-12-11.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "passageIds": [
+            "p-b941a2d4822eb027685c83ba",
+            "p-567b2133b12a2204ce04e989",
+            "p-373cbabf766284d31a30f363",
+            "p-045547985e3d7e305a6b281d"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Each operative change and the entry-into-force date are quoted; the 'annexes 2.5.1/2.5.2 not replaced' claim is a negative finding disclosed in limitations.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Dangling reference to annex 2.5.8 in VLAREM II annex 4.4.1 is disclosed but not followed; the explanatory statement that annex 2.5.8 content moves into annex 2.5.3 is non-binding."
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "The decree's own art. 42 sets entry into force on 11 December 2026, before the as-of date 2026-12-12; no later amendment was checked.",
+          "evidenceIds": ["e5", "e6"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Three amendments (art. 2, art. 27, art. 38, 5°) in one record, though they form one coherent change."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient-air quality standards binding the authorities; no duty or limit for a construction company or site."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-b941a2d4822eb027685c83ba",
+        "p-567b2133b12a2204ce04e989",
+        "p-373cbabf766284d31a30f363",
+        "p-045547985e3d7e305a6b281d",
+        "p-087387dc6652a708b6589bc9"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Amendment of ambient-air standards addressed to the authorities. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Bundles three related amendment operations.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Decision states quotes exact but the change only moves ambient standards between annexes and binds authorities; verified. Relevance-only, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "propositionSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 13 § 1, second paragraph (repeated in § 2 for EEA insurers): the insurer or surveyor-expert may not cancel without notifying the Federal Council of surveyors-experts by registered mail at the latest fifteen days before the cancellation takes effect, stating its date.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-51cb3af4b6e610df2a75dd09"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "The single quote entails actor, action and the fifteen-day deadline.",
+          "evidenceIds": ["e1"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Article and paragraph are not cited; the duplicate rule in § 2 and the quarterly list duty in the same paragraph are not mentioned; art. 2, 2° definition (intellectual services for works in Belgium) only referenced in limitations."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation of the Act of 9 May 2019 (in force 1 July 2019) is updated only to 21-03-2024; later amendments up to 2026-12-12 were not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor pair, one trigger (cancellation), one notice duty.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds insurers and surveyor-experts; a construction company is not addressed."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-51cb3af4b6e610df2a75dd09"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Insurer/surveyor-expert duty. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and claims do not cite art. 13 or note that the same rule appears in § 1 and § 2.",
+          "subcode": "MISSING_CONTEXT"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: text says this but concerns only insurers and surveyor-experts; verified."
+      }
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "propositionSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Art. 19/2 (inserted by the Act of 9 February 2024, in force 31 March 2024) is quoted accurately for the three-month trigger, but the record does not say the provision is in chapter 7 on infringements by architects; the generic title ('professional insurance administrative fine procedure') could be read as applying to surveyors, coordinators and other service providers, whose regime is art. 15 (warning and settlement, no such administrative fine route).",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-64b3d5dff0545d8db522019b"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "The quote entails the actor, decision and three-month trigger.",
+          "evidenceIds": ["e1"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Alternative triggers (prosecutor waives prosecution, settlement or mediation) and the architect-only scope (chapter 7, art. 19/1) are not stated."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation of the Act of 9 May 2019 (in force 1 July 2019) is updated only to 21-03-2024; later amendments up to 2026-12-12 were not verified. Art. 19/2 itself was inserted with effect from 31 March 2024."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one trigger, one decision.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Internal enforcement step of officials against architects; no bearing on a construction company's duties."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-64b3d5dff0545d8db522019b"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Enforcement step of officials. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Architect-only scope (chapter 7) not stated; generic title overstates scope.",
+          "subcode": "INCORRECT_SCOPE"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Only one of three alternative triggers captured.",
+          "subcode": "MISSING_CONDITION"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: step of officials in procedure against architects; verified. Relevance-only; the scope omission found here was not the decision's reason."
+      }
+    },
+    {
+      "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "propositionSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 13 § 3: the surveyor-expert services agreement must mention the contact details of the Federal Council of surveyors-experts, which can be consulted on compliance with the insurance duty.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-51cb3af4b6e610df2a75dd09"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quote entails the claim.",
+          "evidenceIds": ["e1"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Article not cited; art. 14 (other mandatory contract mentions) and the sanction regime (art. 15) not linked."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation of the Act of 9 May 2019 (in force 1 July 2019) is updated only to 21-03-2024; later amendments up to 2026-12-12 were not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One contract-content duty.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Content requirement of a surveyor-expert's contract; a construction company may be the client party but the infringement regime targets the surveyor-expert. No company obligation."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-51cb3af4b6e610df2a75dd09"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Surveyor-expert contract content. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: concerns what a surveyor-expert writes in its own contract; verified (the text phrases it as a mandatory mention of the agreement)."
+      }
+    },
+    {
+      "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+      "propositionSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 11 § 3, first paragraph: insurers offering operating and construction professional liability insurance are jointly and severally bound to pay the compensation fund what it needs for its mission and costs, for risks priced under art. 10.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-7b5a14f1f0db0017e80fc5e4"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quote entails the claim.",
+          "evidenceIds": ["e1"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Second paragraph (ministerial rules when the fund is set up by the minister) and art. 11 § 1 recognition not captured; article number not cited."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation of the Act of 9 May 2019 (in force 1 July 2019) is updated only to 21-03-2024; later amendments up to 2026-12-12 were not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one payment duty.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Financing duty between insurers and the compensation fund; no bearing on a construction company."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-7b5a14f1f0db0017e80fc5e4"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Insurer financing duty. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: duty of insurers towards the compensation fund; verified."
+      }
+    },
+    {
+      "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+      "propositionSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Arts. 5.2.2.1.0, 5.2.2.1.3 § 3 and 5.2.2.1.4 § 2 read in the original: separate storage, no operation other than sorting, measures against fibre spread; collection of asbestos-containing material not allowed at a mini recycling park.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": [
+            "p-370c3425fda3b2439ee83657",
+            "p-e7999b777417aa49f2cd29ca",
+            "p-be1234e9a5ebb748a76f1e2c"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Each claim quoted.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The mini-park prohibition is a separate stricter rule, recorded as an 'exception' to the storage rule; friable asbestos and delivery rules are out of scope (disclosed)."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "The archived Codex consolidation and the later 2026-12-10 Codex consolidation both show the article version '(vanaf 2019-10-01)' open-ended, but these are publisher version headers; no authentic Gazette text or amendment check up to the as-of date 2026-12-12 was made, so force stays UNKNOWN."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Storage rule for recycling parks plus a separate collection ban for mini recycling parks."
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Subsection applies to installations of rubric 2.2.1.b), as stated.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds the recycling-park operator; a contractor delivering waste is not addressed by these passages."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-370c3425fda3b2439ee83657",
+        "p-e7999b777417aa49f2cd29ca",
+        "p-be1234e9a5ebb748a76f1e2c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Recycling-park operator rules. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The mini recycling park collection ban is an independent prohibition, not an exception to the storage rule.",
+          "subcode": "AMBIGUOUS_LOGIC"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two rules for two installation types in one record.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: correct, but binds only the park operator; verified."
+      }
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "propositionSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Annex 2.5.1 read in both archived consolidations: asbestos (TEM, fibres l > 5 µm, d < 3 µm) guide value 500/m3 and limit value 1,000/m3 as annual averages measured on a 24- or 48-hour basis, limit 5,000/m3 as maximum 24-hour average; volumes at 293 K and 101.3 kPa; equivalent methods under a code of good practice allowed. Actor correctly described as an ambient standard, not a company limit.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-4ddf005a2d77a379d1bc69f7"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Values, units, reference conditions and the equivalent-method clause are quoted.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 2.5.1.1 § 4 (limits apply in all areas other than protection zones) and the annex clause on converting values for the method used are not captured."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "The archived Codex consolidation and the later 2026-12-10 Codex consolidation both show the article version '(vanaf 2019-10-01)' open-ended, but these are publisher version headers; no authentic Gazette text or amendment check up to the as-of date 2026-12-12 was made, so force stays UNKNOWN. The 1 October 2026 decree does not amend annex 2.5.1 (checked)."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One parameter's standard set.",
+          "evidenceIds": ["e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient-air standard for authorities; not a workplace or site limit (the occupational limit is in the Code on well-being at work)."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-4ddf005a2d77a379d1bc69f7"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Ambient standard addressed to authorities; risk of misuse as site limit is disclosed. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Protection-zone scope of art. 2.5.1.1 § 4 and the value-conversion clause not captured.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Mechanical extraction places annex 2.5.1 in a passage labelled art. 5.32.7bis.2.3; disclosed in limitations and title.",
+          "subcode": "EXTRACTION_ERROR"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Decision: values exact, but ambient-air standards addressed to authorities that set no duty for a company and could be mistaken for a site limit; verified. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+      "propositionSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 19: officials appointed by the minister for Economy may propose a settlement to the architect under art. XV.61 CEL; the second paragraph (inserted by the Act of 9 February 2024, in force 31 March 2024) caps it at the maximum criminal fine plus surcharges.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-13ad20cbb7c05652c4593104"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Both claims quoted.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Fine range of art. 16 (EUR 26 to 10,000), the 2024 insertion date and the King's payment modalities are not stated."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation of the Act of 9 May 2019 (in force 1 July 2019) is updated only to 21-03-2024; later amendments up to 2026-12-12 were not verified. The ceiling paragraph applies from 31 March 2024; the record leaves versionStart empty."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One power with its ceiling.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Settlement power against architects; no bearing on a construction company."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-13ad20cbb7c05652c4593104"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Enforcement power against architects. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Ceiling inserted by the Act of 9 February 2024 (in force 31 March 2024); timing not recorded.",
+          "subcode": "INCORRECT_LEGAL_FORCE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: concerns a settlement officials may offer to an architect; verified."
+      }
+    },
+    {
+      "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+      "propositionSha256": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Technical regulation art. 14 §§ 2 to 4 and 15 § 2 read in the Wallex French text: annual proof of the global guarantee to the manager, replenishment within thirty days of a draw, EUR 10,000/50,000/100,000 a year for 1-5/6-25/26-262 municipalities, EUR 4/m² specific guarantee on request, tacit yearly renewal.",
+          "evidenceIds": ["e1", "e2", "e7", "e11", "e12", "e13", "e14", "e6"],
+          "passageIds": [
+            "p-2b813fd5b9b3d9befe825903",
+            "p-ec7fee2b29c314e6d8eb0a88",
+            "p-0e6386bf43d20f66067e2ac8",
+            "p-2bc894f3cfd2e49679c40cce"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The regulation's text is quoted fully, but the decree of 30 April 2009 that defines the actors and to which the regulation refers is not archived (proposition limitation).",
+          "evidenceIds": ["e1", "e2", "e7", "e11", "e12", "e13", "e14"],
+          "missingSources": [
+            "Walloon decree of 30 April 2009 on information, coordination and organisation of sites under, on or above roads and watercourses"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 13 § 3/§ 4 (choice of mode) and definitions of the 2009 decree not covered."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Wallex shows force from 12 September 2015; amendments up to 2026-12-12 not verified."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Annual proof, replenishment deadline, amount scale, specific guarantee and renewal in one record."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Global guarantee is constituted by cable and pipe managers (utilities). The per-site guarantee of art. 14 § 1 (EUR 8/m², by the holder of the site authorisation, five days before works) is the provision that could concern a contractor; it is not part of this record."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-2b813fd5b9b3d9befe825903",
+        "p-ec7fee2b29c314e6d8eb0a88",
+        "p-0e6386bf43d20f66067e2ac8",
+        "p-2bc894f3cfd2e49679c40cce"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Utility (cable/pipe manager) duty. Relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Several duties and amounts in one record.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Parent decree of 30 April 2009 not archived.",
+          "subcode": "MISSING_SOURCE",
+          "missingSource": "Walloon decree of 30 April 2009 (sites on roads and watercourses)"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The formal review note says art. 1 of the archived 2009 decree was read, while the proposition's limitation says that decree is not archived; inconsistency to reconcile."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Decision: text quoted correctly but the global guarantee is constituted only by utilities; verified for the global regime."
+      }
+    }
+  ],
+  "notes": "LR7C-07 assessor lr7c-opus-07-a. All ten records read against the original archived texts (VLAREM II 1995 archive and 2026-12-10 consolidation, decree of 1 October 2026, Justel Act of 9 May 2019, Wallex technical regulation of 20 March 2015). All formal rejections were relevance-based (actor outside construction company); no record found to be a wrongly rejected construction-company obligation. Not legal advice."
+}
