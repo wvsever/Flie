@@ -1,8 +1,12 @@
 """Network-free unit tests for the merge queue's admission and safety policy."""
+import contextlib
+import datetime
 import importlib.util
+import io
 import json
 import os
 import pathlib
+import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location("merge_queue", pathlib.Path(__file__).with_name("merge-queue.py"))
@@ -16,18 +20,98 @@ def pr(number, names, draft=False, base="main"):
             "state": "open", "base": {"ref": base}}
 
 
+NOW = datetime.datetime(2026, 12, 14, 12, 0, tzinfo=datetime.timezone.utc)
+
+
+def job(job_id, name, conclusion="success", failed_steps=()):
+    steps = [{"name": "Set up job", "conclusion": "success"}]
+    steps += [{"name": step, "conclusion": "failure"} for step in failed_steps]
+    return {"id": job_id, "name": name, "conclusion": conclusion, "steps": steps}
+
+
+# The jobs of CI run 49164526632 on PR 268 (a legal-only Factory publication): one browser shard failed installing
+# Chromium (packages.microsoft.com answered 403 during apt-get update) and the aggregate check failed with it.
+RUN_49164526632 = [
+    job(1, "Classify changes and check documentation"),
+    job(2, "Build, smoke and operational rehearsals"),
+    job(3, "Legal knowledge index"),
+    job(4, "Browser tests (mobile-chromium, shard 1/3)", "failure", ["Install Chromium for browser tests"]),
+    job(5, "Browser tests (mobile-chromium, shard 2/3)"),
+    job(6, q.CHECK, "failure", ["Require every selected job to succeed"]),
+]
+EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
+
+
+class FailureClassification(unittest.TestCase):
+    def test_run_49164526632_is_infrastructure(self):
+        kind, why = q.classify_failure(RUN_49164526632, {4: EXIT_1, 6: EXIT_1})
+        self.assertEqual(kind, "infrastructure")
+        self.assertIn("Install Chromium for browser tests", why)
+
+    def test_validation_failures(self):
+        tests = job(7, "Browser tests (desktop-chromium, shard 2/3)", "failure", ["Browser tests"])
+        self.assertEqual(q.classify_failure(RUN_49164526632 + [tests], {})[0], "validation")
+        guard = job(8, "Classify changes and check documentation", "failure",
+                    ["Guard proposition revisions and append-only review history"])
+        self.assertEqual(q.classify_failure([guard], {})[0], "validation")
+        # An install step without the ci-retry annotation may be a lockfile or integrity error: not verified.
+        npm = job(9, "Angular unit tests", "failure", ["Install the locked dependency tree"])
+        self.assertEqual(q.classify_failure([npm], {9: EXIT_1})[0], "validation")
+        # Only the aggregate check failed: not explained by the runner.
+        self.assertEqual(q.classify_failure([job(6, q.CHECK, "failure", ["Require"])], {})[0], "validation")
+        timed_out = job(10, "Backend tests and cost workload", "timed_out", ["Backend unit and local D1/R2 tests"])
+        self.assertEqual(q.classify_failure([timed_out], {})[0], "validation")
+
+    def test_verified_infrastructure(self):
+        npm = job(9, "Angular unit tests", "failure", ["Install the locked dependency tree"])
+        retried = [{"title": q.INFRA_TITLE, "message": "npm ci failed 3 times: npm error code ECONNRESET"}]
+        self.assertEqual(q.classify_failure([npm], {9: retried}), (
+            "infrastructure", "Angular unit tests: npm ci failed 3 times: npm error code ECONNRESET"))
+        lost = job(11, "Static and repository checks", "failure", ["Audit, format, lint"])
+        shutdown = [{"title": "", "message": "The runner has received a shutdown signal."}]
+        self.assertEqual(q.classify_failure([lost], {11: shutdown})[0], "infrastructure")
+        cancelled = dict(job(12, "Angular unit tests"), conclusion="cancelled")
+        self.assertEqual(q.classify_failure([cancelled], {})[0], "infrastructure")
+        checkout = job(13, "Legal knowledge index", "failure", ["Run actions/checkout@3d3c42e5"])
+        self.assertEqual(q.classify_failure([checkout], {})[0], "infrastructure")
+
+    def test_run_that_never_started(self):
+        self.assertEqual(q.classify_failure([], {})[0], "not-started")
+
+    def test_latest_run_is_the_newest_of_the_head(self):
+        old = {"head_sha": "h", "head_branch": "b", "event": "pull_request", "id": 1,
+               "created_at": "2026-12-13T10:00:00Z", "status": "completed", "conclusion": "failure"}
+        new = dict(old, event="workflow_dispatch", id=2, created_at="2026-12-13T11:00:00Z", conclusion="success")
+        self.assertEqual(q.latest_run([new, old, dict(old, head_sha="x", id=3)], "h", "b")["id"], 2)
+        self.assertIsNone(q.latest_run([], "h", "b"))
+
+    def test_running_pull_request_run_decides_over_a_newer_dispatch(self):
+        # #301: the approved pull_request run (original created_at) was still running when the queue saw a newer,
+        # green dispatched run, tried to merge and was refused because the required check was still expected.
+        approved = {"head_sha": "h", "head_branch": "b", "event": "pull_request", "id": 1, "run_attempt": 2,
+                    "created_at": "2026-12-14T07:08:00Z", "status": "in_progress", "conclusion": None}
+        dispatched = dict(approved, event="workflow_dispatch", id=2, run_attempt=1,
+                          created_at="2026-12-14T07:09:00Z", status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "pending")
+        self.assertEqual(q.latest_run([approved, dispatched], "h", "b")["id"], 1)
+        approved.update(status="completed", conclusion="success")
+        self.assertEqual(q.ci_state([approved, dispatched], "h", "b"), "success")
+
+    def test_settings_are_bounded(self):
+        os.environ["INFRA_RETRIES_TEST"] = "99"
+        self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 5)
+        os.environ["INFRA_RETRIES_TEST"] = "nonsense"
+        self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 2)
+        os.environ.pop("INFRA_RETRIES_TEST")
+        self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 2)
+
+
 class QueuePolicy(unittest.TestCase):
     def test_priority_and_eligibility(self):
         items = [pr(1, []), pr(2, [q.READY]), pr(3, [q.READY, q.PRIORITY]),
                  pr(4, [q.READY], True), pr(5, [q.READY], base="other"),
                  pr(6, [q.READY])]
         self.assertEqual([p["number"] for p in q.candidates(items)], [3, 2, 6])
-
-    def test_factory_boundary(self):
-        self.assertTrue(q.needs_factory(["docs/legal-knowledge/propositions/x.json"], "research/x"))
-        self.assertTrue(q.needs_factory(["frontend/x.ts"], "legal-factory/publish/x"))
-        self.assertTrue(q.needs_factory([".github/workflows/ci.yml"], "infra/x"))
-        self.assertFalse(q.needs_factory(["frontend/x.ts"], "feature/x"))
 
     def test_protection(self):
         rules = [
@@ -87,6 +171,10 @@ class QueuePolicy(unittest.TestCase):
         self.assertEqual(q.ci_state([run, dict(run, id=2, conclusion="failure")], "abc", "feature"), "failed")
         self.assertEqual(q.ci_state([dict(run, conclusion="action_required")], "abc", "feature"), "held")
         self.assertEqual(q.ci_state([dict(run, status="in_progress", conclusion=None)], "abc", "feature"), "pending")
+        # A passing dispatched run does not hide a held pull_request run.
+        held = dict(run, conclusion="action_required")
+        dispatched = dict(run, id=2, event="workflow_dispatch", created_at="2026-12-13T11:00:00Z")
+        self.assertEqual(q.ci_state([held, dispatched], "abc", "feature"), "held")
 
 
 OWNER = "wvsever"
@@ -110,7 +198,9 @@ class FakeGitHub:
         self.main = "m0"
         self.pulls, self.files, self.reviews, self.threads, self.runs = {}, {}, {}, {}, {}
         self.contents, self.calls, self.refuse_merge, self.rules = {}, [], set(), CI_RULES
-        self.behind = {}
+        self.behind, self.jobs, self.annotations, self.refs, self.factory_runs = {}, {}, {}, set(), []
+        self.next_run, self.fail_compare = 100, set()
+        self.refuse_approve = False
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
             mergeable=True, files=("frontend/x.ts",), fork=False, state="blocked"):
@@ -124,9 +214,17 @@ class FakeGitHub:
         self.files[number] = [{"filename": f} for f in files]
         self.behind[head] = behind
         if ci:
-            self.runs[head] = [{"head_sha": head, "head_branch": branch, "event": "pull_request", "id": 1,
-                                "created_at": "2026-12-13T10:00:00Z", "status": "completed", "conclusion": ci}]
+            self.add_run(head, branch, "pull_request", "completed", ci, "2026-12-14T11:00:00Z")
         return self.pulls[number]
+
+    def add_run(self, head, branch, event, status, conclusion, created, jobs=None):
+        self.next_run += 1
+        run = {"head_sha": head, "head_branch": branch, "event": event, "id": self.next_run, "run_attempt": 1,
+               "created_at": created, "status": status, "conclusion": conclusion,
+               "html_url": f"https://github.example.invalid/runs/{self.next_run}"}
+        self.runs.setdefault(head, []).append(run)
+        self.jobs[run["id"]] = jobs if jobs is not None else [job(1, "Classify changes and check documentation")]
+        return run
 
     def api(self, method, path, body=None, token=None):
         self.calls.append((method, path, body, token))
@@ -139,11 +237,37 @@ class FakeGitHub:
             return [] if "page=2" in path else list(self.pulls.values())
         if path.startswith("/compare/"):
             head = path.split("...")[1]
+            if head in self.fail_compare:
+                raise RuntimeError("compare unavailable")
             return {"behind_by": 0 if self.main == "m0" else self.behind.get(head, 0) or 1}
+        if path == "/actions/runs":
+            return {"workflow_runs": [r for runs in self.runs.values() for r in runs
+                                      if r.get("conclusion") == "action_required"]}
+        if path.startswith("/actions/runs/") and path.endswith("/approve"):
+            if self.refuse_approve:
+                raise q.urllib.error.HTTPError(path, 403, "forbidden", {}, None)
+            return None
         if path.startswith("/actions/workflows/ci.yml/runs"):
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs]}
+        if path == "/actions/workflows/ci.yml/dispatches":
+            # GitHub lists a dispatched run within seconds; the worker waits for it.
+            ref = body["ref"]
+            if ref != "main":
+                pull = next(p for p in self.pulls.values() if p["head"]["ref"] == ref)
+                self.add_run(pull["head"]["sha"], ref, "workflow_dispatch", "queued", None, "2026-12-14T11:59:00Z")
+            return None
         if path.endswith("/dispatches"):
             return None
+        if path.startswith("/actions/runs/"):
+            run_id = int(path.split("/")[3])
+            run = next(r for runs in self.runs.values() for r in runs if r["id"] == run_id)
+            if path.endswith("/jobs"):
+                return {"jobs": self.jobs[run_id]}
+            if path.endswith("/rerun-failed-jobs") and method == "POST":
+                run.update(run_attempt=run["run_attempt"] + 1, status="queued", conclusion=None)
+                return None
+        if path.startswith("/check-runs/"):
+            return self.annotations.get(int(path.split("/")[2]), [])
         parts = path.strip("/").split("/")
         if parts[0] == "pulls":
             number = int(parts[1])
@@ -160,6 +284,10 @@ class FakeGitHub:
                 del self.pulls[number]
                 return {"merged": True}
             if parts[2] == "update-branch":
+                refusal = getattr(self, "refuse_update", None)
+                if refusal:
+                    code, text = refusal
+                    raise q.urllib.error.HTTPError(path, code, "refused", {}, __import__("io").BytesIO(text))
                 return {}
         if parts[0] == "issues":
             return None
@@ -172,11 +300,16 @@ class FakeGitHub:
                 return {"content": self.contents[name]}
             raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
         if parts[0] == "git":
+            if method == "GET" and getattr(self, "branch_exists", False):
+                return {"object": {"sha": "r1"}}
             if method == "GET":
+                if path.removeprefix("/git/ref/") in self.refs:
+                    return {"object": {"sha": self.main}}
                 raise q.urllib.error.HTTPError(path, 404, "missing", {}, None)
+            self.refs.add(body["ref"].removeprefix("refs/"))
             return {}
         if path.startswith("/actions/workflows/"):
-            return {"total_count": 0}
+            return {"total_count": 0, "workflow_runs": self.factory_runs}
         raise AssertionError(f"unexpected {method} {path}")
 
     def graphql(self, query, variables):
@@ -190,26 +323,41 @@ class FakeGitHub:
     def dispatches(self, workflow="ci.yml"):
         return [c[2]["ref"] for c in self.calls if c[1] == f"/actions/workflows/{workflow}/dispatches"]
 
+    def reruns(self):
+        return [c[1] for c in self.calls if c[1].endswith("/rerun-failed-jobs")]
+
+    def updates(self):
+        return [c[1] for c in self.calls if c[1].endswith("/update-branch")]
+
 
 class QueueSimulation(unittest.TestCase):
     def setUp(self):
         self.gh = FakeGitHub()
-        self.saved = (q.api, q.graphql, q.REPO)
+        self.saved = (q.api, q.graphql, q.REPO, q.notice, q.sleep, q.now, q.INFRA_RETRIES)
         q.REPO = OWNER + "/flie"
         q.api, q.graphql = self.gh.api, self.gh.graphql
-        self.notices = []
-        self.saved_notice = q.notice
-        q.notice = self.notices.append
+        self.notices, self.sleeps = [], []
+        q.notice, q.sleep, q.now = self.notices.append, self.sleeps.append, lambda: NOW
+        # The real workflow runs these tests before a sweep: they must not write to its summary or annotations.
+        self.summary = os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        self.output = os.environ.pop("GITHUB_OUTPUT", None)
         os.environ.update(GH_TOKEN="x", QUEUE_ENABLED="true", OWNER_MERGE_TOKEN="app")
 
     def tearDown(self):
-        q.api, q.graphql, q.REPO = self.saved
-        q.notice = self.saved_notice
+        q.api, q.graphql, q.REPO, q.notice, q.sleep, q.now, q.INFRA_RETRIES = self.saved
         for key in ("QUEUE_ENABLED", "OWNER_MERGE_TOKEN"):
             os.environ.pop(key, None)
+        if self.summary is not None:
+            os.environ["GITHUB_STEP_SUMMARY"] = self.summary
+        if self.output is not None:
+            os.environ["GITHUB_OUTPUT"] = self.output
 
     def sweep(self):
-        return q.main()
+        with contextlib.redirect_stdout(io.StringIO()):
+            return q.main()
+
+    def decisions(self, number):
+        return [(state, reason) for n, state, reason in q.DECISIONS if n == number]
 
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)
@@ -260,6 +408,22 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [])
         self.assertIn("feature/1", self.gh.dispatches())
 
+    def test_held_ci_is_approved_not_merged(self):
+        self.gh.add(1, ci="action_required")
+        self.gh.runs["h1"].append(dict(self.gh.runs["h1"][0], id=2, event="workflow_dispatch",
+                                       conclusion="success", created_at="2026-12-13T11:00:00Z"))
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        held = self.gh.runs["h1"][0]["id"]
+        self.assertIn(("POST", f"/actions/runs/{held}/approve"), [(c[0], c[1]) for c in self.gh.calls])
+        self.gh.refuse_approve = True
+        self.sweep()
+        self.assertTrue(any("approve the workflow runs" in n for n in self.notices))
+
+    def test_second_factory_request_reuses_branch(self):
+        self.gh.branch_exists = True
+        self.test_stale_publication_files_one_factory_sync_and_stale_answer_blocks()
+
     def test_merge_refusal_blocks_only_that_pr(self):
         self.gh.add(1)
         self.gh.add(2)
@@ -271,6 +435,25 @@ class QueueSimulation(unittest.TestCase):
         self.gh.runs.clear()
         self.sweep()
         self.assertEqual(self.gh.dispatches(), ["main"])
+
+    def test_followup_requested_only_while_work_is_in_flight(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("r+") as output:
+            os.environ["GITHUB_OUTPUT"] = output.name
+            try:
+                self.gh.add(1, ci="failure")
+                self.sweep()
+                self.assertEqual(output.read(), "")
+                self.gh.add(2, ci=None)
+                self.sweep()
+                self.assertIn("followup=true", output.read())
+                output.truncate(0)
+                os.environ["QUEUE_ENABLED"] = ""
+                self.sweep()
+                output.seek(0)
+                self.assertEqual(output.read(), "")
+            finally:
+                os.environ.pop("GITHUB_OUTPUT")
 
     def test_dry_run_writes_nothing(self):
         os.environ["QUEUE_ENABLED"] = ""
@@ -315,6 +498,206 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertTrue(any("queue:blocked" in n and "PUBLICATION_CHECKS_FAILED" in n for n in self.notices))
         self.assertEqual(self.gh.merges(), [])
+
+    def publication(self, number, ci="success", **kwargs):
+        rid = f"fr-8c4513bb-4150-4f2e-b6e8-{number:012}"
+        return self.gh.add(number, branch=q.PUBLISH_PREFIX + rid, ci=ci,
+                           files=("docs/legal-knowledge/propositions/lk-x.json",), **kwargs), rid
+
+    def fail_with(self, number, jobs, annotations=None, attempt=1):
+        run = self.gh.runs[f"h{number}"][-1]
+        run.update(conclusion="failure", run_attempt=attempt)
+        self.gh.jobs[run["id"]] = jobs
+        self.gh.annotations.update(annotations or {})
+        return run
+
+    def test_pr_268_infrastructure_failure_is_rerun_then_merges(self):
+        self.publication(268)
+        run = self.fail_with(268, RUN_49164526632, {4: EXIT_1, 6: EXIT_1})
+        self.sweep()
+        self.assertEqual(self.gh.reruns(), [f"/actions/runs/{run['id']}/rerun-failed-jobs"])
+        self.assertEqual(self.gh.merges(), [])
+        state, reason = self.decisions(268)[0]
+        self.assertEqual(state, "queue:waiting")
+        self.assertIn("Install Chromium for browser tests", reason)
+        self.assertIn("retry 1 of 2", reason)
+        # While the re-run is in flight, no second re-run and no dispatch.
+        self.sweep()
+        self.assertEqual(len(self.gh.reruns()), 1)
+        self.assertEqual(self.gh.dispatches(), [])
+        # The re-run passes on the same head: the exact head merges.
+        run.update(status="completed", conclusion="success")
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/268/merge", "app")])
+
+    def test_infrastructure_retries_are_bounded(self):
+        self.publication(1)
+        self.fail_with(1, RUN_49164526632, attempt=3)
+        self.sweep()
+        self.assertEqual(self.gh.reruns(), [])
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("persisted after 3 attempt(s)", self.decisions(1)[0][1])
+        q.INFRA_RETRIES = 0
+        self.gh.runs["h1"][-1]["run_attempt"] = 1
+        self.sweep()
+        self.assertEqual(self.gh.reruns(), [])
+
+    def test_validation_failure_blocks_without_retry_and_does_not_hold_the_queue(self):
+        self.gh.add(1)
+        self.fail_with(1, [job(7, "Browser tests (desktop-chromium, shard 2/3)", "failure", ["Browser tests"])])
+        self.gh.add(2)
+        self.sweep()
+        self.assertEqual(self.gh.reruns(), [])
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("Browser tests", self.decisions(1)[0][1])
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+
+    def test_held_run_is_approved_not_dispatched(self):
+        self.publication(1, ci="action_required")
+        self.sweep()
+        self.assertEqual(self.gh.dispatches(), [])
+        self.assertIn(f"/actions/runs/{self.gh.runs['h1'][0]['id']}/approve", [c[1] for c in self.gh.calls])
+
+    def test_never_started_run_is_dispatched_once(self):
+        # A pull_request run that expired with no job ran is replaced by one dispatched run.
+        self.publication(2, ci="failure")
+        self.gh.jobs[self.gh.runs["h2"][-1]["id"]] = []
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches()), 1)
+        self.assertIn("never started", self.decisions(2)[0][1])
+        # The dispatched run is visible at once, so an immediate second sweep does not dispatch a duplicate.
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches()), 1)
+        self.assertEqual(self.sleeps, [])
+
+    def test_dispatches_per_head_are_bounded(self):
+        _, rid = self.publication(1, ci=None)
+        for minute in range(q.MAX_DISPATCHES):
+            self.gh.add_run("h1", q.PUBLISH_PREFIX + rid, "workflow_dispatch", "completed", "failure",
+                            f"2026-12-14T10:0{minute}:00Z", jobs=[])
+        self.sweep()
+        self.assertEqual(self.gh.dispatches(), [])
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_recent_pending_ci_holds_syncs_but_stuck_ci_does_not(self):
+        self.gh.add(1, ci="success")
+        self.gh.runs["h1"][-1].update(status="in_progress", conclusion=None, created_at="2026-12-14T11:30:00Z")
+        self.gh.add(2, behind=3)
+        self.gh.main = "m1"
+        # PR 1 is up to date (its own head on m1): it waits for its CI and PR 2 is not synchronized meanwhile.
+        original = self.gh.api
+
+        def api(method, path, body=None, token=None):
+            if path.startswith("/compare/") and path.endswith("...h1?per_page=1"):
+                self.gh.calls.append((method, path, body, token))
+                return {"behind_by": 0}
+            return original(method, path, body, token)
+        q.api = api
+        self.sweep()
+        self.assertEqual(self.gh.updates(), [])
+        self.gh.runs["h1"][-1]["created_at"] = "2026-12-14T08:00:00Z"
+        self.sweep()
+        self.assertIn("no longer holding the queue", self.decisions(1)[0][1])
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_legal_research_branch_behind_main_is_synchronized(self):
+        # Regression (#164, #188 on 14 Dec 2026): research branches that touch legal files stayed
+        # queue:stale for ever because only the Factory or a maintainer was allowed to sync them.
+        self.gh.add(1, branch="research/p1-004-quality-audit", behind=1,
+                    files=("docs/legal-knowledge/propositions/lk-x.json", "docs/legal-knowledge/research-results/r.md"))
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+        self.assertEqual(self.decisions(1)[0][0], "queue:stale")
+        self.assertIn("Synchronizing with main", self.decisions(1)[0][1])
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_unknown_mergeability_is_not_a_conflict(self):
+        # GitHub answers mergeable: null until it has computed it; that is not a conflict.
+        self.gh.add(1, behind=1, mergeable=None, files=("docs/legal-knowledge/propositions/lk-x.json",))
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+        self.assertNotEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_conflicting_branch_is_blocked_and_does_not_hold_the_queue(self):
+        self.gh.add(1, behind=1, mergeable=False, files=("docs/legal-knowledge/propositions/lk-x.json",))
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("conflict", self.decisions(1)[0][1].lower())
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_refused_updates_are_classified(self):
+        self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (422, b'{"message":"refusing to allow a GitHub App to create or update workflow"}')
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("workflow", self.decisions(1)[0][1])
+        self.gh.refuse_update = (422, b'{"message":"expected head sha didn\'t match current head ref"}')
+        self.sweep()
+        self.assertNotEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.gh.refuse_update = (422, b'{"message":"merge conflict between base and head"}')
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_erroring_pr_does_not_hold_the_queue(self):
+        self.gh.add(1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.gh.fail_compare.add("h1")
+        self.assertEqual(self.sweep(), 1)
+        self.assertEqual(self.decisions(1)[0][0], "error")
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_second_factory_sync_with_existing_request_branch(self):
+        # Regression: the request time was only set when the request branch was created, so a second filing failed.
+        self.gh.refs.add("heads/" + q.FACTORY_BRANCH)
+        _, rid = self.publication(1)
+        self.gh.main = "m1"
+        self.assertEqual(self.sweep(), 0)
+        path = f"factory-requests/{q.sync_request_id(rid, 'h1', 'm1')}.json"
+        filed = json.loads(q.base64.b64decode(self.gh.contents[path]))
+        self.assertEqual(filed["createdAt"], "2026-12-14T12:00:00Z")
+
+    def test_factory_redispatch_and_give_up_are_bounded(self):
+        _, rid = self.publication(1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.sweep()
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        self.assertEqual(self.gh.updates(), [])  # the publication at the head of the queue holds syncs
+        # 20 minutes later, a Factory run started 5 minutes ago: no re-dispatch yet.
+        q.now = lambda: NOW + datetime.timedelta(minutes=20)
+        self.gh.factory_runs = [{"created_at": "2026-12-14T12:15:00Z"}]
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 1)
+        self.gh.factory_runs = [{"created_at": "2026-12-14T11:00:00Z"}]
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 2)
+        # Never answered: blocked after the limit, and the next PR is synchronized.
+        q.now = lambda: NOW + datetime.timedelta(minutes=q.FACTORY_GIVE_UP_MINUTES + 1)
+        self.sweep()
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("unanswered", self.decisions(1)[0][1])
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+
+    def test_job_summary_explains_every_decision(self):
+        self.gh.add(1, ci="failure")
+        self.fail_with(1, [job(7, "Angular unit tests", "failure", ["Angular unit tests"])])
+        self.gh.add(2)
+        with tempfile.NamedTemporaryFile("r", suffix=".md") as file:
+            os.environ["GITHUB_STEP_SUMMARY"] = file.name
+            try:
+                self.sweep()
+            finally:
+                os.environ.pop("GITHUB_STEP_SUMMARY")
+            text = file.read()
+        self.assertIn("| #1 | `queue:blocked` | CI failed in https://github.example.invalid/runs/", text)
+        self.assertIn("| #2 | `merge` |", text)
 
     def test_factory_outcomes(self):
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": True}})[0], "queue:waiting")
