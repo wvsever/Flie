@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T08:43:35Z",
+  "executorCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "requestCommit": "2101a48fa6096eb1b13ed0378c2ee1c38e3e6674",
+  "runAttempt": "1",
+  "runId": "49246579351",
+  "startedAt": "2026-12-14T08:43:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 16601,
+   "path": "responses/fr-dcf3aa3d-4c28-4a14-9e03-b51bdf430009/review-bundle.md",
+   "sha256": "36a152c742385bc381b5f8ffc07c0aef2d53abcd4653af0810fcd7e2846da49c"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-dcf3aa3d-4c28-4a14-9e03-b51bdf430009",
+ "requestSha256": "1c40d62516965cc8733e588ce1d3bfeb707b7db323ffef79105220e4f1b7c451",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 7.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.3
+   }
+  ],
+  "members": [
+   {
+    "digest": "37a4727f174a9525ae1c301213954f1dac892cc1fe26835154fc63e7c9184c0b",
+    "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001"
+   },
+   {
+    "digest": "f50b84d2b0e22f0a038cc0a6589f3d0e60810fb94cb6604f6ada20aaac83659b",
+    "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002"
+   },
+   {
+    "digest": "4b3cf799ea508e3fdfaee80ac8ce431e5055d5e09b33ca81c339ab132b819318",
+    "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003"
+   },
+   {
+    "digest": "d047a04cefbb34e1687532c12cd9eb8829e0eaa9ecbb5ac465df58ebb058e785",
+    "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-009-20261213-review",
+ "status": "OK"
+}
