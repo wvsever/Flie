@@ -605,6 +605,19 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("remediation:"):
+        if p["role"] != "IMPROVER":
+            raise invalid("LR7-D remediation packages require an IMPROVER claim")
+        # Re-evaluate the authoritative assessment and claims at acquisition time.
+        try:
+            recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
+                                                [m["id"] for m in package["members"]],
+                                                package["assessmentAsOf"], led.load(), ex.now())
+        except ValueError as error:
+            raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+        if recheck["counts"]["RECHECK"]:
+            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records",
+                          {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"])
@@ -817,6 +830,20 @@ def op_improvement_plan(ex, request, given):
         plan = improvement.plan(ex.snapshot(True), package, p.get("followUp", []))
     except ValueError as error:
         raise Refusal("FAILED", "PLAN_REFUSED", str(error)) from None
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+
+
+def op_remediation_plan(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "selectedIds": id_list(protocol.PROP_ID, "IDs"),
+                               "asOf": date}, optional={"queueRequestId": REQUEST_REF})
+    if p["asOf"] > ex.now().date().isoformat():
+        raise invalid("asOf cannot lie in the future")
+    package = ex.find_package(request, p)
+    try:
+        plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
+                                         p["asOf"], ex.ledger(request).load(), ex.now())
+    except ValueError as error:
+        raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
 
 
@@ -1625,6 +1652,7 @@ OPERATIONS = {
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
+    "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
