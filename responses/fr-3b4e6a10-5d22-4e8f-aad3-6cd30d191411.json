@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T19:23:22Z",
+  "executorCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "requestCommit": "c78df8a3155e91d51ba61f12287eb4a67b977ac5",
+  "runAttempt": "1",
+  "runId": "49371694236",
+  "startedAt": "2026-12-14T19:23:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 103849,
+   "path": "responses/fr-3b4e6a10-5d22-4e8f-aad3-6cd30d191411/review-bundle.md",
+   "sha256": "b754b6ce23607d9e97b63f563b1ef50077a548fbb7a0065f7c63f986c97abc8e"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-3b4e6a10-5d22-4e8f-aad3-6cd30d191411",
+ "requestSha256": "a2b1b9e878b8959349e50c8fbe48405e71f7ee20b5482790059dfd371511cea6",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 9.0
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.8
+   }
+  ],
+  "members": [
+   {
+    "digest": "08158634fc62f922724a2ce5d8f9b7cb1fcbb02bee94c4e2356a59c5356dd872",
+    "id": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae"
+   },
+   {
+    "digest": "00f840a683aa86b9632dd9e147e38b4afe96146f71365f0ab96bbeee6d70e821",
+    "id": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f"
+   },
+   {
+    "digest": "0d01184f3d00935e4453882a139eccd7cb1a30b256192d048abdef4bad54d805",
+    "id": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519"
+   },
+   {
+    "digest": "5f5b15a52514850b4cae3f985d91aea7891cd542656b3f7c9e0d6e79cb3d544c",
+    "id": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-near-ready-20261214-1645",
+ "status": "OK"
+}
