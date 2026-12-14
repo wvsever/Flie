@@ -6829,8 +6829,18 @@
    "attempt": 2,
    "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
    "claimedAt": "2026-12-14T12:25:33Z",
-   "completion": null,
-   "expiresAt": "2026-12-14T13:25:33Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b",
+     "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+     "lk-3891b22d-79b7-46bd-be93-370db8d51c25",
+     "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+     "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+     "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14"
+    ]
+   },
+   "expiresAt": null,
    "fence": 113,
    "heartbeatAt": "2026-12-14T12:25:33Z",
    "history": [
@@ -6842,6 +6852,33 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-01900000-1214-4000-8000-000000000024",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt-p1019-sync2-20261213",
+     "at": "2026-12-14T12:49:43Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestId": "fr-01900000-1214-4000-8000-000000000028",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt-p1019-sync2-20261213",
+     "at": "2026-12-14T12:49:43Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestId": "fr-01900000-1214-4000-8000-000000000028",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt-p1019-sync2-20261213",
+     "at": "2026-12-14T12:49:43Z",
+     "baseCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+     "from": "READY",
+     "reason": "completed",
+     "requestId": "fr-01900000-1214-4000-8000-000000000028",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -6873,7 +6910,7 @@
    "packageId": "lp-72ef8ab7320abe1ab669a352",
    "role": "REVIEWER",
    "session": "gpt-p1019-sync2-20261213",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 3600
   },
   {
@@ -7043,5 +7080,5 @@
  ],
  "fence": 117,
  "ledgerVersion": "1.0.0",
- "revision": 140
+ "revision": 141
 }
