@@ -1,0 +1,84 @@
+# One-off reviewed-source import. This workflow stays on the operations branch only.
+name: P1-004 hash-pinned source import
+on:
+  push:
+    branches: [ops/p1-004-source-import-20261214]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  import:
+    if: github.repository == 'wvsever/Flie' && github.ref == 'refs/heads/ops/p1-004-source-import-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '987ad5b2897aca43aa2312251104ed932557e71b'
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef35
+        with:
+          name: legal-source-retry
+          run-id: 49286418786
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/reviewed-clp
+      - name: Verify and import the two reviewed sources
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, os
+          root = pathlib.Path.cwd()
+          folder = pathlib.Path(os.environ["RUNNER_TEMP"]) / "reviewed-clp"
+          specs = json.loads("[{\"id\":\"eu-clp-amending-regulation-2024-2865\",\"title\":\"Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original\",\"url\":\"https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0017.03/DOC_1\",\"bytes\":432166,\"sha256\":\"513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20\"},{\"id\":\"eu-clp-application-dates-regulation-2025-2439\",\"title\":\"Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original\",\"url\":\"https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1\",\"bytes\":23316,\"sha256\":\"20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b\"}]")
+          report = json.loads((folder / "acquisition-report.json").read_text())
+          records = {row["id"]: row for row in report["results"]}
+          registry = root / "scripts/legal-sources.ts"
+          docs = root / "docs/legal-sources.md"
+          topics = root / "docs/regulations-details.md"
+          rt, dt, tt = registry.read_text(), docs.read_text(), topics.read_text()
+          marker = '  // Sources without a copy:'
+          assert rt.count(marker) == 1
+          rows, entries = [], []
+          for s in specs:
+              i = s["id"]
+              r = records[i]
+              assert r["outcome"] == "DOWNLOADED_UNREVIEWED" and r["documentLanguage"] == "NL"
+              assert r["file"] == i + ".html" and r["finalUrl"] == s["url"]
+              data = (folder / (i + ".html")).read_bytes()
+              assert len(data) == r["bytes"] == s["bytes"]
+              assert hashlib.sha256(data).hexdigest() == r["sha256"] == s["sha256"]
+              assert not re.search(rb"<(?:script|iframe|form)\\b|\\son[a-z]+\\s*=", data, re.I)
+              assert ("id: '" + i + "'") not in rt and not list((root / "legal-sources").glob(i + ".*"))
+              (root / "legal-sources" / (i + ".html")).write_bytes(data)
+              entries.append("  {\n" + "\n".join("    " + k + ": '" + v + "'," for k,v in [("id",i),("title",s["title"]),("url",s["url"]),("how","fetch"),("authority","LEGISLATION"),("status","VERIFIED"),("ext","html"),("sha256",s["sha256"])]) + "\n  },")
+              rows.append(f"| `{i}` | [{s['title']}]({s['url']}) | fetch | LEGISLATION | VERIFIED | {s['bytes']:,} | `{s['sha256']}` |")
+          registry.write_text(rt.replace(marker, "\n".join(entries) + "\n" + marker))
+          docs.write_text(dt.rstrip() + "\n\n## Reviewed CLP amendment copies of 14 December 2026\n\nOriginal Dutch Official Journal texts from the Publications Office, verified against the acquisition report and exact hashes in [run 49286418786](https://github.com/wvsever/Flie/actions/runs/49286418786/artifacts/16751187898). Both are amending acts, not current consolidations. Source identity and completeness do not establish an individual proposition's legal applicability.\n\n| File id | Source | How | Authority | Status | Bytes | SHA-256 |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+          needle = "## REG-1cc2f949-a294-424f-92f2-1da01744e317"
+          assert tt.count(needle) == 1
+          topics.write_text(tt.replace(needle, "**Additional primary sources:** `eu-clp-amending-regulation-2024-2865` and `eu-clp-application-dates-regulation-2025-2439` (Dutch Official Journal originals, 14 December 2026). Verify individual amended provisions and transitional dates before applying them; no new rule or approval.\n\n" + needle))
+          
+          PY
+      - name: Rebuild and validate source navigation
+        run: |
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-index.py --check
+          python3 scripts/legal-review.py check --blind
+          python3 scripts/legal-factory.py graph
+          python3 scripts/legal-personal-data.py --check
+      - name: Publish reviewed source changes to a new review branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c 'research/p1-004-clp-primary-source-import-20261214'
+          git add legal-sources/eu-clp-amending-regulation-2024-2865.html legal-sources/eu-clp-application-dates-regulation-2025-2439.html scripts/legal-sources.ts docs/legal-sources.md docs/regulations-details.md docs/legal-knowledge/generated
+          git diff --cached --stat
+          git commit -m 'P1-004: archive verified Dutch CLP amendments and regenerate source index'
+          git push origin HEAD:refs/heads/research/p1-004-clp-primary-source-import-20261214
