@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc9653b9d2431a82efd0c670",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1020-20261214-review"
+  },
+  "baseCommit": "f7b1b8a638a2d1b8a585b7f83ff0e24306c16cf8",
+  "startedAt": "2026-12-14T11:26:53Z",
+  "completedAt": "2026-12-14T11:28:52Z",
+  "assigned": [
+    "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213",
+    "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+    "lk-a3edc23f-a238-48a3-b443-c1401d6b50d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213",
+      "inputSha256": "23b6701a0d84f7fff32f0758afcb9208668b0ad3c77a5fa7acbcc1c11ac7a4a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The 1 January 2014 infrastructure exception is confirmed in the full cited passage but is not included in the e13 verbatim excerpt.",
+          "proposedCorrection": "Extend e13 or add a separate exact quotation of the second paragraph of art. 4.4.7.2.9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e88c1571299869c1bd31f039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a81824dcea2fa57d8d5fe02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63fd265cf3468851b75d0c71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c657d9c0d8c740a6168f1367",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7acb5a9e16abe4c3e30b65e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1a4097dbc1ed1ae059a948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-471158214a3941d27f9801b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-983117cf1693d035635b77ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "23b6701a0d84f7fff32f0758afcb9208668b0ad3c77a5fa7acbcc1c11ac7a4a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified dusty-material storage or transshipment installation over either threshold, subject to the permit. Ordinary open-air works and smaller yards are not automatically within these particular provisions.",
+        "blind": false
+      },
+      "notes": "Read article heading and full body together despite mechanical article label, and the referred provisions and historical dates. Three alternatives, strict inequalities, permit override and construction-only wall/green-screen exception match. Current archived consolidation supports the narrow claim. The older original amending acts and all December acts were not independently re-read in full; legacy research history remains explicitly limited. Non-blind to prior legacy conclusions."
+    },
+    {
+      "propositionId": "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8",
+      "inputSha256": "ec475da61284a8ec93cd6633b5a74d593e0eb5cde21721f3efd36f495214ab3b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 4.1.3.2 expressly preserves art. 4.1.2.1 (BAT), but the operative quote omits that clause and the limitations state BAT was not read. The dependency is now locatable as lk-9cd28853-c75b-4549-afb9-80cfaa43d862.",
+          "proposedCorrection": "Quote the whole introductory clause, link the BAT dependency after digest verification, and support the classified environmental-technical-unit scope using art. 4.1.0.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines a continuing prevention duty under art. 4.1.3.2 and a separate immediate remediation duty on occurrence of nuisance under art. 4.1.3.3; triggers differ.",
+          "proposedCorrection": "Split into separately evidenced prevention and triggered remediation claims under the factory split workflow, retaining the original history and both legal links.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4aec2381511715f1ff53368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e631734c5de845c07153c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Both substantive duties are supported by the archived law and remain construction-relevant for classified installations. No PASS until the independent triggers and explicit BAT relationship are remediated. Non-blind to prior legacy conclusions."
+    },
+    {
+      "propositionId": "lk-a3edc23f-a238-48a3-b443-c1401d6b50d0",
+      "inputSha256": "6530bf9c57e33faa510009e7e2e6623956fafff73f1fde55aa396db1f2f853d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 5.30 scope excludes concrete and mortar mixers; the full archived art. 5.30.0.1 paragraph 2 was inspected, but the limitation does not have its own verbatim evidence entry.",
+          "proposedCorrection": "Add exact evidence for art. 5.30.0.1 paragraph 2, 3°, and preserve the mixer-versus-plant distinction as a scope condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12548694554a6a0203773dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd7efc008c92269b43c83f4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02f5f820a381c674a945dcb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fee16b7c346aa40fb9700a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9332b6af6f9139321ec42519",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6530bf9c57e33faa510009e7e2e6623956fafff73f1fde55aa396db1f2f853d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a class 1 plant in rubric 30.2.1° c or 30.3 c, above 200 kW installed total motive power. A temporary plant needs express permission to discharge production wastewater; a mixer, class 2 or class 3 installation is not captured by this specific claim.",
+        "blind": false
+      },
+      "notes": "Read arts. 5.30.4.1 and .2 in both archived consolidations, chapter scope, the actual classification rows and archived 2026 replacement of rubric 30.2. The transitional date and conjunctive temporary-installation/express-permission exception match. The legal definition of a temporary installation and actual permit facts are not inferred. This is the narrow concrete subset, not exhaustive coverage of every 30.2 product. Non-blind to prior legacy conclusions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 25ed7c8cf70c923ef7fc8442973a7d2b6595aa7e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 25ed7c8cf70c923ef7fc8442973a7d2b6595aa7e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "Independent review of three legacy records not authored by this session. Non-blind because legacy conclusions were previously seen. No final-readiness assertion. Resubmitted after reclaiming the package; the identical three input digests and evidence/graph checks were confirmed on main 25ed7c8cf70c in run 49302372015. The initial request was refused solely because an empty array was supplied in the optional propositions field; this request omits it."
+}
