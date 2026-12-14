@@ -2,7 +2,7 @@
 
 Coordination: [#174](https://github.com/wvsever/Flie/issues/174). Batch `rb-ec0a3b90c791026ea3b65b9d`. Archive `flemish-vlarebo-2007`, SHA-256 `a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad`.
 
-Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; two substantive article research passes and selective historical-table propositions. No package is certified complete. Every proposition remains PROPOSED with `review: null`.
+Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; two substantive article research passes and selective historical-table propositions. No package is certified complete. The initial 84 propositions have since entered independent review on main; the 53 new additions are PROPOSED with `review: null`. Consult the individual JSON records for current formal status.
 
 Official cross-check entry points: [Codex consolidated VLAREBO](https://codex.vlaanderen.be/portals/codex/documenten/1016744.html), [OVAM earthmoving guidance](https://ovam.vlaanderen.be/gebruik-van-bodemmaterialen-grondverzet), [OVAM technical guidance](https://ovam.vlaanderen.be/hoe-voert-u-grondverzet-uit-volgens-de-wettelijke-regels-van-de-kunst). These are navigation and cross-check sources, not a verification of all effective dates.
 
@@ -13,17 +13,23 @@ The bulk of this batch consists of the historical pre-1 June 2015 installation l
 | Package | Mapped | Evidence-cited passages | Status |
 |---|---:|---:|---|
 | `rq-5e79f63b4da99625da858ef5819aa548` | 20 | 20 | PARTIAL |
-| `rq-2dff6fb6b9400b9166faca6a1d56e968` | 20 | 19 | PARTIAL |
-| `rq-4a04d77211d8be7684279def13686e8e` | 20 | 15 | PARTIAL |
-| `rq-e721e4d6724330c5056c105580eca9e1` | 20 | 2 | PARTIAL |
-| `rq-f2271c052c286b9be39a7fbb80ea1ef1` | 20 | 1 | PARTIAL |
-| `rq-3bcbb25b618247638ad114c4d44c5a54` | 20 | 1 | PARTIAL |
-| `rq-5972ac7ec0748d8c6f48ba46dcc28b43` | 20 | 1 | PARTIAL |
-| `rq-80245eb3050ad38518230d57d0f28b25` | 20 | 1 | PARTIAL |
-| `rq-f5123c8c8ced2599ff8483c04ffe3703` | 20 | 4 | PARTIAL |
+| `rq-2dff6fb6b9400b9166faca6a1d56e968` | 20 | 20 | PARTIAL |
+| `rq-4a04d77211d8be7684279def13686e8e` | 20 | 16 | PARTIAL |
+| `rq-e721e4d6724330c5056c105580eca9e1` | 20 | 6 | PARTIAL |
+| `rq-f2271c052c286b9be39a7fbb80ea1ef1` | 20 | 6 | PARTIAL |
+| `rq-3bcbb25b618247638ad114c4d44c5a54` | 20 | 2 | PARTIAL |
+| `rq-5972ac7ec0748d8c6f48ba46dcc28b43` | 20 | 6 | PARTIAL |
+| `rq-80245eb3050ad38518230d57d0f28b25` | 20 | 6 | PARTIAL |
+| `rq-f5123c8c8ced2599ff8483c04ffe3703` | 20 | 6 | PARTIAL |
 | `rq-d2179eeb26e7973af44b20b2f4acb554` | 20 | 20 | PARTIAL |
 
-Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No independently reviewed or executable rules.
+Total: 200 mapped passages; 108 distinct evidence-cited passages; 137 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No executable rules. Independent review status is recorded in the individual proposition files; this research report does not override it.
+
+## Annex follow-up
+
+Resynchronized with main on 2026-12-10; new propositions migrated to schema 1.2.0 using publisher version dates from the current committed passage index. No new legal validity or independent review is asserted by migration. Existing reviewed records on main are unchanged. Historical categories are reference data, not a contractor's obligations by default.
+
+[Annex I physical category-row inventory](p1-017-vlarebo-annex-i-rows.md) maps 520 category-bearing source rows intersecting the assignment, including 516 fully contained rows and 4 partly contained rows. 40 new direct-row propositions, 13 additional Annex III/IV propositions. Physical row presence is not a verified installation classification or complete legal interpretation. The remaining hierarchical rows require full context and historical exceptions; numerical formulas with ambiguous extracted operators are deliberately not implemented. All packages remain PARTIAL.
 
 ## Proposition index
 
@@ -113,6 +119,60 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 - [VLAREBO: remediation project safety and site impact information](../propositions/lk-678e7b46-9efc-469b-b386-46c0a45e02f1.json) — package 10, passage `p-e729a6f21542d3d075ada050` (PROPOSED)
 - [VLAREBO: project environmental impact report advisory consultation](../propositions/lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926.json) — package 10, passage `p-ff3a727b860c52aa3e5e2868` (PROPOSED)
 
+- [VLAREBO Annex I: historical rubric 1.1. category B](../propositions/lk-f62dcc4d-c964-417d-a245-760779bbb859.json) — package 3, passage `p-cb728d0ab4e198c709a5925f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 1.3. category B](../propositions/lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b.json) — package 3, passage `p-cb728d0ab4e198c709a5925f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 1.4. category B](../propositions/lk-d0d3230a-93fc-4d61-af26-68042c0197e9.json) — package 3, passage `p-cb728d0ab4e198c709a5925f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 1.5. category B](../propositions/lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215.json) — package 3, passage `p-d23f48e03108987045f06718` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 2.1.1. category A](../propositions/lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133.json) — package 3, passage `p-d23f48e03108987045f06718` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 2.4.5. category B](../propositions/lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb.json) — package 4, passage `p-6c42be50ae432ae1e943743f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 2.4.6. category B](../propositions/lk-1efc675e-3ee1-4f54-b293-d9c977cdf946.json) — package 4, passage `p-6c42be50ae432ae1e943743f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 2.4.7. category A](../propositions/lk-c127ceea-166a-42a6-9518-e5dc3d65e106.json) — package 4, passage `p-6c42be50ae432ae1e943743f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 4.2 category B](../propositions/lk-88716755-3149-41ac-a093-3d06318d9cfb.json) — package 4, passage `p-d94f80cf0710c7d5819ef11b` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 4.4. category A](../propositions/lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7.json) — package 4, passage `p-fe1280d007e83e5ce2779b9e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 4.5. category A](../propositions/lk-22b74778-e2a3-425f-87ce-714a2eecdfad.json) — package 4, passage `p-fe1280d007e83e5ce2779b9e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 4.6. category B](../propositions/lk-8e6e16e6-d1a0-4b73-834f-d776835a5935.json) — package 4, passage `p-fe1280d007e83e5ce2779b9e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 5.1. category B](../propositions/lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b.json) — package 4, passage `p-fe1280d007e83e5ce2779b9e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 5.2. category B](../propositions/lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645.json) — package 4, passage `p-cf622d7d058916cb5ee273a9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 5.5. category B](../propositions/lk-7f187cb1-0c3c-45c1-84be-444ed249ec66.json) — package 4, passage `p-bebb0078352e4f28b8f4d039` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 6.3. category B](../propositions/lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae.json) — package 5, passage `p-cc72a99eed87cdff45e18dbf` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 7.14. category B](../propositions/lk-1d9c0ff7-a72b-4932-bec8-180533e1f376.json) — package 5, passage `p-9992bdfa06642fcc00ad636e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 13.1. category A](../propositions/lk-617f13db-769e-4eae-bae7-f9e5df1ca510.json) — package 5, passage `p-b0d81a38f446dbdf23d2c5c4` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 15.2. category A](../propositions/lk-3ddbbc43-882d-403f-af80-dec29ca41aa3.json) — package 5, passage `p-5f83ff6dde1a5a1aef8be61f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 17.2.1. category B](../propositions/lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64.json) — package 5, passage `p-667a627ee408a6e85ee980a6` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 17.2.2. category B](../propositions/lk-167a27b0-ee65-499e-b636-75a109b403d8.json) — package 5, passage `p-667a627ee408a6e85ee980a6` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 20.1.4.2 category B](../propositions/lk-28bbe1d1-b87c-409f-989a-700eb62a74bf.json) — package 6, passage `p-b6f54b4f5555349ba6bdca58` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 20.1.4.3 category B](../propositions/lk-81011fb1-884b-4f10-8937-0013f95c5ac8.json) — package 6, passage `p-b6f54b4f5555349ba6bdca58` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 26.2. category A](../propositions/lk-9e899ce8-d7f2-432d-868b-54ae9a513844.json) — package 7, passage `p-c13565f3000b6ac114f8a196` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 27.1. category O](../propositions/lk-8787ca72-6e5b-46a3-928e-f9467b5b474e.json) — package 7, passage `p-01a9e18589a3176ed5a71227` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 29.2.2. category B](../propositions/lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f.json) — package 7, passage `p-7bc8552186f976ebb4474bf3` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 29.5.8. category O](../propositions/lk-ef94152b-f3af-4198-bba0-ca99287bef19.json) — package 7, passage `p-4c26cbbf4b8071721c8ef43e` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 30.5. category B](../propositions/lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5.json) — package 7, passage `p-0b564fa0820959decd886341` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 30.9. category O](../propositions/lk-93fe33b2-6e29-4891-b425-b574fc979746.json) — package 8, passage `p-e6a6b51961651870335f8bc3` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 33.1. category O](../propositions/lk-0b0de976-a97c-404c-9778-39bce6ef86a8.json) — package 8, passage `p-e6a6b51961651870335f8bc3` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 36.2. category A](../propositions/lk-66b58ede-028d-4f73-80d3-f6ea49670b96.json) — package 8, passage `p-2f3124f1879c60ae1267fec2` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 41.7. category O](../propositions/lk-2b8764fd-bd38-4ded-9786-74d2a609fc99.json) — package 8, passage `p-f809709dc474c7bafb0fc0f4` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 41.10. category B](../propositions/lk-4f124c78-b860-4ecd-acbf-83f41ca922fc.json) — package 8, passage `p-0bb9f624e3c974ca2b55b4a9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 41.11. category B](../propositions/lk-6636e60a-bca3-4f81-85aa-b3cb84769c65.json) — package 8, passage `p-0bb9f624e3c974ca2b55b4a9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 42.1. category A](../propositions/lk-ed9def83-1338-43e6-b900-539fe0271a47.json) — package 8, passage `p-0bb9f624e3c974ca2b55b4a9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 42.2.1 category A](../propositions/lk-4dbdf39d-610e-42d9-a990-40773b4b8149.json) — package 8, passage `p-0bb9f624e3c974ca2b55b4a9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 42.3. category A](../propositions/lk-396e59ee-a0fe-4fce-8e5e-9cb56991db0d.json) — package 8, passage `p-19ec668b8dd7e3f32ed9153f` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 42.5. category A](../propositions/lk-5a8da869-cb48-4f10-9a08-0f951241bb4b.json) — package 8, passage `p-7f621760f385383ec722e5c9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 43.3. category A](../propositions/lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78.json) — package 8, passage `p-7f621760f385383ec722e5c9` (PROPOSED)
+- [VLAREBO Annex I: historical rubric 43.4 category A](../propositions/lk-81b07b52-33ee-41e1-b31c-ad6246415d89.json) — package 8, passage `p-7f621760f385383ec722e5c9` (PROPOSED)
+- [VLAREBO Annex III: clay and organic material normalization bounds](../propositions/lk-8c41c4a0-424b-4220-8c85-ab9bc01ceb8a.json) — package 2, passage `p-2cca5fe81c1c67f60c764283` (PROPOSED)
+- [VLAREBO Annex III: individual isomer target values](../propositions/lk-986a2687-5281-435e-9de3-05d6d06b08a3.json) — package 2, passage `p-2cca5fe81c1c67f60c764283` (PROPOSED)
+- [VLAREBO Annex III: total cyanide definition](../propositions/lk-f5077104-9c32-4cf3-bad8-4e306dddfa4f.json) — package 2, passage `p-2cca5fe81c1c67f60c764283` (PROPOSED)
+- [VLAREBO Annex III: detection limit qualification](../propositions/lk-8c465fd2-5a2c-4ad0-8c29-875b6de23244.json) — package 2, passage `p-2cca5fe81c1c67f60c764283` (PROPOSED)
+- [VLAREBO Annex IV: normalization bounds for clay, organic material and pH-KCl](../propositions/lk-26249996-b7de-404a-a71f-3aff632d0127.json) — package 9, passage `p-1c5868c4e981ff95882954dd` (PROPOSED)
+- [VLAREBO Annex IV: normalized destination type I–III ceiling](../propositions/lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887.json) — package 9, passage `p-1c5868c4e981ff95882954dd` (PROPOSED)
+- [VLAREBO Annex IV: separate assessment for suspected hexavalent chromium](../propositions/lk-ff308850-23bc-4b9e-999d-6bcc9922027f.json) — package 9, passage `p-1c5868c4e981ff95882954dd` (PROPOSED)
+- [VLAREBO Annex IV: organic-material correction for specified organic compounds](../propositions/lk-99f63570-eacb-4525-9870-9cabffbacdc7.json) — package 9, passage `p-1c5868c4e981ff95882954dd` (PROPOSED)
+- [VLAREBO Annex IV: sum-of-isomers remediation standards](../propositions/lk-77186fca-910b-4494-8e0f-b7c5d4d79c4e.json) — package 9, passage `p-1c5868c4e981ff95882954dd` (PROPOSED)
+- [VLAREBO Annex IV: permitted quarry destination classification](../propositions/lk-2b816006-73e9-4802-992d-abeedc16bb2f.json) — package 9, passage `p-d4d36ee8808c791007c86619` (PROPOSED)
+- [VLAREBO Annex IV: other land use functional classification](../propositions/lk-ebb0ae00-a425-467a-a9f9-4d3ad9ebd343.json) — package 9, passage `p-d4d36ee8808c791007c86619` (PROPOSED)
+- [VLAREBO Annex IV: protected groundwater area classification](../propositions/lk-ac621a39-b97f-40f8-aa69-8ca5ba109d29.json) — package 9, passage `p-d4d36ee8808c791007c86619` (PROPOSED)
+- [VLAREBO Annex IV: actual agricultural use classification](../propositions/lk-4b41fe9f-3be7-4015-b504-0459a592ad75.json) — package 9, passage `p-d4d36ee8808c791007c86619` (PROPOSED)
+
 ## Passage-level triage
 
 | Package / position | Passage | Archive version | Blocks | Disposition |
@@ -137,7 +197,7 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 1/18 | `p-b2fec9a6ae9ef50980dfefdd` | 236. / 1106293 | 1 | SELECTED EVIDENCE; residual review |
 | 1/19 | `p-977b991269fdb33a9884f033` | 53. / 1277551 | 1–4 | SELECTED EVIDENCE; residual review |
 | 1/20 | `p-71ac7ad8dbf2b217fbe8d3f9` | 145. / 1277604 | 1–4 | SELECTED EVIDENCE; residual review |
-| 2/1 | `p-2cca5fe81c1c67f60c764283` | III / 1277615 | 221–235 | OPEN: annex table/footnotes |
+| 2/1 | `p-2cca5fe81c1c67f60c764283` | III / 1277615 | 221–235 | SELECTED EVIDENCE; residual review |
 | 2/2 | `p-904736a7f6c20137a91abee8` | 102. / 1285301 | 1–8 | SELECTED EVIDENCE; residual review |
 | 2/3 | `p-30d19601cf2c99135f1bf068` | 61. / 1310285 | 1–7 | SELECTED EVIDENCE; residual review |
 | 2/4 | `p-5c3e48a5bca3b385c4cebe29` | 62. / 1310286 | 1–7 | SELECTED EVIDENCE; residual review |
@@ -172,7 +232,7 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 3/13 | `p-9175105219c316908978b0f4` | 203. / 1356655 | 1–20 | SELECTED EVIDENCE; residual review |
 | 3/14 | `p-3363fcbdc7befe524c99e751` | 221. / 1356679 | 1 | SELECTED EVIDENCE; residual review |
 | 3/15 | `p-cb728d0ab4e198c709a5925f` | Annex I / 1356683 | 1–20 | SELECTED EVIDENCE; residual review |
-| 3/16 | `p-d23f48e03108987045f06718` | Annex I / 1356683 | 21–40 | OPEN: legacy table hierarchy |
+| 3/16 | `p-d23f48e03108987045f06718` | Annex I / 1356683 | 21–40 | SELECTED EVIDENCE; residual review |
 | 3/17 | `p-3aef641f254c64256eea8db5` | Annex I / 1356683 | 41–60 | OPEN: legacy table hierarchy |
 | 3/18 | `p-c46ec4e4f05399fc1732b2a6` | Annex I / 1356683 | 61–80 | OPEN: legacy table hierarchy |
 | 3/19 | `p-a249b21d6fdfbe865b6c3455` | Annex I / 1356683 | 81–100 | OPEN: legacy table hierarchy |
@@ -190,27 +250,27 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 4/11 | `p-65bea184d5d14c0141525a99` | Annex I / 1356683 | 441–460 | OPEN: legacy table hierarchy |
 | 4/12 | `p-6c42be50ae432ae1e943743f` | Annex I / 1356683 | 461–480 | SELECTED EVIDENCE; residual review |
 | 4/13 | `p-068d7820ee369a04e469000a` | Annex I / 1356683 | 481–500 | OPEN: legacy table hierarchy |
-| 4/14 | `p-d94f80cf0710c7d5819ef11b` | Annex I / 1356683 | 501–520 | OPEN: legacy table hierarchy |
+| 4/14 | `p-d94f80cf0710c7d5819ef11b` | Annex I / 1356683 | 501–520 | SELECTED EVIDENCE; residual review |
 | 4/15 | `p-014329f0bb5614ce959f38b0` | Annex I / 1356683 | 521–540 | OPEN: legacy table hierarchy |
 | 4/16 | `p-bebc3d888a9c61ad817d7a90` | Annex I / 1356683 | 541–560 | OPEN: legacy table hierarchy |
-| 4/17 | `p-fe1280d007e83e5ce2779b9e` | Annex I / 1356683 | 561–580 | OPEN: legacy table hierarchy |
-| 4/18 | `p-cf622d7d058916cb5ee273a9` | Annex I / 1356683 | 581–600 | OPEN: legacy table hierarchy |
-| 4/19 | `p-bebb0078352e4f28b8f4d039` | Annex I / 1356683 | 601–620 | OPEN: legacy table hierarchy |
+| 4/17 | `p-fe1280d007e83e5ce2779b9e` | Annex I / 1356683 | 561–580 | SELECTED EVIDENCE; residual review |
+| 4/18 | `p-cf622d7d058916cb5ee273a9` | Annex I / 1356683 | 581–600 | SELECTED EVIDENCE; residual review |
+| 4/19 | `p-bebb0078352e4f28b8f4d039` | Annex I / 1356683 | 601–620 | SELECTED EVIDENCE; residual review |
 | 4/20 | `p-ee374e41aeb1d57d6b01e3dd` | Annex I / 1356683 | 621–640 | OPEN: legacy table hierarchy |
-| 5/1 | `p-cc72a99eed87cdff45e18dbf` | Annex I / 1356683 | 641–660 | OPEN: legacy table hierarchy |
+| 5/1 | `p-cc72a99eed87cdff45e18dbf` | Annex I / 1356683 | 641–660 | SELECTED EVIDENCE; residual review |
 | 5/2 | `p-1037ae73c3a5d681021b8b00` | Annex I / 1356683 | 661–680 | OPEN: legacy table hierarchy |
 | 5/3 | `p-9fe36fc78bf25efe86218501` | Annex I / 1356683 | 701–720 | OPEN: legacy table hierarchy |
 | 5/4 | `p-147cf48d6c025afd24dacd26` | Annex I / 1356683 | 721–740 | OPEN: legacy table hierarchy |
 | 5/5 | `p-9b218318ddc64c4630560c24` | Annex I / 1356683 | 741–760 | OPEN: legacy table hierarchy |
 | 5/6 | `p-30913b6276bd42ad9df543a6` | Annex I / 1356683 | 761–780 | OPEN: legacy table hierarchy |
 | 5/7 | `p-5eaf416b0fed71fcbb419473` | Annex I / 1356683 | 841–860 | OPEN: legacy table hierarchy |
-| 5/8 | `p-9992bdfa06642fcc00ad636e` | Annex I / 1356683 | 861–880 | OPEN: legacy table hierarchy |
+| 5/8 | `p-9992bdfa06642fcc00ad636e` | Annex I / 1356683 | 861–880 | SELECTED EVIDENCE; residual review |
 | 5/9 | `p-b8cbfae79298f1016565cdb6` | Annex I / 1356683 | 881–900 | OPEN: legacy table hierarchy |
 | 5/10 | `p-0f9c2cdf3289d3e0ff3cb0c3` | Annex I / 1356683 | 901–920 | OPEN: legacy table hierarchy |
-| 5/11 | `p-b0d81a38f446dbdf23d2c5c4` | Annex I / 1356683 | 921–940 | OPEN: legacy table hierarchy |
-| 5/12 | `p-5f83ff6dde1a5a1aef8be61f` | Annex I / 1356683 | 941–960 | OPEN: legacy table hierarchy |
+| 5/11 | `p-b0d81a38f446dbdf23d2c5c4` | Annex I / 1356683 | 921–940 | SELECTED EVIDENCE; residual review |
+| 5/12 | `p-5f83ff6dde1a5a1aef8be61f` | Annex I / 1356683 | 941–960 | SELECTED EVIDENCE; residual review |
 | 5/13 | `p-73f4066aabe0c68c1915ab42` | Annex I / 1356683 | 961–980 | SELECTED EVIDENCE; residual review |
-| 5/14 | `p-667a627ee408a6e85ee980a6` | Annex I / 1356683 | 981–1000 | OPEN: legacy table hierarchy |
+| 5/14 | `p-667a627ee408a6e85ee980a6` | Annex I / 1356683 | 981–1000 | SELECTED EVIDENCE; residual review |
 | 5/15 | `p-7b077a657b0a9a711f186c18` | Annex I / 1356683 | 1001–1020 | OPEN: legacy table hierarchy |
 | 5/16 | `p-c738070ec088542e20539abf` | Annex I / 1356683 | 1021–1040 | OPEN: legacy table hierarchy |
 | 5/17 | `p-33fe09129896e671a9323da2` | Annex I / 1356683 | 1041–1060 | OPEN: legacy table hierarchy |
@@ -220,7 +280,7 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 6/1 | `p-7adf212f30f4a68d9e49bf6c` | Annex I / 1356683 | 1121–1140 | OPEN: legacy table hierarchy |
 | 6/2 | `p-a5dfdf7562ff4c08163c0df3` | Annex I / 1356683 | 1141–1160 | OPEN: legacy table hierarchy |
 | 6/3 | `p-42c76697d5a57ad55e198e42` | Annex I / 1356683 | 1161–1180 | OPEN: legacy table hierarchy |
-| 6/4 | `p-b6f54b4f5555349ba6bdca58` | Annex I / 1356683 | 1181–1200 | OPEN: legacy table hierarchy |
+| 6/4 | `p-b6f54b4f5555349ba6bdca58` | Annex I / 1356683 | 1181–1200 | SELECTED EVIDENCE; residual review |
 | 6/5 | `p-b3b6c37772b1182450375ee9` | Annex I / 1356683 | 1201–1220 | OPEN: legacy table hierarchy |
 | 6/6 | `p-261c50eca6b91df5bdcf1e62` | Annex I / 1356683 | 1221–1240 | OPEN: legacy table hierarchy |
 | 6/7 | `p-fad173dc4161de820e8ec126` | Annex I / 1356683 | 1241–1260 | OPEN: legacy table hierarchy |
@@ -239,13 +299,13 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 6/20 | `p-a124248202356829da09ec6c` | Annex I / 1356683 | 1501–1520 | OPEN: legacy table hierarchy |
 | 7/1 | `p-33798205c329b9d566a66c6b` | Annex I / 1356683 | 1521–1540 | OPEN: legacy table hierarchy |
 | 7/2 | `p-0178266e854de0f1dfe6a67a` | Annex I / 1356683 | 1541–1560 | OPEN: legacy table hierarchy |
-| 7/3 | `p-c13565f3000b6ac114f8a196` | Annex I / 1356683 | 1561–1580 | OPEN: legacy table hierarchy |
-| 7/4 | `p-01a9e18589a3176ed5a71227` | Annex I / 1356683 | 1581–1600 | OPEN: legacy table hierarchy |
-| 7/5 | `p-9f7513715f9a14aa43a23a8e` | Annex I / 1356683 | 1601–1620 | OPEN: legacy table hierarchy |
+| 7/3 | `p-c13565f3000b6ac114f8a196` | Annex I / 1356683 | 1561–1580 | SELECTED EVIDENCE; residual review |
+| 7/4 | `p-01a9e18589a3176ed5a71227` | Annex I / 1356683 | 1581–1600 | SELECTED EVIDENCE; residual review |
+| 7/5 | `p-9f7513715f9a14aa43a23a8e` | Annex I / 1356683 | 1601–1620 | SELECTED EVIDENCE; residual review |
 | 7/6 | `p-016b0e140bfb2035e850a47b` | Annex I / 1356683 | 1621–1640 | OPEN: legacy table hierarchy |
 | 7/7 | `p-242dafeca442c2d2f5f4ebf2` | Annex I / 1356683 | 1641–1660 | OPEN: legacy table hierarchy |
 | 7/8 | `p-9e3bbdc0888727de57f67ca8` | Annex I / 1356683 | 1661–1680 | OPEN: legacy table hierarchy |
-| 7/9 | `p-7bc8552186f976ebb4474bf3` | Annex I / 1356683 | 1681–1700 | OPEN: legacy table hierarchy |
+| 7/9 | `p-7bc8552186f976ebb4474bf3` | Annex I / 1356683 | 1681–1700 | SELECTED EVIDENCE; residual review |
 | 7/10 | `p-a8ca442caf8b92d029def3b1` | Annex I / 1356683 | 1701–1720 | OPEN: legacy table hierarchy |
 | 7/11 | `p-3f25c0c310ea490484d1ec0e` | Annex I / 1356683 | 1721–1740 | OPEN: legacy table hierarchy |
 | 7/12 | `p-85afec1b9c7133d09bfdbd11` | Annex I / 1356683 | 1741–1760 | OPEN: legacy table hierarchy |
@@ -254,10 +314,10 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 7/15 | `p-4f7cc932ed30d95d38a4bd51` | Annex I / 1356683 | 1801–1820 | OPEN: legacy table hierarchy |
 | 7/16 | `p-d37e6331c3be775f7b67dab2` | Annex I / 1356683 | 1821–1840 | OPEN: legacy table hierarchy |
 | 7/17 | `p-57d6aa2d8ec269ac464ec189` | Annex I / 1356683 | 1841–1860 | OPEN: legacy table hierarchy |
-| 7/18 | `p-4c26cbbf4b8071721c8ef43e` | Annex I / 1356683 | 1861–1880 | OPEN: legacy table hierarchy |
+| 7/18 | `p-4c26cbbf4b8071721c8ef43e` | Annex I / 1356683 | 1861–1880 | SELECTED EVIDENCE; residual review |
 | 7/19 | `p-e4eade3c2e83b957d11b808d` | Annex I / 1356683 | 1881–1900 | OPEN: legacy table hierarchy |
 | 7/20 | `p-0b564fa0820959decd886341` | Annex I / 1356683 | 1901–1920 | SELECTED EVIDENCE; residual review |
-| 8/1 | `p-e6a6b51961651870335f8bc3` | Annex I / 1356683 | 1921–1940 | OPEN: legacy table hierarchy |
+| 8/1 | `p-e6a6b51961651870335f8bc3` | Annex I / 1356683 | 1921–1940 | SELECTED EVIDENCE; residual review |
 | 8/2 | `p-b294012d1bf4cfa391bfff1b` | Annex I / 1356683 | 1941–1960 | OPEN: legacy table hierarchy |
 | 8/3 | `p-524bd446b849ccb4493664b5` | Annex I / 1356683 | 1961–1980 | OPEN: legacy table hierarchy |
 | 8/4 | `p-1a1cd5031feb834df4999135` | Annex I / 1356683 | 1981–2000 | OPEN: legacy table hierarchy |
@@ -269,11 +329,11 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 8/10 | `p-abf69d9ad412280fe49cb622` | Annex I / 1356683 | 2101–2120 | OPEN: legacy table hierarchy |
 | 8/11 | `p-b0f3d4db97123fdb6b6d6868` | Annex I / 1356683 | 2121–2140 | OPEN: legacy table hierarchy |
 | 8/12 | `p-c8cb1b1c0ede6d6f0fe85700` | Annex I / 1356683 | 2141–2160 | OPEN: legacy table hierarchy |
-| 8/13 | `p-f809709dc474c7bafb0fc0f4` | Annex I / 1356683 | 2161–2180 | OPEN: legacy table hierarchy |
+| 8/13 | `p-f809709dc474c7bafb0fc0f4` | Annex I / 1356683 | 2161–2180 | SELECTED EVIDENCE; residual review |
 | 8/14 | `p-e114546b40af6dafc01fc0d3` | Annex I / 1356683 | 2181–2200 | OPEN: legacy table hierarchy |
-| 8/15 | `p-0bb9f624e3c974ca2b55b4a9` | Annex I / 1356683 | 2201–2220 | OPEN: legacy table hierarchy |
-| 8/16 | `p-19ec668b8dd7e3f32ed9153f` | Annex I / 1356683 | 2221–2240 | OPEN: legacy table hierarchy |
-| 8/17 | `p-7f621760f385383ec722e5c9` | Annex I / 1356683 | 2241–2260 | OPEN: legacy table hierarchy |
+| 8/15 | `p-0bb9f624e3c974ca2b55b4a9` | Annex I / 1356683 | 2201–2220 | SELECTED EVIDENCE; residual review |
+| 8/16 | `p-19ec668b8dd7e3f32ed9153f` | Annex I / 1356683 | 2221–2240 | SELECTED EVIDENCE; residual review |
+| 8/17 | `p-7f621760f385383ec722e5c9` | Annex I / 1356683 | 2241–2260 | SELECTED EVIDENCE; residual review |
 | 8/18 | `p-930b5bb9a65680fa9807228a` | Annex I / 1356683 | 2261–2280 | OPEN: legacy table hierarchy |
 | 8/19 | `p-23c5cf9c99a74a5bde464c0c` | Annex I / 1356683 | 2281–2300 | OPEN: legacy table hierarchy |
 | 8/20 | `p-0b587869d8d4821801c5e5ed` | Annex I / 1356683 | 2301–2320 | OPEN: legacy table hierarchy |
@@ -293,8 +353,8 @@ Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed pro
 | 9/14 | `p-9ba3dfeb6fe246350645f440` | Annex I / 1356683 | 2601–2620 | OPEN: legacy table hierarchy |
 | 9/15 | `p-6bcb27c7cf08b2caff54e0ef` | Annex I / 1356683 | 2621–2640 | OPEN: legacy table hierarchy |
 | 9/16 | `p-403138232dbe0e5bd7f90790` | Annex I / 1356683 | 2641–2644 | SELECTED EVIDENCE; residual review |
-| 9/17 | `p-1c5868c4e981ff95882954dd` | IV / 1356702 | 501–520 | OPEN: annex table/footnotes |
-| 9/18 | `p-d4d36ee8808c791007c86619` | IV / 1356702 | 981–992 | OPEN: annex table/footnotes |
+| 9/17 | `p-1c5868c4e981ff95882954dd` | IV / 1356702 | 501–520 | SELECTED EVIDENCE; residual review |
+| 9/18 | `p-d4d36ee8808c791007c86619` | IV / 1356702 | 981–992 | SELECTED EVIDENCE; residual review |
 | 9/19 | `p-2e8d4ae2265ea56b3723060d` | IV / 1356702 | 994 | SELECTED EVIDENCE; residual review |
 | 9/20 | `p-b564b7b32e629bfb1133cd69` | 21. / 1494946 | 1–11 | SELECTED EVIDENCE; residual review |
 | 10/1 | `p-ce9a0cd053a5a723b2a4cfb2` | 158. / 1494947 | 1–20 | SELECTED EVIDENCE; residual review |

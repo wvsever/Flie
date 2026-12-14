@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
   "kind": "reference",
   "title": "Flemish rooftop PV statutory enabling power and consumption thresholds",
@@ -45,6 +45,56 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "Vanaf 1 januari 2026 geldt een drempel waarde van minimaal 100 MWh."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3684105e16f48011aa3ed40a",
+      "versionId": "1540854",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "In afwijking van het tweede lid is de verplichting, vermeld in het eerste lid, van toepassing op gebouwen van publieke organisaties met op jaarbasis een afgenomen brutohoeveelheid elektriciteit met een drempelwaarde van minimaal 500 MWh. Tussen 1 januari 2023 en 31 december 2025 kan de Vlaamse Regering deze drempel waarde verlagen naar minimaal 250 MWh."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-715b52d951325de4ee08a2e6",
+      "versionId": "1536384",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "Uiterlijk op 1 april 2026 worden fotovoltaïsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 1 GWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-715b52d951325de4ee08a2e6",
+      "versionId": "1536384",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit pas vanaf het kalenderjaar 2023 meer dan 1 GWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 1 GWh overschrijdt, fotovoltaïsche zonnepanelen in dienst genomen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-35c601bef69a7465d227c02c",
+      "versionId": "1536390",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit vanaf het kalenderjaar 2026 meer dan 100 MWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 100 MWh overschrijdt, fotovoltaïsche zonnepanelen in dienst genomen."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-35c601bef69a7465d227c02c",
+      "versionId": "1536390",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "Uiterlijk op 1 april 2026 worden fotovoltaïsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 250 MWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
     }
   ],
   "actor": {
@@ -52,21 +102,35 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Article 7.7.3(1) empowers the Flemish Government to impose rooftop PV installation obligations and specify power, technical and timing modalities. The statutory text identifies buildings with annual gross electricity offtake above 1 GWh and a distinct public-organisation threshold of at least 100 MWh from 1 January 2026.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Article 7.7.3 §1 empowers the Flemish Government to impose rooftop PV installation obligations and set detailed modalities. It defines a general annual gross withdrawal above 1 GWh and a separate public-organisation threshold framework; the thresholds and deadlines actually used must be read with the implementing Energiebesluit.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The implementing order uses gross electricity withdrawal per withdrawal point (afnamepunt), not each building independently. General cohort: >1 GWh in 2021 or 2022, or first exceedance from 2023. Public-sector section has separate cohorts, including >250 MWh in 2021/22 and >100 MWh from 2026; check sole public-organisation ownership under art. 6.7.6 (existing lk-9934b851-0df1-4f09-87f4-30d6aff14bdf).",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The stated initial deadline is 1 April 2026 for qualifying 2021/22 reference years. For a first general exceedance from 2023 or the public 100 MWh cohort from 2026, the initial deadline is 1 January of the fourth following calendar year, subject to applicable exceptions and deferrals.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
+    }
+  ],
   "quantities": [
     {
-      "text": "Statutory thresholds: above 1 GWh annually, and for public organisations at least 100 MWh from 1 January 2026.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Decree framework: general >1 GWh; public minimum threshold 500 MWh with power to lower to 250 MWh in 2023–2025, and minimum 100 MWh from 2026.",
+      "evidenceIds": ["e3", "e5", "e4"]
+    },
+    {
+      "text": "Operative initial withdrawal tests are strict exceedances (>1 GWh generally; >250 MWh and >100 MWh for the specified public cohorts), not inclusive minimum tests.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
     }
   ],
   "limitations": [
     "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
-    "This is the enabling decree, not the complete operative installation obligation. Check the implementing Energiebesluit, consumption aggregation, reference years, actual deadlines and exemption rules; no immediate compliance decision inferred.",
+    "Enabling reference, not a complete operative compliance rule. Determine the applicable public/general section, earlier public 250 MWh cohorts, reference-year history, initial averaging and no-consumption caveat, later exemptions and restart conditions in arts. 6.7.5/1 and 6.7.10/1, roof-area changes, joint liability/insolvency, actual eligible renewable options, power and injection caps, and deferral conditions before computing a deadline or installation size. Article 6.7.10/1 §1 has materially different public-sector eligibility/start percentage formulations; keep that exemption interpretation unknown pending authoritative clarification. No automatic obligation for a contractor.",
     "Independent review required. No executable rule; empty collections do not imply absence."
   ],
   "review": null
