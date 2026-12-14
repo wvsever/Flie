@@ -4918,12 +4918,14 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-141dd9e1-aef5-4ddb-ae25-59cef321576c](lk-141dd9e1-aef5-4ddb-ae25-59cef321576c.json) | Flemish decree of 16 May 2008 on supplementary traffic regulations and the placing and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-95a32afc-74fa-4947-bb5d-29ad08132e4c](lk-95a32afc-74fa-4947-bb5d-29ad08132e4c.json) | Flemish decree of 27 March 1985 regulating activities in water-catchment areas and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-33906a1a-0bb3-4e59-944f-fdba85b7f304](lk-33906a1a-0bb3-4e59-944f-fdba85b7f304.json) | Flemish Energiebesluit: Agricultural building potential EPB exemptions | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9a881bc3-2435-42e8-9771-b639af403985](lk-9a881bc3-2435-42e8-9771-b639af403985.json) | Flemish Energiebesluit: Annual energy-house request for regional loan forgiveness | PROPOSED | ACTIVE |
 | [lk-1504c132-0357-48b4-8c6e-71e64caa71ff](lk-1504c132-0357-48b4-8c6e-71e64caa71ff.json) | Flemish Energiebesluit: Archived demolition and reconstruction grant registration period | REJECTED | ACTIVE |
 | [lk-c6d2d922-f834-4b1f-a251-20bbc61e5a34](lk-c6d2d922-f834-4b1f-a251-20bbc61e5a34.json) | Flemish Energiebesluit: Archived retroactive investment premium application deadline | REJECTED | ACTIVE |
 | [lk-d48ebbe9-f903-4504-ab11-a1c355541288](lk-d48ebbe9-f903-4504-ab11-a1c355541288.json) | Flemish Energiebesluit: Article 7.16.2 retroactive investment premium baseline deadline | REJECTED | ACTIVE |
 | [lk-e4be0f47-21c4-4290-917b-600f45b00a71](lk-e4be0f47-21c4-4290-917b-600f45b00a71.json) | Flemish Energiebesluit: Banding factor maximum tied to project start | REJECTED | ACTIVE |
 | [lk-b2c489a0-e25a-444e-884a-4bef05890da2](lk-b2c489a0-e25a-444e-884a-4bef05890da2.json) | Flemish Energiebesluit: Central database minimum-support record | PROPOSED | ACTIVE |
 | [lk-72d84f2d-b507-409a-8ee5-9ab447146a3e](lk-72d84f2d-b507-409a-8ee5-9ab447146a3e.json) | Flemish Energiebesluit: Central examination passing thresholds for energy experts | REJECTED | ACTIVE |
+| [lk-146e1294-d361-4c8e-b2f7-29b0214de26d](lk-146e1294-d361-4c8e-b2f7-29b0214de26d.json) | Flemish Energiebesluit: Chapter XI solar or wind support complete payout request deadline | PROPOSED | ACTIVE |
 | [lk-723b0032-09d7-4e51-87d3-cd60bcdcd217](lk-723b0032-09d7-4e51-87d3-cd60bcdcd217.json) | Flemish Energiebesluit: Cogeneration certificate dossier restriction for undertakings in… | REJECTED | ACTIVE |
 | [lk-e6cdcb22-446a-400b-af8f-494eb46aaf63](lk-e6cdcb22-446a-400b-af8f-494eb46aaf63.json) | Flemish Energiebesluit: Cogeneration certificate expertise dossier submission | PROPOSED | ACTIVE |
 | [lk-53257efd-24ee-4647-9187-ab1e0e079126](lk-53257efd-24ee-4647-9187-ab1e0e079126.json) | Flemish Energiebesluit: Cogeneration certificate relevant changes notification | PROPOSED | ACTIVE |
@@ -4934,11 +4936,10 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-c91001ba-50d3-4b25-a13f-b06b9f739323](lk-c91001ba-50d3-4b25-a13f-b06b9f739323.json) | Flemish Energiebesluit: Demolition and reconstruction premium EPB recovery condition | PROPOSED | ACTIVE |
 | [lk-eed6af13-dd44-4343-9f89-0cfb637f06d0](lk-eed6af13-dd44-4343-9f89-0cfb637f06d0.json) | Flemish Energiebesluit: Demolition rebuilding grant payout after evidence of demolition… | PROPOSED | ACTIVE |
 | [lk-496a52dd-7769-4342-b1b8-a9477777d260](lk-496a52dd-7769-4342-b1b8-a9477777d260.json) | Flemish Energiebesluit: Digital-meter request acknowledgement | REJECTED | ACTIVE |
+| [lk-10f2d89c-e244-4685-9ea2-f9e727bb246d](lk-10f2d89c-e244-4685-9ea2-f9e727bb246d.json) | Flemish Energiebesluit: Direct payment to contractors under the noodkoopwoning project… | PROPOSED | ACTIVE |
 | [lk-95b1e248-9b02-40c8-a750-2984cf8bf38a](lk-95b1e248-9b02-40c8-a750-2984cf8bf38a.json) | Flemish Energiebesluit: Distribution network operator annual meter reading | REJECTED | ACTIVE |
 | [lk-3d1b3388-ac2a-4ab0-ba14-949b44cb7241](lk-3d1b3388-ac2a-4ab0-ba14-949b44cb7241.json) | Flemish Energiebesluit: Distribution operator compensation for actual reported premiums | PROPOSED | ACTIVE |
 | [lk-19c705ef-3a8f-4c64-9658-fbc352194ae4](lk-19c705ef-3a8f-4c64-9658-fbc352194ae4.json) | Flemish Energiebesluit: Electricity origin reference source designation | PROPOSED | ACTIVE |
-| [lk-10f2d89c-e244-4685-9ea2-f9e727bb246d](lk-10f2d89c-e244-4685-9ea2-f9e727bb246d.json) | Flemish Energiebesluit: Emergency-purchase dwelling renovation payment to contractors | PROPOSED | ACTIVE |
-| [lk-9a881bc3-2435-42e8-9771-b639af403985](lk-9a881bc3-2435-42e8-9771-b639af403985.json) | Flemish Energiebesluit: Energy house annual loan forgiveness request | PROPOSED | ACTIVE |
 | [lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9](lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9.json) | Flemish Energiebesluit: Energy house compensation annual claim deadline | PROPOSED | ACTIVE |
 | [lk-d927c9bf-e71c-4213-9542-6c3aec2057d3](lk-d927c9bf-e71c-4213-9542-6c3aec2057d3.json) | Flemish Energiebesluit: Energy plan following environmental annual report threshold | REJECTED | ACTIVE |
 | [lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d](lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d.json) | Flemish Energiebesluit: Energy premium application after final invoice | RESEARCH_REVIEWED | ACTIVE |
@@ -4947,6 +4948,7 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684](lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684.json) | Flemish Energiebesluit: Five-year repeat energy premium restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8048817a-c9b4-48ef-9994-c50111bec685](lk-8048817a-c9b4-48ef-9994-c50111bec685.json) | Flemish Energiebesluit: Five-year repeat energy premium restriction (version from 1… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0080b41b-efcd-4abf-8aee-7cfc59376363](lk-0080b41b-efcd-4abf-8aee-7cfc59376363.json) | Flemish Energiebesluit: Green certificate dossier restriction for undertakings in… | PROPOSED | ACTIVE |
+| [lk-d64b0423-acfd-40ea-831e-8f641577cd55](lk-d64b0423-acfd-40ea-831e-8f641577cd55.json) | Flemish Energiebesluit: Gross value added reference period for qualifying… | PROPOSED | ACTIVE |
 | [lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc](lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc.json) | Flemish Energiebesluit: Guarantees of origin trading exclusions | PROPOSED | ACTIVE |
 | [lk-886f278a-b436-49d1-9fff-245841989d20](lk-886f278a-b436-49d1-9fff-245841989d20.json) | Flemish Energiebesluit: Housing company premium exclusion | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d33d491d-5d84-4b7d-b8f6-a04470e36413](lk-d33d491d-5d84-4b7d-b8f6-a04470e36413.json) | Flemish Energiebesluit: Housing company premium exclusion (version from 1 January 2027) | RESEARCH_REVIEWED | ACTIVE |
@@ -4970,8 +4972,6 @@ Propositions: 7242. P0: 1340, P1: 1897, P2: 2389, P3: 1424, UNKNOWN: 192.
 | [lk-dedd4148-b177-461e-9a75-4565f64faa8e](lk-dedd4148-b177-461e-9a75-4565f64faa8e.json) | Flemish Energiebesluit: Public building EPC display | REJECTED | ACTIVE |
 | [lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260](lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260.json) | Flemish Energiebesluit: Public organisation roof data request threshold from 2026 | PROPOSED | ACTIVE |
 | [lk-9934b851-0df1-4f09-87f4-30d6aff14bdf](lk-9934b851-0df1-4f09-87f4-30d6aff14bdf.json) | Flemish Energiebesluit: Public organisation rooftop PV section scope | PROPOSED | ACTIVE |
-| [lk-146e1294-d361-4c8e-b2f7-29b0214de26d](lk-146e1294-d361-4c8e-b2f7-29b0214de26d.json) | Flemish Energiebesluit: Renewable support payout application deadline | PROPOSED | ACTIVE |
-| [lk-d64b0423-acfd-40ea-831e-8f641577cd55](lk-d64b0423-acfd-40ea-831e-8f641577cd55.json) | Flemish Energiebesluit: Renewable-support contribution three-year average baseline | PROPOSED | ACTIVE |
 | [lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd](lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd.json) | Flemish Energiebesluit: Renovation loan baseline interest reference | REJECTED | ACTIVE |
 | [lk-0fa615ac-b931-41b9-b05d-739c8d964992](lk-0fa615ac-b931-41b9-b05d-739c8d964992.json) | Flemish Energiebesluit: Renovation loan drawdown deadline | REJECTED | ACTIVE |
 | [lk-9571d95b-ee77-4973-8263-6fa991debb8e](lk-9571d95b-ee77-4973-8263-6fa991debb8e.json) | Flemish Energiebesluit: Renovation loan general application end date | REJECTED | ACTIVE |
