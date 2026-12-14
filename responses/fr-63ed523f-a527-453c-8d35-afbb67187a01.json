@@ -1,0 +1,176 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T12:20:09Z",
+  "executorCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+  "requestCommit": "19167449a283b84d3b64264d81caa24045984786",
+  "runAttempt": "1",
+  "runId": "49284597924",
+  "startedAt": "2026-12-14T12:20:03Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-63ed523f-a527-453c-8d35-afbb67187a01",
+ "requestSha256": "f75a34139d0d51bb192c9f0dff34c939a1140e9a06747d0c763e180c6061499f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1162b84d4e7ae77b54a07bef1c5155593c3a64cf5171f24f815ea4774811ef00",
+   "digestVersion": "2",
+   "executorCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+   "mainCommit": "9102c3caaacc5dc7ec092fd02d690147dc161881",
+   "propositionDigests": {
+    "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377": "6d41b49ef69541c5e5e6ad547765aad95bdabbd23103f8ad6c4e10547d5d3cfb",
+    "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7": "98b01fed0c3db6731ef5ddeb9bfc1210c1f5d00b72c96fda779145001d96419d"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "00f089204e3136db2440151ee26ede074d7053e5e75cc1bb0578dba746263b83",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f83287f7d7d1; this record has 6d41b49ef695",
+      "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6d41b49ef69541c5e5e6ad547765aad95bdabbd23103f8ad6c4e10547d5d3cfb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3cd404cd51a388ab664f68f3",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-091f182822489117b80173a9",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e38ffd759fd72fd9e7ce8872",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3d1f37aafac1dfbbbb3abc14",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-95aafeb92b4adb316ff419d1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5f6021e49340f3b85d0319a1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9f87aa05fc60a636613fd68a",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-95aafeb92b4adb316ff419d1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+    "valid": true
+   },
+   {
+    "currentDigest": "f527381f7586a085a0e0701d6d7599ad7db329c2eb3fc08eecca83e4c0477189",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f527381f7586; this record has 98b01fed0c3d",
+      "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "98b01fed0c3db6731ef5ddeb9bfc1210c1f5d00b72c96fda779145001d96419d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-599b795587c4a2d63f1400a4",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4548109c36c51c3e53cc2d76",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-23eb08420d3c2015cd3e38fa",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-60508cde33a6aabe8cd50e31",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-45aadfcf05974237cdf56ff7",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-v3-20261214",
+ "status": "OK"
+}
