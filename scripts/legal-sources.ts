@@ -12648,6 +12648,38 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1',
   },
   {
+    id: 'flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 4: VLAREM II annex 5.6.1, separation distances for the above-ground storage of flammable liquids, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 47 and 48, printed pages 75302 and 75303, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page47',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '47-48',
+    },
+    ext: 'pdf',
+    sha256: '74cdacf177dcadd838f2d563dffe60308d60dfab719f8970ad5a2bb3bdad535e',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 8: VLAREM II annex 5.17.1, separation distances for the storage of dangerous products, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 67 to 76, printed pages 75322 to 75331, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page67',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '67-76',
+    },
+    ext: 'pdf',
+    sha256: '3f08b13e178b6fdf06fdd93edee7514969430a7771b609f3ae175a64eba8143f',
+  },
+  {
     id: 'flemish-environment-amendment-decree-2016-03-18',
     title:
       'Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, Codex start date 5 September 2016), Codex text',

@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1147. Passage ranges: 150481.
+Sources: 1149. Passage ranges: 150483.
 
 ## Extraction status
 
-- EXTRACTED: 1122
+- EXTRACTED: 1124
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -658,9 +658,11 @@ Sources: 1147. Passage ranges: 150481.
 | [VLAREM II annex 4.1.12 (form for notifying an incident), Belgian Official Gazette of 10 September 2013, first edition (text-only transcription by hand of PDF pages 186 to 190, printed pages 63662 to 63666; the original form is images without a text layer)](sources/flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10-transcription.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-4-5-4-2014-10-04.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-5-17-1-2015-06-01.md) | VERIFIED | EXTRACTED | 8 |
+| [Flemish government decree of 16 May 2014 (CLP adaptation), annex 8: VLAREM II annex 5.17.1, separation distances for the storage of dangerous products, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 67 to 76, printed pages 75322 to 75331, scanned without a text layer)](sources/flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2.md) | VERIFIED | EXTRACTED | 3 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
+| [Flemish government decree of 16 May 2014 (CLP adaptation), annex 4: VLAREM II annex 5.6.1, separation distances for the above-ground storage of flammable liquids, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 47 and 48, printed pages 75302 and 75303, scanned without a text layer)](sources/flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | VERIFIED | EXTRACTED | 57 |
 | [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | VERIFIED | EXTRACTED | 57 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
