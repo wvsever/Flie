@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-01900000-1214-4000-8000-000000000029",
+  "sessionId": "gpt-p1019-sync2-20261213",
+  "operation": "validate.proposition",
+  "parameters": {
+    "propositions": {
+      "lk-290a6499-51fa-4200-9775-9b45211ccaf0": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+        "kind": "prohibition",
+        "title": "VLAREM II art. 6.9.1.1ter: non-classified groundwater extractions and borings deeper than 2.5 m in type I or II public drinking-water protection zones, except piezometers, are prohibited",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-c67e0db8ea46bb7d9310854e",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "Het is verboden grondwaterwinningen en boringen, met uitzondering van peilputten, aan te leggen of te gebruiken als deze zich dieper dan 2,5 m onder het maaiveld bevinden en geheel of gedeeltelijk liggen in een beschermingszone van het type I of II van grondwaterwinningen, bestemd voor de openbare watervoorziening, zoals afgebakend in uitvoering van het besluit van de Vlaamse Regering van 27 maart 1985 houdende nadere regelen voor de afbakening van waterwingebieden en beschermingszones."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3891b22d79b716bd4e93370d",
+            "versionId": "",
+            "versionStart": "2010-03-05",
+            "versionEnd": "",
+            "quote": "Dit hoofdstuk is van toepassing op niet ingedeelde lozingen in grondwater, winning van grondwater en boringen."
+          }
+        ],
+        "actor": {
+          "text": "Anyone constructing or using a non-classified groundwater extraction or boring within chapter 6.9.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Do not construct or use a non-classified groundwater extraction or boring deeper than 2.5 m below ground level and located wholly or partly within a type I or II protection zone of a groundwater extraction intended for public water supply, except for piezometers.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The zone is a type I or II protection zone delimited under the Flemish Government decree of 27 March 1985 on water-catchment areas and protection zones.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The groundwater extraction or boring is non-classified and therefore within chapter 6.9; classified activities have a separate regulatory regime.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Piezometers ('peilputten') are excluded from the prohibition.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Depth threshold: deeper than 2.5 m below ground level ('maaiveld').",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Whether a construction dewatering well or a geothermal or foundation boring counts as a 'grondwaterwinning' or 'boring' within this provision, and whether derogations exist elsewhere (permit, protection-zone rules), was not checked.",
+          "The current maps of protection zones were not consulted; Flie cannot determine from an address whether a site lies in such a zone.",
+          "Archived Codex wording compared with the archived consolidation of 10 December 2026 and the official Flemish Codex consolidation accessed 14 December 2026: articles 6.9.0.1 and 6.9.1.1ter match. The complete authentic Gazette amendment chain and individual derogations were not verified. Exactly 2.5 m, a type III zone or an activity outside chapter 6.9 does not trigger this article by itself; that does not establish legality under other provisions.",
+          "The prior Fable review and second opinions are historical and do not accept this changed digest. This proposition is reviewed research only, not a compliance determination or an executable rule; site classification and permit conditions require separate verification."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          },
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+          }
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-3891b22d-79b7-46bd-be93-370db8d51c25",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Article 6.9.0.1 establishes the non-classified scope of chapter 6.9."
+          }
+        ]
+      }
+    },
+    "expectedDigests": {
+      "lk-290a6499-51fa-4200-9775-9b45211ccaf0": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23"
+    }
+  },
+  "baseCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "createdAt": "2026-12-14T12:27:34Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
