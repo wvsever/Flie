@@ -10439,7 +10439,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-clp-application-dates-regulation-2025-2439',
-    title: 'Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original',
+    title:
+      'Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original',
     url: 'https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1',
     how: 'fetch',
     authority: 'LEGISLATION',
