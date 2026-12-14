@@ -1,6 +1,6 @@
 # LR7-E retrieval modes and LR7-F read-only operations
 
-Status: LR7-E implemented on 14 December 2026; LR7-F's read-only operations implemented. Publishing assessment sidecars through the remote interface is still planned. [Contract](quality-dimensions.md#agent-retrieval-and-metrics) · [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) · [Remote execution](remote-execution.md).
+Status: LR7-E implemented on 14 December 2026; LR7-F implemented: the read-only operations, and LR7 assessments submitted with a review through `submit.result` and published with it by `publish.prepare`. [Contract](quality-dimensions.md#agent-retrieval-and-metrics) · [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) · [Remote execution](remote-execution.md).
 
 ## What it does
 
@@ -50,4 +50,19 @@ Main `8d4bf7ceb477def10f9fd0f92bc538183344b9a5`, as of 14 December 2026, constru
 
 First restriction reason: not factory-ready 3,656; legal force unknown 2,149 (factory-ready records without evidence-backed dates); formal status REJECTED 1,187; split 139; stale 55; historical without a passed review 18; superseded 8; merged 2; failed 1. Most factory-ready records are restricted only because their dates are not yet recorded in `legalValidity`; recording them is remediation work, not a change to these modes. With `--skip-evidence-validation` all 7,242 records are RESTRICTED.
 
-Tests: `scripts/test-legal-retrieval.py` (12 synthetic tests: each restricted case stays out of the default modes, contextual, historical and excluded labels, the as-of date, filters, determinism, navigation, the remote operations' parameter checks and read-only lane). It runs in required CI; the LR7 pipeline also computes the mode counts twice at the commit date and compares them.
+Tests: `scripts/test-legal-retrieval.py` (12 synthetic tests: each restricted case stays out of the default modes, contextual, historical and excluded labels, candidate domains, the as-of date, filters, determinism, navigation, the remote operations' parameter checks and read-only lane). It runs in required CI; the LR7 pipeline also computes the mode counts twice at the commit date and compares them.
+
+## Scenario spot checks on 14 December 2026
+
+A small test of the modes against the real corpus, not an LR7-G audit: no sample size or defect rate is claimed.
+
+| Query | Result |
+|---|---|
+| Construction, "presence", as of 14 December 2026 | Act of 8 December 2013 arts. 31ter and 31sexies and the EUR 500,000 threshold record ACTIONABLE; the 2021–2025 guidance record HISTORICAL (expired) |
+| The same as of 1 February 2027 | All four HISTORICAL: the evidence-backed end date (`applicationUntil` 1 January 2027, exclusive) has passed |
+| The same as of 1 June 2013 | The three duties CONTEXTUAL (FUTURE: they apply from 1 April 2014) |
+| The same, RESTRICTED asked by name | Bill texts and records without evidence-backed dates restricted for unknown legal force; a historical text without a passed review restricted |
+| Cleaning, "presence" | Before the fix: the construction-site duties were ACTIONABLE for a cleaning company because nobody had assessed their relevance to cleaning. Now CONTEXTUAL: in a candidate domain an unassessed relevance is context only |
+| Every record with an LR7 assessment (20) | All RESTRICTED; none with a negative assessment appears in any other mode |
+
+The threshold record names a conflict in its title (legal default 31 December 2026; RSZ guidance 31 March 2027). Retrieval follows the evidence-backed legal date and shows the title; settling such a conflict stays with the company ([conflict rule](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)).

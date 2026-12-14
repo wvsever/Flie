@@ -8,8 +8,9 @@ retrieval mode for the query's domain and as-of date:
 - ACTIONABLE: active, factory-ready under the existing gate with evidence validated, in force at the as-of date, no
   negative or disputed assessment, direct or conditional (or not yet assessed) relevance. Applicability to the
   user's scenario is never confirmed by retrieval and must still be checked.
-- CONTEXTUAL: verified content whose relevance to the domain is indirect or contextual, or that applies only after
-  the as-of date: not a duty of the user.
+- CONTEXTUAL: verified content whose relevance to the domain is indirect or contextual, whose relevance to a
+  candidate (not yet committed) domain is not assessed, or that applies only after the as-of date: not a duty of
+  the user.
 - HISTORICAL: verified content that no longer applies (historical lifecycle, repeal or end date).
 - RESTRICTED: everything else (rejected, unverified, disputed, incorrect, stale, blocked, split or superseded,
   legal force unknown); reviewer-only or diagnostic, never an affirmative answer.
@@ -27,6 +28,7 @@ from . import quality, queue
 VERSION = "1.0.0"
 MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED")
 DEFAULT_MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL")
+COMMITTED = ("construction",)  # domains quality-domains.json marks CURRENT; others are candidates
 EVIDENCE_CACHE = ".cache/legal-quality/evidence-cache.json"
 PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
 # Assessment values that keep a record out of any affirmative mode, whichever assessment states them.
@@ -145,10 +147,11 @@ def build(root, as_of, validate_evidence=True, evidence_cache=None):
     rows = rows_from(root, report, raw, queue.read_sources(root))
     meta = {k: report[k] for k in ("schemaVersion", "baseCommit", "asOf", "policyVersion", "corpusDigest",
                                    "sourceRegistryDigest", "evidenceValidationPerformed", "domains")}
-    return dict(meta, retrievalVersion=VERSION), rows
+    committed = tuple(sorted(d for d, status in report["domains"].items() if status == "CURRENT"))
+    return dict(meta, retrievalVersion=VERSION, committedDomains=list(committed)), rows
 
 
-def mode(row, as_of, domain):
+def mode(row, as_of, domain, committed=COMMITTED):
     """(mode, reasons, legal force, force basis) of a row for the domain at the as-of date."""
     force, basis = legal_force(row, as_of)
     life = row["lifecycle"]
@@ -186,12 +189,16 @@ def mode(row, as_of, domain):
         return "CONTEXTUAL", [f"applies after {as_of}"], force, basis
     if force != "IN_FORCE":
         return "RESTRICTED", [f"legal force {force} at {as_of}: actionable research needs verified force"], force, basis
+    if relevance == "UNKNOWN" and domain not in committed:
+        return "CONTEXTUAL", [f"relevance to the candidate domain {domain} not assessed; the corpus was reviewed for "
+                              f"{', '.join(committed)}"], force, basis
     note = "relevance not yet assessed" if relevance == "UNKNOWN" else f"{domain} relevance {relevance}"
     return "ACTIONABLE", [f"factory-ready and in force at {as_of}; {note}; confirm applicability to the scenario"], force, basis
 
 
 def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, actor=None, authority=None,
-          jurisdiction=None, priorities=None, registers=None, source=None, where=None, ids=None, limit=50):
+          jurisdiction=None, priorities=None, registers=None, source=None, where=None, ids=None, limit=50,
+          committed=COMMITTED):
     """Matching rows with their mode. RESTRICTED and EXCLUDED rows are returned only when asked for explicitly."""
     terms = [t for t in re.split(r"\W+", (text or "").lower()) if t]
     found = []
@@ -214,7 +221,7 @@ def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, ac
             continue
         if terms and not all(t in f"{r['title']} {r['actor']} {r['action']}".lower() for t in terms):
             continue
-        m, reasons, force, basis = mode(r, as_of, domain)
+        m, reasons, force, basis = mode(r, as_of, domain, committed)
         if m not in modes:
             continue
         found.append(dict(r, mode=m, modeReasons=reasons, legalForceAtAsOf=force, legalForceBasis=basis,
@@ -224,11 +231,11 @@ def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, ac
     return found[:limit] if limit else found
 
 
-def counts(rows, as_of, domain="construction"):
+def counts(rows, as_of, domain="construction", committed=COMMITTED):
     """Mode counts with their denominator, and the most frequent restriction reasons."""
     by_mode, reasons = {m: 0 for m in MODES}, {}
     for r in rows:
-        m, why, _, _ = mode(r, as_of, domain)
+        m, why, _, _ = mode(r, as_of, domain, committed)
         by_mode[m] += 1
         if m == "RESTRICTED":
             key = re.sub(r"\s*[:(].*", "", why[0])

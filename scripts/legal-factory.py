@@ -413,8 +413,11 @@ def main(argv=None):
     def cmd_retrieve(args):
         from legalfactory import retrieval
         meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)
+        if args.domain not in meta["domains"]:
+            sys.exit(f"unknown domain {args.domain}; registered: {', '.join(sorted(meta['domains']))}")
+        committed = tuple(meta["committedDomains"])
         if args.counts:
-            print(retrieval.dumps(dict(meta, **retrieval.counts(rows, args.as_of, args.domain))).decode(), end="")
+            print(retrieval.dumps(dict(meta, **retrieval.counts(rows, args.as_of, args.domain, committed))).decode(), end="")
             return 0
         if args.navigate:
             found = retrieval.neighbours(rows, args.navigate)
@@ -425,7 +428,7 @@ def main(argv=None):
         where = dict(w.split("=", 1) for w in args.where or [])
         found = retrieval.query(rows, args.as_of, args.domain, tuple(args.mode or retrieval.DEFAULT_MODES), args.text,
                                 args.actor, args.authority, args.jurisdiction, args.priority, args.register,
-                                args.source, where, args.id, args.limit)
+                                args.source, where, args.id, args.limit, committed)
         for r in found:
             print(json.dumps(r if args.full else retrieval.compact(r), ensure_ascii=False, sort_keys=True))
         print(f"{len(found)} result(s) at {args.as_of} for {args.domain}; modes {args.mode or list(retrieval.DEFAULT_MODES)}. "

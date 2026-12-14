@@ -81,6 +81,12 @@ class Modes(unittest.TestCase):
         # the same verified record is direct for one domain and excluded for another
         r = row(productRelevance={"construction": "DIRECT", "cleaning": "IRRELEVANT"})
         self.assertEqual((mode_of(r), mode_of(r, domain="cleaning")), ("ACTIONABLE", "EXCLUDED"))
+        # a construction duty is never actionable for a candidate domain whose relevance nobody assessed
+        r = row(productRelevance={"construction": "DIRECT"})
+        m, reasons, _, _ = retrieval.mode(r, AS_OF, "cleaning")
+        self.assertEqual(m, "CONTEXTUAL")
+        self.assertIn("candidate domain cleaning not assessed", reasons[0])
+        self.assertEqual(mode_of(row(productRelevance={"cleaning": "DIRECT"}), domain="cleaning"), "ACTIONABLE")
         future = row(legalValidity={"applicationFrom": {"status": "KNOWN", "value": "2027-07-01"},
                                     "applicationUntil": {"status": "OPEN_ENDED"}})
         m, reasons, force, _ = retrieval.mode(future, AS_OF, "construction")

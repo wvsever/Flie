@@ -908,6 +908,15 @@
                 "additionalProperties": {
                   "$ref": "../../proposition.schema.json"
                 }
+              },
+              "assessments": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object"
+                },
+                "description": "LR7 quality assessments (quality-assessment.schema.json) of this review; reviews only"
               }
             },
             "required": ["fence", "result"]
