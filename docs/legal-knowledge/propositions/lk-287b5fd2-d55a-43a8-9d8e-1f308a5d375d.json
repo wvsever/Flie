@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
   "kind": "obligation",
   "title": "REACH Article 38(1) — downstream-user reporting triggers",
@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "een beroep doet op de vrijstelling in artikel 37, lid 4, onder c) of onder f)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-687c240e00982f442c81be8f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-687c240e00982f442c81be8f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
     }
   ],
   "actor": {
@@ -51,21 +71,22 @@
       "evidenceIds": ["e1", "e2", "e3"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "limitations": [
-    "Read Article 38(5) and Article 39(2) for quantity-related exemption and transitional timing; the introductory wording must not be used alone as a deadline.",
+    "Article 38(1) initial reporting is subject to Article 38(5) and Article 39(2). The introductory wording is not a standalone deadline; verify when Article 39(2) applies.",
     "Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "b958c245ab2c25d526864dbfe59374a1401196b35374a77052951ad55ea200d8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 38 was read with arts. 37(4) and 39 and paragraph 1 is quoted correctly; the limitation points to the 1-tonne exemption of art. 38(5). It applies to a company as a downstream user in the rare case it uses a substance outside the supplier's exposure scenario."
-  }
+  "review": null
 }
