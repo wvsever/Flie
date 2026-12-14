@@ -1,0 +1,40 @@
+name: Flie merge queue wake-up
+
+# Wakes the merge queue as soon as a person or agent enqueues, withdraws or readies a pull request. GitHub's
+# five-minute schedule is best effort (it skipped hours on 13 and 14 December 2026) and labels start no queue run
+# by themselves, so a PR labelled queue:ready could wait from minutes to hours before its first sweep.
+#
+# It listens to pull_request, not pull_request_target: on 14 December 2026 every pull_request_target run of this file
+# ended in startup_failure without creating a job (runs 49260352441, 49260358265, 49260392963). A pull_request run
+# takes this file from the PR's merge ref, which holds main's copy unless the PR changes it. The job checks out
+# nothing, reads no pull-request content and holds no secret: it only dispatches the trusted merge-queue.yml on
+# main, which re-reads the whole durable queue itself. Fork PRs are skipped (their token is read-only).
+# Labels written by the queue (workflow token) start no workflow.
+on:
+  pull_request:
+    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened]
+
+permissions: {}
+
+concurrency:
+  group: flie-merge-queue-wake
+  cancel-in-progress: true
+
+jobs:
+  wake:
+    if: >-
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+          (github.event.label.name == 'queue:ready' || github.event.label.name == 'queue:priority')) ||
+        ((github.event.action == 'ready_for_review' || github.event.action == 'converted_to_draft' ||
+          github.event.action == 'reopened') && contains(github.event.pull_request.labels.*.name, 'queue:ready')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch a merge-queue sweep on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main
