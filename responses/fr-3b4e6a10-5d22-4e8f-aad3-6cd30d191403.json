@@ -1,0 +1,84 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T16:46:49Z",
+  "executorCommit": "870729248b88fb40ea8223980031d27576fe5d52",
+  "requestCommit": "a97e1eb20edbe42a700b948f3b342d09b52c3c46",
+  "runAttempt": "1",
+  "runId": "49338956015",
+  "startedAt": "2026-12-14T16:46:48Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-3b4e6a10-5d22-4e8f-aad3-6cd30d191403",
+ "requestSha256": "8672e57634546daf4b69599669d1d26dac3086c46cc9d0f125d23b1aa7f16546",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-14T18:54:21Z",
+     "fence": 127,
+     "packageId": "lp-4452dcfb12bd6ac30c68e705",
+     "role": "IMPROVER",
+     "session": "chatgpt-p1-008-20261212-b",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T18:54:52Z",
+     "fence": 128,
+     "packageId": "lp-1405756f2fe4f40b82456725",
+     "role": "IMPROVER",
+     "session": "chatgpt-p1-009-20261213-review",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T18:57:40Z",
+     "fence": 130,
+     "packageId": "lp-f2704a8a4e86ebd3e05d731b",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-008-20261212-b",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T19:03:06Z",
+     "fence": 136,
+     "packageId": "lp-c0ae7fb0ea399f23abf6db41",
+     "role": "IMPROVER",
+     "session": "chatgpt-p1013-20261213-1922",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-14T19:03:15Z",
+     "fence": 138,
+     "packageId": "lp-b4c95f283e7aa2b188e0f51e",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-004-20261212-0950",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "membersBlocked": 5,
+   "membersCompleted": 141,
+   "revision": 184,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 5,
+    "COMPLETE": 26,
+    "IMPROVING": 0,
+    "QUEUED": 107,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-near-ready-20261214-1645",
+ "status": "OK"
+}
