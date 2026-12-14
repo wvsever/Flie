@@ -11734,7 +11734,7 @@
    "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
    "claimedAt": "2026-12-14T19:40:00Z",
    "completion": null,
-   "expiresAt": "2026-12-14T23:40:00Z",
+   "expiresAt": null,
    "fence": 183,
    "heartbeatAt": "2026-12-14T19:40:00Z",
    "history": [
@@ -11746,6 +11746,15 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-23c1a906-4fef-45fa-a3d5-f207d33abc90",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-p1-015-20261213-1823",
+     "at": "2026-12-14T20:33:01Z",
+     "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+     "from": "CLAIMED",
+     "reason": "Author provenance: all 10 originated in PR #179; do not publish the submitted review as independent. Route findings to author-side improvement and assign a distinct reviewer.",
+     "requestId": "fr-3b4eaf3b-1394-4d8c-a7ca-bf10c8ba2462",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -11793,7 +11802,7 @@
    "packageId": "lp-fc602f1337a9091fb510eebd",
    "role": "REVIEWER",
    "session": "chatgpt-p1-015-20261213-1823",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -13048,5 +13057,5 @@
  ],
  "fence": 202,
  "ledgerVersion": "1.0.0",
- "revision": 265
+ "revision": 266
 }
