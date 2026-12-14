@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
   "kind": "threshold",
   "title": "REACH Annex XVII entry 65: cellulose insulation ammonia emission",
@@ -35,6 +35,86 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de emissiegrenswaarde mag niet worden bereikt of overschreden voor elke tijdens de test verrichte meting;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij wijze van uitzondering is punt 1 niet van toepassing op het in de handel brengen van isolerende mengsels van cellulose die uitsluitend bestemd zijn voor de productie van isolerende voorwerpen van cellulose, of op het gebruik van die mengsels bij de productie van isolerende voorwerpen van cellulose."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De naleving van de in punt 1, eerste alinea, gespecificeerde emissiegrenswaarde moet worden aangetoond overeenkomstig de technische specificatie CEN/TS 16516, met de volgende aanpassingen:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende de test moet de emissie van ammoniakgas ten minste een maal per dag worden gemeten;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de relatieve vochtigheid bedraagt 90 %, in plaats van 50 %;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "er moet een geschikte methode voor het meten van de emissie van ammoniakgas worden gebruikt;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de belasting, uitgedrukt in dikte en densiteit, wordt geregistreerd gedurende de bemonstering van de te testen isolerende mengsels of voorwerpen van cellulose."
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In het geval van een lidstaat die op 14 juli 2016 beschikt over voorlopige nationale maatregelen die krachtens artikel 129, lid 2, onder a), door de Commissie zijn goedgekeurd, zijn de bepalingen van de leden 1 en 2 met ingang van die datum van toepassing."
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-1caf7eecb6d46ad9688eff62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een concentratie van minder dan 3 ppm, uitgedrukt op basis van volume (2,12 mg/m3)."
     }
   ],
   "actor": {
@@ -47,43 +127,59 @@
   },
   "conditions": [
     {
-      "text": "Use the point 4 test conditions.",
-      "evidenceIds": ["e1"]
+      "text": "Demonstrate the product emission criterion using CEN/TS 16516 with all entry 65(4) modifications.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Use a suitable ammonia gas emission measurement method.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Record loading expressed as thickness and density during sampling.",
+      "evidenceIds": ["e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Point 1 does not apply to placing on the market cellulose insulation mixtures exclusively intended for producing cellulose insulation articles, or to use of those mixtures in producing such articles.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "timing": [
     {
       "text": "After 14 July 2018 (subject to point 3 national transition).",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Earlier application from 14 July 2016 in Member States with provisional national measures approved under Article 129(2)(a) on that date; this transition has elapsed.",
+      "evidenceIds": ["e10"]
     }
   ],
   "quantities": [
     {
-      "text": "Less than 3 ppm by volume.",
-      "evidenceIds": ["e1"]
+      "text": "Ammonia concentration strictly below 3 ppm by volume (2.12 mg/m³).",
+      "evidenceIds": ["e11"]
     },
     {
-      "text": "Test lasts at least 14 days.",
+      "text": "Test duration at least 14 days instead of 28 days.",
       "evidenceIds": ["e2"]
     },
     {
-      "text": "The limit must not be reached or exceeded at any measurement.",
+      "text": "Measure ammonia emissions at least daily throughout the test.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "No measurement may reach or exceed the emission limit.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Relative humidity 90% instead of 50%.",
+      "evidenceIds": ["e7"]
     }
   ],
   "limitations": [
-    "Entry 65 points 1–4. Point 2 manufacturing exception, point 3 national transition and full modified CEN/TS 16516 method must be assessed; this is a product emission test, not a workplace exposure limit.",
+    "Entry 65(1)–(4), Regulation (EU) 2016/1017. Product emission test, not a workplace exposure limit; the full referenced technical specification CEN/TS 16516 was not retrieved. The manufacturing exception does not cover ordinary installation. The separate supplier loading communication and downstream user loading duty are distinct propositions. A missing test report is not evidence of compliance.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "622c92d945f6b2b1a353ea4351b57ff7600f979494ab58940aa83c5eee4cc040",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: entry 65 points 1 and 4 forbid placing on the market or using cellulose insulation with inorganic ammonium salts unless the ammonia emission stays below 3 ppm in the modified CEN/TS 16516 test. A company that installs cellulose insulation uses it; point 1 also obliges the downstream user to keep within the maximum load the supplier states, which the proposition does not quote."
-  }
+  "review": null
 }
