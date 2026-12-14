@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5b591d2994fab7f6abfd7bb8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-v2-20261213"
+  },
+  "baseCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+  "startedAt": "2026-12-14T09:54:00Z",
+  "completedAt": "2026-12-14T09:57:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ],
+  "assigned": [
+    "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "lk-46be29fb-7c0d-4b2d-90c6-2ec66fd7f912",
+    "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+    "lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+      "inputSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 5bis §1 defines occasional workers by cross-reference to the 1969 Act art 2/4 and implementing RD arts 8bis/31ter. The general agency-worker label is too broad: §3 covers PC322 only when its user is in horeca and the worker satisfies art 31ter. RSZ 2026/4 instructions confirm specific horticulture/agriculture/horeca agency cases and exclude agency workers from PC320 funeral-sector occasional work. These are not ordinary PC124 construction workers. Source: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/dimona/occasionalsdimona.html (official guidance, not independently binding statute).",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Split §2 and §3 by employer, user sector and referenced statutory definition; do not extend special EXT to ordinary construction work."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Archived §3 includes the six-hour day-block definition and requires the horeca user's enterprise number and joint committee from the agency employer. Neither is included in the claim; e4 is unused by structured claims in the displayed record. Current RSZ guidance describes six hours as contribution calculation even when actual hours differ, so do not equate it with a universal actual minimum. Official instructions also describe the midnight-spanning exception and actual hours for social rights.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Represent statutory day-block wording and user identifiers; separately assess current contribution treatment and overnight reporting. Preserve actual hours for DmfA."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Referenced definitions and conditions, including agriculture/horticulture scope and limitations, are not fully read in their applicable versions. Article 5bis §4 permits sector changes only by a decree deliberated in the Council of Ministers; this qualifier is omitted. Official 2026/4 instructions corroborate sector scope but do not replace primary law.",
+          "evidenceIds": ["e1", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Current Act 27 June 1969 art 2/4; RD 28 November 1969 arts 8bis and 31ter; current amendments and official Dimona technical contract."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Two distinct reporting schemes with conditional user identifiers and delegated sector scope should be separated into atomic records.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current definitions and scope from Act 27 June 1969 art 2/4 and RD 28 November 1969 arts 8bis and 31ter; current Dimona technical contract, relevant later amendments. Official RSZ 2026/4 guidance read, not archived in this review."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review, non-blind because legacy decisions visible. Exact archived passages read; external official instructions and Gazette reproduction distinguished from archived sources. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-46be29fb-7c0d-4b2d-90c6-2ec66fd7f912",
+      "inputSha256": "22abc83be341c3225d01cc0586d5b5b85aef021b2afb14a0e01206866035c6b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception is named but not explained. Act 30 December 2009 NUMAC 2009021138 art 92 inserted the third paragraph of the 1952 Act art 5bis; art 95 simultaneously replaced CAO Act art 24. In the NAR, the exception permits organisations representing at least 90% of employer members AND at least 90% of worker members to conclude a CAO. The statute reproduction https://etaamb.openjustice.be/nl/wet-van-30-december-2009_n2009021138.html and current FOD guidance https://werk.belgie.be/nl/themas/paritaire-comites-en-collectieve-arbeidsovereenkomsten-caos/collectieve independently corroborate. No authenticated 1952 consolidation or 2009 amending act archived in this review.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Represent the 90%/90% exception for the NAR separately; distinguish sectoral collective bodies from NAR and enterprise CAOs."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The operative actor is the represented organisations, not a construction employer acting as employer. Relevant indirectly for provenance and validity of sectoral PC124 CAOs, and other Belgian sectors, not a standalone company obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Keep as legal-source validation context; do not expose as a direct employer task.",
+          "resolutionEvidence": ["p-a7c2d9a5af38a3a91bca6f70"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic consolidation of Act 29 May 1952 art 5bis and authentic Act 30 December 2009 arts 92 and 95; Gazette reproduction and official FOD guidance read externally, not archived here; post-2023 amendment check incomplete."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review, non-blind because legacy decisions visible. Exact archived passages read; external official instructions and Gazette reproduction distinguished from archived sources. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+      "inputSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 7.9 imposes a prohibition on anyone making or letting a child perform before written permission; its second sentence imposes the one-month response deadline on the competent official, not the applicant. Article 7.10 expressly permits the applicant's designated person to show permission. Art 7.6 requires the applicant to be a natural person domiciled in Belgium responsible for organising the activity. The current combined action omits the designated-person alternative.",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e9"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate prior permission/prohibition, competent official's deadline, and production-on-request obligation with designated-person alternative."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Advisory Council support is not a condition the applicant must satisfy; it is a separate institutional function and advice may be sought by the official. Article 7.2(2) permits the King to change the activity list by a Council-of-Ministers-deliberated decree. FOD current guidance also requires applicant/child/activity information, written parental/guardian consent, and school director advice when absence is necessary. https://werk.belgie.be/nl/themas/arbeidsreglementering/de-reglementering-op-de-kinderarbeid. The guidance corroborates written permission and deadline but is not a substitute for complete legislation.",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate statutory procedure and advisory duties; verify application and consent requirements against binding art 7.8 and other applicable provisions."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The statutory permitted activities include advertising photos and recordings, so a construction company organising a promotional shoot with a child may fall within this rule even though ordinary construction labour is outside art 7.2. Do not equate company industry with activity. Distinguish the separate light-work regime (art 7.15 and RD 19 April 2026), which is not independently assessed here.",
+          "evidenceIds": ["e8", "e9"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain conditional relevance for companies organising a qualifying activity; no authorisation of child construction work."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines prior written permission, authority response deadline, showing the permission on request, and advisory council role.",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e7"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7469cc6cb38d950e3de93f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete Labour Act arts 6, 7.1, 7.3–7.5, 7.8, 7.11–7.15, art 49, implementing rules including RD 19 April 2026 and later amendments; current FOD guidance read externally."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review, non-blind because legacy decisions visible. Exact archived passages read; external official instructions and Gazette reproduction distinguished from archived sources. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669",
+      "inputSha256": "f98ff1f3f21b1a3849a3bcf132bf9544e483ae1c6142a106ae47ee240e7fe814",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The original Justel title block establishes the identity and dates of the archived copy, not an operative legal duty. Publication and general commencement dates cannot be taken as the effective date of each provision; later amendments and current applicability remain unverified.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain archival metadata as contextual source-navigation information, not an executable legal proposition.",
+          "resolutionEvidence": ["p-0ce0a2af631d6b3b043b734b"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This record concerns researchers rather than an employer, but supports version provenance for collective-agreement legal sources across Belgian industries.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserve source identity and dates without presenting them as business duties.",
+          "resolutionEvidence": ["p-0ce0a2af631d6b3b043b734b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ce0a2af631d6b3b043b734b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidation and all effective versions after 27 January 2023; the proposition only records the historical archive title block."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review, non-blind because legacy decisions visible. Exact archived passages read; external official instructions and Gazette reproduction distinguished from archived sources. No proposition edit, approval or promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Factory source.passages 030, bundle.context 031, validate.proposition 029 and live claim 033; external Gazette reproduction and official RSZ/FOD guidance",
+      "result": "PASS",
+      "detail": "Four expected proposition digests confirmed by factory validation and current claim; all four structurally valid with zero diagnostics. Legal scope is bounded by the recorded unread sources."
+    }
+  ],
+  "notes": "Four independent semantic reviews. No edits or promotions."
+}
