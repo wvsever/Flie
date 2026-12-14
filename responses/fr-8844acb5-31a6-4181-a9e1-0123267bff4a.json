@@ -1,0 +1,219 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-14T14:59:20Z",
+  "executorCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+  "requestCommit": "28c1266aa65e3e391c5d7745f9503df0659c412d",
+  "runAttempt": "1",
+  "runId": "49315333751",
+  "startedAt": "2026-12-14T14:59:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-8844acb5-31a6-4181-a9e1-0123267bff4a",
+ "requestSha256": "941661687606a592ec45649dafe6b354ba2a9378ee53781018b11300aea96c01",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3b3991c4338124e784b79d7e2bd91088ed3d41b34a778878793f459659dd7654",
+   "digestVersion": "2",
+   "executorCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+   "mainCommit": "761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+   "propositionDigests": {
+    "lk-7016b71a-2f4a-42a2-af92-000000000001": "7651f4219292b14eae65642825e83ab0911ed9e92fafd05a845ce9305bc3737f",
+    "lk-7016b71a-2f4a-42a2-af92-000000000002": "bccf1e5b89705698d31abf3f46e653c1739b9495a0d8eb7b9c772ab4473f272d",
+    "lk-7016b71a-2f4a-42a2-af92-000000000006": "dfa9006e2481fb22d0b0a3ffc97772864c117a2c8eb88d3e861a5801018fa27b",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103": "db86ce6f0d7ee75be84cea5dcc974a35ad7eb3ed7934cb18bd6cf7f2cd8cfd98"
+   },
+   "sourcesDigest": "b501104887a40ba67645babfeaed61febf2045d777a3bb1ea304f096e7793768",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "dfab8bab61f77a57b2ab1a80d9b27f437c66bef29e4252261d965acce4557162",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "a9c6d7f32b6ef294c55496c19ec0ab69ea27510fa78e977e0502209fd3f99fe0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 987ad5b2897a; main is 761a013fb92a",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5d9515e94e05; this record has 7651f4219292",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7651f4219292b14eae65642825e83ab0911ed9e92fafd05a845ce9305bc3737f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0a8606ebdbefee60f316030",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0a8606ebdbefee60f316030",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e0a8606ebdbefee60f316030",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+    "valid": true
+   },
+   {
+    "currentDigest": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2be1253a405d; this record has bccf1e5b8970",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000002",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bccf1e5b89705698d31abf3f46e653c1739b9495a0d8eb7b9c772ab4473f272d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0a8606ebdbefee60f316030",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7e4288985d8d7c36a068ba43",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7e4288985d8d7c36a068ba43",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7e4288985d8d7c36a068ba43",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000002",
+    "valid": true
+   },
+   {
+    "currentDigest": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8ac7f11299f1; this record has dfa9006e2481",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dfa9006e2481fb22d0b0a3ffc97772864c117a2c8eb88d3e861a5801018fa27b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+    "valid": true
+   },
+   {
+    "currentDigest": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d05c171da7be; this record has db86ce6f0d7e",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "db86ce6f0d7ee75be84cea5dcc974a35ad7eb3ed7934cb18bd6cf7f2cd8cfd98",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-88fa5f212359d51c074da825",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-018-20261213",
+ "status": "OK"
+}
