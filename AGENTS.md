@@ -36,7 +36,7 @@ For pull requests, follow the [merge queue instructions](#merge-queue).
 
 Agents never merge PRs themselves or use administrator bypass. The active [merge queue](docs/merge-queue.md) synchronizes branches, reruns CI and merges under the rulesets.
 
-- `queue:ready`: add when the PR is complete and CI is green; remove to withdraw. Not review approval.
+- `queue:ready`: add as soon as the PR is complete and ready for integration, without waiting for CI; remove to withdraw. Not review approval. The queue handles pending or missing CI and requires successful CI on the exact head before merging.
 - `queue:priority`: add only for intentional priority work; cannot overtake the reserved head.
 - `queue:waiting`: worker-managed; wait for CI, approval or the reserved head.
 - `queue:stale`: worker-managed; behind main, synchronizing or waiting its turn. Do not synchronize manually.
