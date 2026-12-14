@@ -22,7 +22,7 @@ Follow [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and its [imp
 
 ## Workflow
 
-Research, development and review agents never merge a pull request themselves, and never use an administrator bypass. When a PR is complete and its CI is green, add the `queue:ready` label; the [merge queue](docs/merge-queue.md) synchronizes, re-runs CI and merges it under the rulesets. The label is not review approval: PRs of other authors still need the owner's approval, and failed CI, conflicts, unresolved conversations and stale legal propositions keep a PR out of main. The queue merges main into queued branches itself, research branches included; intervene only when it labels your PR `queue:blocked` for a merge conflict, a refused update or a failing check. Do not edit propositions to make a stale history guard pass; a stale Factory publication is synchronized with `publish.sync` and, if the Factory refuses, remediated by a new Factory improvement and independent review. Until the queue is activated (status line of that page), leave a completed PR labelled and open for the owner.
+For pull requests, follow the [merge queue instructions](#merge-queue).
 1. Read README, STATUS, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.
 2. Pick one small roadmap slice, state assumptions and acceptance criteria. Record significant architecture changes in an ADR under docs/adr/. Accept your own ADR or amendment (status line "accepted by the agent on <date>"), build it and name it in your report. Leave it *proposed* and ask the owner before building only if it deploys to production, creates a paid service or spends money, sends a real government filing or payment, uses real credentials, changes sign-in, sessions, security or personal-data handling, turns a legal rule into a block, or reverses an owner's decision ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](docs/decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)).
 3. Implement end-to-end with synthetic data and tests; keep vendor adapters separate from domain logic.
@@ -31,6 +31,18 @@ Research, development and review agents never merge a pull request themselves, a
    - **Demo data:** extend `scripts/demo-data.ts` (with names and text in `scripts/demo-fixtures.ts`) so the demo company shows the feature in use, then regenerate the public demo's snapshot with `npm run demo:snapshot` and add the steps to try it to [the demo guide](docs/demo-guide.md). Only synthetic data; nothing that reaches a live government or provider service.
 4. Run formatters, lint, type checks, tests and applicable build commands. Report actual results and failures. Never invent test results.
 5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
+
+## Merge queue
+
+Agents never merge PRs themselves or use administrator bypass. The active [merge queue](docs/merge-queue.md) synchronizes branches, reruns CI and merges under the rulesets.
+
+- `queue:ready`: add as soon as the PR is complete and ready for integration, without waiting for CI; remove to withdraw. Not review approval. The queue handles pending or missing CI and requires successful CI on the exact head before merging.
+- `queue:priority`: add only for intentional priority work; cannot overtake the reserved head.
+- `queue:waiting`: worker-managed; wait for CI, approval or the reserved head.
+- `queue:stale`: worker-managed; behind main, synchronizing or waiting its turn. Do not synchronize manually.
+- `queue:blocked`: worker-managed; inspect the queue reason and fix the actual blocker.
+
+Do not set or clear worker-managed labels, repeatedly dispatch CI or poll the queue unnecessarily. Other authors' PRs still need owner approval; failed CI, conflicts, unresolved conversations and stale legal propositions prevent merging. The queue handles research branches and Factory `publish.sync`; if the Factory refuses a stale publication, use a new Factory improvement and independent review, never edit propositions to pass the history guard.
 
 ## Test expectations
 Unit tests for domain rules and state transitions; API integration tests for user status, RBAC, assigned-site and own-record boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test other workers' and unassigned sites' resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
