@@ -200,24 +200,45 @@ def cmd_sweep(args):
     ex = executor(args)
     started = time.monotonic()
     heads = request_heads(args)
-    heads.sort(key=lambda row: (row[1] != args.first, row[1]))
     failed = 0
     skipped = 0
     statuses = collections.Counter()
-    answered = answered_ids(ex)
-    for sha, branch in heads:
-        try:
-            process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses)
-        except SystemExit as error:
-            skipped += 1
-            print(f"{branch}: skipped: {error}", file=sys.stderr)
-        except Exception as error:  # infrastructure: leave its requests unanswered for the next run
-            failed += 1
-            print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
+    seen = {}
+    passes = 0
+    for pass_number in range(args.drain_passes):
+        if pass_number:
+            # Never keep a warm executor working against a known superseded corpus. Check the current
+            # main before admitting another pass. A new workflow/recovery will pick up the remainder.
+            if time.monotonic() - started >= 120 or git("rev-parse", "HEAD").strip() != git(
+                    "rev-parse", fetch_main(args)).strip():
+                break
+            heads = request_heads(args)
+        changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha]
+        if not changed:
+            break
+        changed.sort(key=lambda row: (row[1] != args.first, row[1]))
+        if pass_number:
+            ex.store.refresh()
+        answered = answered_ids(ex)
+        passes += 1
+        before = sum(statuses.values())
+        for sha, branch in changed:
+            seen[branch] = sha
+            try:
+                process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses)
+            except SystemExit as error:
+                skipped += 1
+                print(f"{branch}: skipped: {error}", file=sys.stderr)
+            except Exception as error:  # infrastructure: leave its requests unanswered for the next run
+                failed += 1
+                print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
+        # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
+        if failed or skipped or sum(statuses.values()) == before:
+            break
     expired = 0
     if args.lane == "read-only":
         print(f"{len(heads)} request branch(es) swept in the read-only lane")
-        step_summary("Factory sweep", {"lane": args.lane, "branches": len(heads), "skippedBranches": skipped,
+        step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                       "failedBranches": failed, "responsesWritten": sum(statuses.values()),
                                       "responseStatuses": dict(statuses), "seconds": round(time.monotonic() - started, 2)})
         return 1 if failed else 0
@@ -229,7 +250,7 @@ def cmd_sweep(args):
         failed += 1
         print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
     print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
-    step_summary("Factory sweep", {"lane": args.lane, "branches": len(heads), "skippedBranches": skipped,
+    step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                   "failures": failed, "responsesWritten": sum(statuses.values()),
                                   "responseStatuses": dict(statuses), "expiredLeases": expired,
                                   "seconds": round(time.monotonic() - started, 2)})
@@ -431,6 +452,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
+                   help="maximum passes; later passes inspect changed tips only, while main is unchanged")
     s.set_defaults(fn=cmd_sweep)
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
