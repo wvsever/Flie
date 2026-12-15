@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-020a3940a0489d2f493cb447",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:24:00Z",
+  "completedAt": "2026-12-14T19:27:57Z",
+  "assigned": [
+    "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+    "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+    "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+    "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+    "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+      "inputSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "path": "/action",
+          "explanation": "Annex VI calculation omits the statutory mass-fraction tolerance of ±1% and default GWP zero for other non-fluorinated substances not listed in Annex VI. These omissions can alter classification around thresholds.",
+          "proposedCorrection": "Add exact Annex VI text, relevant constituent GWP sources and tolerance; distinguish unlisted non-fluorinated substances from unknown F-gas values. Test statutory 60/10/30 example yielding 13.0.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Weighted formula supported but not complete as a calculation rule. Mechanical context falsely labels Annex VI as Article 20."
+    },
+    {
+      "propositionId": "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+      "inputSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "path": "/conditions",
+          "explanation": "Article 13(20) five-year retention depends on the documentation referred to in paragraph 19: site-specific safety preclusion or proof of pre-ban placing on market for specified equipment/products after relevant ban date. Current record leaves trigger insufficiently explicit.",
+          "proposedCorrection": "Bind paragraph 19 exact scope and two alternatives to paragraph 20; retain availability on request. Do not invent a retention start date or conflate switchgear paragraph 16.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Retention duration and actor supported."
+    },
+    {
+      "propositionId": "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+      "inputSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Implementing Regulation (EU) 2026/1975 provides a specific 2027–2030 derogation for compressed air refrigerated dryers within the specified stationary self-contained air-conditioning category, subject to Article 12(2) labelling. It is not a blanket heat pump derogation.",
+          "proposedCorrection": "Locate or acquire authoritative implementing passage; include precise equipment scope, GWP, capacity, time bounds and label condition. State Article 11 prohibition and chiller exclusion.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Full archive binding of Implementing Regulation 2026/1975 not verified."],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Primary derogation https://eur-lex.europa.eu/eli/reg_impl/2026/1975/oj. Baseline 12<kW≤50, 150 GWP and 2027 commencement supported."
+    },
+    {
+      "propositionId": "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+      "inputSha256": "4bb577d8e681011a777bcde6b143254427f049052671261a06eb29b015347164",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "path": "/limitations",
+          "explanation": "Legislative procedure 2025/0130(COD) has advanced beyond proposal: Council adoption 11 December 2026; signature/publication/effective date not confirmed. Current obligation is supported under archived text, not superseded merely by adoption.",
+          "proposedCorrection": "Check Official Journal and commencement; update status note and establish applicable licensing/registration scope under current implementing rules.",
+          "evidenceIds": [],
+          "severity": "MINOR",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current registration implementing act and official publication/effective date of 2025/0130(COD) not verified."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4bb577d8e681011a777bcde6b143254427f049052671261a06eb29b015347164",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Do not apply pending amendment as binding law; no material error established in current core. Independent review incomplete pending current context verification."
+    },
+    {
+      "propositionId": "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+      "inputSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "path": "/action",
+          "explanation": "English Article 3(9) says equipment may include capped valves or capped service ports enabling proper repair or disposal; record's 'requires ... including' may wrongly mandate ports/valves. All F-gas containing parts must be sealed at manufacturer during manufacture. Strict leak threshold is less than 3 g/year at pressure at least one quarter maximum allowable pressure.",
+          "proposedCorrection": "Use permissive wording for capped valves/ports; retain all-parts, manufacturer, permanent sealing method and leak-test conditions. Separate Article 5 exceptions.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Dutch met inbegrip van read with official English text https://eur-lex.europa.eu/eli/reg/2024/573/oj."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Independent legal review. No edits to propositions. Non-passes identify material defects or missing current context; no readiness promotion asserted."
+}
