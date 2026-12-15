@@ -90,12 +90,12 @@ def request_entries(commit):
     return rows
 
 
-def requests_at(commit, answered=frozenset()):
+def requests_at(commit, answered=frozenset(), entries=None):
     """Unanswered requests at commit, oldest createdAt first: [(createdAt, path, raw)]. A request whose response
     exists (answered: request IDs) is skipped before its blob is touched, so a sweep costs one tree read per branch
     plus one blob per new request, however many requests the branch has accumulated."""
     rows = []
-    for path, blob in request_entries(commit):
+    for path, blob in (request_entries(commit) if entries is None else entries):
         if path.rsplit("/", 1)[1][:-5] in answered:
             continue
         size = int(git("cat-file", "-s", blob).strip())
@@ -146,18 +146,28 @@ def dependency_order(rows):
     return ordered, set()
 
 
-def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None):
+def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
+                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
         raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
     session = branch[len(remote.REQUEST_PREFIX):]
     if not remote.SESSION.fullmatch(session):
         raise SystemExit(f"bad session in branch name {branch}")
-    pending = requests_at(commit, answered_ids(ex) if answered is None else answered)
-    if lane == "serialized" and any(remote.lane_of(raw) == "serialized" for _, _, raw in pending):
-        # Retain the old fallback for dependent reads, but never execute publications under this writer group.
-        lane = "core"
+    pending = (requests_at(commit, answered_ids(ex) if answered is None else answered)
+               if pending_rows is None else pending_rows)
     pending, cycles = dependency_order(pending)
-    pending_ids = {path.rsplit("/", 1)[1][:-5] for _, path, _ in pending}
+    cycles |= global_cycles or set()
+    rows_by_id = {path.rsplit("/", 1)[1][:-5]: raw for _, path, raw in pending}
+    pending_ids = set(rows_by_id) | (known_pending or set())
+    # Pull in only explicit local read prerequisites for the claim writer, not unrelated expensive reads.
+    selected = {rid for rid, raw in rows_by_id.items() if remote.lane_of(raw) == lane}
+    if lane == "serialized":
+        frontier = list(selected)
+        while frontier:
+            for dep in request_dependencies(rows_by_id[frontier.pop()]):
+                if dep in rows_by_id and dep not in selected and remote.lane_of(rows_by_id[dep]) == "read-only":
+                    selected.add(dep)
+                    frontier.append(dep)
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
     for _, path, raw in pending:
@@ -165,7 +175,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         kind = remote.lane_of(raw)
         if lane == "core" and kind == "publication":
             continue
-        if lane not in ("all", "core") and lane != kind:
+        if lane not in ("all", "core") and name[:-5] not in selected:
             continue
         if kind == "publication":
             # Other lanes may have staged an immutable submission since this sweep's initial snapshot.
@@ -175,6 +185,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
             ex.store.refresh()
             if any(not ex.store.exists(remote.response_path(rid)) for rid in dependencies):
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
+                if deferred is not None:
+                    deferred.add(branch)
                 continue
         response = ex.answer(raw, name, session, commit, problem, lane="all")
         if response is None:
@@ -249,6 +261,8 @@ def cmd_sweep(args):
     skipped = 0
     statuses = collections.Counter()
     seen = {}
+    deferred = set()
+    cached_rows = {}
     passes = 0
     for pass_number in range(args.drain_passes):
         if pass_number:
@@ -258,19 +272,40 @@ def cmd_sweep(args):
                     "rev-parse", fetch_main(args)).strip():
                 break
             heads = request_heads(args)
-        changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha]
+        changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha or branch in deferred]
         if not changed:
             break
         changed.sort(key=lambda row: (row[1] != args.first, row[1]))
         if pass_number:
             ex.store.refresh()
         answered = answered_ids(ex)
+        # Read each changed tip once; keep only unanswered rows from warm snapshots. This lets a
+        # publication depend on an accepted submission on another branch without an early NOT_FOUND.
+        active = {}
+        for sha, branch in heads:
+            try:
+                if sha not in cached_rows:
+                    cached_rows[sha] = requests_at(sha, answered)
+                active[branch] = [row for row in cached_rows[sha] if row[1].rsplit("/", 1)[1][:-5] not in answered]
+            except SystemExit as error:
+                skipped += 1
+                print(f"{branch}: skipped: {error}", file=sys.stderr)
+            except Exception as error:
+                failed += 1
+                print(f"{branch}: request scan failed: {error}", file=sys.stderr)
+        global_rows = sorted(row for rows in active.values() for row in rows)
+        known_pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows}
+        _, cycles = dependency_order(global_rows)
         passes += 1
         before = sum(statuses.values())
+        deferred = set()
         for sha, branch in changed:
             seen[branch] = sha
+            if branch not in active:
+                continue
             try:
-                process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses)
+                process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses,
+                               active[branch], known_pending, cycles, deferred)
             except SystemExit as error:
                 skipped += 1
                 print(f"{branch}: skipped: {error}", file=sys.stderr)

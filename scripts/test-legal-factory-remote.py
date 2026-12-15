@@ -364,6 +364,39 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_independent_claim_completes_while_publication_is_validating(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        publisher = self.runner()
+        package, fence = self.claim(publisher, [1])
+        submitted = self.ok(publisher, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claimant = self.runner()
+        qid, other = self.define(claimant, [2], SESSION_B)
+        validating = threading.Event()
+        release = threading.Event()
+        original_checks = publisher.publish_checks
+
+        def blocked_checks(worktree, base_ref):
+            validating.set()
+            if not release.wait(20):
+                raise AssertionError("independent claim did not unblock publication")
+            return original_checks(worktree, base_ref)
+
+        publisher.publish_checks = blocked_checks
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            publication = pool.submit(self.ok, publisher, "publish.prepare",
+                                      {"submissionRequestIds": [submitted["requestId"]]})
+            try:
+                self.assertTrue(validating.wait(20), "publication never entered validation")
+                response = self.ok(claimant, "claims.claim", {"packageId": other["packageId"],
+                                   "role": "REVIEWER", "queueRequestId": qid}, SESSION_B)
+                self.assertGreater(response["result"]["fence"], fence)
+                self.assertFalse(publication.done())
+            finally:
+                release.set()
+            self.assertEqual(publication.result(timeout=20)["status"], "OK")
+
     def test_publications_are_not_executed_by_claim_writer(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -372,7 +405,8 @@ class PublicationLaneTest(Fixture):
         git(self.seed, "checkout", "-b", branch)
         publish = self.request("publish.prepare", {})
         claim = self.request("claims.claim", {})
-        for body in (publish, claim):
+        read = self.request("metrics.report", {})
+        for body in (publish, claim, read):
             write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
         git(self.seed, "add", "-A")
         git(self.seed, "commit", "-m", "mixed publication and claim")
@@ -382,6 +416,7 @@ class PublicationLaneTest(Fixture):
             self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(claim["requestId"])))
             self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertFalse(ex.store.exists(remote.response_path(read["requestId"])))
             self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(publish["requestId"])))
 
