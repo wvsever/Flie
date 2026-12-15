@@ -1,5 +1,8 @@
 """Network-free tests of merge-group admission and exact-tree construction."""
+import base64
+import datetime
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -96,6 +99,70 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(main_sha=Mock(return_value=OLD), notice=Mock(), api=Mock())
         self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "fallback")
         q.api.assert_called_once_with("PATCH", "/pulls/99", {"state": "closed"})
+
+
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "tree_of", side_effect=lambda q, sha, cache: sha)
+    def test_preflight_allows_stale_factory_but_final_admission_does_not(self, tree, eligible):
+        q, pr = self.fixture(ref="legal-factory/publish/fr-1")
+        q.ci_state.return_value = "missing"
+        regular = ("100644", "blob", A)
+        with patch.object(batch, "entry", side_effect=[regular, regular, ("100644", "blob", B)]):
+            self.assertEqual(len(batch.member_changes(q, pr, "owner", BASE, {}, preparing=True)), 1)
+        with self.assertRaises(batch.Ineligible):
+            batch.member_changes(q, pr, "owner", BASE, {})
+        q.ci_state.return_value = "success"
+        with self.assertRaises(batch.Ineligible):
+            batch.member_changes(q, pr, "owner", BASE, {})
+
+    def test_multiple_syncs_share_one_dispatch_and_are_durable(self):
+        stored = {}
+        clock = datetime.datetime(2026, 12, 15, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(
+            FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses", FACTORY_WORKFLOW="factory.yml",
+            base64=base64, now=lambda: clock, parse_time=datetime.datetime.fromisoformat,
+            main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref.split("/")[-1],
+            sync_request_id=lambda publication, head, base: publication.replace("batch:", "batch-") + head[:4],
+            sync_request=lambda publication, rid, base, created: {
+                "requestId": rid, "baseCommit": base, "createdAt": created,
+                "parameters": {"publicationRequestId": publication}},
+            read_file=lambda path, ref: stored.get((path, ref)))
+        def api(method, path, body=None):
+            if method == "PUT":
+                stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
+            return {}
+        q.api = Mock(side_effect=api)
+        prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        writes = [c for c in q.api.call_args_list if c.args[0] == "PUT"]
+        self.assertEqual(len(writes), 2)
+        for call, pr in zip(writes, prs):
+            request = json.loads(base64.b64decode(call.args[2]["content"]))
+            self.assertEqual(request["parameters"]["expectedHead"], pr["head"]["sha"])
+            self.assertEqual(request["parameters"]["expectedBase"], BASE)
+        self.assertEqual(sum(c.args[0] == "POST" and c.args[1].endswith("/dispatches")
+                             for c in q.api.call_args_list), 1)
+        q.api.reset_mock()
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        q.api.assert_not_called()
+        first_id = q.sync_request_id("batch:" + q.publication_id(prs[0]["head"]["ref"]), A, BASE)
+        stored[(f"responses/{first_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"STALE"}'
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "fallback")
+        q.api.assert_not_called()
+
+    @patch.object(batch, "prepare_candidates")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "group_ci", return_value="busy")
+    def test_preparation_starts_ci_for_every_current_member(self, ci, eligible, candidates):
+        prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
+        candidates.return_value = prs
+        def api(method, path):
+            if path.startswith("/pulls/"):
+                return prs[int(path.split("/")[-1]) - 1]
+            return {"behind_by": 0}
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api)
+        self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
+        self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
 
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
