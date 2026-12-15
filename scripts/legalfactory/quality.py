@@ -397,6 +397,35 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                     "uniqueness conflicts with unresolved duplicate")
         if name == "uniqueness" and v not in ("DUPLICATE", "OVERLAPPING"):
             require("canonicalId" not in d, "canonical ID only for duplicate/overlap")
+    # Optional extension for targeted adversarial reviews. Legacy attestations
+    # remain unchanged; this extension alone never grants acceptance.
+    for name, check in a.get("adversarialReview", {}).items():
+        outcome = check["outcome"]
+        refs = set(check["evidenceRefs"])
+        missing = check["missingSources"]
+        linked = set(check["findingIds"])
+        require(refs or missing, f"{name}: challenge must name evidence or missing sources")
+        require(linked <= findings.keys(), f"{name}: unknown linked finding")
+        require(outcome not in ("SURVIVED", "NOT_APPLICABLE") or (refs and not missing),
+                f"{name}: resolved challenge requires evidence without missing sources")
+        if outcome == "DISPROVED":
+            require(any(findings[f]["resolution"] in ("OPEN", "BOUNDED") for f in linked),
+                    f"{name}: disproved interpretation requires an unresolved linked finding")
+        if outcome == "UNRESOLVED":
+            require(missing or any(findings[f]["resolution"] in ("OPEN", "BOUNDED") for f in linked),
+                    f"{name}: unresolved challenge needs a missing source or unresolved finding")
+        if outcome in ("DISPROVED", "UNRESOLVED"):
+            require(item["disposition"] != "PASS", f"{name}: unresolved challenge cannot support PASS")
+            require(a["dimensions"].get("correctness", {}).get("value") != "CORRECT",
+                    f"{name}: unresolved challenge cannot establish unqualified correctness")
+            require(set(missing) <= set(item.get("unreadSources", [])),
+                    f"{name}: challenge source gaps must be present in linked review unreadSources")
+        for e in refs:
+            if e.startswith("p-"):
+                require(e in passage_ids, f"{name}: challenge passage not read by linked reviewer")
+                referenced_passages.add(e)
+            elif fresh_prop:
+                require(e in evidence_ids, f"{name}: unknown challenge evidence ID")
     # Missing/changed dependency evidence is not a successful freshness check.
     stale = []
     if not fresh_prop:
@@ -551,6 +580,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                     "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
+                                    "adversarialReview":{k:v["outcome"] for k,v in
+                                                         e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
@@ -570,6 +601,13 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                                for v in by_pid.values() for e in v),
                "assessmentInvalidationReasons":dict(collections.Counter(
                    reason for v in by_pid.values() for e in v for reason in e["staleReasons"])),
+               "publishedAdversarialAssessments":sum("adversarialReview" in e["assessment"]
+                                                     for v in by_pid.values() for e in v),
+               "currentAdversarialAssessments":sum("adversarialReview" in e["assessment"] and
+                                                   assessment_current(e, as_of) for v in by_pid.values() for e in v),
+               "currentAdversarialChallengeOutcomes":dict(collections.Counter(
+                   check["outcome"] for v in by_pid.values() for e in v if assessment_current(e, as_of)
+                   for check in e["assessment"].get("adversarialReview", {}).values())),
                "conflictingPropositions":sum(bool(r["conflicts"]) for r in rows),
                "rejected":sum(r["formalStatus"] == "REJECTED" for r in rows),
                "resultFiles":len(results_entries), "invalidResultFiles":len(errors),
@@ -600,6 +638,9 @@ def markdown(report):
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "| Current adversarial challenge outcome | Count |", "|---|---:|"]
+    for outcome, count in sorted(s.get("currentAdversarialChallengeOutcomes", {}).items()):
+        lines.append(f"| {outcome} | {count} |")
     if not report["evidenceValidationPerformed"]:
         lines += ["", "Full quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate."]
     if not report["ledgerProvided"]:

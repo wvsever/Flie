@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4242765753aabbcf41c73dda",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p96-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:55Z",
+  "completedAt": "2026-12-12T02:05:56Z",
+  "assigned": [
+    "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+    "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+    "lk-5c74040e-41bd-4c0a-b16f-e80d163069e4",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+    "lk-109ac083-a305-425a-a366-743a8d0f4081",
+    "lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1",
+    "lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50",
+    "lk-4796d439-699e-4730-8cd8-a89372cab81c",
+    "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+    "lk-05ced5ff-a279-4e80-94a2-ef5cfd722cf1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+      "inputSha256": "ff60662b728459381c77acd5f9c17e163c246d469af6c22dbe3d33d25483b352",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception states generically that a generally binding agreement may raise the 143-hour limit, and the limitations ask to check sector agreements. For construction, the archived royal decree of 6 March 2020 (pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06) makes binding the PC 124 agreement of 30 September 2019, whose art. 3 raises the internal limit to 280 hours for workers of undertakings mainly doing road works (excluding underground pipes and cables) that the authorities require to work at weekends, on public holidays or at night, in force 1 July 2019. Art. 26bis § 3 (passage p-b1b2620b0375fa0dd3c87764) also lets the King raise the § 1bis limit where a higher maximum than 65 hours is set. Naming these would make the construction impact explicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to exceptions or limitations: PC 124 agreement of 30 September 2019 (binding by RD 6 March 2020), art. 3: internal limit 280 hours for the road-works undertakings of its art. 1; and art. 26bis § 3, second paragraph: the King may raise the § 1bis limit.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff60662b728459381c77acd5f9c17e163c246d469af6c22dbe3d33d25483b352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Labour Act art. 26bis applies to private-sector employers including PC 124 construction employers; sector agreements can modify the limit.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 26bis §§ 1bis and 2bis; deletion by the Act of 18 May 2026, art. 3 (third paragraph of § 1bis, from 1 April 2026) does not affect the 143-hour or 91-hour claims. Only a minor sector pointer missing."
+    },
+    {
+      "propositionId": "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+      "inputSha256": "8bade342275212e5d26d1c1e06b9b7d97388448312837a07812958e713ae043f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty and the title reads as absolute ('no work by children ... still in full-time compulsory schooling'), while art. 7.15 (inserted by the Act of 18 December 2025, art. 122, in force 9 January 2026, passage p-a456173ae86363327de67984) lets 15-year-olds still in full-time compulsory schooling do light work defined by the King, derogating from art. 7.1.1 only (art. 7.1.2 still applies), and art. 7.2 allows individual derogations for artistic, media and modelling activities. The limitations mention both as covered elsewhere, so the error runs only in the cautious direction; listing them in exceptions (or as EXCEPTION_TO edges) would make the record self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add exceptions: art. 7.15 light work by 15-year-olds still in full-time compulsory schooling (from 9 January 2026, conditions in art. 7.15 and the royal decree of 19 April 2026), derogating from art. 7.1.1 only; art. 7.2 individual derogations; and qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0edf69d42f51f0d2803f1d5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1bab590e7724cb8fa67aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8bade342275212e5d26d1c1e06b9b7d97388448312837a07812958e713ae043f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.1 of the federal Labour Act binds any employer in Belgium, construction included.",
+        "blind": true
+      },
+      "notes": "Definition art. 6 and prohibition art. 7.1 quoted correctly; derogations noted in limitations but not in exceptions."
+    },
+    {
+      "propositionId": "lk-5c74040e-41bd-4c0a-b16f-e80d163069e4",
+      "inputSha256": "940a5309dc05426a913cd3f73bfc2057c92a8c158910731f458f2bce639059d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scope record lists only the art. 1 carve-outs. Art. 3 of the same Act (passage p-a4d828ee38eeebc38b66f114) takes several groups out of parts of chapter III: §§ 1 and 3 exclude e.g. family undertakings under exclusive parental authority, and workers in a management or trust position designated by the King, domestic staff and sales representatives from the working-time sections. These are partial, chapter-level exclusions recorded in other propositions, but a pointer here would prevent reading art. 1 as full applicability of every chapter.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: arts. 3 and 3bis exclude certain persons from parts of chapter III (working time, Sunday rest, night work, rest periods); see the separate exception records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc3295d6a8b18164afb8d61d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 18 July 2018 on economic recovery (current force of its title 2 chapters 1-2 not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "940a5309dc05426a913cd3f73bfc2057c92a8c158910731f458f2bce639059d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 determines the Labour Act's personal scope for every employer, including construction companies and persons working under their authority.",
+        "blind": true
+      },
+      "notes": "Art. 1 text and both carve-outs verified; the record already flags that the 2018 Act's status was not checked."
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record names only 'the employer'. For agency workers the Code on well-being at work, art. X.2-9, second paragraph (wellbeing-at-work-code-2017, passage p-2b8997898c0febc1627f19c4, binding royal-decree text) makes the agency responsible for maternity protection except for the measures that the USER must take under art. 42, § 1, first paragraph, 1° and 3°, and § 2 of the Labour Act. So a construction company using an agency worker must itself adapt working conditions or hours, or stop the assignment (suspension), and bear the § 2 measures, although it is not the legal employer. A user relying on this record would leave these measures to the agency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e8"],
+          "proposedCorrection": "Add to actor or exceptions: for agency workers, the user takes the measures of art. 42, § 1, first paragraph, 1° and 3°, and § 2 (Code on well-being at work art. X.2-9, second paragraph); the agency remains responsible for the rest of maternity protection, including transfer to other work (2°). Cite p-2b8997898c0febc1627f19c4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 42 binds every employer of a pregnant or breastfeeding worker; construction firms using agency workers are affected by the Code's split of duties.",
+        "blind": true
+      },
+      "notes": "Art. 41bis prerequisite, the cascade and the two alternative triggers are correctly read; the actor misses the user's duty for agency workers."
+    },
+    {
+      "propositionId": "lk-109ac083-a305-425a-a366-743a8d0f4081",
+      "inputSha256": "488043a60bc3e59d4c25c935098e2ece1d82f7a724e2360885057100e65567bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The decree only replaces the criteria of art. 337/2 § 1, which applies to 'de in artikel 337/1 bedoelde arbeidsrelaties'. Art. 337/1 § 3 of the Programme Act (I) of 27 December 2006 (passage p-36b798a508a2a69aa05bf051, in force 21 September 2012) excludes family labour relations from the whole chapter: relations between blood relatives and relatives by marriage up to the third degree and legal cohabitants, and relations between a company and a natural person who is such a relative of, or legally cohabits with, the person or persons holding more than 50 % of its shares. The record's actor ('parties to a labour relationship concerning one of the activities ...') and empty exceptions imply the nine construction criteria and the presumption apply to such family relationships too; a company (and Flie's proposed self-assessment aid) would wrongly apply them to, for example, a subcontracting brother or a firm owned by a parent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e23", "e26"],
+          "proposedCorrection": "Add an exception: the decree's criteria and the art. 337/2 presumption do not apply to family labour relations as defined in art. 337/1 § 3 (relatives up to the third degree, legal cohabitants, and companies more than 50 % owned by such relatives), citing p-36b798a508a2a69aa05bf051; reflect this in the actor and the Flie limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea761e342d3be4ca35fd3495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f9ef4a6e1ed2f1869562cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-113b852e81770eeee189942d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e724ae7986ec5754f147c238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0542dc753c47b2c702379999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa13276411003f21c80cdaa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 on joint committee scope (noted by the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "488043a60bc3e59d4c25c935098e2ece1d82f7a724e2360885057100e65567bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree covers labour relations in immovable works within PC 124 and related committees, the core of a Belgian construction company's subcontracting.",
+        "blind": true
+      },
+      "notes": "Criteria a) to i) and art. 1 § 2 scope match the Gazette text; entry into force derivation is reasonable. Missing the family-relations exclusion of art. 337/1 § 3."
+    },
+    {
+      "propositionId": "lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1",
+      "inputSha256": "cc6c34e7d0d64c420f57f4f776fe26ce96969577536bd2e1f6c7f95659237f26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f9be2af68f26dd193d4337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6c14bf57f398e5839c4c493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e15aa6f19403b036ecdf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d83d25a1d56f776db76a16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0740542d1ab811017d02bc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3e437935c95ce8e933895bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ae50679d4e47da7d307aef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6d348d25f25dec12645d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97deb400c086a012f6f129ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0469e6a7a23e68b9093a41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2930d3634d838e7ad836b8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8945046442ec80d69e8d90cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4a58d40d77313b6530b667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f023fc84b0818ad77c1bd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e4d2110def396fa7989b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a3770dc547214198422e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fbd5817c4c90410a355e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14d7ef59d61e463a7ac28092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-906b1be9578167fef9fab092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f98caa57279dcd536f683d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72772a730fffdeb02506a31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382351b3d3131cc0fede9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c7af8b7b9eb5b1af06f69c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc6c34e7d0d64c420f57f4f776fe26ce96969577536bd2e1f6c7f95659237f26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Presence registration for immovable works sites of 500,000 euro or more directly concerns Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled as not law; RD 16 September 2026 art. 8 verified as setting 1 January 2027; no archived legal text sets 1 April 2027; conflict handled under D-047877e9 and Q-e694eb3e."
+    },
+    {
+      "propositionId": "lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50",
+      "inputSha256": "3b5a0e2c859aedfc7cabb923de90b5f750065fdd8d94ddfdcea9a528a3e4d574",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b5a0e2c859aedfc7cabb923de90b5f750065fdd8d94ddfdcea9a528a3e4d574",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation-premium certificate completed by contractors removing asbestos roofs; applies to construction contractors working for Flemish premium applicants.",
+        "blind": true
+      },
+      "notes": "Form correctly presented as not law; 30bis thresholds checked against RD 27 December 2007 art. 31 and the § 9 limit with the owner's decisions noted."
+    },
+    {
+      "propositionId": "lk-4796d439-699e-4730-8cd8-a89372cab81c",
+      "inputSha256": "ac89e4a04e1bb54e24e848b9c1ef003a9434aad6bba7dc8fe97e6b3fe5d4f41f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record presents the report's statement that registration is not intended for checks on temporary unemployment, guaranteed wage or subsistence-fund rules, and notes it is non-binding. The binding counterpart is art. 31septies of the Welfare Act (welfare-act-1996, as amended by the Programme Act of 30 May 2026, art. 128, from 1 January 2027), which lets social inspectors and social-security institutions consult, exchange and use the registration data for all their legal tasks. Citing it would prevent purpose-limitation reasoning from relying on the report's narrower statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: Welfare Act art. 31septies allows inspectors and social-security institutions to use the registration data for any of their statutory tasks; the report's purpose statement does not restrict that use.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35db14c111e4e2a751c75b32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9d8077b51cea4fd977b088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c55dd0c1bbe7241c6ef095d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cd5d89b427aa9ac3351b9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8945046442ec80d69e8d90cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4a58d40d77313b6530b667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01b3160d1def5dbaedfc178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e4d2110def396fa7989b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63a3770dc547214198422e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14f959a85aaf7cfdb22d1d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1422dd4959fab051851e46f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac89e4a04e1bb54e24e848b9c1ef003a9434aad6bba7dc8fe97e6b3fe5d4f41f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explains the purpose of construction-site presence registration, relevant to how Flie treats attendance data.",
+        "blind": true
+      },
+      "notes": "Quotes verified; non-normative status clearly stated."
+    },
+    {
+      "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "inputSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad47de17d0ff53445db92f54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b100980d1bb68465bf25387c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28e737ed3e0a86e01120dae5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83570e48e24519b97fc0c0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cefab9a225d3191cdfe4826",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e4000be00b14e4365d41b9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb797ce9a752b9b496feeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-381bc7d030a8c47e3746ed9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a28af2f0aa0f02a143b2ef44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4d9f2f7bbaeb911a91c4a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83b6f4c0b6525891177bdedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68014e152d7be0b110948e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d": "93b1e9e2882ea9cdb5a5f2ef21cfcab9faa42c19bec8b3186745be87b4417171"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies using agency workers are users under art. 21 and the generally binding PC 124 agency-work agreement.",
+        "blind": true
+      },
+      "notes": "Art. 21, Social Penal Code art. 176 §§ 2-3, PC 124 three cases and NLC no. 108 arts. 7, 10, 11 and 19 verified; dependency on art. 1 record bound."
+    },
+    {
+      "propositionId": "lk-05ced5ff-a279-4e80-94a2-ef5cfd722cf1",
+      "inputSha256": "d415f333b012b71efff9e326ba6b5ca5e662563a88f4e8a3b94dd458bc759e26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6b88e1ce70bfeefe8ad41bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e199a659cb6c3b67cf764de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39f85eb7cf1a3cb37530764e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a407b7f26357dedbe71dbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e08c593d02d57f45d815c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31429841d49c91bbf249d713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a67d90916909908d9d240e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f79dd0a2376f305cb10864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56f296b6bbf50a2c47cfb9df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-902950b8e432b48666947111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4c765aa9a80d3aef8cc6e38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1368a30838b1ef61987a445f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eac5397b0fc4067c503a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac54a04598046209726d291",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f80c78add78a1c55a4c5f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f63c3d2d75aa830d973c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-290442e3a81537f9bd75e0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9672f24ca24cef99a7a281ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d415f333b012b71efff9e326ba6b5ca5e662563a88f4e8a3b94dd458bc759e26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding NLC agreement no. 68 applies to private-sector employers, including construction firms using site or depot cameras.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-4 verified in both the Justel and NLC texts; the camera act exclusion and privacy-act succession are flagged in limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}
