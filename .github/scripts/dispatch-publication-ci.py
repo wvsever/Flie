@@ -3,7 +3,9 @@
 The factory workflow pushes legal-factory/publish/* branches with the workflow token. GitHub holds pull_request runs
 triggered by that token for a maintainer's approval (conclusion action_required), so the check the main ruleset
 requires never appears on the head. A workflow_dispatch run of ci.yml on the branch is allowed for that token, runs
-the same jobs on the branch head and reports the required check there. Nothing is merged or approved here.
+the same jobs on the branch head and reports the required check there. When the enabled merge queue owns an
+eligible ready PR, it alone starts or approves CI after synchronizing that PR to main. Nothing is merged or
+approved here.
 
 Standard library only. Reads GITHUB_TOKEN, GITHUB_REPOSITORY and GITHUB_API_URL; --dry-run only prints.
 """
@@ -41,6 +43,14 @@ def candidates(pulls, repository):
             and ((p["head"].get("repo") or {}).get("full_name") or "").lower() == repository.lower()]
 
 
+def queue_owns_ci(pull, enabled):
+    """Delegate only open, ready, non-draft, non-blocked main PRs to an enabled queue."""
+    names = {label["name"] for label in pull.get("labels", [])}
+    return (enabled and pull.get("state") == "open" and not pull.get("draft", True)
+            and pull.get("base", {}).get("ref") == "main"
+            and "queue:ready" in names and "queue:blocked" not in names)
+
+
 def main(argv):
     dry = "--dry-run" in argv
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -51,8 +61,9 @@ def main(argv):
         if len(batch) < 100:
             break
         page += 1
+    enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     started = 0
-    for branch, sha in candidates(pulls, repo):
+    for branch, sha in candidates([p for p in pulls if not queue_owns_ci(p, enabled)], repo):
         runs = api("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?head_sha={sha}&per_page=100")
         if not needs_ci(runs["workflow_runs"]):
             continue

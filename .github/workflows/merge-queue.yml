@@ -50,6 +50,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          # Opt in only if measurements show the Factory usually executes after the preceding merge.
+          SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # Optional bounds (repository variables; defaults in merge-queue.py): re-runs after a verified
           # infrastructure failure (0-5, default 2), minutes before a running CI run or an unanswered Factory
           # publish.sync stops holding the queue (default 120 and 240).
