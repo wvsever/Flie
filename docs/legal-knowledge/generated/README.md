@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1193. Passage ranges: 160167.
+Sources: 1208. Passage ranges: 160390.
 
 ## Extraction status
 
-- EXTRACTED: 1163
+- EXTRACTED: 1178
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -83,6 +83,14 @@ Sources: 1193. Passage ranges: 160167.
 | [National Labour Council collective agreement no. 98/12 of 24 February 2026 amending agreement no. 98 on eco-cheques (new list of products and services, from 1 June 2026)](sources/nar-cao-98-12-eco-cheques.md) | VERIFIED | EXTRACTED | 18 |
 | [National Labour Council collective agreement no. 98 of 20 February 2009 on eco-cheques, coordinated text up to no. 98/11 of 15 July 2025 (does not include no. 98/12 of 24 February 2026)](sources/nar-cao-98-eco-cheques-coordinated.md) | VERIFIED | EXTRACTED | 17 |
 | [NLC collective agreement no. 82 of 10 July 2002 on outplacement for workers aged 45 and over who are dismissed, as amended by no. 82bis of 17 July 2007 (coordinated, Dutch)](sources/nlc-cba-82-outplacement-45-plus.md) | VERIFIED | EXTRACTED | 37 |
+| [PSC 106.02 collective agreement of 25 March 2022 on transport costs (174156/CO/106.02)](sources/pc10602-cao-2022-03-25-transport-costs.md) | VERIFIED | EXTRACTED | 13 |
+| [PSC 106.02 collective agreement of 31 January 2023 on transport costs (178078/CO/106.02)](sources/pc10602-cao-2023-01-31-transport-costs.md) | VERIFIED | EXTRACTED | 12 |
+| [PSC 106.02 collective agreement of 22 September 2023 on a supplementary allowance for end-of-career time credit (183476/CO/106.02)](sources/pc10602-cao-2023-09-22-time-credit-supplement.md) | VERIFIED | EXTRACTED | 13 |
+| [PSC 106.02 collective agreement of 22 September 2023 on employer contribution to home-work transport costs (183431/CO/106.02)](sources/pc10602-cao-2023-09-22-transport-costs.md) | VERIFIED | EXTRACTED | 12 |
+| [PSC 106.02 collective agreement of 9 February 2024 on employer contribution to home-work transport costs (186325/CO/106.02)](sources/pc10602-cao-2024-02-09-transport-costs.md) | VERIFIED | EXTRACTED | 12 |
+| [PSC 106.02 collective agreement of 14 February 2025 on employer contribution to home-work transport costs (192558/CO/106.02)](sources/pc10602-cao-2025-02-14-transport-costs.md) | VERIFIED | EXTRACTED | 12 |
+| [PSC 106.02 collective agreement of 27 April 2026 on a supplementary allowance for end-of-career time credit (199626/CO/106.02)](sources/pc10602-cao-2026-04-27-time-credit-supplement.md) | VERIFIED | EXTRACTED | 11 |
+| [PSC 106.02 collective agreement of 27 April 2026 on employer contribution to home-work transport costs (200272/CO/106.02)](sources/pc10602-cao-2026-04-27-transport-costs.md) | VERIFIED | EXTRACTED | 13 |
 | [PC 124 collective agreement of 4 December 2014 on the conditions and arrangements for agency work in construction (125614/CO/124), made binding by royal decree of 26 October 2015](sources/pc124-agency-work-cao-2014-12-04.md) | VERIFIED | EXTRACTED | 38 |
 | [A PC 124 decision fixing the collective building holiday dates for 2027](sources/pc124-building-holiday-2027.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)](sources/pc124-cao-2001-07-05-fbz-contribution.md) | VERIFIED | MANUAL_REVIEW | 0 |
@@ -474,6 +482,7 @@ Sources: 1193. Passage ranges: 160167.
 | [Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated](sources/construction-liability-insurance-act-2019.md) | VERIFIED | EXTRACTED | 60 |
 | [Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-act-1960.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 11 August 2017 making the PC 124 agreement of 30 June 2016 on the Constructiv statutes (134501/CO/124) generally binding, Gazette of 7 September 2017 (numac 2017200915, excerpt: PDF pages 39 to 41)](sources/constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 11 March 1926 on contractors' securities, joint and several guarantee, Justel page (repealed from 29 March 2002 by the royal decree of 14 March 2002; title and amendment list only)](sources/contractor-joint-security-royal-decree-1926-03-11.md) | SUPERSEDED | EXTRACTED | 7 |
 | [Royal decree of 14 March 2002 on joint securities for public works, supply and service contracts, Justel text](sources/contractor-joint-security-royal-decree-2002-03-14.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
@@ -857,6 +866,12 @@ Sources: 1193. Passage ranges: 160167.
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 20 September 2009 setting certain data the pay statement must contain at each final wage payment, Justel text](sources/pay-statement-data-royal-decree-2009-09-20.md) | VERIFIED | EXTRACTED | 13 |
+| [Royal decree of 12 February 2023 making the PSC 106.02 transport costs agreement of 25 March 2022 (174156/CO/106.02) generally binding, Gazette of 3 April 2023 (numac 2023040005, excerpt: PDF pages 66 to 69)](sources/pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12.md) | VERIFIED | EXTRACTED | 20 |
+| [Royal decree of 15 June 2023 making the PSC 106.02 transport costs agreement of 31 January 2023 (178078/CO/106.02) generally binding, Gazette of 22 September 2023 (numac 2023042638, excerpt: PDF pages 50 to 52)](sources/pc10602-cao-2023-01-31-transport-costs-binding-royal-decree-2023-06-15.md) | VERIFIED | EXTRACTED | 16 |
+| [Royal decree of 18 February 2024 making the PSC 106.02 agreement of 22 September 2023 on a supplementary allowance for end-of-career time credit (183476/CO/106.02) generally binding, Gazette of 1 March 2024 (numac 2024001147, excerpt: PDF pages 81 to 83)](sources/pc10602-cao-2023-09-22-time-credit-supplement-binding-royal-decree-2024-02-18.md) | VERIFIED | EXTRACTED | 17 |
+| [Royal decree of 4 February 2024 making the PSC 106.02 transport costs agreement of 22 September 2023 (183431/CO/106.02) generally binding, Gazette of 20 February 2024 (numac 2024000417, excerpt: PDF pages 81 to 83)](sources/pc10602-cao-2023-09-22-transport-costs-binding-royal-decree-2024-02-04.md) | VERIFIED | EXTRACTED | 16 |
+| [Royal decree of 1 October 2024 making the PSC 106.02 transport costs agreement of 9 February 2024 (186325/CO/106.02) generally binding, Gazette of 18 November 2024 (numac 2024009109, excerpt: PDF pages 35 to 37)](sources/pc10602-cao-2024-02-09-transport-costs-binding-royal-decree-2024-10-01.md) | VERIFIED | EXTRACTED | 16 |
+| [Royal decree of 27 May 2025 making the PSC 106.02 transport costs agreement of 14 February 2025 (192558/CO/106.02) generally binding, Gazette of 20 June 2025 (numac 2025003104, excerpt: PDF pages 44 to 47)](sources/pc10602-cao-2025-02-14-transport-costs-binding-royal-decree-2025-05-27.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction](sources/pc124-agency-work-binding-2015-10-26.md) | VERIFIED | EXTRACTED | 26 |
 | [Royal decree of 24 January 2024 making binding the PC 124 agreement of 26 June 2023 on organising the application procedures of the training and employment schemes for workers (181722/CO/124), with the agreement annexed; Gazette 12 February 2024](sources/pc124-application-procedures-binding-royal-decree-2024-01-24.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023](sources/pc124-basic-safety-cao-binding-2023-02-17.md) | VERIFIED | EXTRACTED | 23 |

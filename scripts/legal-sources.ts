@@ -904,6 +904,198 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'f59be71a4813a9610dfc52700a3c17dd3dba2ab8feaebb4742c8ca88ec36fc0e',
   },
   {
+    id: 'pc10602-cao-2022-03-25-transport-costs',
+    title: 'PSC 106.02 collective agreement of 25 March 2022 on transport costs (174156/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2022-004963.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '546dec538c6ab9669ab7060d7e483338e18b6cdbfe5afa1621dcbcebe28a9668',
+  },
+  {
+    id: 'pc10602-cao-2023-01-31-transport-costs',
+    title:
+      'PSC 106.02 collective agreement of 31 January 2023 on transport costs (178078/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2023-001087.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8d5719f49f258bbe158542c33fd7d105a52de9d5cf722219b4b64c03d5c88e44',
+  },
+  {
+    id: 'pc10602-cao-2023-09-22-transport-costs',
+    title:
+      'PSC 106.02 collective agreement of 22 September 2023 on employer contribution to home-work transport costs (183431/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2023-014140.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8eaada1bd4ab6bea81e4702171add7167204bdaa663dea020238d5443301d69d',
+  },
+  {
+    id: 'pc10602-cao-2023-09-22-time-credit-supplement',
+    title:
+      'PSC 106.02 collective agreement of 22 September 2023 on a supplementary allowance for end-of-career time credit (183476/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2023-014144.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'abe13c39e5e1224e464d15fe25e7c5db6738316c784d7e7ca42d741d0ab8a4c1',
+  },
+  {
+    id: 'pc10602-cao-2024-02-09-transport-costs',
+    title:
+      'PSC 106.02 collective agreement of 9 February 2024 on employer contribution to home-work transport costs (186325/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2024-002331.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1acc6e43b191992e8d0ebf3f5a23418bea7fd6000a38e1b6dc41be8adb1aa878',
+  },
+  {
+    id: 'pc10602-cao-2025-02-14-transport-costs',
+    title:
+      'PSC 106.02 collective agreement of 14 February 2025 on employer contribution to home-work transport costs (192558/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2025-001823.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '28b1970186c6b60d39c4253a40cf7db515c50ff093089058f1ade9da2502acb5',
+  },
+  {
+    id: 'pc10602-cao-2026-04-27-time-credit-supplement',
+    title:
+      'PSC 106.02 collective agreement of 27 April 2026 on a supplementary allowance for end-of-career time credit (199626/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2026-008666.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c9147f5aa3ac68f0943e59af387259147a8a7560d3bf5447bcd5deace312a980',
+  },
+  {
+    id: 'pc10602-cao-2026-04-27-transport-costs',
+    title:
+      'PSC 106.02 collective agreement of 27 April 2026 on employer contribution to home-work transport costs (200272/CO/106.02)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2026-011956.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '24db833ee0bca878f731f23a1489795e610dcd81fd6dbcf6a0d8df18d867d383',
+  },
+  {
+    id: 'constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11',
+    title:
+      'Royal decree of 11 August 2017 making the PC 124 agreement of 30 June 2016 on the Constructiv statutes (134501/CO/124) generally binding, Gazette of 7 September 2017 (numac 2017200915, excerpt: PDF pages 39 to 41)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/09/07_1.pdf#Page39',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '608da29bb50c8abeecc5c5c1e6a5377e18c4b33372571b90237a94b7842d9cf5',
+      pages: '39-41',
+    },
+    ext: 'pdf',
+    sha256: '2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23',
+  },
+  {
+    id: 'pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12',
+    title:
+      'Royal decree of 12 February 2023 making the PSC 106.02 transport costs agreement of 25 March 2022 (174156/CO/106.02) generally binding, Gazette of 3 April 2023 (numac 2023040005, excerpt: PDF pages 66 to 69)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/04/03_1.pdf#Page66',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'b39ec911e3fadf60c166aa0ce8b4d0850261ccc97fdb6464f84a0f0ca3199486',
+      pages: '66-69',
+    },
+    ext: 'pdf',
+    sha256: '2fb735408b0f85cddabd8e61bf87c7d912652504e54830078cb82daf79ce1f97',
+  },
+  {
+    id: 'pc10602-cao-2023-01-31-transport-costs-binding-royal-decree-2023-06-15',
+    title:
+      'Royal decree of 15 June 2023 making the PSC 106.02 transport costs agreement of 31 January 2023 (178078/CO/106.02) generally binding, Gazette of 22 September 2023 (numac 2023042638, excerpt: PDF pages 50 to 52)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/09/22_1.pdf#Page50',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '5ccd5269a3d63ea43bc104bffd780b180c0469fd3c9403c63844878bb91e705d',
+      pages: '50-52',
+    },
+    ext: 'pdf',
+    sha256: 'ee3355721405a45bc60b9165fd8b47200fab69a78f9ef12980001d4207b59ea2',
+  },
+  {
+    id: 'pc10602-cao-2023-09-22-transport-costs-binding-royal-decree-2024-02-04',
+    title:
+      'Royal decree of 4 February 2024 making the PSC 106.02 transport costs agreement of 22 September 2023 (183431/CO/106.02) generally binding, Gazette of 20 February 2024 (numac 2024000417, excerpt: PDF pages 81 to 83)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/02/20_1.pdf#Page81',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6642c878a3e14eb2af512f2029cfb1e775a57a12c6a654abdaf7d0d43b3af3af',
+      pages: '81-83',
+    },
+    ext: 'pdf',
+    sha256: '54b6a286164cf6a996df42d5ef58d696f107c37fb089b9b741497eef3375d932',
+  },
+  {
+    id: 'pc10602-cao-2023-09-22-time-credit-supplement-binding-royal-decree-2024-02-18',
+    title:
+      'Royal decree of 18 February 2024 making the PSC 106.02 agreement of 22 September 2023 on a supplementary allowance for end-of-career time credit (183476/CO/106.02) generally binding, Gazette of 1 March 2024 (numac 2024001147, excerpt: PDF pages 81 to 83)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/03/01_1.pdf#Page81',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '64473055444e6c8b1470d106db4d863994df52e1ab25b87ae1c8b662fb0aa82c',
+      pages: '81-83',
+    },
+    ext: 'pdf',
+    sha256: '0d36985a0ea4223506a93b1c14eab2862fe3f630a7b7ec8f5d488b6249dcc6e3',
+  },
+  {
+    id: 'pc10602-cao-2024-02-09-transport-costs-binding-royal-decree-2024-10-01',
+    title:
+      'Royal decree of 1 October 2024 making the PSC 106.02 transport costs agreement of 9 February 2024 (186325/CO/106.02) generally binding, Gazette of 18 November 2024 (numac 2024009109, excerpt: PDF pages 35 to 37)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/11/18_1.pdf#Page35',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6a5087847fe38032e8914a9a6e92e05b998a49bad62964578440583ed42b22d4',
+      pages: '35-37',
+    },
+    ext: 'pdf',
+    sha256: '059b1e776412ba8f8c1d4f17b0e915d3f45754357c08805591571f55ea52924f',
+  },
+  {
+    id: 'pc10602-cao-2025-02-14-transport-costs-binding-royal-decree-2025-05-27',
+    title:
+      'Royal decree of 27 May 2025 making the PSC 106.02 transport costs agreement of 14 February 2025 (192558/CO/106.02) generally binding, Gazette of 20 June 2025 (numac 2025003104, excerpt: PDF pages 44 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/06/20_2.pdf#Page44',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '1da6e3ed4652ec32994b68cce273c4cd54a13792b72b9ddc5ea726e8dd651de2',
+      pages: '44-47',
+    },
+    ext: 'pdf',
+    sha256: 'b22be87b37f4e55566c616be6c29624e891acb0437aefbaf04ebfcb15d10476c',
+  },
+  {
     id: 'pc124-cao-2020-01-09-working-time-reduction',
     title:
       'PC 124 collective agreement of 9 January 2020 on working time reduction, rest days 2021-2022 (157426/CO/124)',
