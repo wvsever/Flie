@@ -42,10 +42,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Every event runs the history guard, which needs the base commit and its merge base. On a pull request the
-          # base can be older than the first parent of the test merge (main moved before the run), so two commits are
-          # not enough there either.
-          fetch-depth: 0
+          # Fetch the tested tree first, then complete only the history needed by the guard and routing.
+          fetch-depth: 1
+      - name: Fetch complete history of tested commit and bases
+        run: python3 .github/scripts/ci-history.py
+      - name: Test targeted history fetch
+        run: python3 .github/scripts/test-ci-history.py
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Test download retries and apt source restriction
@@ -104,12 +106,25 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
+          cache: npm
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
       - name: Install locked dependencies for legal JSON formatting
         run: python3 .github/scripts/ci-retry.py -- npm ci
+      - name: Restore content-addressed formatting cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/prettier
+          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
+          restore-keys: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-
       - name: Format legal JSON
         run: npm run format:check
+      - name: Save formatting cache on main
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/prettier
+          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
 
   static:
     needs: scope
