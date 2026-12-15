@@ -1,0 +1,859 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e13db10fde87a2acec790ab",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-7e13-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:34:11Z",
+  "assigned": [
+    "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+    "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
+    "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+    "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+    "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+    "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+    "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+    "lk-f609458e-9777-4328-9e48-8ac0de0e48f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+      "inputSha256": "23bffe512de7bbc5a5ed61a44f9c81f2fc40899ae3472a97cae009d4516895ba",
+      "outputSha256": "5773ae92efd9be8c19f296cb9c2ec1928ebb4b716320007135315fdd856fba02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 5.17.3.1.2 § 3, 3° (chimneys and exhaust ducts of extracted vapours of non-combustible materials) and §§ 1-2 (prevent dangerous electrostatic charges; heating only by safe appliances placed so they do not overheat gas receptacles) are not stated here and no other existing record covers art. 5.17.3.1.2. The record's own wording matches §§ 3-4 otherwise, including the maintenance/construction exceptions, the 1/5 LEL control, the sewer carve-out and the 40 °C ban.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation naming § 3, 3° and §§ 1-2 as not covered (or create a companion record for them); keep this record unchanged otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 3, 3° and §§ 1-2 are named as not covered by any record in the limitations of the original and of successor lk-229cb81a-a65f-4372-96df-fa4500d5d286; no new record was created for them.",
+          "resolutionEvidence": [
+            "p-be47f80269f773bfc4a1e855",
+            "p-54ab530d62c66670cbc78c31",
+            "p-ff407198d1e846efc2de940c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] VLAREM II conditions bind the operator (exploitant) of the classified installation; the record also names 'persons working or driving' in the rooms as actors. Contractors doing maintenance or construction there are relevant because the exceptions depend on precautions set by the operator, but the duty-holder is the operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "State the operator (or appointee) as duty-holder; describe workers and contractors only as persons to whom the operator's precautions and bans apply.",
+          "resolutionNote": "Every successor names the operator (or its appointee) as duty-holder; workers, drivers and contractors are described only as persons whose conduct the operator must control.",
+          "resolutionEvidence": ["p-be47f80269f773bfc4a1e855"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] One record bundles at least seven independently amendable consequences of art. 5.17.3.1.2 §§ 3-4: the fire/spark ban (§3 1°) with its own maintenance exception and LEL-monitoring condition, the smoking ban with its signposting rule (2°), the vehicle ban with its own exception (4°), the 5 m combustible-storage ban (5°), the sewer ban with its own exceptions (6°), the pictogram duty (final subparagraph) and the 40 °C storage ban (§4). Each has its own exception set; bundling makes it unclear which exception qualifies which ban.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into separate records per numbered ban (§3 1°, 2°, 4°, 5°, 6°), the pictogram duty and §4, each with its own exceptions; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into seven successors, one per ban of § 3, 1°, 2°, 4°, 5° and 6°, the § 3 pictogram duty and § 4, each with only its own exceptions; the original is SPLIT with successor IDs and each successor has a SPLIT_FROM edge.",
+          "resolutionEvidence": ["p-be47f80269f773bfc4a1e855", "p-de5480707bfc272bbee08610"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] For stores of group 1 gases in portable receptacles (subsection 5.17.3.2, the typical propane/acetylene cylinder store of a contractor), art. 5.17.3.2.9 § 2 applies 'met behoud van de toepassing van artikel 5.17.3.1.2' and prohibits smoking, making fire, using unprotected flames and stacking combustible materials in the open and closed stores and in the zones bounded by the separation distances, as long as receptacles are present, without a maintenance/construction exception; § 1 also limits electrical apparatus to zone-2 requirements. The record presents the maintenance/construction exception for open fire without this cumulative stricter rule of the same section.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation/edge stating that for portable-receptacle stores art. 5.17.3.2.9 §§ 1-3 applies cumulatively (link the existing record lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564) and that the § 3 1° exception does not lift that ban while receptacles are present.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-229cb81a-a65f-4372-96df-fa4500d5d286 (fire ban) adds as a condition, with evidence, the cumulative art. 5.17.3.2.9 § 2 ban for portable-receptacle stores (no maintenance/construction exception while receptacles are present, stated as a reading) and names lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564; the smoking successor names it too. No graph edge was added: art. 5.17.3.2.9 is a separate rule, not an exception to or dependency of § 3, 1°. The reviewer's quote of 'met behoud van de toepassing van artikel 5.17.3.1.2' is in § 1 of art. 5.17.3.2.9, not § 2.",
+          "resolutionEvidence": ["p-7c8a1330510a2c9e0910027b", "p-498a0d45f8cdc2a79495e7a4"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] The title claims §§ 3-4, but § 3 3° (chimneys and exhaust ducts for extracted vapours of non-combustible materials) is omitted; §§ 1 (electrostatic charges) and 2 (heating appliances) of the same article are not covered by any record listed in the context bundle.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Cover § 3 3° (and §§ 1-2) in separate records or record them as uncovered in limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Recorded as not covered in the limitations (original and fire-ban successor).",
+          "resolutionEvidence": ["p-be47f80269f773bfc4a1e855"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f4] VLAREM II sectoral conditions bind the operator (exploitant) of the classified installation; workers and drivers are not addressees. Listing them as actors overstates the legal addressee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name only the operator of the rubric 17.1.2 installation (or its appointee) as actor; mention workers only as persons whose conduct the operator must control.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successors name only the operator or appointee as actor.",
+          "resolutionEvidence": ["p-be47f80269f773bfc4a1e855"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 June 1997 on safety and health signs (pictograms), not archived",
+        "VLAREM I classification list rubric 17.1.2 thresholds (not checked)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into seven atomic successors; operator as duty-holder; cumulative art. 5.17.3.2.9 § 2 ban added; § 3, 3° and §§ 1-2 recorded as uncovered.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-229cb81a-a65f-4372-96df-fa4500d5d286",
+        "lk-82c31c7a-ad79-4481-bfc1-944cba797ec0",
+        "lk-7d789c99-fa60-434b-a0ea-28690f98eca4",
+        "lk-b117bccb-a455-4145-872c-986437101363",
+        "lk-a78fcaf9-ea7f-4e5d-9824-0bca1246ff41",
+        "lk-8565c57f-9326-4f4d-88d4-426bc800196e",
+        "lk-31e6e3d6-d2cc-4ade-acb1-0d12b89f212f"
+      ]
+    },
+    {
+      "propositionId": "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
+      "inputSha256": "62fb2d3eccb73b01efc1bc3637fc6c993b17a1b2357e9631e338a6c6b74734c7",
+      "outputSha256": "8a5c1531e71135fe4986d86e99cb46b9e75a69e5ad8a2c187747369958cbe179",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The permit carve-out of art. 5.16.8.1, second paragraph, is stated twice (as condition and as exception). Only non-public installations can be released by the permit; public installations of 16.9.d/e always fall under the section.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the carve-out once (exception) and state that it concerns only installations not accessible to the public.",
+          "resolutionNote": "Each successor states the art. 5.16.8.1 permit carve-out once, as a scope condition limited to installations not accessible to the public.",
+          "resolutionEvidence": ["p-6d66d3ed0eafc753af596811"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 5.16.8.7 contains four independently amendable duties with different addressees: a filling restriction (only proper vehicle fuel tanks), a signage duty, an engine-off rule that governs the act of refuelling (in practice performed by the driver/user, including a company's own drivers at public CNG stations), and an emergency plan coordinated with the municipal safety cell plus its display. They are bundled in one record with one actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) filling restriction, (b) user instructions/pictograms and display of the provisions, (c) engine-off refuelling rule, (d) emergency plan and display; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors: filling restriction, user instructions with pictograms, engine-off rule with display, emergency plan with display; original SPLIT with successor IDs.",
+          "resolutionEvidence": ["p-18c96ad3ed01c7a7c7d2d13e"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] 'De bepalingen van deze paragraaf worden duidelijk zichtbaar opgehangen' requires the provisions of 'this paragraph' to be displayed; the article has no numbered paragraphs, so the scope is ambiguous (the preceding sentence or the whole article). The record narrows it to the engine-off rule without flagging the ambiguity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that the provisions of 'this paragraph' must be displayed and record the ambiguity of its scope.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The engine-off successor states the display duty as 'the provisions of this paragraph' and records in limitations that its scope (sentence or whole article) is ambiguous.",
+          "resolutionEvidence": ["p-18c96ad3ed01c7a7c7d2d13e"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The permit-otherwise clause of art. 5.16.8.1 is recorded both as a condition and as an exception; it is a single scope rule (the section also covers non-public installations unless the permit states otherwise).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep it once, as a scope condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Carve-out kept once, as a scope condition.",
+          "resolutionEvidence": ["p-6d66d3ed0eafc753af596811"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d66d3ed0eafc753af596811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18c96ad3ed01c7a7c7d2d13e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Subrubrics 16.9.d and 16.9.e of the classification list (thresholds, not checked)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into four atomic successors; permit carve-out stated once as scope; display-scope ambiguity recorded.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-631cb25c-08b5-47ba-bf54-a2b19a0963be",
+        "lk-35fe8517-3475-4621-8c0a-d1ba893f8415",
+        "lk-d3c018d1-3b17-44ce-ac6d-30072c988b75",
+        "lk-d9771650-5028-4dd8-804a-0a331b88259b"
+      ]
+    },
+    {
+      "propositionId": "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+      "inputSha256": "8e449f316ecf6de48b1fec809bb41a10431abf72137a4ac37be4fe6f493d5311",
+      "outputSha256": "b8d44c2df787aca9b8f78205eeb8c3397f6ecb7e393249ae484419d5daafa422",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Transitional regimes of the same section that disapply or limit the bund rule are missing. Art. 5.6.1.3.18 § 1 (vanaf 2017-02-23): for above-ground tanks not classified before 1 June 2015 and classified in rubric 6.4 from that date, the provisions of the section on 'de inkuiping' do not apply; § 4 brings only such tanks not part of a tank park under art. 5.6.1.3.1 (by 1 June 2020, unless the permit says otherwise), so tanks in a tank park stay exempt; § 2 new tanks replacing them must comply; § 7 extends the regime to tanks formerly permitted under rubric 17.2/17.3. Art. 5.6.1.3.17 § 4, 2° excludes for existing tanks (permitted by 1 January 1993 etc.) the construction and liquid-tightness of tank-park bunds. A construction company's long-standing depot tank may fall under these regimes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add exceptions citing art. 5.6.1.3.18 §§ 1, 2, 4 and 7 (newly classified tanks from 1 June 2015 in a tank park: bund provisions do not apply; outside a tank park: compliance due by 1 June 2020 unless the permit says otherwise; replacement tanks must comply) and art. 5.6.1.3.17 § 4, 2° (existing tanks: tank-park bund construction and liquid-tightness excluded).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added as exceptions and timing with evidence: art. 5.6.1.3.18 § 1 (bund provisions not applicable to tanks newly classified in rubric 6.4 from 1 June 2015), § 4 (outside a tank park: art. 5.6.1.3.1 by 1 June 2020 unless the permit says otherwise), § 2 (replacement tanks comply), § 3 (deemed existing at renewal), § 7 (former rubric 17.2/17.3 tanks) and art. 5.6.1.3.17 § 4, 2° (existing tanks: tank-park bund construction and liquid-tightness excluded).",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] The section's scope article 5.6.1.1.1 (rubric 6.4 stores; § 2 excludes short-term storage linked to transport, loading and unloading) is not cited; the actor relies on a limitation only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 5.6.1.1.1 § 1 for scope and add its § 2 transport exclusion.",
+          "resolutionNote": "Art. 5.6.1.1.1 § 1 (rubric 6.4) and § 2 (short-term transport storage excluded) added as evidence and condition; actor cites § 1.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Transitional provisions of the same subsection are missing. Art. 5.6.1.3.17 § 2 disapplies the provisions on construction and installation of tanks for 'bestaande houders' (licensed by 1 January 1993, in use on 1 September 1991 unclassified, or notified before 1 July 1993), § 4 excludes the placement of tanks from the compliance deadline, and § 6 only required 5.6.1.3.6-5.6.1.3.8 (not 5.6.1.3.1) by 1 January 2003. Art. 5.6.1.3.18 § 1 expressly disapplies the provisions on 'de inkuiping' for above-ground tanks first classified in rubric 6.4 from 1 June 2015, § 4 nevertheless requires those not in a tank park to meet art. 5.6.1.3.1 by 1 June 2020 unless the permit states otherwise, and §§ 2-3 govern replacement and permit renewal. The record states the bund duty as applying to all tanks with only two exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the transitional regimes of arts. 5.6.1.3.17 §§ 1, 2, 4-6 and 5.6.1.3.18 §§ 1-4 as conditions/exceptions (existing tanks, tanks newly classified on 1 June 2015, the 1 June 2020 deadline for those outside a tank park, replacement tanks), or split them into linked records and reference them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same additions as for reviewer a. Partly not followed: art. 5.6.1.3.17 § 2 disapplies the rules on construction and installation of tanks, pipes and filling point but does not name the bund (art. 5.6.1.3.18 § 1 names 'de inkuiping' separately), so it is not recorded as an exemption from art. 5.6.1.3.1; §§ 4 and 6 (deadlines of 1999-2003, long past) are described in limitations.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e12",
+            "e13",
+            "p-e1961126c2102ffaadb4764c",
+            "p-030301d4f9e9ab5b88e93c49"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e168ef950382a312c910573",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: scope of art. 5.6.1.1.1 and transitional regimes of arts. 5.6.1.3.17-18 added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+      "inputSha256": "fd4f4586aab4bda494f0683dc6a0e4677d523b35d6864c74ebb3294b60bc5d9f",
+      "outputSha256": "5deef7cdd49500273dad59f3483899c0ebbb057b24ce5a6c6f6470fb0f4b3ae0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title opens with 'Fixed battery-charging installations, including vehicle charging points above 10 kW', which suggests all fixed charging installations are covered. Section 6.13.2 applies only to the installations of art. 6.13.1.1, 1° to 4° (art. 6.13.2.1), so for charging only to fixed installations with more than 10 kW total installed power (6.13.1.1, 4°); the ventilation rule of art. 6.13.2.4 also covers rooms with fixed batteries above 10,000 Ah×V (3°). Chapter 6.13 is in Part 6, conditions for non-classified installations ('niet-ingedeelde'), which neither the title nor the actor says. A depot with 7 kW wallboxes is outside the 2.5 m rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Retitle to 'Non-classified fixed charging installations with more than 10 kW total installed power (and rooms with fixed batteries of art. 6.13.1.1, 3°)'; cite art. 6.13.2.1 as scope and state that chapter 6.13 covers non-classified installations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Successor titles and conditions say Part 6 / chapter 6.13 govern non-classified installations (quoted from the table of contents), cite art. 6.13.2.1 as scope and limit charging installations to more than 10 kW total installed power; the ventilation successor also covers fixed batteries above 10,000 Ah×V (6.13.1.1, 3°); a 7 kW wallbox is stated to be outside.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-12b7ee8841ef85945cd4f3bf",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-36e238dc91ad289c98f8ff58"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 6.13.2.5 sets further duties for rooms with fixed charging installations (safe heating, extinguishers 1 unit per 150 m² with at least 2 per level, hot-work permit, smoking ban, A1 chimneys); it is not mentioned or linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 6.13.2.5 in limitations and link the record that covers it, if any.",
+          "resolutionNote": "Art. 6.13.2.5 named in limitations with its existing record lk-de557c70-7e07-4158-83a1-c55b6ebec0b9.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Chapter 6.13 sits in Part 6 of VLAREM II, 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen', and its title is 'Niet-ingedeelde elektrische apparaten en niet-ingedeelde inrichtingen voor de opslag van elektriciteit'; the record never states that it governs only non-classified installations (a classified installation follows its permit and Part 5). In addition the title reads 'Fixed battery-charging installations, including vehicle charging points above 10 kW', implying all fixed charging installations, whereas art. 6.13.1.1 4° limits the chapter to fixed charging installations with more than 10 kW total installed power, whether or not part of a vehicle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State in title, actor and conditions that the rules apply to non-classified installations under Part 6, and that the 10 kW threshold applies to every fixed charging installation in the chapter's scope (not only vehicle points).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As for reviewer a: non-classified scope stated in title, actor and conditions of each successor; the 10 kW threshold applies to every fixed charging installation in scope, whether or not part of a vehicle.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-12b7ee8841ef85945cd4f3bf",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-36e238dc91ad289c98f8ff58"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Three independently amendable duties from two articles with different triggers are bundled: the 2.5 m distance or separate room for charging installations (6.13.2.6 § 1), the ventilation of rooms holding fixed batteries (6.13.1.1 3°) or charging installations (6.13.2.4), and the 5 m / 7.5 m separation between the vehicle charging place and GHS02/flammable-liquid or large group 1 gas storage (6.13.2.6 § 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into three records (distance/room, ventilation, separation from storage) with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors (art. 6.13.2.6 § 1; art. 6.13.2.4; art. 6.13.2.6 § 2); original SPLIT with successor IDs.",
+          "resolutionEvidence": [
+            "p-fd76128f3e8b032d22383fab",
+            "p-4e2c2e692efa65a0db5cc381",
+            "p-fe38a89c61bd96dcf5a9d92d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The chapter was replaced by the decree of 24 June 2022 with effect from 12 December 2022; transitional rules for installations existing before that date (if any) and DABM art. 5.4.7 (general conditions apply to existing installations after any transition set by the government) were not checked; the amending decree is not archived.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a limitation that transitional provisions of the amending decree of 24 June 2022 were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added: the amending decree of 24 June 2022 is not archived, its transitional rules were not read; DABM art. 5.4.7 cited as context.",
+          "resolutionEvidence": ["p-12b7ee8841ef85945cd4f3bf", "p-e224ad8ff4b1ef374bcaf436"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e2c2e692efa65a0db5cc381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76128f3e8b032d22383fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a03672c99efb4141d08120",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 24 June 2022 amending VLAREM II (transitional rules), not archived",
+        "NBN EN 62485-3, not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into three successors stating the non-classified scope and the 10 kW threshold; art. 6.13.2.5 linked; amending-decree transition recorded as unread.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f",
+        "lk-52c91f99-e62f-491c-8352-cacd052dd937",
+        "lk-56bae9d2-af87-4602-bb2b-d06c8d524195"
+      ]
+    },
+    {
+      "propositionId": "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+      "inputSha256": "f42b63242c69e11f1ff8b8dc01b6a6f235f8d88fb2909fe92d3e59fd442bd595",
+      "outputSha256": "02c37d6f87f99921a79514e124843fac87caced37770572affcd95da380f0e54",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Other disapplications of the separation distances in section 5.17.4 are missing. Art. 5.17.4.3.20 § 1 states that for above-ground tanks holding dangerous substances that were not classified before 1 June 2015 and are classified from that date in rubric 17.2 or 17.3 (for example gas-oil depot tanks), 'de afstands- en verbodsregels en de scheidingsafstanden' do not apply (§ 2: replacement tanks remain exempt from separation distances). Art. 5.17.4.3.19 § 3 (version from 6 December 2026) disapplies the distance rules of the section for existing tanks as defined in §§ 1-2, and § 6 keeps replacement tanks exempt from separation distances. The action states the annex 5.17.1 distances apply 'except for the stores listed in § 4', implying the list is exhaustive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the transitional disapplications of arts. 5.17.4.3.19 §§ 3 and 6 and 5.17.4.3.20 §§ 1-2 (with their definitions of existing and newly classified tanks), and the § 3 permit deviation as an exception, or state explicitly that § 4 is not the only exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added as exceptions with evidence: art. 5.17.4.3.20 §§ 1-2 (tanks newly classified in rubric 17.2/17.3 from 1 June 2015 and their replacements: separation distances do not apply) and art. 5.17.4.3.19 §§ 1, 3 and 6 (existing tanks; replacement tanks exempt from separation distances), the latter with the reading that § 3 says 'afstands- en verbodsregels' while § 6 implies separation distances do not bind existing tanks; action now says § 4 is not the only exemption.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] § 3 (the permit may deviate from the distances between dangerous products on the basis of a code of good practice or a safety report/risk analysis) and § 2 (safety screen) qualify the duty in § 1 but appear only in limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record §§ 2-3 as exceptions/conditions of the § 1 duty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "§ 2 (safety screen) added as a condition and § 3 (permit deviation between dangerous products) as an exception, with evidence; the limitation sentence saying they were not claimed was removed.",
+          "resolutionEvidence": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: §§ 2-3 and the transitional disapplications of arts. 5.17.4.3.19-20 added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+      "inputSha256": "f797e25499178c4e02a1197ad9549e9527f563ea110bd0f98bf1714d57447a25",
+      "outputSha256": "6b55a920e3e0868dee972632ee0a71c68900e9a78951bcba8fb6ea8e71cf4217",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The repeal of art. 5 of the notification decree from 1 March 2026 is not an exception to the conditions but ends the notification route; it belongs in timing (end of applicability, with the transitional rule for acts notified before 1 March 2026). The title and limitations state the repeal correctly, and the form version from 3 November 2026 still printing the extract does not revive a repealed article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move the repeal to timing ('notification route applies only to acts notified before 1 March 2026') and keep the record as historical.",
+          "resolutionNote": "Repeal and transitional rule moved from exceptions to timing; record marked HISTORICAL.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Of art. 5 § 4 as printed by the form only the seaport boundary (1°) is stated; 2° not in front of the building line, 3° no deforestation and 4° no conflict with urban planning rules are cumulative conditions in the same cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add § 4, 2° to 4° as conditions.",
+          "resolutionNote": "§ 4, 2° to 4° added as a condition, quoted from the form text.",
+          "resolutionEvidence": ["e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The binding basis (art. 5 of the notification decree of 16 July 2010) was repealed with effect from 1 March 2026 (BVR 6 February 2026, art. 2; Justel text marks art. 5 'Opgeheven ... Inwerkingtreding: 01-03-2026'). The actor, action, conditions and kind 'threshold' are nevertheless stated in the present tense as a current route, and the repeal is filed under 'exceptions', which it is not. Only acts notified before 1 March 2026 are still handled under the old procedural rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Mark the record as historical (validity of the underlying rule ending 28 February 2026; relevant only to acts notified before 1 March 2026), move the repeal and transitional rule from exceptions to timing, and link the successor exemption rules (arts. 4.3-4.4 of the permit-free acts decree) as SUPERSEDE edges.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Lifecycle HISTORICAL (schema 1.2.0) with reason; actor and action restated for acts notified before 1 March 2026; repeal moved to timing. The proposed SUPERSEDE edges to records on arts. 4.3-4.4 of the permit-free acts decree were not added: those records state a different (exemption) regime and were not created as successors of this one; they are named in the lifecycle reason and limitations.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Of the cumulative § 4 conditions only 1° (seaport boundaries) is recorded; 2° (not in front of the building line), 3° (no deforestation) and 4° (not contrary to urban planning rules) are omitted from the conditions though they are in the cited passage. Art. 6 of the same decree (chapter 2) also excluded acts contrary to plans/permits, acts on parcels with protected monuments or in protected landscapes, townscapes and archaeological sites, acts in riverbank zones and the 5 m strip along watercourses, and acts in front of the building line or in a setback zone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add § 4 2°-4° and the art. 6 exclusions of the notification decree as conditions of the historical notification route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 4, 2° to 4° and the art. 6 exclusions of the notification decree (planning conflicts, protected heritage, riverbank zone and 5 m strip, building line and setback zone) added as conditions with evidence from the archived Justel text.",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-835d28c738e15d3690a9b325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387ffbe2e5bac6820dc98615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: marked HISTORICAL; repeal moved to timing; § 4, 2°-4° and notification-decree art. 6 exclusions added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+      "inputSha256": "114cd961882a8ba2249fa062786ce0d3aaf2ddd1911cb959e1a4a28dc00c54c7",
+      "outputSha256": "db24d8656b9ced7affafeef2edb8c45656f6fb7e20891333741942c28f6619cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] A linked instrument exempts temporary function changes: art. 7.3 of the permit-free acts decree of 16 July 2010 (Codex version from 23 February 2017) says no environmental permit for urban planning acts is needed for a temporary change of the main function of an existing, mainly permitted or deemed-permitted building that does not exceed four periods of thirty consecutive days per calendar year, and for a temporary change of youth-work buildings to youth overnight accommodation under listed conditions. The record lists only the exceptions of art. 2 itself, so it overstates when a permit is needed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 7.3 of the permit-free acts decree as an exception (temporary function change, at most four periods of thirty consecutive days per calendar year; youth-work overnight stays under its three conditions) and note that other exemptions of that decree and the VCRO were not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 7.3 of the permit-free acts decree (Codex version from 23 February 2017) added as two exceptions with evidence (temporary change within four periods of thirty consecutive days per calendar year; youth-work overnight stays under three conditions); limitations say other exemptions of that decree and the VCRO were not checked.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f2] The architect-exemption rule (decree of 23 May 2003, art. 4, 5°) is a different legal consequence for a different question (architect involvement) and is not a condition of the permit duty; it is filed under conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Move the architect rule to a separate record (or a graph link to lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd) and remove it from conditions.",
+          "resolutionNote": "Architect rule and its evidence removed from the conditions; it is stated in lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd, named in limitations.",
+          "resolutionEvidence": ["p-b9187d9a8f45d342ee9151c8"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Arts. 1, 3 and 4 of the decree are not archived ('...'); art. 1 may hold definitions of the main functions. The limitation records this, but the record should say the definitions are unread.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that any definitions of the listed functions (art. 1) were not read.",
+          "resolutionNote": "Limitation states that any definitions of the main functions in art. 1 were not read.",
+          "resolutionEvidence": ["p-60c6805fc434bec818b3f052"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Linked-instrument exemptions are missing: art. 7.3 of the permit-free acts decree of 16 July 2010 (Codex version from 23 February 2017, no end date) states that no environmental permit for urban planning acts is needed for a temporary change of the main function of an existing, mainly permitted or deemed-permitted building within at most four periods of thirty consecutive days per calendar year, and for a temporary change of a building regularly used for youth work into temporary overnight accommodation for youth under listed conditions. The record presents art. 2 with only its own internal exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.3 permit-free-acts-decree exemptions (temporary function changes, youth overnight stays) as exceptions with their conditions, or link records covering them, and state that other exemptions of that decree and the Flemish Spatial Planning Code were not searched.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] The architect-exemption rule of the decree of 23 May 2003, art. 4, 5° (another instrument, another consequence: whether an architect is required) is filed as a condition of the permit requirement, which it is not. § 2 (operator dwelling: permit always required) is also an independent rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Move the architect rule to a separate linked record or to limitations; consider a separate record for § 2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Architect rule removed (see reviewer a f2). § 2 (operator dwelling) kept as a condition with a reason in limitations: it qualifies the same permit duty for the same change of function.",
+          "resolutionEvidence": ["p-b9187d9a8f45d342ee9151c8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c6805fc434bec818b3f052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b72e2a9abdcbc950c4ac101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edab6e8420b95da4730947d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce78a5c1a1b0ae2edb69986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83071c8a245e25a72d5d8ba5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: art. 7.3 permit-free-acts exemptions added; architect rule removed (separate record).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f609458e-9777-4328-9e48-8ac0de0e48f4",
+      "inputSha256": "cf597a89fa7a844ddad8674ddfedc50d7bffd8e565a2b9dbced4d548789b3295",
+      "outputSha256": "34d59d0a81215923d7ce010b602a4e70a1fd7bdbaf54de6cde5115aaf7b3c349",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREMA art. 5.4.2 (version from 8 April 2024), adopted under the delegation in Materials Decree arts. 33/9 and 33/14 § 5, says the owner of an accessible construction with a risk building year need not hold a valid asbestos inventory certificate if its ground area (or the sum for several such constructions) is below 20 m², unless it is part of a larger accessible construction of 20 m² or more. The transferor is the owner, so this derogation plausibly limits the transfer duty; it is not mentioned. Art. 33/14 § 5 itself, which empowers the government to derogate for categories, is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add VLAREMA art. 5.4.2 as an exception (ground area below 20 m², not part of a larger construction of 20 m² or more), noting as a reading that it is phrased for the owner and applies to the transferor-owner, and cite art. 33/14 § 5 as its basis.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VLAREMA art. 5.4.2 (below 20 m² ground area, summed over several constructions, unless part of a larger one of 20 m² or more) added as an exception, stated as a reading that the owner-phrased derogation applies to the transferor-owner, with art. 33/14 § 5 cited as the derogation power.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The separate common-parts certificate is required 'vanaf het verstrijken van de datum' of art. 33/9 § 1, second subparagraph (31 December 2026), i.e. after that date has passed, for agreements concluded from 1 January 2027; the title says 'from 31 December 2026'. Until then § 1, third subparagraph, requires the transferor to communicate the content of an existing common-parts certificate; that interim duty (and the second subparagraph's duty before 1 May 2025) is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Say 'after 31 December 2026 (agreements concluded from 1 January 2027)' and add the interim duty to communicate the content of an existing common-parts certificate before that date.",
+          "resolutionNote": "Title and condition now say 'after 31 December 2026' (agreements from 1 January 2027); the interim duty of § 1, third subparagraph, to communicate the content of an existing common-parts certificate added as a condition; the lapsed second-subparagraph duty is mentioned in limitations.",
+          "resolutionEvidence": ["e2", "e3", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] A linked-instrument exception is missing: art. 4.160/2 of the Besluit Vlaamse Codex Wonen van 2021 disapplies art. 33/14 §§ 1-3 for transfers between social housing companies, between housing companies (woonmaatschappijen) and between those and social housing companies, and for listed transfers under the Housing Code and the decree of 9 July 2021, limited to transfers for shares or free of charge, transfers by VMSW, local authorities and VWF, and the first hundred transfers by other transferors to the same housing company; the acquirer must then obtain a certificate within two years. Art. 33/14 § 5 also empowers the government to provide derogations, which were not checked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4.160/2 social-housing exception with its limits and the acquirer's two-year duty, and note that derogations under art. 33/14 § 5 and postponements under art. 33/9 § 1 (up to two years for constructions with fewer than fifteen dwelling units) were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4.160/2 of the Housing Code government decree of 2021 added as an exception with its limits and the acquirer's two-year duty; art. 33/14 § 5 derogation power and the possible two-year postponement of art. 33/9 § 1 (fewer than fifteen dwelling units) added; other derogations noted as not searched beyond VLAREMA art. 5.4.2.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e12"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title says the common-parts duty applies 'from 31 December 2026'; the text says 'Vanaf het verstrijken van de datum' in art. 33/9 § 1, second subparagraph, i.e. after 31 December 2026 has expired (from 1 January 2027). The conditions field states it correctly as 'after'. The date may also move if the government grants the postponement allowed by art. 33/9 § 1 for constructions with fewer than fifteen dwelling units.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Write 'after 31 December 2026 (from 1 January 2027), unless postponed under art. 33/9 § 1' in the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Title says 'after 31 December 2026 ... unless postponed under art. 33/9 § 1'; postponement power added to timing.",
+          "resolutionEvidence": ["e2", "e3", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28a3aa149894312ea8626b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecae546e74ace8033843419b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3173ec6da11f706d125e2de6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: VLAREMA art. 5.4.2, art. 4.160/2 Housing Code decree, § 5 derogation power, interim duty and postponement added; 'after 31 December 2026'.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 75
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w5/stage-imp/run-lr5-opus-w5-7e13-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}
