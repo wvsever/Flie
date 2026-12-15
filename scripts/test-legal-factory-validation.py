@@ -416,11 +416,14 @@ class RemoteValidationTest(rt.Fixture):
 
 
 class LaneTest(rt.Fixture):
-    def test_every_state_changing_operation_is_serialized(self):
+    def test_every_state_changing_operation_has_a_writer_lane(self):
         self.assertEqual(remote.SERIALIZED, {"claims.claim", "claims.renew", "claims.release", "claims.complete",
-                                             "claims.expire", "submit.result", "publish.prepare", "publish.sync"})
-        self.assertEqual(remote.READ_ONLY | remote.SERIALIZED, set(remote.OPERATIONS))
+                                             "claims.expire", "submit.result"})
+        self.assertEqual(remote.PUBLICATION, {"publish.prepare", "publish.sync"})
+        self.assertEqual(remote.READ_ONLY | remote.SERIALIZED | remote.PUBLICATION, set(remote.OPERATIONS))
         self.assertFalse(remote.READ_ONLY & remote.SERIALIZED)
+        self.assertFalse(remote.READ_ONLY & remote.PUBLICATION)
+        self.assertFalse(remote.SERIALIZED & remote.PUBLICATION)
         for op in remote.OPERATIONS:
             if op.startswith("validate."):
                 self.assertIn(op, remote.READ_ONLY)
@@ -439,7 +442,7 @@ class LaneTest(rt.Fixture):
         self.assertEqual(remote.lane_of(b"not json"), "read-only")  # refused without touching shared state
         for odd in (b'{"operation": []}', b'{"operation": {}}', b'[]', b'"x"', b'{"operation": null}'):
             self.assertEqual(remote.lane_of(odd), "read-only", odd)
-        self.assertEqual(remote.lane_of(json.dumps({"operation": "publish.prepare"}).encode()), "serialized")
+        self.assertEqual(remote.lane_of(json.dumps({"operation": "publish.prepare"}).encode()), "publication")
 
     def test_concurrent_read_only_runners_store_one_response(self):
         body = self.request("validate.digests", {"propositionIds": [rt.pid(1)]})
