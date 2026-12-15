@@ -42,12 +42,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Fetch the tested tree first, then complete only the history needed by the guard and routing.
-          fetch-depth: 1
-      - name: Fetch complete history of tested commit and bases
-        run: python3 .github/scripts/ci-history.py
-      - name: Test targeted history fetch
-        run: python3 .github/scripts/test-ci-history.py
+          # Full history is required by the guard and routing, including an older PR event base.
+          # Profiling #445 showed that a shallow checkout plus an unshallow fetch added about 19 s.
+          # Use the faster single checkout; retain the legal npm and formatting caches below.
+          fetch-depth: 0
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Test download retries and apt source restriction
