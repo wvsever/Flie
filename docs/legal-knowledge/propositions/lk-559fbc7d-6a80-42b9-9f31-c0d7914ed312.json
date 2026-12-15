@@ -55,6 +55,26 @@
       "versionStart": "2020-12-15",
       "versionEnd": "",
       "quote": "Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-dfd527d85eb22ef07f06cfcd",
+      "versionId": "1413726",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "Als het premiedossier niet in aanmerking komt voor een erfgoedpremie volgens de standaardprocedure of als de waarborgen voor een vakkundige uitvoering onvoldoende worden geacht, weigert het agentschap de aanvraag binnen een termijn van 120 dagen, die ingaat op de dag na de indiening van de aanvraag van een erfgoedpremie."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-dfd527d85eb22ef07f06cfcd",
+      "versionId": "1413726",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk of via het daarvoor voorziene digitale platform vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarbinnen dat moet gebeuren."
     }
   ],
   "actor": {
@@ -62,15 +82,20 @@
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
   "action": {
-    "text": "Decide on award within 120 days; agency may request missing material within 60 days and set a supplementation period. Decision period is suspended during that supplementation period; failure to supply documents in time results in deemed refusal.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Minister decides on award after the agency's substantive agreement within 120 days; the agency has delegated award authority up to and including EUR 50,000 within the same period. For an incomplete or insufficiently assessable dossier the agency may request missing material within 60 days and set a supplementation period, suspending the award-decision deadline for that period; failure to supplement in time entails deemed refusal.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Application for a heritage premium under the standard procedure.",
+      "evidenceIds": ["e1", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Decision: 120 days from day after application; missing-material request within 60 days, subject to suspension.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+      "text": "Award decision: 120 days from the day after filing; missing-material request: 60 days from the day after filing. The award decision period is suspended for the supplementation period.",
+      "evidenceIds": ["e1", "e3", "e4", "e7"]
     }
   ],
   "quantities": [
@@ -81,7 +106,8 @@
   ],
   "limitations": [
     "Unreviewed research from archived Art. 11.2.20; version 1413726 (2020-12-15T00:00:00 to ?); batch P1-015 package rq-20c98630f5e8c42b5c9dd62109c0a5ff. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
-    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination."
+    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+    "Article 11.2.20 separately requires agency refusal within 120 days from the day after filing where the dossier does not qualify for the standard procedure or guarantees of competent execution are insufficient. This record concerns award and incomplete-dossier timing; refusal and notice must remain separately accounted for."
   ],
   "review": null
 }
