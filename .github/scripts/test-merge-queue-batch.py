@@ -1,0 +1,92 @@
+"""Network-free tests of merge-group admission and exact-tree construction."""
+import importlib.util
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+spec = importlib.util.spec_from_file_location("batch", Path(__file__).with_name("merge-queue-batch.py"))
+batch = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(batch)
+BASE, A, B, OLD = (c * 40 for c in "abcd")
+
+
+def source(number=1, head=A, ref="research/a"):
+    return {"number": number, "head": {"sha": head, "ref": ref}, "changed_files": 1}
+
+
+class BatchTests(unittest.TestCase):
+    def test_manifest_binds_order_base_and_heads(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        pr = {"body": batch.body(data), "head": {"ref": batch.branch(data)}}
+        self.assertEqual(batch.parse(pr), data)
+        self.assertNotEqual(batch.branch(data), batch.branch(batch.manifest(BASE, [[2, B], [1, A]])))
+        with self.assertRaises(batch.Ineligible):
+            batch.parse(dict(pr, body=batch.body(batch.manifest(OLD, [[1, A], [2, B]]))))
+        for members in ([[1, A]], [[1, A], [1, B]], [[1, A], [2, A]], [[1, BASE], [2, B]]):
+            with self.assertRaises(batch.Ineligible):
+                batch.manifest(BASE, members)
+
+    def test_path_collisions(self):
+        self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
+        self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md/sub.md"))
+        self.assertFalse(batch.paths_overlap("docs/a.md", "docs/ab.md"))
+
+    def fixture(self, path="docs/a.md", status="modified", behind=1, ref="research/a"):
+        q = SimpleNamespace(ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
+                            unresolved_threads=Mock(return_value=0), owner_merge_allowed=Mock(return_value=True),
+                            pages=Mock(return_value=[]), publication_id=lambda r: r.startswith("legal-factory/"))
+        q.api = Mock(return_value={"ahead_by": 1, "behind_by": behind,
+                                  "merge_base_commit": {"sha": OLD},
+                                  "files": [{"filename": path, "status": status, "sha": B}]})
+        return q, source(ref=ref)
+
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "tree_of", side_effect=lambda q, sha, cache: sha)
+    def test_only_disjoint_unchanged_regular_files(self, tree, eligible):
+        q, pr = self.fixture()
+        regular = ("100644", "blob", A)
+        with patch.object(batch, "entry", side_effect=[regular, regular, ("100644", "blob", B)]):
+            self.assertEqual(batch.member_changes(q, pr, "owner", BASE, {}), [
+                {"path": "docs/a.md", "mode": "100644", "type": "blob", "sha": B}])
+        for entries in ([regular, ("100644", "blob", OLD), ("100644", "blob", B)],
+                        [regular, regular, ("120000", "blob", B)],
+                        [regular, regular, ("100644", "blob", OLD)]):
+            with patch.object(batch, "entry", side_effect=entries), self.assertRaises(batch.Ineligible):
+                batch.member_changes(q, pr, "owner", BASE, {})
+        for path, status, ref in ((".github/workflows/ci.yml", "modified", "research/a"),
+                                  ("docs/a.md", "removed", "research/a"),
+                                  ("docs/a.md", "modified", "legal-factory/publish/fr-1")):
+            q, pr = self.fixture(path=path, status=status, ref=ref)
+            with self.assertRaises(batch.Ineligible):
+                batch.member_changes(q, pr, "owner", BASE, {})
+
+    @patch.object(batch, "eligible", return_value=True)
+    def test_red_source_ci_or_review_never_admitted(self, eligible):
+        q, pr = self.fixture()
+        q.ci_state.return_value = "failed"
+        with self.assertRaises(batch.Ineligible):
+            batch.member_changes(q, pr, "owner", BASE, {})
+        q.ci_state.return_value = "success"
+        q.unresolved_threads.return_value = 1
+        with self.assertRaises(batch.Ineligible):
+            batch.member_changes(q, pr, "owner", BASE, {})
+
+    def test_commit_must_preserve_exact_tree_and_all_parents(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        q = SimpleNamespace(api=Mock(return_value={"parents": [{"sha": s} for s in (BASE, A, B)],
+                                                   "tree": {"sha": OLD}}))
+        self.assertTrue(batch.commit_matches(q, A, data, OLD))
+        self.assertFalse(batch.commit_matches(q, A, data, B))
+        q.api.return_value["parents"].reverse()
+        self.assertFalse(batch.commit_matches(q, A, data, OLD))
+
+    def test_disabled_or_missing_review_only_token(self):
+        q = SimpleNamespace(pages=Mock())
+        self.assertEqual(batch.step(q, "owner", "", 4), "fallback")
+        self.assertEqual(batch.step(q, "owner", "app", 1), "fallback")
+        q.pages.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

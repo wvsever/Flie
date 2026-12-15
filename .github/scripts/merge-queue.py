@@ -2,8 +2,10 @@
 import base64
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import time
@@ -21,6 +23,7 @@ QUEUE_LABELS = {READY, PRIORITY} | STATES
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 ROOT = f"/repos/{REPO}"
 PUBLISH_PREFIX = "legal-factory/publish/"
+BATCH_PREFIX = "merge-queue/group/"
 FACTORY_SESSION = "flie-merge-queue"
 FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
@@ -68,6 +71,7 @@ POLL_SECONDS = 20
 # Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
 # causes another sync plus stale CI. Default to one current-base sync per selected publication.
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
+BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
 
 
@@ -142,7 +146,8 @@ def labels(pr):
 def candidates(pulls):
     return sorted(
         (p for p in pulls if READY in labels(p) and not p["draft"]
-         and p["state"] == "open" and p["base"]["ref"] == "main"),
+         and p["state"] == "open" and p["base"]["ref"] == "main"
+         and not p.get("head", {}).get("ref", "").startswith(BATCH_PREFIX)),
         key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
 
 
@@ -811,7 +816,25 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    batch = None
+    if BATCH_SIZE >= 2 and owner_token:
+        spec = importlib.util.spec_from_file_location(
+            "merge_queue_batch", Path(__file__).with_name("merge-queue-batch.py"))
+        batch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if batch is not None:
+            try:
+                result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
+            except Exception as error:  # noqa: BLE001 - never merge past an uncertain active group
+                notice(f"Merge group reconciliation failed: {type(error).__name__}: {error}")
+                request_followup(True)
+                return 1
+            if result == "merged":
+                continue
+            if result == "busy":
+                sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
+                continue
         progress = {}
         failures |= sweep(owner, owner_token, True, progress, prefiles)
         if progress.get("merged"):

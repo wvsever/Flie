@@ -53,7 +53,9 @@ jobs:
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
       - name: Test merge queue policy
-        run: python3 .github/scripts/test-merge-queue.py
+        run: |
+          python3 .github/scripts/test-merge-queue.py
+          python3 .github/scripts/test-merge-queue-batch.py
       - name: Classify changes
         id: scope
         env:
