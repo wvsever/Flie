@@ -23,7 +23,7 @@ A current, non-conflicted assessment that establishes construction relevance and
 
 ## Explicit remote rejected-record handoff
 
-The proposed `remediation.plan` operation accepts a pinned package ID, explicit
+The `remediation.plan` operation (merged in [PR #312](https://github.com/wvsever/Flie/pull/312)) accepts a pinned package ID, explicit
 `selectedIds`, the assessment date `asOf`, and the prior package response
 `queueRequestId` when needed. It constructs the LR7-A inventory and LR7-B
 projection from main rather than trusting caller-supplied findings. Only ACTIVE,
@@ -38,5 +38,8 @@ with `claims.claim` (IMPROVER). Eligibility is checked again at acquisition.
 Use the normal fenced improvement submission, publication and independent
 final-digest review. Neither planning nor claiming resets a legacy rejection,
 changes retrieval, or constitutes approval. No source acquisition or correction
-is implied by a plan. Execution and CI evidence are required before marking the
-handoff implemented.
+is implied by a plan. The workflow is implemented; actual legal remediation and qualifying independent review are separate requirements.
+
+### Live handoff verification, 14 December 2026
+
+PR #312 merged at `d82f927ee243836748447b5e11b735bf5e84141f`; [CI](https://github.com/wvsever/Flie/actions/runs/49275990116) and [LR7 quality](https://github.com/wvsever/Flie/actions/runs/49275990152) succeeded. [Live remediation plan, assessment date 13 December](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-30900000-2026-4d14-8c09-000000000003.json) returned OK for all three pinned P1-004 records. It returned all eight linked material findings, RECHECK=3 and no improvement package: source/context gaps remain, and construction relevance is unestablished for the CPR record. The [ordinary LR5 plan](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-30900000-2026-4d14-8c09-000000000002.json) still returns EXCLUDED=3. The [14 December projection](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-30900000-2026-4d14-8c09-000000000001.json) does not reuse 13 December assessments as though they assessed a later date. Reuse an explicit matching assessment date and verify fresh digests; do not relabel old reviews. No actual legal correction or readiness promotion was performed by the smoke tests. Source acquisition and further assessments remain tracked in [#28](https://github.com/wvsever/Flie/issues/28), [#279](https://github.com/wvsever/Flie/issues/279), [#365](https://github.com/wvsever/Flie/issues/365) and the [#309](https://github.com/wvsever/Flie/issues/309) handoff thread. CLP source import [#348](https://github.com/wvsever/Flie/pull/348) remains subject to merge and source/context verification.
