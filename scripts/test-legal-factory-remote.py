@@ -227,6 +227,74 @@ class RequestHealthTest(Fixture):
             self.assertEqual(len(cli.request_heads(args)), 1)
 
 
+class WarmSweepTest(Fixture):
+    def test_second_pass_answers_arrival_on_changed_branch_without_new_worker(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        first = self.request("claims.claim", {})
+        later = self.request("claims.claim", {})
+
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+
+        push(first)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                push(later)
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--drain-passes", "3"]), 0)
+        self.assertEqual(len(visits), 2)
+        self.assertNotEqual(visits[0], visits[1])
+        for body in (first, later):
+            response = json.loads(ex.store.read(remote.response_path(body["requestId"])))
+            self.assertEqual(response["status"], "INVALID")
+
+    def test_changed_main_stops_warm_pass(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        first = self.request("claims.claim", {})
+        write_json(self.seed / remote.REQUEST_DIR / f"{first['requestId']}.json", first)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "request")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            git(self.seed, "checkout", "main")
+            git(self.seed, "commit", "--allow-empty", "-m", "new main")
+            git(self.seed, "push", "origin", "main")
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.object(cli, "request_heads", wraps=cli.request_heads) as scans:
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--drain-passes", "3"]), 0)
+            self.assertEqual(scans.call_count, 1)
+        self.assertEqual(len(visits), 1)
+
+
 class PendingLaneRoutingTest(Fixture):
     def test_coalesced_worker_reads_latest_tip_and_preserves_earlier_request_ids(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
