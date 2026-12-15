@@ -1,5 +1,5 @@
 /**
- * The welcome of a new worker and an agency worker's workstation sheet (BC44, ADR 0056). A
+ * The welcome of a new worker and an agency worker's workstation sheet (BC44, ADR 0065). A
  * welcome record names the engagement, the experienced colleague who accompanies the newcomer,
  * the day the information and instructions were given and the organiser (the member who
  * recorded it). A workstation sheet names an agency engagement's sheet number and date, never
@@ -14,7 +14,7 @@ export type HealthSurveillance = (typeof HEALTH_SURVEILLANCE)[number];
 
 export const SHEET_NUMBER_MAX = 40;
 /**
- * How far back a welcome day may be recorded (the agent's choice, ADR 0056): far enough to record
+ * How far back a welcome day may be recorded (the agent's choice, ADR 0065): far enough to record
  * a welcome given in the first weeks, near enough that a statement is not silently backdated.
  * The statement also prints the day it was recorded.
  */

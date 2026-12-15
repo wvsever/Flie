@@ -414,7 +414,7 @@ describe('retention of ended and archived records', () => {
   });
 
   it('keeps an archived project that an invoice names', async () => {
-    // B3, ADR 0059: Flie deletes no invoice, so the project an invoice was drafted for stays.
+    // B3, ADR 0068: Flie deletes no invoice, so the project an invoice was drafted for stays.
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -10));
     await env.DB.prepare(

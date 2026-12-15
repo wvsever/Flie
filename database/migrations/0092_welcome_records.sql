@@ -1,5 +1,5 @@
--- Migration 0091: the welcome of a new worker and an agency worker's workstation sheet (BC44,
--- ADR 0056, under the owner's acceptance D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776). Both belong to
+-- Migration 0092: the welcome of a new worker and an agency worker's workstation sheet (BC44,
+-- ADR 0065, under the owner's acceptance D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776). Both belong to
 -- one engagement, the worker's new engagement or agency assignment, and go with it.
 --
 -- A welcome record says who organised the welcome (the member who recorded it, whose name the

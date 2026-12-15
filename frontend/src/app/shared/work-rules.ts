@@ -1,5 +1,5 @@
 /**
- * The hours the company's work rules state, from a date (BC41, ADR 0054), as an administrator
+ * The hours the company's work rules state, from a date (BC41, ADR 0063), as an administrator
  * recorded them (`GET /working-time/work-rules`). Worked out in the browser: planned shifts are
  * checked against the days, the daily window, the daily maximum and the weekly maximum the work
  * rules state (Work Rules Act, art. 6, § 1, 1°, as replaced by the Act of 18 May 2026). Advice

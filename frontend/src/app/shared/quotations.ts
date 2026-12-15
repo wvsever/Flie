@@ -1,5 +1,5 @@
 /**
- * Itemised quotations in the browser (B1, ADR 0058): the shapes the server answers with, and the
+ * Itemised quotations in the browser (B1, ADR 0067): the shapes the server answers with, and the
  * same rounding rule the server applies, so the page shows totals while a draft is typed. The
  * server recomputes everything on save; what this file works out is for display only.
  *

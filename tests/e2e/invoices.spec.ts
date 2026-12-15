@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// B3, ADR 0059: two progress claims and a correcting credit note, each approved hour billed once
+// B3, ADR 0068: two progress claims and a correcting credit note, each approved hour billed once
 // and each number given once. Synthetic data only; nothing is sent anywhere.
 const HARBOUR_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';

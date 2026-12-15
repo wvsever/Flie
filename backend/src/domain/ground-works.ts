@@ -1,5 +1,5 @@
 /**
- * Ground works and utility plans, first slice (BC27, ADR 0057). Records only: the office types a
+ * Ground works and utility plans, first slice (BC27, ADR 0066). Records only: the office types a
  * work order's "mechanical ground works" mark with the KLIP request reference, the request day and
  * the day the plans arrived; a worker or supervisor records a cable or pipe the plans did not show,
  * or not where they showed it; the office records which organisation it told and when. No rule
@@ -88,7 +88,7 @@ function optionalDate(value: unknown): LocalDate | null | undefined {
 /**
  * Reads the office's ground-works fields. Days are past or today in the company's time zone:
  * they record what happened, never a plan. The plans cannot arrive before they were requested.
- * The KLIP reference is kept as typed: its format is not validated (ADR 0057).
+ * The KLIP reference is kept as typed: its format is not validated (ADR 0066).
  */
 export function readGroundWorks(body: Body, today: LocalDate): Read<GroundWorksFields> {
   const flagged = body['flagged'];

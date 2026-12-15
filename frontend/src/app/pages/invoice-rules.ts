@@ -1,5 +1,5 @@
 /**
- * Invoices to customers (B3, ADR 0059), worked out in the browser for the person: line nets and
+ * Invoices to customers (B3, ADR 0068), worked out in the browser for the person: line nets and
  * totals for a draft, typed amounts and quantities, the CSV for the accounting tool and the notes
  * to check with an accountant. The server recomputes every net and total with the same rule when
  * a line is added and when the invoice is issued, and its figures are the ones kept.

@@ -55,7 +55,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
 }
 
 /**
- * Ground works and utility plans of one work order (BC27, ADR 0057). Records only: the office
+ * Ground works and utility plans of one work order (BC27, ADR 0066). Records only: the office
  * types the "mechanical ground works" mark, the KLIP request reference and its days by hand; a
  * worker or supervisor records a cable or pipe the plans did not show, or not where they showed
  * it, also offline: it waits in the phone's outbox under its own id and is sent once, and its

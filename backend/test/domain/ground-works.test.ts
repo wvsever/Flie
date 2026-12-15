@@ -10,7 +10,7 @@ import {
 const TODAY = '2026-12-07';
 const NOW = Date.parse('2026-12-07T10:00:00Z');
 
-describe('the office ground-works record (BC27, ADR 0057)', () => {
+describe('the office ground-works record (BC27, ADR 0066)', () => {
   it('reads the mark, a trimmed reference and past days', () => {
     expect(
       readGroundWorks(

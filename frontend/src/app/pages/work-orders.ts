@@ -368,7 +368,7 @@ export class WorkOrderNote {
                 </div>
               }
               @if (order.groundWorks) {
-                <!-- Only on an order the office marked as ground works (BC27, ADR 0057). -->
+                <!-- Only on an order the office marked as ground works (BC27, ADR 0066). -->
                 <p class="small">
                   <a [routerLink]="['/work-orders', order.id, 'ground-works']">{{
                     i18n.t('groundWorks.workerLink')
@@ -652,7 +652,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                   : i18n.t('workOrders.unassigned')
               }}
             </p>
-            <!-- Ground works and utility plans (BC27, ADR 0057): the order's own page. -->
+            <!-- Ground works and utility plans (BC27, ADR 0066): the order's own page. -->
             <p class="small">
               <a [routerLink]="['/work-orders', order.id, 'ground-works']">{{
                 order.groundWorks

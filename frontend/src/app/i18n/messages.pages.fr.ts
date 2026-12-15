@@ -2239,7 +2239,7 @@ export const pagesFr: PageMessages = {
   'crewMessages.send': 'Envoyer à l’équipe',
   'crewMessages.sentNotice': 'Envoyé à {count} personnes.',
   'crewMessages.error.no-crew': 'Personne d’autre n’est affecté à ce chantier ce jour-là.',
-  // Ground works and utility plans (BC27, ADR 0057).
+  // Ground works and utility plans (BC27, ADR 0066).
   'groundWorks.title': 'Terrassements et plans des impétrants',
   'groundWorks.back': 'Retour',
   'groundWorks.offline':
@@ -3474,7 +3474,7 @@ export const pagesFr: PageMessages = {
     'Quelqu’un a modifié la note de ce jour entre-temps. Rouvrez le jour pour la voir.',
   'diary.error.window':
     'Une note ne peut être écrite que pour aujourd’hui et les six jours précédents.',
-  // Invoices to customers (B3, ADR 0059).
+  // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail acceptés et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',

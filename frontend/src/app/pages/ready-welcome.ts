@@ -26,7 +26,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 };
 
 /**
- * A newcomer's welcome on the ready-to-start check (BC44, ADR 0056). Without a record, the
+ * A newcomer's welcome on the ready-to-start check (BC44, ADR 0065). Without a record, the
  * administrator or the site's supervisor picks the experienced colleague who accompanies the
  * newcomer, the day and ticks that the information and instructions were given; they become the
  * organiser named on the statement. With one, the dated statement can be printed or withdrawn.

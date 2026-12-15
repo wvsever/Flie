@@ -208,7 +208,7 @@ export type RouteId =
   | 'snag.act'
   | 'snag.photo.get'
   | 'snag.photo.put'
-  // Ground works and utility plans (BC27, ADR 0057): records only, no rule.
+  // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
   | 'workOrder.groundWorks.get'
   | 'workOrder.groundWorks.put'
   | 'workOrder.groundFindings.create'
@@ -263,7 +263,7 @@ export type RouteId =
   | 'welcomeRecord.remove'
   | 'workstationSheet.save'
   | 'workstationSheet.remove'
-  // Itemised quotations and tax codes (B1, ADR 0058): administrators only.
+  // Itemised quotations and tax codes (B1, ADR 0067): administrators only.
   | 'taxCodes.list'
   | 'taxCodes.create'
   | 'taxCode.update'
@@ -379,7 +379,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
   { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
   { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
-  // Invoices and credit notes to customers (B3, ADR 0059), for administrators only.
+  // Invoices and credit notes to customers (B3, ADR 0068), for administrators only.
   { path: '/invoices', methods: { GET: 'invoices.list', POST: 'invoices.create' } },
   { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
   { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
@@ -444,7 +444,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
-  // Ground works and utility plans (BC27, ADR 0057).
+  // Ground works and utility plans (BC27, ADR 0066).
   {
     path: '/work-orders/:id/ground-works',
     methods: { GET: 'workOrder.groundWorks.get', PUT: 'workOrder.groundWorks.put' },
@@ -502,14 +502,14 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
-  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056).
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065).
   { path: '/welcome-records', methods: { POST: 'welcomeRecords.create' } },
   { path: '/welcome-records/:id', methods: { DELETE: 'welcomeRecord.remove' } },
   {
     path: '/workstation-sheets/:id',
     methods: { PUT: 'workstationSheet.save', DELETE: 'workstationSheet.remove' },
   },
-  // Itemised quotations (B1, ADR 0058): administrators only.
+  // Itemised quotations (B1, ADR 0067): administrators only.
   { path: '/tax-codes', methods: { GET: 'taxCodes.list', POST: 'taxCodes.create' } },
   { path: '/tax-codes/:id', methods: { PATCH: 'taxCode.update' } },
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
@@ -614,7 +614,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
-  // The hours the company's work rules state (BC41, ADR 0054).
+  // The hours the company's work rules state (BC41, ADR 0063).
   {
     path: '/working-time/work-rules',
     methods: { GET: 'workRulesHours.list', POST: 'workRulesHours.add' },

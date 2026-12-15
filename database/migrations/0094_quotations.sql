@@ -1,4 +1,4 @@
--- Migration 0093: itemised quotations (B1, ADR 0058). Administrators only.
+-- Migration 0094: itemised quotations (B1, ADR 0067). Administrators only.
 --
 -- A tax code is the company's own label with the rate an administrator typed, in hundredths of a
 -- percent (2100 is 21%). Flie ships no rate. A code's label and rate never change once made; a

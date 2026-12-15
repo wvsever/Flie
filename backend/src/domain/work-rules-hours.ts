@@ -1,5 +1,5 @@
 /**
- * The hours the company's work rules state, from a date (BC41, ADR 0054). Since 1 June 2026 the
+ * The hours the company's work rules state, from a date (BC41, ADR 0063). Since 1 June 2026 the
  * work rules may state a framework instead of fixed hours: the days of the week, a daily window,
  * minimum and maximum daily hours, and normal and maximum weekly hours (Work Rules Act, art. 6,
  * § 1, 1°, as replaced by the Act of 18 May 2026, art. 2). A company setting, never a fact about

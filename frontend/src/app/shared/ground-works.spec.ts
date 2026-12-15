@@ -47,7 +47,7 @@ function queued(
   };
 }
 
-describe('ground works helpers (BC27, ADR 0057)', () => {
+describe('ground works helpers (BC27, ADR 0066)', () => {
   it('shows a finding waiting in the outbox after the server findings, once', () => {
     const shown = withQueuedFindings(
       'w1',

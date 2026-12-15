@@ -1,5 +1,5 @@
 /**
- * Ground works and utility plans, first slice (BC27, ADR 0057): the shapes the server sends and
+ * Ground works and utility plans, first slice (BC27, ADR 0066): the shapes the server sends and
  * the pure helpers the page uses. Records only: nothing here decides whether work may start.
  */
 import type { OutboxAction } from '../offline/outbox';

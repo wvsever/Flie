@@ -5,7 +5,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { settle } from '../testing/settle';
 import { WorkRulesHoursPage } from './work-rules-hours';
 
-// BC41, ADR 0054: the hours the work rules state, from a date; synthetic values.
+// BC41, ADR 0063: the hours the work rules state, from a date; synthetic values.
 const PATH = '/api/v1/working-time/work-rules';
 const stated = {
   id: '55555555-5555-4555-8555-555555555555',

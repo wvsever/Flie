@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// B3, ADR 0059: invoices and credit notes to customers, for administrators only. Each approved
+// B3, ADR 0068: invoices and credit notes to customers, for administrators only. Each approved
 // minute, material booking and accepted order is billed once; issuing gives a number once.
 const HARBOUR_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const DEPOT_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a02';

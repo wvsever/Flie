@@ -22,7 +22,7 @@ import {
 } from '../shared/work-rules';
 
 /**
- * Notes on the Plan page from the hours the company's work rules state (BC41, ADR 0054). Worked
+ * Notes on the Plan page from the hours the company's work rules state (BC41, ADR 0063). Worked
  * out in the browser: a shift on a day the work rules leave out, starting before or ending after
  * the daily window, a day above the daily maximum and a week above the weekly maximum. Advice
  * only: the plan still publishes, and Flie judges no work rules and decides no derogation. With

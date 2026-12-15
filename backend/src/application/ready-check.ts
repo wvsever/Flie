@@ -88,7 +88,7 @@ export interface ReadySafetyRecord {
 }
 
 /**
- * A planned worker's engagement that day with its welcome (BC44, ADR 0056): who organised it,
+ * A planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it,
  * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
  * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
  * worked out in the browser.
@@ -136,7 +136,7 @@ export interface ReadyCheckAnswer {
     /** The planned workers' first day on a construction site, for the first month. */
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
-  /** The planned workers' engagements that day with their welcome (BC44, ADR 0056). */
+  /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
 }
 
@@ -207,7 +207,7 @@ export async function readyCheckInputs(
   const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
   const agencies = new Set(employers.filter((e) => e.temporaryAgency).map((e) => e.id));
 
-  // BC44, ADR 0056: each planned worker's engagement that day, with its welcome and, for an
+  // BC44, ADR 0065: each planned worker's engagement that day, with its welcome and, for an
   // administrator, an agency engagement's workstation sheet.
   const covering = engagements.filter(
     (engagement) => workerIds.has(engagement.workerId) && isActiveOn(engagement, date),

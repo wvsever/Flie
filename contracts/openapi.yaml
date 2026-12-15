@@ -1425,7 +1425,7 @@ paths:
   /invoices:
     get:
       operationId: listInvoices
-      summary: Every invoice and credit note, the company's tax codes and the seller details (B3, ADR 0059).
+      summary: Every invoice and credit note, the company's tax codes and the seller details (B3, ADR 0068).
       description: >-
         Administrators only; anyone else gets 404. Drafts carry no totals: the browser computes them with the
         documented rounding rule, and the server recomputes them when the invoice is issued.
@@ -1458,7 +1458,7 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
     post:
       operationId: createInvoice
-      summary: Starts a draft invoice for a project, or a draft credit note for an issued invoice (B3, ADR 0059).
+      summary: Starts a draft invoice for a project, or a draft credit note for an issued invoice (B3, ADR 0068).
       description: >-
         Administrators only; anyone else gets 404, as does an unknown project or invoice. A credit note takes the
         credited invoice's project and customer (409 not-issued, not-an-invoice). The id is chosen by the client:
@@ -1510,7 +1510,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getInvoice
-      summary: One invoice with its lines, project, credited invoice and credit notes (B3, ADR 0059).
+      summary: One invoice with its lines, project, credited invoice and credit notes (B3, ADR 0068).
       description: >-
         Administrators only. previousProgressCents is the progress claimed on the project's other issued invoices
         that no credit note released, issued before this one.
@@ -1523,7 +1523,7 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
     patch:
       operationId: updateInvoice
-      summary: Changes a draft's customer, reference, note or payment term (B3, ADR 0059).
+      summary: Changes a draft's customer, reference, note or payment term (B3, ADR 0068).
       description: >-
         Against the version read (409 stale-version); the same request again answers 200; 409 issued once issued.
       requestBody:
@@ -1555,7 +1555,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: discardInvoice
-      summary: Deletes a draft and its lines, which frees what they billed (B3, ADR 0059).
+      summary: Deletes a draft and its lines, which frees what they billed (B3, ADR 0068).
       description: >-
         Against the version read (409 stale-version); 409 issued for an issued invoice, which Flie never deletes.
         The same request again, after the draft went, answers 200.
@@ -1586,7 +1586,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: issueInvoice
-      summary: Numbers and freezes a draft (B3, ADR 0059).
+      summary: Numbers and freezes a draft (B3, ADR 0068).
       description: >-
         Against the version read (409 stale-version). The server recomputes every total, dates the invoice today in
         the company's time zone, copies the seller details (409 seller-missing) and gives it the next number of its
@@ -1617,7 +1617,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: addInvoiceLine
-      summary: Adds a line to a draft (B3, ADR 0059).
+      summary: Adds a line to a draft (B3, ADR 0068).
       description: >-
         Against the draft's version (409 stale-version). The server works out quantity, unit and net from the
         record billed: labour from an approved week (409 week-not-approved; the minutes may be split over lines up
@@ -1671,7 +1671,7 @@ paths:
       - { name: lineId, in: path, required: true, schema: { type: string, format: uuid } }
     post:
       operationId: removeInvoiceLine
-      summary: Removes a line from a draft (B3, ADR 0059).
+      summary: Removes a line from a draft (B3, ADR 0068).
       description: >-
         Against the draft's version (409 stale-version); the same request again, once the line is gone, answers 200.
       requestBody:
@@ -1697,7 +1697,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getBillable
-      summary: What a project offers to bill (B3, ADR 0059).
+      summary: What a project offers to bill (B3, ADR 0068).
       description: >-
         Administrators only. Approved weeks of workers with time at the project's sites and the minutes already
         billed, material bookings with their reversal and the invoice that bills them, accepted work orders with
@@ -1712,7 +1712,7 @@ paths:
   /invoice-tax-codes:
     post:
       operationId: addInvoiceTaxCode
-      summary: Adds one of the company's own tax codes (B3, ADR 0059).
+      summary: Adds one of the company's own tax codes (B3, ADR 0068).
       description: >-
         Administrators only. A label, a rate in hundredths of a percent and an optional statement to print; Flie
         ships no rate and no statement. The same request again answers 200.
@@ -1757,7 +1757,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     patch:
       operationId: changeInvoiceTaxCode
-      summary: Changes or switches off a tax code (B3, ADR 0059).
+      summary: Changes or switches off a tax code (B3, ADR 0068).
       description: >-
         Against the version read (409 stale-version). Lines already added keep the label and rate they were added
         with.
@@ -1786,7 +1786,7 @@ paths:
   /invoice-settings:
     put:
       operationId: saveInvoiceSettings
-      summary: The seller details printed on invoices issued from now on (B3, ADR 0059).
+      summary: The seller details printed on invoices issued from now on (B3, ADR 0068).
       description: >-
         Administrators only, against the version read (null before the first save; 409 stale-version).
       requestBody:
@@ -2815,7 +2815,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getGroundWorks
-      summary: A work order's ground-works record and findings of unexpected cables or pipes (BC27, ADR 0057).
+      summary: A work order's ground-works record and findings of unexpected cables or pipes (BC27, ADR 0066).
       description: >-
         Records only: no rule is applied and nothing is blocked; Flie calls no KLIP or operator service. Administrators,
         the site's supervisor today and the order's assignee see it; anyone else gets 404. canEdit is true for
@@ -6439,7 +6439,7 @@ paths:
   /tax-codes:
     get:
       operationId: listTaxCodes
-      summary: The company's own tax codes for quotation lines (B1, ADR 0058; administrators).
+      summary: The company's own tax codes for quotation lines (B1, ADR 0067; administrators).
       description: >-
         Labels with the rate an administrator typed, in hundredths of a percent. Flie ships no rate. Supervisors and
         workers get 403.
@@ -6518,7 +6518,7 @@ paths:
   /quotations:
     get:
       operationId: listQuotations
-      summary: Every quotation with its versions and stored totals, without lines (B1, ADR 0058; administrators).
+      summary: Every quotation with its versions and stored totals, without lines (B1, ADR 0067; administrators).
       description: >-
         Supervisors and workers get 403: quotations hold the company's cost rates and margins. `budgetRevisionId` is
         the accepted version with the highest number, the quotation's part of the project budget.
@@ -7114,7 +7114,7 @@ paths:
                   welcome:
                     type: array
                     description: >-
-                      Each planned worker's engagement that day with its welcome (BC44, ADR 0056): who organised it, who
+                      Each planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it, who
                       accompanied the newcomer and the day. sheet is an agency engagement's workstation sheet, to
                       administrators only (absent for a supervisor and for other engagements). Whether a welcome is
                       missing is worked out in the browser, as advice.
@@ -7158,7 +7158,7 @@ paths:
   /welcome-records:
     post:
       operationId: recordWelcome
-      summary: Record a new worker's welcome (BC44, ADR 0056; administrators and the site's supervisors).
+      summary: Record a new worker's welcome (BC44, ADR 0065; administrators and the site's supervisors).
       description: >-
         The experienced colleague who accompanies the newcomer and the day the information and instructions were given,
         under the signed-in member's name as organiser. informationGiven must be true. The day is not after today and at
@@ -7216,7 +7216,7 @@ paths:
       - $ref: '#/components/parameters/Id'
     put:
       operationId: saveWorkstationSheet
-      summary: Record an agency engagement's workstation sheet (BC44, ADR 0056; administrators).
+      summary: Record an agency engagement's workstation sheet (BC44, ADR 0065; administrators).
       description: >-
         The id is the engagement's. The sheet's identification number and optional date, never its content, and whether
         health surveillance applies as yes, no or unknown (the default), never a health fact. version is the one read,
@@ -7574,7 +7574,7 @@ components:
         version: { type: integer }
     Invoice:
       type: object
-      description: An invoice or credit note (B3, ADR 0059). Amounts in cents; number, dates and totals only once issued.
+      description: An invoice or credit note (B3, ADR 0068). Amounts in cents; number, dates and totals only once issued.
       required:
         [id, kind, projectId, creditsInvoiceId, billToName, billToAddress, state, number, version]
       properties:
@@ -7606,7 +7606,7 @@ components:
     InvoiceLine:
       type: object
       description: >-
-        One line (B3, ADR 0059). Quantity in thousandths, prices in cents, net recomputed by the server. sourceKind
+        One line (B3, ADR 0068). Quantity in thousandths, prices in cents, net recomputed by the server. sourceKind
         and sourceKey name what the line bills (approved-week, material-booking, work-order, progress), so it is
         billed once; a later kind (an accepted quotation line, B1) is added without changing this shape.
       required:
@@ -8201,14 +8201,14 @@ components:
         updatedAt: { type: string, format: date-time }
         groundWorks:
           type: boolean
-          description: Marked as mechanical ground works by the office (BC27, ADR 0057).
+          description: Marked as mechanical ground works by the office (BC27, ADR 0066).
         groundFindingsOpen:
           type: integer
           minimum: 0
           description: Findings of unexpected cables or pipes on this order with nobody recorded as told yet.
     GroundWorks:
       type: object
-      description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0057). Not checked against KLIP.
+      description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.
       required:
         [
           workOrderId,
@@ -8231,7 +8231,7 @@ components:
         updatedAt: { type: string, format: date-time }
     GroundFinding:
       type: object
-      description: A cable or pipe found on site that the plans did not show, or not where they showed it (BC27, ADR 0057).
+      description: A cable or pipe found on site that the plans did not show, or not where they showed it (BC27, ADR 0066).
       required:
         [
           id,
@@ -10639,7 +10639,7 @@ components:
       properties:
         note: { $ref: '#/components/schemas/LendingNote' }
     WelcomeRecord:
-      description: A new worker's welcome (BC44, ADR 0056). No free text, no copy of what was said.
+      description: A new worker's welcome (BC44, ADR 0065). No free text, no copy of what was said.
       type: object
       required:
         [id, engagementId, accompaniedByWorkerId, welcomedOn, organiserUserId, version, recordedAt]
@@ -10659,7 +10659,7 @@ components:
         replayed: { type: boolean }
     WorkstationSheet:
       description: >-
-        An agency engagement's workstation sheet (BC44, ADR 0056): its number and date, never its content, and whether
+        An agency engagement's workstation sheet (BC44, ADR 0065): its number and date, never its content, and whether
         health surveillance applies as yes, no or unknown, never a health fact.
       type: object
       required: [sheetNumber, sheetDate, healthSurveillance, version]

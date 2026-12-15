@@ -2207,7 +2207,7 @@ export const pagesNl: PageMessages = {
   'crewMessages.send': 'Naar de ploeg sturen',
   'crewMessages.sentNotice': 'Verstuurd naar {count} personen.',
   'crewMessages.error.no-crew': 'Er is die dag niemand anders aan deze werf toegewezen.',
-  // Ground works and utility plans (BC27, ADR 0057).
+  // Ground works and utility plans (BC27, ADR 0066).
   'groundWorks.title': 'Grondwerken en leidingplannen',
   'groundWorks.back': 'Terug',
   'groundWorks.offline':
@@ -3435,7 +3435,7 @@ export const pagesNl: PageMessages = {
     'Iemand heeft de notitie van deze dag intussen gewijzigd. Open de dag opnieuw om ze te zien.',
   'diary.error.window':
     'Een notitie kan alleen worden geschreven voor vandaag en de zes dagen ervoor.',
-  // Invoices to customers (B3, ADR 0059).
+  // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',

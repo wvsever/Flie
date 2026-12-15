@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readSheet, readWelcome, WELCOME_BACKDATE_DAYS } from '../../src/domain/welcome';
 import { addDays } from '../../src/domain/timesheets';
 
-// BC44, ADR 0056: a welcome names a colleague, a day not after today and not long before it, and
+// BC44, ADR 0065: a welcome names a colleague, a day not after today and not long before it, and
 // the tick; a sheet names a number, an optional date and yes, no or unknown, nothing else.
 const TODAY = '2026-12-07';
 const BODY = { accompaniedByWorkerId: 'worker-2', welcomedOn: TODAY, informationGiven: true };

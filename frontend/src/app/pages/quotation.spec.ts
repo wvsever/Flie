@@ -5,7 +5,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { settle } from '../testing/settle';
 import { QuotationPage } from './quotation';
 
-// B1, ADR 0058: one quotation; synthetic values.
+// B1, ADR 0067: one quotation; synthetic values.
 const QUOTATION = '55555555-5555-4555-8555-555555555555';
 const DRAFT = '66666666-6666-4666-8666-666666666666';
 const CODE = '77777777-7777-4777-8777-777777777777';

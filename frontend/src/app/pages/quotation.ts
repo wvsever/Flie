@@ -53,7 +53,7 @@ type Parsed = TotalsLine & {
 };
 
 /**
- * One quotation, for administrators (B1, ADR 0058): its versions, the shown version's lines and
+ * One quotation, for administrators (B1, ADR 0067): its versions, the shown version's lines and
  * totals, and the moves a version can make. A draft is edited here and its totals are worked out
  * while typing, by the rule the server applies again on save. A sent, accepted or rejected
  * version is read only; an accepted one is the project budget and is amended into a new draft.

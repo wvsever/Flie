@@ -80,7 +80,7 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', '2026-06-01', ?, 'SYNTH-INV-1', 2400, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
-    // An invoice line billing Robin's approved week (B3, ADR 0059).
+    // An invoice line billing Robin's approved week (B3, ADR 0068).
     env.DB.prepare(
       "INSERT INTO invoices (id, kind, project_id, bill_to_name, state, created_by, created_at, updated_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c01', 'invoice', '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01', 'Example Client (demo)', 'draft', ?, ?, ?)",
     ).bind(DEMO.admin, at, at),
@@ -95,7 +95,7 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO lending_notes (id, worker_id, borrower_company_number, starts_on, ends_on, reference_kind, reference, created_at, updated_at) VALUES (?, ?, '0812345603', '2026-06-08', '2026-06-12', 'notice', 'SYNTH-NOTICE-1', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
-    // Robin's welcome and a workstation sheet on Robin's engagement (BC44, ADR 0056), and a
+    // Robin's welcome and a workstation sheet on Robin's engagement (BC44, ADR 0065), and a
     // welcome Robin organised as Kim's accompanying colleague.
     env.DB.prepare(
       "INSERT INTO welcome_records (id, engagement_id, accompanied_by_worker_id, welcomed_on, organiser_user_id, created_at, updated_at) VALUES (?, '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01', '2026-01-05', ?, ?, ?)",
@@ -183,7 +183,7 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
-    // A water pipe Robin found where the plans did not show it (BC27, ADR 0057), with a photo,
+    // A water pipe Robin found where the plans did not show it (BC27, ADR 0066), with a photo,
     // and whom Robin's account recorded telling, as if Robin had been the site's supervisor.
     env.DB.prepare(
       "INSERT INTO ground_findings (id, work_order_id, worksite_id, installation, situation, offset_cm, damaged, note, recorded_by, recorded_at, told_whom, told_at, version, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000f001', ?, ?, 'water', 'elsewhere', 40, 0, NULL, ?, ?, 'Example Water Network (demo)', ?, 2, ?)",

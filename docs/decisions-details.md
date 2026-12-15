@@ -1611,7 +1611,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Affected tickets** — BC27, BC11.
 
-**Owning detail** — [ADR 0057](adr/0057-ground-works-and-utility-plans.md).
+**Owning detail** — [ADR 0066](adr/0066-ground-works-and-utility-plans.md).
 
 ## D-95bf27ec-6d38-47f7-8251-9e29a63142f1
 
@@ -1625,4 +1625,4 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Affected tickets** — B1; later B2, B3, BC10 and BC24 read the accepted-quotation line shape documented in the ADR.
 
-**Owning detail** — [ADR 0058](adr/0058-itemised-quotations.md).
+**Owning detail** — [ADR 0067](adr/0067-itemised-quotations.md).

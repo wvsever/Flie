@@ -1,4 +1,4 @@
--- Migration 0094: invoices and credit notes to customers, first slice (B3, ADR 0059).
+-- Migration 0095: invoices and credit notes to customers, first slice (B3, ADR 0068).
 -- An administrator drafts an invoice for a project from what Flie already holds: approved weeks
 -- of time (T3), material bookings (E1), accepted work orders (F1) and progress claims against the
 -- project's contract value (projects.contract_value_excl_vat_cents, ADR 0025), plus free lines.
@@ -98,7 +98,7 @@ CREATE TABLE invoice_lines (
     CHECK (quantity_thousandths <> 0 AND abs(quantity_thousandths) <= 1000000000),
   unit TEXT NOT NULL CHECK (length(unit) BETWEEN 1 AND 20),
   unit_price_cents INTEGER NOT NULL CHECK (abs(unit_price_cents) <= 100000000000),
-  -- Recomputed by the server: quantity × unit price, rounded once to whole cents (ADR 0059).
+  -- Recomputed by the server: quantity × unit price, rounded once to whole cents (ADR 0068).
   net_cents INTEGER NOT NULL,
   -- The tax code as it read when the line was added; a later change to the code leaves it.
   tax_code_id TEXT REFERENCES invoice_tax_codes (id),

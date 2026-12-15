@@ -237,7 +237,7 @@ export class ReadyCheckSection {
       this.check()?.items.some((item) => item.subject === 'worker' && !this.welcomeCode(item)) ??
       false,
   );
-  /** The planned workers' engagements with their welcome, and who is planned (BC44, ADR 0056). */
+  /** The planned workers' engagements with their welcome, and who is planned (BC44, ADR 0065). */
   private readonly welcome = signal<readonly ReadyWelcome[]>([]);
   protected readonly planned = signal<readonly { readonly id: string; readonly name: string }[]>(
     [],

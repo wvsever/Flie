@@ -332,7 +332,7 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
   });
 });
 
-// BC44, ADR 0056: a newcomer's first shift shows "welcome not recorded"; the supervisor picks
+// BC44, ADR 0065: a newcomer's first shift shows "welcome not recorded"; the supervisor picks
 // the accompanying colleague and ticks the statement, and the line clears with a statement.
 describe('ReadyCheckSection for a new worker', () => {
   it('records the welcome, clears the line and offers the dated statement', async () => {

@@ -9,7 +9,7 @@ import {
   taxCents,
 } from './quotations';
 
-// B1, ADR 0058: the browser's totals use the rule the server applies again on save. These are
+// B1, ADR 0067: the browser's totals use the rule the server applies again on save. These are
 // the same examples as backend/test/domain/quotations.test.ts.
 const A = '11111111-1111-4111-8111-111111111111';
 const B = '22222222-2222-4222-8222-222222222222';

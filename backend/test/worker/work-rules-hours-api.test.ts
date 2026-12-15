@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// BC41, ADR 0054: the hours the company's work rules state, from a date. Administrators add and
+// BC41, ADR 0063: the hours the company's work rules state, from a date. Administrators add and
 // remove values; supervisors read them; workers read none. Synthetic values only.
 const PATH = '/api/v1/working-time/work-rules';
 

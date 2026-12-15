@@ -118,7 +118,7 @@ const isDuplicate = (error: unknown): boolean =>
   error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message);
 
 /**
- * Quotations (B1, ADR 0058). Every change writes an audit event that names the record and its
+ * Quotations (B1, ADR 0067). Every change writes an audit event that names the record and its
  * version, never an amount, a rate or a line's text. Only a draft's row and lines are written
  * after it is made; the SQL itself refuses to change a version that is no longer a draft.
  */

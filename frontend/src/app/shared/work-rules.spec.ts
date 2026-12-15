@@ -8,7 +8,7 @@ import {
   type WorkRulesHours,
 } from './work-rules';
 
-// BC41, ADR 0054: the ticket's synthetic company records "Mon–Fri, 06:00–19:00, 4–9 h a day,
+// BC41, ADR 0063: the ticket's synthetic company records "Mon–Fri, 06:00–19:00, 4–9 h a day,
 // 40/45 h a week" (Work Rules Act, art. 6, § 1, 1°, as replaced by the Act of 18 May 2026).
 const monday = '2026-12-07';
 const hours: WorkRulesFramework = {

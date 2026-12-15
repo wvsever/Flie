@@ -1,5 +1,5 @@
 /**
- * The hours the company's work rules state, from a date (BC41, ADR 0054). Administrators add and
+ * The hours the company's work rules state, from a date (BC41, ADR 0063). Administrators add and
  * remove dated values, each change with an audit event; supervisors read them for the
  * working-time notes they review. The browser checks planned shifts against them and shows notes;
  * nothing reads them to refuse a shift, a publication or a time record.

@@ -11,7 +11,7 @@ export interface LoadedReadyCheck {
   readonly check: ReadyCheck;
   readonly plan: ReadyCheckAnswer['plan'];
   readonly unpublished: boolean;
-  /** The planned workers' engagements with their welcome (BC44, ADR 0056). */
+  /** The planned workers' engagements with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
   /** Everyone planned that day, by id and name, in planning order. */
   readonly planned: readonly { readonly id: string; readonly name: string }[];

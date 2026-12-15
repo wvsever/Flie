@@ -1,5 +1,5 @@
 /**
- * Invoices and credit notes to customers, first slice (B3, ADR 0059). Pure functions, no I/O.
+ * Invoices and credit notes to customers, first slice (B3, ADR 0068). Pure functions, no I/O.
  *
  * Money is a whole number of cents and a quantity a whole number of thousandths, so no floating
  * point enters an amount. One rounding rule everywhere: a product or share is computed exactly

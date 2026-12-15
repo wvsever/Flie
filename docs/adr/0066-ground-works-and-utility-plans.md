@@ -1,6 +1,6 @@
-# ADR 0057 — Ground works and utility plans, first slice: records only
+# ADR 0066 — Ground works and utility plans, first slice: records only
 
-Status: accepted by the agent on 7 December 2026 for a first slice of ticket [BC27](../belgian-construction-plan.md#ticket-bc27) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-ef9c8105-bb9b-4a86-9da3-3bbdef1bc6d5](../decisions-details.md#d-ef9c8105-bb9b-4a86-9da3-3bbdef1bc6d5). Migration `0092_ground_works.sql`.
+Status: accepted by the agent on 7 December 2026 for a first slice of ticket [BC27](../belgian-construction-plan.md#ticket-bc27) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-ef9c8105-bb9b-4a86-9da3-3bbdef1bc6d5](../decisions-details.md#d-ef9c8105-bb9b-4a86-9da3-3bbdef1bc6d5). Migration `0093_ground_works.sql`.
 
 ## Context
 

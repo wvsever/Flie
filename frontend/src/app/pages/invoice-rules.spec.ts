@@ -19,7 +19,7 @@ import {
   unclaimedCents,
 } from './invoice-rules';
 
-// B3, ADR 0059: the browser works out the same figures as the server, with the same rule.
+// B3, ADR 0068: the browser works out the same figures as the server, with the same rule.
 describe('invoice rules', () => {
   it('rounds halves away from zero, exactly as the server does', () => {
     for (let numerator = -1500; numerator <= 1500; numerator += 1) {

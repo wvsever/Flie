@@ -1,12 +1,12 @@
-# ADR 0059 — Invoices to customers: progress claims, credit notes and gap-free numbers
+# ADR 0068 — Invoices to customers: progress claims, credit notes and gap-free numbers
 
-Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B3](../commercial-and-hosting-options.md#ticket-b3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed, nothing is sent and no Peppol service is used. Migration `0094_invoices.sql`.
+Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B3](../commercial-and-hosting-options.md#ticket-b3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed, nothing is sent and no Peppol service is used. Migration `0095_invoices.sql`.
 
 ## Context
 
 B3 asks for fixed-price, time-and-materials and progress invoices that link what Flie already holds: approved weeks ([T3](../implementation-plan.md#ticket-t3)), the materials ledger ([ADR 0026](0026-materials-ledger.md)), accepted and signed work orders ([ADR 0027](0027-customer-signatures.md)) and the contract value of a project ([ADR 0025](0025-compliance-engine.md)). Its acceptance asks for two progress claims and a correcting credit, each approved quantity billed once, and no duplicate number on a retry.
 
-Quotations ([B1](../commercial-and-hosting-options.md#ticket-b1), ADR 0058, migration 0093) are being built on another branch and are not merged. Peppol and the choice between Peppol and a PDF for business customers belong to [B4](../commercial-and-hosting-options.md#ticket-b4) and stay the owner's ([D-3a9722da](../decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b)). Art. 5 of royal decree no. 1 is read and recorded there; Flie does not yet state it as a rule.
+Quotations ([B1](../commercial-and-hosting-options.md#ticket-b1), ADR 0067, migration 0094) are being built on another branch and are not merged. Peppol and the choice between Peppol and a PDF for business customers belong to [B4](../commercial-and-hosting-options.md#ticket-b4) and stay the owner's ([D-3a9722da](../decisions-details.md#d-3a9722da-0993-46f9-ab21-ba75ac04c46b)). Art. 5 of royal decree no. 1 is read and recorded there; Flie does not yet state it as a rule.
 
 None of the owner's exceptions applies: no deployment, paid service, real filing, credentials, sign-in or session change, and no legal rule turned into a block. The new records name customers, and labour lines point at a worker's approved week; both are covered by the existing export, retention and erasure rules below, without a new kind of personal-data processing.
 

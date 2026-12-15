@@ -1,5 +1,5 @@
 /**
- * Itemised quotations (B1, ADR 0058). Administrators prepare a quotation for a project as
+ * Itemised quotations (B1, ADR 0067). Administrators prepare a quotation for a project as
  * numbered versions of lines, send a version for review, and record the customer's acceptance or
  * refusal. Supervisors and workers read nothing (403): a quotation holds the company's cost rates
  * and margins. The browser works out totals for display; the server recomputes every line and

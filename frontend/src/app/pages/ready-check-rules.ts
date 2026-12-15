@@ -47,7 +47,7 @@ export type ReadyCode =
   | 'permit-ended'
   // An own worker planned on a site outside Belgium with no Belgian A1 that day (BC28, ADR 0048).
   | 'a1-abroad'
-  // A new engagement with no welcome recorded (BC44, ADR 0056); for an agency engagement, its
+  // A new engagement with no welcome recorded (BC44, ADR 0065); for an agency engagement, its
   // workstation sheet not recorded, and health surveillance recorded as unknown.
   | 'welcome-missing'
   | 'sheet-missing'
@@ -109,7 +109,7 @@ export type ReadyDocument = Pick<
 };
 
 /**
- * A planned worker's engagement that day with its welcome (BC44, ADR 0056). `sheet` is an agency
+ * A planned worker's engagement that day with its welcome (BC44, ADR 0065). `sheet` is an agency
  * engagement's workstation sheet, read by administrators only: absent for a supervisor.
  */
 export interface ReadyWelcome {
@@ -136,7 +136,7 @@ export interface ReadyWelcome {
 
 /**
  * An engagement that started at most this many days before the checked day is new, so its
- * worker is a newcomer to welcome (the agent's choice, ADR 0056; whether a worker returning after
+ * worker is a newcomer to welcome (the agent's choice, ADR 0065; whether a worker returning after
  * a long gap is a beginner is not decided). Older engagements raise nothing.
  */
 export const NEW_ENGAGEMENT_DAYS = 30;
@@ -159,7 +159,7 @@ export interface ReadyCheckAnswer {
   readonly permits: readonly SitePermit[];
   /** The planned workers' safety records (kind and days only) and the planned sites' requirements. */
   readonly safety: ReadySafety;
-  /** The planned workers' engagements that day with their welcome (BC44, ADR 0056). */
+  /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
   readonly welcome?: readonly ReadyWelcome[];
 }
 
@@ -384,7 +384,7 @@ function safetyItems(
 }
 
 /**
- * A newcomer without a welcome recorded (BC44, ADR 0056): one gap, advice only. For an agency
+ * A newcomer without a welcome recorded (BC44, ADR 0065): one gap, advice only. For an agency
  * engagement read by an administrator, the workstation sheet not recorded is a gap too, and
  * health surveillance recorded as unknown stays an open question. Nothing is held.
  */

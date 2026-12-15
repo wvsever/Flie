@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC44, ADR 0056: a newcomer planned today shows "welcome not recorded" on the ready-to-start
+// BC44, ADR 0065: a newcomer planned today shows "welcome not recorded" on the ready-to-start
 // check; the administrator picks the accompanying colleague and ticks the statement, and the
 // line clears with a printable dated statement. Advice only: the plan is unchanged.
 

@@ -11,7 +11,7 @@ import type { Installation, Situation } from '../../domain/ground-works';
 import type { PhotoType } from '../../domain/photos';
 
 /*
- * Ground works and utility plans (BC27, ADR 0057). Every audit event is written under the work
+ * Ground works and utility plans (BC27, ADR 0066). Every audit event is written under the work
  * order (resource type 'work-order'), so it goes with the order under work-order retention.
  * Names are read from users, never copied, so erasure holds.
  */

@@ -155,7 +155,7 @@ const BILLED_ON = (kind: string, key: string): string => `(
 const ORDER_PROJECT = `(SELECT s.project_id FROM worksites s WHERE s.id = o.worksite_id)`;
 
 /**
- * Invoices and credit notes (B3, ADR 0059). Every change writes an audit event in the same batch
+ * Invoices and credit notes (B3, ADR 0068). Every change writes an audit event in the same batch
  * with the kind, state, version and number only: no customer, amount, description or worker.
  */
 export class D1InvoiceStore implements InvoiceStore {

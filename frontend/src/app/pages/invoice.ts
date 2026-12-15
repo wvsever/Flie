@@ -65,7 +65,7 @@ const text = (form: FormData, name: string): string => {
 };
 
 /**
- * One invoice or credit note (B3, ADR 0059). A draft takes lines from what the project offers to
+ * One invoice or credit note (B3, ADR 0068). A draft takes lines from what the project offers to
  * bill (approved weeks, material, accepted orders, a share of the contract value) or as typed;
  * the page shows the totals it works out, and the server recomputes them when it issues the
  * invoice with the next number. Print uses the browser's print dialog; the CSV is for the

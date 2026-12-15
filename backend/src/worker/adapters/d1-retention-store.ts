@@ -214,7 +214,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT ${WORKER_HAS_OLD('a.worker_id')} AND NOT ${SITE_HAS_OLD('a.worksite_id')}
      LIMIT ?3)`,
   },
-  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056) go with
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065) go with
   // their engagement, just before it.
   ...['welcome_records', 'workstation_sheets'].map((table) => ({
     sql: `DELETE FROM ${table} WHERE engagement_id IN (
@@ -454,7 +454,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- passed and the nightly run deleted it (ADR 0045).
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
-       -- An invoice names it (B3, ADR 0059); Flie deletes no invoice, so the project stays.
+       -- An invoice names it (B3, ADR 0068); Flie deletes no invoice, so the project stays.
        AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
@@ -954,7 +954,7 @@ export class D1RetentionStore implements RetentionStore {
         `SELECT w.id,
            (SELECT json_group_array(k.object_key) FROM (
               SELECT p.object_key FROM work_order_photos p WHERE p.work_order_id = w.id
-              -- Photos of ground findings (BC27, ADR 0057) go with the order they belong to.
+              -- Photos of ground findings (BC27, ADR 0066) go with the order they belong to.
               UNION ALL SELECT q.object_key FROM ground_finding_photos q
                 JOIN ground_findings f ON f.id = q.finding_id WHERE f.work_order_id = w.id) k) AS keys,
            EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
@@ -1032,7 +1032,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
-      // Ground works and utility plans (BC27, ADR 0057): the office's record and the findings,
+      // Ground works and utility plans (BC27, ADR 0066): the office's record and the findings,
       // with their photos and history; their audit events are the order's, deleted above.
       bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
       bind(

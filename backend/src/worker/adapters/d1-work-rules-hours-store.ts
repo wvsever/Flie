@@ -33,7 +33,7 @@ const toValue = (r: Row): WorkRulesHours => ({
 });
 
 /**
- * The hours the company's work rules state, from a date (BC41, ADR 0054). Each change is written
+ * The hours the company's work rules state, from a date (BC41, ADR 0063). Each change is written
  * with its audit event in one batch; the audit names the start date and whether hours are stated,
  * never where the work rules are kept.
  */

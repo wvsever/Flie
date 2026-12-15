@@ -1,6 +1,6 @@
 import type { Routes } from '@angular/router';
 
-/** Invoices and credit notes to customers (B3, ADR 0059), loaded together on first use. */
+/** Invoices and credit notes to customers (B3, ADR 0068), loaded together on first use. */
 export default [
   {
     path: '',

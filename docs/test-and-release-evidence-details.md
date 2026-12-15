@@ -2173,7 +2173,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Working hours from the work rules in planning (BC41, first slice)**
 
-**Results, 7 December 2026** — [ADR 0054](adr/0054-work-rules-hours-in-planning.md), accepted by the agent, migration `0089`. Local only, synthetic values, nothing sent anywhere.
+**Results, 7 December 2026** — [ADR 0063](adr/0063-work-rules-hours-in-planning.md), accepted by the agent, migration `0091`. Local only, synthetic values, nothing sent anywhere.
 
 - **Domain:** `backend/test/domain/work-rules-hours.test.ts` (5 tests): the ticket's framework read, absent minutes read as none stated, absent or null hours read as "none stated from this date", each malformed field named (days, window format and order, minutes range, a maximum below its minimum or normal value, reference), replays compared field by field, weekdays stored as a mask.
 - **API:** `backend/test/worker/work-rules-hours-api.test.ts` (4 tests): a framework and a later "none stated" listed by date, a replay answers 200, a reused id `409 mutation-reused`, a second value on one date `409 date-taken`, malformed values `422` with the field, each add and remove audited with the date and whether hours are stated, never the reference, the remove event written before the delete; supervisors read but get 403 on add and remove, workers 403 on read and add, strangers 401.
@@ -2238,13 +2238,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Ground works and utility plans**
 
-**Gate** — BC27 ([ADR 0057](adr/0057-ground-works-and-utility-plans.md), accepted by the agent on 7 December 2026)
+**Gate** — BC27 ([ADR 0066](adr/0066-ground-works-and-utility-plans.md), accepted by the agent on 7 December 2026)
 
 **Required evidence** — The office's record per work order saved only by administrators against a version, audited without the reference; findings recorded by the assigned worker or the site's supervisor, offline through the outbox with photos, with a replay creating no duplicate; whom the office told recorded by administrators and supervisors; other workers and other sites refused with 404; export, erasure, storage budget and retention covering the new records; no rule, nothing blocked, no KLIP service called.
 
 **Owner** — Engineering
 
-**Results: first slice, 7 December 2026** — Local only, synthetic data, migration 0092. Linux container, Node 22.
+**Results: first slice, 7 December 2026** — Local only, synthetic data, migration 0093. Linux container, Node 22.
 
 - **Rules:** `backend/test/domain/ground-works.test.ts`, 27 tests: the record trimmed, empty fields as not recorded, a reference too long or on two lines, impossible and future days and a receipt before the request refused; a finding's kind and situation from fixed lists, a distance only for one found elsewhere, in whole centimetres up to 10,000, a note up to 1,000 characters without control characters; whom the office told up to 200 characters, at an instant at most five minutes ahead.
 - **API:** `backend/test/worker/ground-works-api.test.ts`, 10 tests: the record saved, resent without a change, 409 on a stale version and 422 with the field named; a supervisor and the assigned worker 403 on the record; a supervisor of another site and a worker not assigned 404, no session 401; a finding replayed returns 200 with the stored one, different content under the same id 409 `mutation-reused`, an inactive worker 404; the report replayed, reused with other content 409, a stale version 409 and a future time 422, a worker 403; photo access, the storage budget counting finding photos, the person's export with `groundFindingsRecorded`, `groundFindingReports` and `groundFindingPhotos`; everything deleted with the order under work-order retention. `backend/test/worker/privacy-api.test.ts` lists the three new export sections.
@@ -2258,13 +2258,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Welcome record and workstation sheet (BC44, first slice)**
 
-**Gate** — Ticket [BC44](belgian-construction-plan.md#ticket-bc44), accepted by the owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); [ADR 0056](adr/0056-welcome-record.md), accepted by the agent on 7 December 2026
+**Gate** — Ticket [BC44](belgian-construction-plan.md#ticket-bc44), accepted by the owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); [ADR 0065](adr/0065-welcome-record.md), accepted by the agent on 7 December 2026
 
 **Required evidence** — A newcomer's engagement that started in the last 30 days shows "welcome not recorded" on the ready-to-start check; the office or the supervisor of a site where the newcomer is planned in the published plan records the accompanying colleague, the day and the tick, and the line clears with a printable dated statement under the organiser's name. Workers, another site's supervisor, an unpublished shift and an unknown engagement are refused; a replay returns the record; a reused id, a second welcome and a stale version are refused. An agency engagement takes a sheet number with health surveillance unknown and stores nothing else; supervisors never read the sheet. The audit holds no colleague, day, number or answer. Export, erasure and retention cover both tables. The plan publishes with or without a welcome.
 
 **Owner** — Engineering
 
-**Results: first slice, 7 December 2026** — Migration `0091_welcome_records.sql`; [ADR 0056](adr/0056-welcome-record.md). Local only, synthetic data. Linux container, Node 22.
+**Results: first slice, 7 December 2026** — Migration `0092_welcome_records.sql`; [ADR 0065](adr/0065-welcome-record.md). Local only, synthetic data. Linux container, Node 22.
 
 - **Domain:** `backend/test/domain/welcome.test.ts`, 7 tests: the colleague and the day read; the tick required; a day in the future or more than 31 days back refused, an impossible date refused; a sheet number trimmed, health surveillance unknown by default, a date optional, a long number, a bad date and any other answer refused.
 - **API:** `backend/test/worker/welcome-api.test.ts`, 10 tests: the demo supervisor records a welcome under their own name for a newcomer planned at their site in the published plan, a replay answers 200, a reused id `mutation-reused`, a second welcome `welcome-exists`, the audit holds neither colleague, newcomer nor day; a worker 403, no session 401, an unpublished shift, another site's supervisor, an agency engagement outside the scope and an unknown engagement 404; the colleague the newcomer, unknown or outside the supervisor's scope 422, a future day 422, no tick 422, an inactive colleague `colleague-inactive`; withdrawing against the version (403, `stale-version`, then 404 once gone); the sheet stored with its number and `unknown` and nothing else, a replay 200, an older version `stale-version`, a change audited without number or answer; supervisors and workers 403, an own-company engagement `not-an-agency`, the yard's supervisor reads the agency worker's welcome but never the sheet; the newcomer's, the colleague's and the organiser's exports; erasure deletes both; the ended-record run deletes both with the engagement. `privacy-api.test.ts` lists the four new export sections.
@@ -2279,13 +2279,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Itemised quotations**
 
-**Gate** — B1 first slice, [ADR 0058](adr/0058-itemised-quotations.md), accepted by the agent on 7 December 2026
+**Gate** — B1 first slice, [ADR 0067](adr/0067-itemised-quotations.md), accepted by the agent on 7 December 2026
 
 **Required evidence** — An amendment preserves the accepted version; supervisors and workers cannot read cost rates or margins; the rounding is recomputed by the server and tested from line to total, with half-cent cases and many lines; only drafts change; stale versions and replays are handled; the company's own tax codes, no rate shipped.
 
 **Owner** — Engineering
 
-**Results: first slice, 7 December 2026** — Migration `0093_quotations.sql`. Local only, synthetic data. Linux container shared with five other agents, Node 22, on top of `b284197`.
+**Results: first slice, 7 December 2026** — Migration `0094_quotations.sql`. Local only, synthetic data. Linux container shared with five other agents, Node 22, on top of `b284197`.
 
 - **Rounding:** `backend/test/domain/quotations.test.ts`, 14 tests: half-cent lines (0.5 cent → 1, 1.5 → 2, 0.499 → 0, 2.333 h × €45 → €104.99), agreement with an exact BigInt reference for every quantity from 0.001 to 3 against 14 prices and for every base up to €50 against 7 rates, tax once per code on the sum of rounded lines (three half-cent lines: net 3, tax 1, where per-line tax would give 0), two codes kept apart, 50 random versions of 200 lines against the reference sum, cost and margin only when every line has a cost, the largest amounts exact, line validation with the field named, tax-code reading, the allowed moves and the budget version. `frontend/src/app/shared/quotations.spec.ts`, 5 tests, the same examples in the browser.
 - **API:** `backend/test/worker/quotations-api.test.ts`, 10 tests: the server ignores amounts and tax fields sent and recomputes each line and the totals; acceptance freezes the version, stores its totals and makes it the budget, a save or move after it is 409; an amendment copies lines under new ids with `sourceLineId` and the accepted version stays equal field by field through the amendment's save, a reused line id (409 `mutation-reused`) and the amendment's acceptance; one open version at a time (409 `version-open`), an empty draft cannot be sent; a stale save and a stale move are 409 `stale-version` and a stale save leaves the lines as they were; a replayed creation, amendment, tax code and move answer the stored record; a code's rate cannot change and an archived code stays on its lines but not on new ones; unknown or archived project; supervisors and workers get 403 on every route with no cost, margin or line text in the body, anonymous 401; audit events carry no amount, rate or text.
@@ -2299,13 +2299,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Invoices: progress claims, credit notes and gap-free numbers**
 
-**Gate** — B3, first slice ([ADR 0059](adr/0059-invoices.md), accepted by the agent on 7 December 2026)
+**Gate** — B3, first slice ([ADR 0068](adr/0068-invoices.md), accepted by the agent on 7 December 2026)
 
 **Required evidence** — Two progress claims and a correcting credit note; each approved minute, material booking, accepted work order and percent of the contract billed at most once, enforced on the server and released only by an issued credit note; a gap-free number given once on a retry and on a concurrent issue; one rounding rule tested exhaustively in the browser and on the server; administrators only, with workers, supervisors and signed-out requests refused; replayed and reused mutations; export, retention and erasure where a line points at a worker.
 
 **Owner** — Engineering
 
-**Results: first slice, 7 December 2026** — Local only, synthetic data, migration 0094. Linux container, Node 22, on a shared machine.
+**Results: first slice, 7 December 2026** — Local only, synthetic data, migration 0095. Linux container, Node 22, on a shared machine.
 
 - **Rules:** `backend/test/domain/invoices.test.ts`, 15 tests: halves away from zero for every numerator from −2000 to 2000 over eight denominators; line nets, tax once per label and rate, credits that net to zero, shares, hours from minutes, numbers, due dates and the input readers. `frontend/src/app/pages/invoice-rules.spec.ts`, 9 tests: the same rule from −1500 to 1500, totals per group, amounts typed as people type them, CSV with neutralised formulas, advice that never blocks, and what is left to bill.
 - **API:** `backend/test/worker/invoices-api.test.ts`, 7 tests: the acceptance scenario (a 30% claim with 600 approved minutes and a booking, net €36,949.88, tax €7,759.47, gross €44,709.35, numbered `-0001`, the retry returning the same number; a second claim refused when it bills the booking again or passes the hours or the contract value, then two concurrent issues giving one number `-0002`; a credit note numbered `C…-0001` that releases the hours, which are billed again; a discarded draft leaving no gap, so the next number is `-0003`); workers and supervisors get 404 on eleven invoice, tax-code, settings and billable routes with nothing changed, and a signed-out request 401; `backend/test/worker/customer-boundary.test.ts`, which walks every route in the route table, shows a customer session gets what an anonymous request gets on the new routes; replays and `mutation-reused`; issued invoices unchangeable; another project's booking or order and unknown ids 404; concurrent claims on one booking; the billable listing; issuing without seller details refused. Audit events carry no customer or amount.

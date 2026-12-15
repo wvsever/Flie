@@ -15,7 +15,7 @@ import {
   UNIT_AMOUNT_MAX_CENTS,
 } from '../../src/domain/quotations';
 
-// B1, ADR 0058: one rounding rule, line then totals, in whole cents and thousandths.
+// B1, ADR 0067: one rounding rule, line then totals, in whole cents and thousandths.
 
 /** An independent reference: exact decimal arithmetic on strings, rounded half up. */
 function reference(a: number, b: number, d: number): number {

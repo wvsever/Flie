@@ -25,7 +25,7 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 const MAX_REFERENCE = 160;
 
 /**
- * The hours the company's work rules state, from a date, for administrators (BC41, ADR 0054):
+ * The hours the company's work rules state, from a date, for administrators (BC41, ADR 0063):
  * the days, a daily window, minimum and maximum daily hours, and normal and maximum weekly hours
  * (Work Rules Act, art. 6, § 1, 1°, as replaced by the Act of 18 May 2026). One optional form; the
  * Plan page checks planned shifts against it and the normal week words the working-time notes.

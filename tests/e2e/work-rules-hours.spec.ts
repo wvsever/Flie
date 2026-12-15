@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// BC41, ADR 0054: the hours the work rules state, under Settings, and the notes they give on the
+// BC41, ADR 0063: the hours the work rules state, under Settings, and the notes they give on the
 // Plan page. Both projects may share one database, so each records its own start date in this
 // week and removes it again; removing it takes the section off the plan.
 function thisWeek(project: string): string {

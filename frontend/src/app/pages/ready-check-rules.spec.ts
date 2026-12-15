@@ -510,7 +510,7 @@ describe('readyCheck for sites outside Belgium', () => {
   });
 });
 
-describe('the welcome of a new worker (BC44, ADR 0056)', () => {
+describe('the welcome of a new worker (BC44, ADR 0065)', () => {
   const entry = (over: Partial<ReadyWelcome> = {}): ReadyWelcome => ({
     workerId: 'w1',
     engagementId: 'g-w1',

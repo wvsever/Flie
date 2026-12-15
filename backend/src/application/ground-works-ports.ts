@@ -2,7 +2,7 @@ import type { LocalDate } from '../domain/dates';
 import type { Installation, Situation } from '../domain/ground-works';
 import type { PhotoType } from '../domain/photos';
 
-/** The office's ground-works record of one work order (BC27, ADR 0057). */
+/** The office's ground-works record of one work order (BC27, ADR 0066). */
 export interface GroundWorks {
   readonly workOrderId: string;
   readonly flagged: boolean;

@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC27 ground works and utility plans, first slice (ADR 0057): records only, no rule. Scope
+// BC27 ground works and utility plans, first slice (ADR 0066): records only, no rule. Scope
 // follows the work order: administrators, the site's supervisor today and the order's assignee
 // see the record and the findings; everyone else gets 404. Only administrators type the office's
 // record; administrators and the site's supervisor record whom the office told.

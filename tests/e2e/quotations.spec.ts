@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-// B1, ADR 0058: an administrator prepares an itemised quotation, sends it for review, records the
+// B1, ADR 0067: an administrator prepares an itemised quotation, sends it for review, records the
 // customer's acceptance, which freezes it as the project budget, and amends it into a new draft
 // that leaves the accepted version as it was. Workers never reach quotations or their costs.
 

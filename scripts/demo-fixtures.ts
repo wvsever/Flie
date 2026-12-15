@@ -208,7 +208,7 @@ export interface DemoText {
    */
   readonly upcomingWorker: string;
   /**
-   * New workers to welcome (BC44, ADR 0056): one of the company's own who starts today and an
+   * New workers to welcome (BC44, ADR 0065): one of the company's own who starts today and an
    * agency worker who starts today, with an invented workstation sheet number. Outside the name
    * lists above.
    */
@@ -347,7 +347,7 @@ export interface DemoText {
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
-   * An itemised quotation for the house renovation (B1, ADR 0058): its title, the company's own
+   * An itemised quotation for the house renovation (B1, ADR 0067): its title, the company's own
    * tax code labels (the rates are the demo company's own entries, not law) and the lines'
    * descriptions. Invented.
    */
@@ -823,7 +823,7 @@ export const SNAGS: Record<
 };
 
 /**
- * Ground works at the Bruges house (BC27, ADR 0057): a drain trench to the street, the office's
+ * Ground works at the Bruges house (BC27, ADR 0066): a drain trench to the street, the office's
  * plan request reference, the worker's notes on two cables and pipes, and the organisation the
  * office told. Invented: the reference has no real KLIP format and the network is fictitious.
  */
@@ -894,7 +894,7 @@ export const DIARY_NOTES: Record<
 };
 
 /**
- * Invoices to the house's homeowner (B3, ADR 0059): the company's own seller details and tax
+ * Invoices to the house's homeowner (B3, ADR 0068): the company's own seller details and tax
  * codes, typed as an office would, and the wording of its lines. Invented: an example address,
  * a placeholder VAT number and bank account, and tax codes that are the demo company's entries,
  * not a statement of Belgian VAT law.

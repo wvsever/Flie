@@ -13,7 +13,7 @@ const PNG = Buffer.from(
 
 test.describe.configure({ mode: 'serial' });
 
-// BC27 ground works and utility plans, first slice (ADR 0057): records only, no rule.
+// BC27 ground works and utility plans, first slice (ADR 0066): records only, no rule.
 test('a worker records an unexpected water pipe offline with a photo; the office records whom it told', async ({
   browser,
 }) => {

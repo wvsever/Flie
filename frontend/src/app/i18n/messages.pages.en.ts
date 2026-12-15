@@ -2176,7 +2176,7 @@ export const pagesEn = {
   'crewMessages.send': 'Send to the crew',
   'crewMessages.sentNotice': 'Sent to {count} people.',
   'crewMessages.error.no-crew': 'Nobody else is assigned to this site that day.',
-  // Ground works and utility plans (BC27, ADR 0057).
+  // Ground works and utility plans (BC27, ADR 0066).
   'groundWorks.title': 'Ground works and utility plans',
   'groundWorks.back': 'Back',
   'groundWorks.offline':
@@ -3372,7 +3372,7 @@ export const pagesEn = {
   'diary.error.stale':
     'Someone changed this day’s note in the meantime. Open the day again to see it.',
   'diary.error.window': 'A note can only be written for today and the six days before.',
-  // Invoices to customers (B3, ADR 0059).
+  // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',

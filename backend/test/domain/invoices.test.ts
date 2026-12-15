@@ -17,7 +17,7 @@ import {
   withinLimit,
 } from '../../src/domain/invoices';
 
-// B3, ADR 0059: one rounding rule, to the nearest cent with halves away from zero, applied once
+// B3, ADR 0068: one rounding rule, to the nearest cent with halves away from zero, applied once
 // per line net, once per tax group and once per progress share.
 describe('invoice rounding', () => {
   it('rounds halves away from zero and everything else to the nearest whole number', () => {

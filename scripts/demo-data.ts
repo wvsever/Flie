@@ -1436,7 +1436,7 @@ async function jointCommittee(): Promise<void> {
 const workRulesSaturday = addDays(thisMonday, 12);
 
 /**
- * The work rules state a framework from 1 June 2026 (BC41, ADR 0054): Monday to Friday,
+ * The work rules state a framework from 1 June 2026 (BC41, ADR 0063): Monday to Friday,
  * 06:00–19:00, 4 to 9 hours a day, 40 normal and 45 at most a week. The plan then notes next
  * Saturday's shift; normal weekly hours of 40 leave the working-time notes as they were.
  */
@@ -1458,7 +1458,7 @@ async function workRulesHours(): Promise<void> {
 }
 
 /**
- * New workers to welcome (BC44, ADR 0056): one of the company's own starts today at the Mechelen
+ * New workers to welcome (BC44, ADR 0065): one of the company's own starts today at the Mechelen
  * flats, and an agency worker starts today at the Leuven school, both planned on each working day
  * of the fortnight before the plan is published. Their welcome is not recorded, so the
  * ready-to-start check shows "welcome not recorded" for the office and for each site's supervisor,
@@ -2116,7 +2116,7 @@ async function lendingChain(): Promise<number> {
 }
 
 /**
- * An itemised quotation for the house renovation (B1, ADR 0058): the company's own two tax codes
+ * An itemised quotation for the house renovation (B1, ADR 0067): the company's own two tax codes
  * (the demo company's entries, not rates Flie ships), version 1 with labour, materials, machine
  * hours and a lump sum, sent and accepted, so it is the project budget; then an amendment in
  * draft that adds a wall to tile with no cost estimate yet, so the margin shows unknown while the
@@ -2541,7 +2541,7 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
 }
 
 /**
- * Invoices to the house's homeowner (B3, ADR 0059): the company's seller details and two tax
+ * Invoices to the house's homeowner (B3, ADR 0068): the company's seller details and two tax
  * codes of its own, two progress claims on the contract value with approved hours and a skip,
  * the second claim corrected by a credit note, and a third claim left as a draft. Numbers are
  * given once and in order; nothing is sent anywhere. Returns the numbers given.
@@ -3207,7 +3207,7 @@ async function snags(): Promise<number> {
 }
 
 /**
- * Ground works at the Bruges house (BC27, ADR 0057): a drain trench for a worker who is at the
+ * Ground works at the Bruges house (BC27, ADR 0066): a drain trench for a worker who is at the
  * house, marked by the office as mechanical ground works with an invented plan request reference,
  * the day it was requested and the day the plans arrived. The worker recorded two findings: a
  * water pipe 40 cm from where the plans showed it, which the office reported to an invented
@@ -3437,7 +3437,7 @@ const DATE_COLUMNS = new Set([
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
-  // Ground works and utility plans (BC27, ADR 0057): the office's request and receipt days.
+  // Ground works and utility plans (BC27, ADR 0066): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
@@ -3450,7 +3450,7 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'audit_events.metadata': 'audit',
   // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
   'audit_events.resource_id': 'week-suffix',
-  // An invoice line billing approved hours names the week the same way (B3, ADR 0059).
+  // An invoice line billing approved hours names the week the same way (B3, ADR 0068).
   'invoice_lines.source_key': 'week-suffix',
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */

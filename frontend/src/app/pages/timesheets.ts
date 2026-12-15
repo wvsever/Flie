@@ -470,7 +470,7 @@ export class Timesheets implements OnInit {
     void this.load();
     // The company's arrangements word the summary (a 9-hour day, the normal week); read once,
     // and without them the summary counts against the Act alone.
-    // The work rules' normal weekly hours count as the company's normal week (BC41, ADR 0054).
+    // The work rules' normal weekly hours count as the company's normal week (BC41, ADR 0063).
     void arrangementsWithWorkRules(this.api)
       .then((arrangements) => {
         this.arrangements.set(arrangements);

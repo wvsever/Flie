@@ -35,7 +35,7 @@ interface ChangeRow {
 }
 
 const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name,
-  -- Ground works and utility plans (BC27, ADR 0057): the office's mark and open findings.
+  -- Ground works and utility plans (BC27, ADR 0066): the office's mark and open findings.
   EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1) AS ground_works,
   (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.told_at IS NULL) AS ground_findings_open
   FROM work_orders o

@@ -69,7 +69,7 @@ Accepted by the project owner on 6 December 2026 under [D-a7dc4e58-4870-44b3-b4a
 
 ## Amendment: a new worker's welcome and the workstation sheet (7 December 2026)
 
-Accepted by the agent on 7 December 2026 with [ADR 0056](0056-welcome-record.md) for BC44, within the ticket the owner accepted. A welcome record and an agency engagement's workstation sheet belong to one engagement and have no period of their own: the ended-record batch deletes them just before it deletes their ended engagement under the ended-record period. When the batch deletes a former worker who accompanied a newcomer, the welcome loses that link and keeps its day. With no ended-record period set, nothing is deleted, as for engagements. Their audit events go once the record is gone, like other records'.
+Accepted by the agent on 7 December 2026 with [ADR 0065](0065-welcome-record.md) for BC44, within the ticket the owner accepted. A welcome record and an agency engagement's workstation sheet belong to one engagement and have no period of their own: the ended-record batch deletes them just before it deletes their ended engagement under the ended-record period. When the batch deletes a former worker who accompanied a newcomer, the welcome loses that link and keeps its day. With no ended-record period set, nothing is deleted, as for engagements. Their audit events go once the record is gone, like other records'.
 
 ## Proposed amendment: the periods read in the law, shown next to each setting (5 December 2026)
 

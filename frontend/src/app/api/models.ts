@@ -470,7 +470,7 @@ export interface WorkOrder {
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
-  /** Marked as mechanical ground works by the office (BC27, ADR 0057). */
+  /** Marked as mechanical ground works by the office (BC27, ADR 0066). */
   readonly groundWorks?: boolean;
   /** Findings of unexpected cables or pipes nobody is recorded as told about yet. */
   readonly groundFindingsOpen?: number;
@@ -1339,7 +1339,7 @@ export interface ReceivedCrewMessage {
   readonly confirmedLanguage: string | null;
 }
 
-/** Invoices and credit notes to customers (B3, ADR 0059). Money in cents, quantities in thousandths. */
+/** Invoices and credit notes to customers (B3, ADR 0068). Money in cents, quantities in thousandths. */
 export type InvoiceKind = 'invoice' | 'credit-note';
 export type InvoiceState = 'draft' | 'issued';
 export type InvoiceLineKind = 'labour' | 'material' | 'fixed' | 'progress' | 'other' | 'credit';

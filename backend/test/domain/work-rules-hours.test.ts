@@ -6,7 +6,7 @@ import {
   sameWorkRulesHours,
 } from '../../src/domain/work-rules-hours';
 
-// BC41, ADR 0054: the hours the company's work rules state, from a date. Synthetic values: the
+// BC41, ADR 0063: the hours the company's work rules state, from a date. Synthetic values: the
 // ticket's "Mon–Fri, 06:00–19:00, 4–9 h a day, 40/45 h a week".
 const ID = '0b7d2c4e-5f61-4a83-9b2c-3d4e5f60718a';
 const hours = {

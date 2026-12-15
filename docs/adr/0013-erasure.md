@@ -34,4 +34,4 @@ Customers (BC18) are not people in this sense: they are erased separately, once 
 
 ## Note: a new worker's welcome and the workstation sheet (7 December 2026)
 
-With [ADR 0056](0056-welcome-record.md) (BC44): erasing a worker deletes the welcome records and workstation sheets of their engagements. A welcome where they were the accompanying colleague or the organiser stays and names them by the neutral label. All four are in the person's data export.
+With [ADR 0065](0065-welcome-record.md) (BC44): erasing a worker deletes the welcome records and workstation sheets of their engagements. A welcome where they were the accompanying colleague or the organiser stays and names them by the neutral label. All four are in the person's data export.

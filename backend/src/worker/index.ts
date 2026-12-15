@@ -962,7 +962,7 @@ const SITE_HANDLERS = {
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
   },
-  // Ground works and utility plans (BC27, ADR 0057): records only, no rule.
+  // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
   'workOrder.groundWorks.get': siteRead(
     (c) => groundWorks.readGroundWorksPage(c.sites, c.actor, id(c)),
     (value) => value,
@@ -1508,7 +1508,7 @@ const SITE_PERMIT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056). */
+/** A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065). */
 function welcomeDeps(c: Context): welcome.WelcomeDeps {
   return { ...c.sites, welcome: new D1WelcomeStore(c.env.DB) };
 }
@@ -1530,7 +1530,7 @@ const WELCOME_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Itemised quotations and tax codes (B1, ADR 0058); administrators only. */
+/** Itemised quotations and tax codes (B1, ADR 0067); administrators only. */
 function quotationDeps(c: Context): quotations.QuotationDeps {
   return {
     quotations: new D1QuotationStore(c.env.DB),
@@ -1719,7 +1719,7 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** The hours the company's work rules state, from a date (BC41, ADR 0054). */
+/** The hours the company's work rules state, from a date (BC41, ADR 0063). */
 function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
   return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
 }

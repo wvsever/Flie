@@ -1,4 +1,4 @@
-# ADR 0058 — Itemised quotations, versions and the project budget
+# ADR 0067 — Itemised quotations, versions and the project budget
 
 Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B1](../commercial-and-hosting-options.md#ticket-b1) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-95bf27ec-6d38-47f7-8251-9e29a63142f1](../decisions-details.md#d-95bf27ec-6d38-47f7-8251-9e29a63142f1).
 
@@ -53,6 +53,6 @@ An accepted version is read with `GET /api/v1/quotations/{id}`: `budgetRevisionI
 
 ## Consequences
 
-Migration `0093_quotations.sql` adds four tables (tax codes, quotations, versions, lines). An administrator has **Quotations** under **More**, with each project's quotations and budget, a form to start one and the tax codes, and a page per quotation with its versions, a line editor for the draft, live totals with cost and margin, the moves, and a printable customer copy. Worker screens are unchanged. The first download is unchanged at 299.07 kB; both pages are lazily loaded administrator routes and their words are in the page catalogues.
+Migration `0094_quotations.sql` adds four tables (tax codes, quotations, versions, lines). An administrator has **Quotations** under **More**, with each project's quotations and budget, a form to start one and the tax codes, and a page per quotation with its versions, a line editor for the draft, live totals with cost and margin, the moves, and a printable customer copy. Worker screens are unchanged. The first download is unchanged at 299.07 kB; both pages are lazily loaded administrator routes and their words are in the page catalogues.
 
 Not in this slice: discounts and negative lines, VAT treatment and statements (BC10), contract checks (BC24), a customer's signature or acceptance in the customer area, sending by e-mail, a supervisor's view without costs, deleting or retaining quotations by period, comparing with actual costs (B2) and invoicing (B3).

@@ -5,7 +5,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// BC44, ADR 0056: a new worker's welcome, recorded by an administrator or a supervisor of a site
+// BC44, ADR 0065: a new worker's welcome, recorded by an administrator or a supervisor of a site
 // where the newcomer is planned in the published plan, and an agency worker's workstation sheet,
 // recorded by an administrator. Audited without the content; in the person's export; gone with
 // the person on erasure and with the engagement under retention.

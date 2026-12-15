@@ -26,7 +26,7 @@ const MATERIAL_UNITS = new Set([
 ]);
 
 /**
- * The invoice as a document (B3, ADR 0059): what the page shows and what Print puts on paper or
+ * The invoice as a document (B3, ADR 0068): what the page shows and what Print puts on paper or
  * in a PDF through the browser's own print dialog. A draft says it is a draft and has no number.
  * Nothing here says the invoice meets a legal requirement or was sent.
  */

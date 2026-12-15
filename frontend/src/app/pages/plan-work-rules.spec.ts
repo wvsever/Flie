@@ -5,7 +5,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { settle } from '../testing/settle';
 import { PlanWorkRules } from './plan-work-rules';
 
-// BC41, ADR 0054: notes on the plan from the hours the work rules state. The ticket's synthetic
+// BC41, ADR 0063: notes on the plan from the hours the work rules state. The ticket's synthetic
 // company records "Mon–Fri, 06:00–19:00, 4–9 h a day, 40/45 h a week".
 const stated = {
   id: '66666666-6666-4666-8666-666666666666',

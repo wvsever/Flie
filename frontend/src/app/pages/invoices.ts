@@ -22,7 +22,7 @@ const text = (form: FormData, name: string): string => {
 };
 
 /**
- * Invoices and credit notes to customers (B3, ADR 0059), for administrators: the list, a new
+ * Invoices and credit notes to customers (B3, ADR 0068), for administrators: the list, a new
  * draft for a project, the seller details printed on invoices and the company's own tax codes.
  * Flie ships no tax rate and no legal mention, and sends nothing to anyone.
  */

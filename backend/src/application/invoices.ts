@@ -1,5 +1,5 @@
 /**
- * Invoices and credit notes to customers (B3, ADR 0059), for administrators only; anyone else
+ * Invoices and credit notes to customers (B3, ADR 0068), for administrators only; anyone else
  * gets 404 and learns nothing, not even that the feature exists. The browser lays out, totals
  * and exports for the person; the server keeps what must be trusted: it recomputes every net
  * and total, bills each source once, gives a number once when an invoice is issued, checks

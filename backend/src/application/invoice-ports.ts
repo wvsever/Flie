@@ -1,5 +1,5 @@
 /**
- * Persistence for invoices and credit notes (B3, ADR 0059). The store keeps what must be trusted:
+ * Persistence for invoices and credit notes (B3, ADR 0068). The store keeps what must be trusted:
  * once-only billing of each source, the gap-free number given once when an invoice is issued,
  * versions, and an audit event for every change, without amounts or customer details.
  */

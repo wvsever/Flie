@@ -177,7 +177,7 @@ const SECTIONS: readonly {
           FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
-    // Unexpected cables or pipes the person recorded on site (BC27, ADR 0057).
+    // Unexpected cables or pipes the person recorded on site (BC27, ADR 0066).
     name: 'groundFindingsRecorded',
     by: 'user',
     sql: `SELECT f.id, f.work_order_id AS workOrderId, s.label AS worksite, f.installation, f.situation,
@@ -321,7 +321,7 @@ const SECTIONS: readonly {
           WHERE l.worker_id = ?1 ORDER BY l.week_start, l.created_at`,
   },
   {
-    // Invoices to customers (B3, ADR 0059): the approved minutes of this person's weeks that an
+    // Invoices to customers (B3, ADR 0068): the approved minutes of this person's weeks that an
     // invoice line bills, the invoice's number and state, and whether a credit note released it.
     name: 'invoicedTime',
     by: 'worker',
@@ -354,7 +354,7 @@ const SECTIONS: readonly {
           WHERE n.worker_id = ?1 ORDER BY n.starts_on`,
   },
   {
-    // Their welcome as a new worker (BC44, ADR 0056): the day, the colleague and the organiser.
+    // Their welcome as a new worker (BC44, ADR 0065): the day, the colleague and the organiser.
     name: 'welcomeRecords',
     by: 'worker',
     sql: `SELECT r.id, e.starts_on AS engagementStartsOn, r.welcomed_on AS welcomedOn,
@@ -715,14 +715,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       snagPhotos,
-      // Photos of ground findings they took (BC27, ADR 0057); the findings stay under the label.
+      // Photos of ground findings they took (BC27, ADR 0066); the findings stay under the label.
       findingPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.
       this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
-      // Their welcome and workstation sheets (BC44, ADR 0056) go with them. A welcome where they
+      // Their welcome and workstation sheets (BC44, ADR 0065) go with them. A welcome where they
       // accompanied or organised stays, naming them by the label.
       this.db
         .prepare(

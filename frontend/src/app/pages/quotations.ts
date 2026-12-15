@@ -35,7 +35,7 @@ interface ProjectGroup {
 }
 
 /**
- * Itemised quotations, for administrators (B1, ADR 0058): each project's quotations with the
+ * Itemised quotations, for administrators (B1, ADR 0067): each project's quotations with the
  * latest version and the project budget from the accepted versions, a form to start one, and
  * the company's own tax codes. The server checks every change; this page arranges and adds up.
  */

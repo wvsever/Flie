@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// B1, ADR 0058: itemised quotations. Administrators only; the server recomputes every amount,
+// B1, ADR 0067: itemised quotations. Administrators only; the server recomputes every amount,
 // changes only drafts, freezes an accepted version as the budget and never mutates it again.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const ARCHIVED_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a02';

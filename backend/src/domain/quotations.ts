@@ -1,5 +1,5 @@
 /**
- * Itemised quotations (B1, ADR 0058). A quotation for a project is a series of numbered
+ * Itemised quotations (B1, ADR 0067). A quotation for a project is a series of numbered
  * versions; each version holds lines of labour, material, machine hours or anything else, with a
  * quantity, a unit, a price per unit, the company's own cost per unit and a tax code. Only a draft
  * changes; an accepted version is frozen and is the quotation's part of the project budget, and an
