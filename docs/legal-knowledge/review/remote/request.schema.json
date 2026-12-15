@@ -105,6 +105,46 @@
       "if": {
         "properties": {
           "operation": {
+            "const": "source.dependencies"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              }
+            },
+            "required": ["sourceIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
             "const": "remediation.plan"
           }
         }
