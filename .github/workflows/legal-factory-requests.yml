@@ -13,8 +13,10 @@
 # - read-only: validation, bundles, sources, queue views and metrics. One run per request branch at a time, branches in
 #   parallel, so a session's validation never waits behind another session's publication. Only the pushed branch is
 #   answered; responses are write-once, so a race with another run stores one answer.
-# - serialized: claims, submissions and publication. One run at a time over all request branches, as before; on a push
-#   it first counts unanswered state-changing requests and skips its setup when there are none.
+# - serialized: claims, submissions and publication. One run at a time over all request branches, as before.
+# The branch-local read-only worker classifies unanswered requests in its own checkout and only sets up the
+# evidence tools when read-only work exists. Pending workers coalesce per branch; the newest worker scans the tip.
+# Failed or incomplete classification falls back to read-only work and the serialized sweep.
 # The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
@@ -30,27 +32,38 @@ permissions:
   contents: read
 
 jobs:
-  read-only:
-    name: Answer read-only legal factory requests
+  route:
+    name: Classify and answer read-only legal factory requests
     if: github.event_name == 'push' && github.event.deleted != true
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     concurrency:
-      # One read-only run per request branch; GitHub keeps one pending run per group, and every run answers all of the
-      # branch's unanswered read-only requests, so a replaced pending run loses nothing.
+      # Preserve the existing read-only group during rollout. A replaced pending worker loses no requests:
+      # each worker scans the current branch tip, not just files in the push event.
       group: legal-factory-read-only-${{ github.ref }}
       cancel-in-progress: false
     permissions:
-      contents: write # stores responses on legal-factory/responses; nothing else is pushed in this lane
+      contents: write # read-only operations write only their immutable responses, never the claims ledger
+    outputs:
+      serialized: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.serialized || 'unknown' }}
     steps:
       - name: Check out main, not the request branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0 # the branch check and validate.branch need merge bases; blob-less to keep the clone small
+          fetch-depth: 0 # request branch validation needs the merge base
           filter: blob:none
+      - name: Count unanswered requests of both lanes on the pushed branch
+        id: pending
+        # A failed classification must not silently skip work: missing outputs fall back to both lanes.
+        continue-on-error: true
+        env:
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH"
 
       - name: Ensure PDF text extractor is available
+        if: steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0'
         run: |
           # Without pdftotext every PDF-sourced evidence check fails; try the runner's package lists before updating.
           # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
@@ -59,6 +72,7 @@ jobs:
 
       - name: Restore evidence, extraction and context caches
         id: cache
+        if: steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # Content-addressed: pdftotext output by the hash of the extractor version, command line and PDF bytes;
@@ -74,6 +88,7 @@ jobs:
             legal-factory-
 
       - name: Answer read-only requests of the pushed branch
+        if: steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0'
         env:
           REQUEST_BRANCH: ${{ github.ref_name }}
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
@@ -82,12 +97,12 @@ jobs:
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
       # one full set per legal-index.py or Python version.
       - name: Drop cached extractions of other extraction code
-        if: success()
+        if: success() && (steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0')
         run: python3 scripts/legal-index.py --prune-extractions
 
       - name: Fingerprint the caches
         id: fingerprint
-        if: success()
+        if: success() && (steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0')
         run: |
           # Content hash of every cached file: an unchanged cache is not uploaded again.
           hash=$(find docs/legal-knowledge/review/.cache .cache/legal-context .cache/legal-index -type f -print0 2>/dev/null \
@@ -95,7 +110,7 @@ jobs:
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
 
       - name: Save the caches if their content changed
-        if: success() && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
+        if: success() && (steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0') && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -106,7 +121,12 @@ jobs:
 
   execute:
     name: Answer legal factory requests
-    if: github.event_name != 'push' || github.event.deleted != true
+    needs: route
+    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    if: >-
+      always() && !cancelled() &&
+      (github.event_name != 'push' || (github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     concurrency:
@@ -206,7 +226,11 @@ jobs:
     # publication branch. Start CI on each such branch head through workflow_dispatch, which the token may trigger.
     name: Start CI on publication branches
     needs: execute
-    if: always()
+    # A skipped/cancelled pending executor cannot have published anything. Recover partial failures and manual sweeps.
+    if: always() && !cancelled() && (needs.execute.result == 'success' || needs.execute.result == 'failure')
+    concurrency:
+      group: legal-factory-publication-ci
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

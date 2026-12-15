@@ -620,6 +620,8 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 **Progress:** 6 December 2026 ([reading](legal-analysis-2026-12-06.md), [legal sources](legal-sources.md)). "Nothing read" was out of date: the CLP Regulation (`eu-clp-regulation-1272-2008`) was read in part. A contractor that only uses a product is a downstream user (art. 2, point 19). The duties to classify, label and package fall on suppliers that place a substance or mixture on the market; a downstream user that itself places one on the market is a supplier (art. 2, point 26). The label is in the official language or languages of the member state where the product is placed on the market, unless that state decides otherwise (art. 17(2)). No duty to label containers decanted at work was found in CLP. Not read: REACH's rules on safety data sheets and Book VI of the Code of well-being at work. Status: research candidate; CLP read in part; no rule.
 
+**Additional primary sources:** `eu-clp-amending-regulation-2024-2865` and `eu-clp-application-dates-regulation-2025-2439` (Dutch Official Journal originals, 14 December 2026). Verify individual amended provisions and transitional dates before applying them; no new rule or approval.
+
 ## REG-1cc2f949-a294-424f-92f2-1da01744e317
 
 **Flanders: soil movement (grondverzet) (P1)**
