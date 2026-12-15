@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-736e249a788275ade0eead15",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-4a7d2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:27Z",
+  "completedAt": "2026-12-15T23:30:21Z",
+  "assigned": ["lk-a63b3653-cb2f-4e85-bcc5-c66b33cdef5e"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-a63b3653-cb2f-4e85-bcc5-c66b33cdef5e",
+      "inputSha256": "3d847c753383753b01ffdd208f14c809117e27de8baff2246e648005cdbbab5b",
+      "outputSha256": "1c4d8fd7e214938202c9f431f6f0d43535544f887293a468c487ce7ddf5d05ac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac",
+        "lk-c71244b4-84f3-418c-a0e9-118b689d62fa"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d2-fin-a f1] The record joins the zone bans of § 1, first subparagraph (anyone) with the pictogram signage duty of § 1, second subparagraph (operator). They sit in one paragraph and the signage only communicates the ban, and the actor field separates the two, so this is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Optionally move the pictogram duty to its own obligation record or mark it as an ancillary duty in a separate claim.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.17.3.3.14 § 1 (version from 1 June 2015): the first subparagraph bans impersonally ('is het verboden') smoking, entering with ignition sources, making fire, open-flame vaporisers and leaving combustible material in the zone; the second subparagraph is a passive signage rule ('wordt ... aangeduid') for the smoking and open-fire bans with regulatory pictograms on or near the tanks. Split into lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac (prohibition, first subparagraph, actor anyone in the zone) and lk-c71244b4-84f3-418c-a0e9-118b689d62fa (obligation, second subparagraph, addressee not named, operator stated only as a reading); each keeps the scope of art. 5.17.3.3.1, the 1 May 1999 existing-store rule with art. 5.17.3.3.17 and the zone reference to art. 5.17.3.3.3; the LPG zone open question stays with the ban record.",
+          "resolutionEvidence": [
+            "p-753a0f5c3cc660c4dd19e5b3",
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d2-fin-b f1] Art. 5.17.3.3.14 § 1 holds two rules with different actors: the first subparagraph bans anyone in the zone from smoking, entering with ignition sources, making fire and so on (impersonal); the second subparagraph obliges the operator to show the smoking and open-fire bans with regulatory pictograms on or near the tanks. The record's actor text itself names both actors and its kind (prohibition) does not fit the signage obligation. Under the protocol a distinct actor gets its own record; the signage duty is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Keep this record for the § 1, first subparagraph zone bans (actor: anyone in the zone) and remove the pictogram clause from title, actor and action; create an atomic obligation record for § 1, second subparagraph (operator shows the smoking and open-fire bans with regulatory pictograms on or near the tanks) with a SPLIT_FROM edge.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.17.3.3.14 § 1 (version from 1 June 2015): the first subparagraph bans impersonally ('is het verboden') smoking, entering with ignition sources, making fire, open-flame vaporisers and leaving combustible material in the zone; the second subparagraph is a passive signage rule ('wordt ... aangeduid') for the smoking and open-fire bans with regulatory pictograms on or near the tanks. Split into lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac (prohibition, first subparagraph, actor anyone in the zone) and lk-c71244b4-84f3-418c-a0e9-118b689d62fa (obligation, second subparagraph, addressee not named, operator stated only as a reading); each keeps the scope of art. 5.17.3.3.1, the 1 May 1999 existing-store rule with art. 5.17.3.3.17 and the zone reference to art. 5.17.3.3.3; the LPG zone open question stays with the ban record.",
+          "resolutionEvidence": [
+            "p-753a0f5c3cc660c4dd19e5b3",
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee5bea83819e35782dc601c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split per the final-review finding; successors lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac (digest e89e79f12396e1a0214d7acafc71de93f4da6cf04e3d85b3db8d1eb423aa3360) and lk-c71244b4-84f3-418c-a0e9-118b689d62fa (digest a54cfbfa374cb57bc40584425a5bb76a8d7377769543780eb7031b07f06615c8). No other record has a typed relationship to the original; only the earlier SPLIT original lk-9db3e2db-4232-487c-a2da-6b2cab3605d1 lists it in lifecycle.successorIds."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 130
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}
