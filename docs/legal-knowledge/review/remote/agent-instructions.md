@@ -12,7 +12,7 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
 
 **Sending a request.**
 1. Once per session, create the branch `legal-factory/requests/<sessionId>` from `main`.
-2. For each request, create a new file `factory-requests/<requestId>.json` on that branch. `requestId` is `fr-` followed by a new lowercase UUID v4. Change no other file on the branch: a branch that does is refused.
+2. For each request, create a new file `factory-requests/<requestId>.json` on that branch. `requestId` is `fr-` followed by a new lowercase UUID v4. Change no other file on the branch: a branch that does is refused. Batch independent requests in one atomic Git commit when the connector supports it; prefer multi-record operations over one request per proposition. Do not batch a request that needs a preceding response or fence before you have it. After a Factory workflow upgrade, merge/rebase main into your request branch once, preserving existing request files and IDs.
 3. The file:
    ```json
    {
@@ -26,7 +26,7 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
      "actor": { "family": "GPT-6.2" }
    }
    ```
-4. Wait about one to three minutes, then read `responses/<requestId>.json` on the branch `legal-factory/responses`. If it is not there yet, wait and read again. Do not send the same request again: a `requestId` is answered once, and an interrupted run is retried by the workflow.
+4. Read `responses/<requestId>.json` on the branch `legal-factory/responses` after allowing for the Actions queue. If absent, poll with increasing intervals (for example 30, 60, 120 seconds, capped at five minutes), or return to other legal reading. Do not resend, create a replacement ID, push a wake-up commit or manually dispatch CI just because a workflow is queued, pending or cancelled: the next branch worker or scheduled sweep recovers unanswered requests. Inspect a persistent failure or expired claim instead.
 5. Check `status` (`OK`, `INVALID`, `NOT_FOUND`, `CONFLICT`, `STALE`, `FAILED`, `ERROR`) and `errors`. Read listed files under `responses/<requestId>/` on the same branch.
 
 **Reviewing a package (REVIEWER).**
@@ -49,7 +49,7 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
 - `validate.history`: `branch` or `pullRequest` (the guard of required CI), or `propositions` for corrections you have not committed anywhere.
 Every answer carries `binding` (main commit, executor commit, subject commit or input hash, validator fingerprint, source registry digest and every record's digest) and `bindingSha256`. Rely on an answer only while its binding still matches what you are about to submit. These checks complement required CI on the pull request; they never replace it.
 
-**Publishing.** `publish.prepare` with `submissionRequestIds` builds the branch `legal-factory/publish/<requestId>` from the latest main and runs guard, result, graph, navigation-index and evidence checks. If they pass, open a pull request from that branch to `main` with the title and body in the response, or ask the owner to open it. If main moved and the pull request is out of date, send `publish.sync`. Never push to `main` or to a publication branch yourself.
+**Publishing.** `publish.prepare` with `submissionRequestIds` builds the branch `legal-factory/publish/<requestId>` from the latest main and runs guard, result, graph, navigation-index and evidence checks. If they pass, open a pull request from that branch to `main` with the title and body in the response, or ask the owner to open it. Label the pull request `queue:ready`; never merge it yourself. The [merge queue](../../../merge-queue.md) files `publish.sync` itself when the publication falls behind main and blocks the PR with the Factory's code if the sync is refused (stale digests or conflicts need a new improvement and independent review). You may still send `publish.sync` yourself. Never push to `main` or to a publication branch yourself.
 
 **When something goes wrong.**
 - `STALE`: a record changed since you read it. Re-read the current revision; never submit findings for an old digest as if they were current.

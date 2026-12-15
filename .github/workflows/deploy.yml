@@ -50,7 +50,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Write the deployment configuration
         run: node scripts/render-wrangler-config.ts staging
@@ -99,7 +99,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Check Cloudflare demo quota budget
         id: budget
@@ -150,7 +150,7 @@ jobs:
           DEMO_RELEASE_SHA: ${{ github.sha }}
       - name: Install Chromium for live demo tests
         if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
-        run: npx playwright install --with-deps --only-shell chromium
+        run: bash .github/scripts/install-chromium.sh --only-shell
       - name: Test hosted demo as each persona
         if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
         run: npx playwright test -c playwright.live.config.ts
@@ -182,7 +182,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Write the deployment configuration
         run: node scripts/render-wrangler-config.ts production

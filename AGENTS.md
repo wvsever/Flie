@@ -20,7 +20,11 @@ Build a genuinely usable, free/open-source workforce management application for 
 
 Follow [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and its [implementation contract](docs/legal-knowledge/review/quality-dimensions.md). Quality before quantity: preserve the LR5 stabilization queue, original evidence and independent final-digest review gates. Distinguish legal correctness, context, evidence, legal force, applicability and industry/product relevance. A correct claim outside construction is not an incorrect claim. Until the new contract is implemented, preserve legacy REJECTED decisions and do not fabricate new status fields or bypass existing gates. Review agents may classify rejected records as a planned research task; no automatic approval or expansion into future sectors. Sessions without a checkout validate propositions, batches and branches with the read-only `validate.*` requests of the [remote factory interface](docs/legal-knowledge/review/remote-execution.md); their answers are bound to a commit and digests and complement required CI, never replace it.
 
+For remote Factory sessions, batch independent requests in one commit, use multi-record operations, preserve request IDs across workflow cancellations and poll existing responses with backoff. Synchronize request branches once after a Factory workflow upgrade; never use repeated pushes as a wake-up. See the [remote agent instructions](docs/legal-knowledge/review/remote/agent-instructions.md).
+
 ## Workflow
+
+For pull requests, follow the [merge queue instructions](#merge-queue).
 1. Read README, STATUS, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.
 2. Pick one small roadmap slice, state assumptions and acceptance criteria. Record significant architecture changes in an ADR under docs/adr/. Accept your own ADR or amendment (status line "accepted by the agent on <date>"), build it and name it in your report. Leave it *proposed* and ask the owner before building only if it deploys to production, creates a paid service or spends money, sends a real government filing or payment, uses real credentials, changes sign-in, sessions, security or personal-data handling, turns a legal rule into a block, or reverses an owner's decision ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](docs/decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)).
 3. Implement end-to-end with synthetic data and tests; keep vendor adapters separate from domain logic.
@@ -29,6 +33,18 @@ Follow [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and its [imp
    - **Demo data:** extend `scripts/demo-data.ts` (with names and text in `scripts/demo-fixtures.ts`) so the demo company shows the feature in use, then regenerate the public demo's snapshot with `npm run demo:snapshot` and add the steps to try it to [the demo guide](docs/demo-guide.md). Only synthetic data; nothing that reaches a live government or provider service.
 4. Run formatters, lint, type checks, tests and applicable build commands. Report actual results and failures. Never invent test results.
 5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
+
+## Merge queue
+
+Agents never merge PRs themselves or use administrator bypass. The active [merge queue](docs/merge-queue.md) synchronizes branches, reruns CI and merges under the rulesets.
+
+- `queue:ready`: add as soon as the PR is complete and ready for integration, without waiting for CI; remove to withdraw. Not review approval. The queue handles pending or missing CI and requires successful CI on the exact head before merging.
+- `queue:priority`: add only for intentional priority work; cannot overtake the reserved head.
+- `queue:waiting`: worker-managed; wait for CI, approval or the reserved head.
+- `queue:stale`: worker-managed; behind main, synchronizing or waiting its turn. Do not synchronize manually.
+- `queue:blocked`: worker-managed; inspect the queue reason and fix the actual blocker.
+
+Do not set or clear worker-managed labels, repeatedly dispatch CI or poll the queue unnecessarily. Other authors' PRs still need owner approval; failed CI, conflicts, unresolved conversations and stale legal propositions prevent merging. The queue handles research branches and Factory `publish.sync`; if the Factory refuses a stale publication, use a new Factory improvement and independent review, never edit propositions to pass the history guard.
 
 ## Test expectations
 Unit tests for domain rules and state transitions; API integration tests for user status, RBAC, assigned-site and own-record boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test other workers' and unassigned sites' resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.

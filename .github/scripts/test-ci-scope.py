@@ -1,6 +1,9 @@
 """Regression tests for the conservative CI routing policy."""
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -34,6 +37,30 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify([
             "docs/legal-knowledge/review/review-result.schema.json"
         ]), "full")
+
+    def test_lr7_assessment_records(self):
+        # PR 374 ran all six browser shards for digest-bound assessment data.
+        assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        run = "docs/legal-knowledge/review/runs/lr7-c.jsonl"
+        self.assertEqual(scope.classify([assessment, run]), "legal")
+        self.assertEqual(scope.classify([assessment, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify([assessment, "scripts/legal-factory.py"]), "full")
+        for path in (
+            "docs/legal-knowledge/review/assessments/assessment.schema.json",
+            "docs/legal-knowledge/review/assessments/qa-invalid.json",
+            "docs/legal-knowledge/review/assessments/qa-" + "a" * 63 + ".json",
+        ):
+            self.assertEqual(scope.classify([path]), "full")
+        raw = b":100644 100644 abc def M\0" + assessment.encode() + b"\0"
+        sha = "c" * 40
+        env = {"GITHUB_REF": "refs/heads/legal-factory/publish/fr-x", "GITHUB_SHA": sha}
+        with patch.object(scope, "git", side_effect=[sha.encode(), b"a" * 40, b"a" * 40, raw]):
+            self.assertEqual(scope.dispatch_mode(env), "legal")
+        event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
+        with patch.object(scope, "git", side_effect=[b"base head\n", raw]):
+            self.assertEqual(scope.pr_mode(event), "legal")
+        with patch.object(scope, "git", side_effect=[sha.encode(), b"", raw]):
+            self.assertEqual(scope.push_mode({"before": "a" * 40, "after": sha}), "legal")
 
     def test_push_scope(self):
         base, head = "a" * 40, "b" * 40
@@ -78,6 +105,81 @@ class ScopeTests(unittest.TestCase):
                 self.assertEqual(scope.pr_mode(event), expected)
         with patch.object(scope, "git", return_value=b"unexpected head\n"):
             self.assertEqual(scope.pr_mode(event), "full")
+
+
+    def test_publication_268_is_legal(self):
+        # Regression: PR 268 (legal-factory/publish/fr-8c4513bb-...) changed only these files, yet its dispatched
+        # CI run 49164526632 ran the full application suite and failed installing Chromium.
+        self.assertEqual(scope.classify([
+            "docs/legal-knowledge/propositions/lk-9d3139a2-6af2-41df-b9e0-57b037c4f972.json",
+            "docs/legal-knowledge/propositions/lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b.json",
+            "docs/legal-knowledge/propositions/lk-f8309631-9650-4389-a7f3-c58ea029d981.json",
+            "docs/legal-knowledge/review/results/lp-e2de6d1ef3f3f45c608f9caa-IMPROVEMENT-chatgpt-p1-011-20261212.json",
+        ]), "legal")
+
+    def test_dispatch_fails_closed(self):
+        sha = "c" * 40
+        env = {"GITHUB_REF": "refs/heads/legal-factory/publish/fr-x", "GITHUB_SHA": sha}
+        for changed in ({"GITHUB_REF": "refs/heads/main"}, {"GITHUB_REF": "refs/tags/v1"},
+                        {"CI_FULL": "true"}, {"GITHUB_SHA": "not-a-sha"}):
+            with patch.object(scope, "git", side_effect=AssertionError("git must not run")):
+                self.assertEqual(scope.dispatch_mode(dict(env, **changed)), "full")
+        # The checked-out head is not the dispatched commit.
+        with patch.object(scope, "git", return_value=b"d" * 40 + b"\n"):
+            self.assertEqual(scope.dispatch_mode(env), "full")
+        raw = b":100644 100644 abc def M\0docs/legal-knowledge/review/runs/lr5.jsonl\0"
+        with patch.object(scope, "git", side_effect=[sha.encode(), b"m" * 40, b"b" * 40 + b"\n", raw]) as git:
+            self.assertEqual(scope.dispatch_mode(env), "legal")
+        self.assertEqual(git.call_args_list[-1].args, ("diff", "--raw", "-z", "--no-renames", "b" * 40, "HEAD"))
+
+
+class DispatchAgainstRealGit(unittest.TestCase):
+    """A dispatched run on a publication branch is compared with its merge base with origin/main."""
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.dir.name, text=True).strip()
+
+    def commit(self, path, text):
+        file = Path(self.dir.name, path)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, encoding="utf-8")
+        self.git("add", path)
+        self.git("commit", "-q", "-m", path)
+        return self.git("rev-parse", "HEAD")
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "ci@example.invalid")
+        self.git("config", "user.name", "CI")
+        self.commit("frontend/app.ts", "one")
+        self.cwd = os.getcwd()
+        os.chdir(self.dir.name)
+
+    def tearDown(self):
+        os.chdir(self.cwd)
+        self.dir.cleanup()
+
+    def dispatch(self, branch="legal-factory/publish/fr-x"):
+        return scope.dispatch_mode({"GITHUB_REF": f"refs/heads/{branch}", "GITHUB_SHA": self.git("rev-parse", "HEAD")})
+
+    def test_publication_behind_main_classifies_its_own_changes(self):
+        self.git("checkout", "-q", "-b", "legal-factory/publish/fr-x")
+        self.commit("docs/legal-knowledge/review/runs/lr5.jsonl", "{}\n")
+        self.git("checkout", "-q", "main")
+        # Main moved on with application code after the branch was cut: that change is main's, not the branch's.
+        self.commit("frontend/app.ts", "two")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("checkout", "-q", "legal-factory/publish/fr-x")
+        self.assertEqual(self.dispatch(), "legal")
+        self.commit("backend/src/index.ts", "x")
+        self.assertEqual(self.dispatch(), "full")
+
+    def test_missing_main_fails(self):
+        self.git("checkout", "-q", "-b", "feature")
+        self.commit("docs/example.md", "x")
+        with self.assertRaises(subprocess.SubprocessError):
+            self.dispatch("feature")
 
 
 if __name__ == "__main__":

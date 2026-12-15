@@ -5,6 +5,7 @@ import collections
 import concurrent.futures
 import dataclasses
 import functools
+import gzip
 import hashlib
 import html
 import json
@@ -16,6 +17,7 @@ import sys
 import threading
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -138,6 +140,14 @@ def codex_text_dates(blocks):
 CACHE = ROOT / ".cache/legal-index"
 
 
+def touch(path):
+    """Mark a cache entry as used, so CI can drop the entries a full pass no longer reads."""
+    try:
+        os.utime(path)
+    except OSError:
+        pass
+
+
 @functools.cache
 def pdftotext_version():
     """Version banner of the pdftotext on PATH; poppler and xpdf lay out text differently."""
@@ -150,7 +160,9 @@ def pdf_text(path, raw):
     key = sha(pdftotext_version() + b"\0pdftotext -layout -enc UTF-8\0" + raw)
     cached = CACHE / (key + ".txt")
     try:
-        return cached.read_bytes()
+        out = cached.read_bytes()
+        touch(cached)
+        return out
     except OSError:
         pass
     out = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
@@ -519,6 +531,51 @@ def manifest(root=ROOT):
     return sorted(data, key=lambda x: x["id"])
 
 
+@functools.cache
+def extractor_digest():
+    """Identifies the extraction code: this file and the Python version, whose html.parser it uses."""
+    return sha(pathlib.Path(__file__).read_bytes() + b"\0" + sys.version.encode())
+
+
+def cached_extract(path, raw, digest):
+    """extract(path, raw), cached under CACHE by the extraction code, the file type, the content's SHA-256 and, for
+    a PDF, the pdftotext version, so an entry can only stand for the same extraction. A failed extraction is not
+    cached; an unreadable entry is recomputed and rewritten atomically."""
+    ext = path.suffix.lower()
+    key = sha("\0".join([extractor_digest(), ext, digest]).encode()
+              + (b"\0" + pdftotext_version() if ext == ".pdf" else b""))
+    cached = CACHE / f"extract-{extractor_digest()[:16]}-{key}.json.gz"
+    try:
+        rows, notes = json.loads(gzip.decompress(cached.read_bytes()))
+        blocks = [Block(*row) for row in rows]
+        touch(cached)
+        return blocks, notes
+    except (OSError, ValueError, TypeError, EOFError, zlib.error):
+        pass
+    blocks, notes = extract(path, raw)
+    try:  # a failed write only costs the next run an extraction; it never fails this one
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = cached.with_name(f"{cached.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        rows = [dataclasses.astuple(block) for block in blocks]
+        tmp.write_bytes(gzip.compress(json.dumps([rows, notes], ensure_ascii=False).encode(), 6))
+        os.replace(tmp, cached)
+    except (OSError, ValueError):  # ValueError covers UnicodeEncodeError, e.g. a lone surrogate in a JSON source
+        pass
+    return blocks, notes
+
+
+def prune_extractions(cache=None):
+    """Delete cached extractions made by other extraction code (another legal-index.py or Python version), so a
+    cache that is restored and saved again does not keep one full set per extractor version. Returns the count."""
+    keep = f"extract-{extractor_digest()[:16]}-"
+    removed = 0
+    for entry in pathlib.Path(cache or CACHE).glob("extract-*"):
+        if not entry.name.startswith(keep):
+            entry.unlink(missing_ok=True)
+            removed += 1
+    return removed
+
+
 def load_source(root, source):
     file = source.get("file")
     if not file:
@@ -527,10 +584,11 @@ def load_source(root, source):
         return [], ["No archived copy; consult the registry and recheck date."], "NO_COPY"
     path = root / "legal-sources" / file
     raw = path.read_bytes()
-    if sha(raw) != source.get("sha256"):
+    digest = sha(raw)
+    if digest != source.get("sha256"):
         raise ValueError("source hash differs: " + source["id"])
     try:
-        blocks, notes = extract(path, raw)
+        blocks, notes = cached_extract(path, raw, digest)
     except (ValueError, KeyError, TypeError, ET.ParseError, zipfile.BadZipFile,
             subprocess.SubprocessError, UnicodeError) as error:
         return [], ["Extraction failed (" + type(error).__name__ + "); open original and review manually."], "MANUAL_REVIEW"
@@ -711,9 +769,14 @@ def main():
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--search")
     modes.add_argument("--passage")
+    modes.add_argument("--prune-extractions", action="store_true",
+                       help="delete cached extractions made by other extraction code")
     parser.add_argument("--source")
     parser.add_argument("--limit", type=int, default=30)
     args = parser.parse_args()
+    if args.prune_extractions:
+        print(f"removed {prune_extractions()} cached extraction(s) of other extraction code")
+        return 0
     if args.passage is not None:
         if not args.source:
             parser.error("--passage requires --source")

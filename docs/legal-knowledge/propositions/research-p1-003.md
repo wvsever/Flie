@@ -10,16 +10,16 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 
 | Package ID | Status | Propositions | Distinct cited assigned passages | Assigned passages |
 |---|---|---:|---:|---:|
-| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 21 | 20 | 20 |
-| `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 5 | 5 | 5 |
+| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 24 | 20 | 20 |
+| `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 6 | 5 | 5 |
 | `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 25 | 20 | 20 |
 | `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 25 | 20 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 20 | 20 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 17 | 17 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 18 | 18 | 20 |
-| `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 20 | 20 | 20 |
-| `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 21 | 20 | 20 |
-| `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 22 | 20 | 20 |
+| `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 21 | 20 | 20 |
+| `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 23 | 20 | 20 |
+| `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 27 | 20 | 20 |
 
 ## Proposed records
 
@@ -222,7 +222,7 @@ PR #97 merged after applicable CI passed. This follow-up adds 18 unreviewed rese
 
 ## CLP environmental hazards, supplementary labelling and precautionary statements — stage 9
 
-PR #106 merged after applicable CI passed. This follow-up adds 40 unreviewed research records. Total proposed records: 194; distinct assigned passages cited: 180 of 185. Ninth and tenth package coverage: 20 of 20, 20 of 20. The five uncited fragmented diagrams in packages 6 and 7 remain outstanding for original-diagram and specialist review. Passage coverage is not exhaustive signal coverage. Construction-related cement, isocyanate, packaging and concrete delivery requirements must be checked against operative texts and application dates before implementation. All packages remain partial. New records await CI.
+PR #106 merged after applicable CI passed. This follow-up adds 40 unreviewed research records. Total proposed records: 194; distinct assigned passages cited: 180 of 185. Ninth and tenth package coverage: 20 of 20, 20 of 20. The five uncited fragmented diagrams in packages 6 and 7 remain outstanding for original-diagram and specialist review. Passage coverage is not exhaustive signal coverage. Construction-related cement, isocyanate, packaging and concrete delivery requirements must be checked against operative texts and application dates before implementation. All packages remain partial. New records passed legal-only CI in PR #116 before merge.
 
 - [CLP Annex I 3.9.4.1: repeated-exposure target organ label elements](lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000.json) — `p-6bc7e291cf9ca9767e659e84`
 - [CLP Annex I 3.10.1.3: aspiration hazard](lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001.json) — `p-6ddde2d322ae7d5e9a70d0ff`
@@ -264,3 +264,39 @@ PR #106 merged after applicable CI passed. This follow-up adds 40 unreviewed res
 - [CLP Annex IV Table 6.3: response statement structure](lk-e69b5b26-7c94-4d96-b9e5-4fd963ef5025.json) — `p-8059c4014a72371ac2c05d87`
 - [CLP Annex IV: P310 emergency advice source](lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026.json) — `p-7087a1f822f460abb6f42631`
 - [CLP Annex IV: P314 medical advice precaution](lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027.json) — `p-a0b3355eee7dfeec6b5a7846`
+
+## Targeted follow-up and explicit gap dispositions — stage 10
+
+PR #116 merged after applicable CI passed. This follow-up adds 12 unreviewed research records for previously cited passages, with emphasis on construction chemical warnings, supplier SDS access, substance transition dates and AI documentation. Total proposed records: 206; distinct assigned passages cited: 180 of 185. New records await CI.
+
+- [AI Act Annex IV point 1(b), (d) and (e): integration and deployment documentation](lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100.json) — `p-3f0e0d41ab3f9df350ba1d6f`
+- [AI Act Annex IV point 1(g) and (h): interface and instructions](lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101.json) — `p-3f0e0d41ab3f9df350ba1d6f`
+- [AI Act Annex IV point 2(a): development and third-party system provenance](lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102.json) — `p-3f0e0d41ab3f9df350ba1d6f`
+- [AI Act Annex XII point 1(d)–(f): GPAI technical integration information](lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103.json) — `p-74199e71b2caadf1a501b3ea`
+- [CLP Annex I 4.3.2.5: PBT and vPvB substance transition](lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104.json) — `p-6897d85eed5ceb3f05afce46`
+- [CLP Annex I 4.2 mixture table note: environmental endocrine disruptor SDS on request](lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105.json) — `p-38ebcd2024b08b45db52df28`
+- [CLP Annex I 3.6 mixture table note: category 2 carcinogen SDS on request](lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106.json) — `p-04ec103901acc37c9a57af63`
+- [CLP Annex II 2.2: cyanoacrylate adhesive supplementary label](lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107.json) — `p-ffc0f3590158c7e51d0f438d`
+- [CLP Annex II 2.5: epoxy supplementary warning](lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108.json) — `p-ffc0f3590158c7e51d0f438d`
+- [CLP Annex II 2.5: EUH205 epoxy warning wording](lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109.json) — `p-899ba0dd3f34f17e0d10ad56`
+- [CLP Annex II 2.8: sensitiser warning on otherwise non-sensitising mixture](lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a.json) — `p-899ba0dd3f34f17e0d10ad56`
+- [CLP Annex II 2.8: additional sensitiser names](lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b.json) — `p-899ba0dd3f34f17e0d10ad56`
+
+### Outstanding passage dispositions
+
+All 185 passage IDs are accounted for at triage level (180 cited, five explicitly deferred). The text archive contains extracted fragments rather than complete diagram geometry. These fragments cannot support standalone legal propositions without original-diagram context. No new classification decision trees or experimental procedures are derived.
+
+| Passage | Archived text lines | Context | Disposition |
+|---|---|---|---|
+| `p-85ec190a4ed9eb6bfb672011` | [3250–3288](../../../legal-sources/eu-clp-regulation-1272-2008.txt#L3250-L3288) | Annex I figure 2.2.1 | Deferred: fragmented diagram |
+| `p-325b2021f8614df776c9d2d8` | [3290–3327](../../../legal-sources/eu-clp-regulation-1272-2008.txt#L3290-L3327) | Annex I figure 2.2.1 continuation | Deferred: fragmented diagram |
+| `p-f21a9d19179ea3f962bc47a2` | [3972–4010](../../../legal-sources/eu-clp-regulation-1272-2008.txt#L3972-L4010) | Annex I section 2.8 diagram | Deferred: fragmented diagram |
+| `p-ef12c4e7bbed36a5c72d6f8a` | [4305–4343](../../../legal-sources/eu-clp-regulation-1272-2008.txt#L4305-L4343) | Annex I section 2.11 diagram | Deferred: fragmented diagram |
+| `p-71ff443ac773630b30a32dbc` | [4665–4703](../../../legal-sources/eu-clp-regulation-1272-2008.txt#L4665-L4703) | Annex I section 2.15 diagram | Deferred: fragmented diagram |
+
+### Review priorities
+
+- Resolve current effective dates and authentic amending acts for AI Act, CLP digital labelling and new hazard classes.
+- Check the construction-specific supplier obligations against REACH restrictions and Belgian workplace chemical-agent rules; distinguish product supplier from professional end user.
+- Review original diagrams with a qualified classification specialist; retain source navigation rather than unsupported rules.
+- Reconcile remaining lexical signals with the full source and record independent review decisions under the proposition protocol. Candidate-signal completion has not been measured. All ten packages remain PARTIAL; no proposition is approved or executable.
