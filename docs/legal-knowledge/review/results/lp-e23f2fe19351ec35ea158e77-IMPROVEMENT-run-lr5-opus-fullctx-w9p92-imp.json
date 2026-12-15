@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e23f2fe19351ec35ea158e77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p92-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "150d943b568e66327745d4fe4c67fa2c8877d8db",
+  "startedAt": "2026-12-12T02:10:59Z",
+  "completedAt": "2026-12-12T02:13:59Z",
+  "assigned": [
+    "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "inputSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+      "outputSha256": "b79aecd3c2c839bf2a55453f1987695ab254c88df473df1f5079e925a53a1081",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus run-lr5-opus-fullctx-w9p92-a f1] The record states without qualification that a posting employer owes the PC 124 travel, board and lodging allowances 'only' under art. 5 § 1, second subparagraph, of the Act of 5 March 2002. That limitation is a derogation 'In afwijking van het eerste lid' of § 1 only; art. 5 § 2 (after twelve months of actual posting, eighteen with a motivated notification) requires compliance with all generally binding CLA provisions except contract conclusion/termination procedures and supplementary pensions, without repeating the travel-allowance limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Limit action and title to work in the first twelve (or eighteen) months of the actual posting; add a long-term posting exception under art. 5 § 2 whose effect on the CLA allowances stays unknown; cite posting-act-2002 art. 5 §§ 1 and 2.",
+          "resolutionNote": "Confirmed against the archived Justel text of art. 5 (posting-act-2002, p-0dce7d590b38522112e11886): § 1, second subparagraph, begins 'In afwijking van het eerste lid' and § 2 applies the generally binding CLA provisions for work after twelve months (with the six-month extension after a motivated notification before the end of month 12), excepting only contract procedures and supplementary pensions. Title, action, a new condition and timing now limit the record to the first 12 (or 18) months; a long-term posting exception with an unknown effect on the PC 124 allowances and a negative scenario were added; Act quotes e6-e14 and DEPENDS_ON edges to lk-4aae1a0a (art. 5 § 1) and lk-735d44a9 (art. 5 § 2) were added; review set to null.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e14",
+            "p-0dce7d590b38522112e11886"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906": "90dee80c2c1de6261ede0c527f186ff226f9eb27ac10af0965fa48d8a4e84c9d",
+        "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a": "ecfdda10225855485d1d669ed5655b87f2e9afec362446e091dc66a48c3352e8"
+      },
+      "unreadSources": [
+        "pc124-cao-2014-06-12-board-lodging and pc124-cao-2014-06-12-travel-costs not re-read for this change"
+      ],
+      "notes": "Limited to the first 12 (18) months of actual posting; long-term posting exception added (art. 5 § 2), migrated to schema 1.2.0 for relationships; review set to null."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "outputSha256": "0d3627a19ee0bab3c68ab2bf8decd8228eda3715f732c21aa88d2630e02d28c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus run-lr5-opus-fullctx-w9p92-b f1] The record presents the 9.12% as due on the gross pay of all manual and temporary agency workers in the DmfA, with only the student-contract carve-out, and says later amendments were not searched. Art. 6 of the archived PC 124 flexi-jobs agreement of 15 October 2026 (202768/CO/124; in force 1 July 2026 to 30 June 2027; replacing that of 16 July 2026 with the same art. 6) states the sectoral subsistence-security contributions, including the fidelity and bad-weather stamp contributions, are not due for flexi-job workers. No generally binding royal decree is archived; binding effect is open question Q-e694eb3e row 9; sibling records lk-5a1c27b8 and lk-5c310816 carry this exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8"],
+          "proposedCorrection": "Add the flexi-job exception citing pc124-cao-2026-10-15-flexi-jobs arts. 1, 6, 8, 9 with binding status open (Q-e694eb3e row 9, default unknown), relate to lk-5a1c27b8 and correct the 'later amendments not searched' limitation.",
+          "resolutionNote": "Confirmed in the archived agreement (pc124-cao-2026-10-15-flexi-jobs art. 6, p-aa28c3572e19e38f7dad0588: 'inclusief de bijdragen voor getrouwheidszegels en weerverletzegels, niet verschuldigd'; art. 8 term, art. 9 replacement of the 16 July 2026 agreement whose art. 6 is the same, p-d0887930aeafcb8e61b6de9f). Added an exception with binding status unknown (Q-e694eb3e row 9, default unknown, pointing to the two readings in lk-5c310816), evidence e13-e21, a qualified title and a dated limitation correcting the earlier 'not searched' statement. No relationship edge added: none of the allowed types fits a sibling record restating the same contribution; the siblings are named in the exception and limitation.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-aa28c3572e19e38f7dad0588",
+            "p-43803c41e23c3814476710f5",
+            "p-e94e3231a2fd2049aec1685c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Flexi-job exception added with binding status unknown (Q-e694eb3e row 9); title qualified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

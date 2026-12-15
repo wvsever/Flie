@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e23f2fe19351ec35ea158e77",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p92-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:54Z",
+  "completedAt": "2026-12-12T02:05:49Z",
+  "assigned": [
+    "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+    "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+    "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+    "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+    "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+    "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+    "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+    "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-d942da52-c3f2-494c-b5a4-cb5241019c29"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "inputSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The record states without qualification that a posting employer owes the PC 124 travel, board and lodging allowances 'only' under art. 5 § 1, second subparagraph, of the Act of 5 March 2002 and never for travel from the home country. The archived Act (posting-act-2002, art. 5, as replaced by the Act of 12 June 2020, in force 30 July 2020) makes that limitation a derogation 'In afwijking van het eerste lid' of § 1 only. Art. 5 § 2 separately requires, for work performed after the effective posting exceeds twelve months (eighteen with a motivated notification under § 2, fourth and fifth subparagraphs), compliance with all generally binding CLA provisions except contract conclusion/termination procedures and supplementary pension contributions; it does not repeat the travel-allowance limitation. The FPS posting page (fod-waso-posting-working-conditions) describes § 2 the same way. A company relying on the record for a long-term posting would treat the allowances as limited when the binding text applies the CLA provisions without that restriction.",
+          "proposedCorrection": "Limit action and title to work performed during the first twelve months of the effective posting (or eighteen months after a timely motivated notification under art. 5 § 2). Add an exception: for work after that period, art. 5 § 2 of the Act of 5 March 2002 applies all generally binding PC 124 CLA provisions (except contract procedures and supplementary pensions) without the § 1, second subparagraph limitation; how the CLA's own travel and board/lodging conditions then apply to a posted worker is not settled by the sheet and stays unknown. Cite posting-act-2002 art. 5 §§ 1 and 2 as evidence, since the binding text is archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers posting manual workers to Belgian PC 124 sites, which Belgian main contractors encounter through chain liability; the scope of the rule needs the correction above.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 1 second subparagraph verified in the archived Act; record misses the long-term posting regime of art. 5 § 2."
+    },
+    {
+      "propositionId": "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+      "inputSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "explanation": "The second exception says the French text adds further obligations 'in a sentence that continues beyond the passage'. The deposited amending CLA 151099 (pc124-cao-2019-02-14-stamps, art. 2) and the next sheet passage p-8ae13b3f96f9d3f73b50f4b6 state it: the foreign employer remains bound by the general Belgian legal provisions guaranteeing a full guaranteed daily wage when a working day is interrupted by bad weather.",
+          "proposedCorrection": "Replace the 'continues beyond the passage' wording with the actual sentence (foreign employer remains bound by the general Belgian rules guaranteeing a full guaranteed day wage on bad-weather interruption), citing p-8ae13b3f96f9d3f73b50f4b6 or the deposited CLA 151099 art. 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting construction workers within PC 124 are within art. 1 § 2 of the stamps CLA as replaced by CLA 151099, verified in the deposited text.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; art. 1 § 2 as replaced by CLA 151099 matches the record."
+    },
+    {
+      "propositionId": "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+      "inputSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f1a3b53cef952a953d6d721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7392e5363e176679151c7bd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66c9dddfbcc0d09d85398a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns foreign employers posting PC 124 manual workers who invoke a comparable bonus; verified against art. 1 § 3 added by CLA 151099.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; art. 1 § 3 of the stamps CLA as added by CLA 151099 (in force 1 January 2019) matches."
+    },
+    {
+      "propositionId": "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+      "inputSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Arts. 7 and 8 of the worker-categories CLA of 12 June 2014 are rendered correctly. Art. 6 (category II), as amended by CLA of 20 January 2022 (pc124-cao-2022-01-20-worker-categories-amendment, in force 1 December 2021), also routes asbestos demolition/removal workers: pay raised to at least category IIA after the person certificate and two positive evaluations, then category III after two years; workers not enrolled in training within a year move automatically to IIA (sheet context p-e2e1a4df97b6e1e79fd13dcd). The record lists IIA membership as if exhaustive.",
+          "proposedCorrection": "Add a limitation that asbestos workers reach IIA and III through art. 6 as amended by CLA 20 January 2022 (covered elsewhere or not covered), so the IIA/III lists here are not exhaustive."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fe3b97ca0dd7a2b28417be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afe4c5e8938c34a84e75191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854acaa8eb7e66ad09e29083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb52ed739533b96a3b4e5b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73262305b26d2200fdbdbfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classification of PC 124 manual workers by any construction employer; wording verified against the deposited CLA of 12 June 2014 arts. 7 and 8.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; arts. 7-8 match; later amendments 2019, 2020 and 2022 do not change arts. 7-8."
+    },
+    {
+      "propositionId": "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+      "inputSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4483c7d8d619052c6b29d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8c3d24f71275b4942f1c09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public holidays and 20 legal holiday days apply to PC 124 employers and, as minimum conditions, to posting employers; the record is a dated reference to the 2023-2026 replacement decision.",
+        "blind": true
+      },
+      "notes": "Guidance reference; Assumption mislabel noted in record. Replacement days for 2027-2028 are in separate archived texts, outside this record."
+    },
+    {
+      "propositionId": "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+      "inputSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-060602cb8fcad148b6500333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35fa68168764e509ddb298c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46edb5fdbc618119ecec5899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 CLA of 10 May 1990 (25432) and CLA of 25 October 2001 (59961) on the petrochemical supplement (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Hourly supplement for PC 124 manual workers working inside operating petrochemical installations; the 10/2026 amount of EUR 0.806 also appears in the archived FPS minimum wage table for PC 124.",
+        "blind": true
+      },
+      "notes": "Underlying CLA 25432 and amendment 59961 are not archived; the record states the guidance limitation."
+    },
+    {
+      "propositionId": "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+      "inputSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b772c65195b9ece2fdfcf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0acba0b2675f2f3d92ec3fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b7a79fb6ceded0e8c9fe24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94d2bec4d8514b1d49e75857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99aa273b1a89e44f0c314ec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57489d508777f0bd7cf10da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1f19cd2e0497565a492c4a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd8cee00b6c142f32a77c5c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Travel cost contribution for PC 124 manual workers; the CLA of 5 February 2026 (198496) only adds winter-training trips to art. 1 and replaces art. 6 (bicycle), leaving art. 2 unchanged.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; travel CLA 156421 with amendments 181686 and 198496 checked."
+    },
+    {
+      "propositionId": "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+      "inputSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a80187879340e4f37f259bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0c15cf66661c4311f5db9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766ebb8aa0e562f021158495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83469488be2b25600f816b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b798d609ef5ad0706c7a016a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cab724112ff4b9f6383dffd9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers that posted PC 124 workers during the fidelity-stamp year of service; arts. 11, 13 and 14 of the deposited 2013 stamps CLA verified.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; 31 October deadline applies to fidelity stamps (art. 13, 1°); the FR sheet mislabels it as bad-weather, the deposited CLA confirms the record."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contribution owed by PC 124 employers and agencies placing manual workers with them; rate, base and student exclusion verified in the deposited CLA 117345.",
+        "blind": true
+      },
+      "notes": "Guidance sheet checked against the binding/deposited CLA text where archived; arts. 1, 2 and 4 of CLA 117345 match; no later rate change found in the archive."
+    },
+    {
+      "propositionId": "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+      "inputSha256": "e7c0dd59f6737da2e682ffa82b2982d90c2b69a6693d3d26017af3bf073fa990",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274536de03295477ba07d998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39503ec3858501d21cafc093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c159ab0b42f9f54164fee580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e7c0dd59f6737da2e682ffa82b2982d90c2b69a6693d3d26017af3bf073fa990",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Board and lodging for PC 124 manual workers who cannot return home daily; arts. 4-5 of CLA 123026 verified in the deposited text; posted-worker limits are in a separate record.",
+        "blind": true
+      },
+      "notes": "Deposited CLA 123026 arts. 4 and 5 match, including per working day."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}
