@@ -1,0 +1,222 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T14:11:04Z",
+  "executorCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+  "requestCommit": "2195f56412b26d233e4587475ea0884d3684cb30",
+  "runAttempt": "1",
+  "runId": "49559359843",
+  "startedAt": "2026-12-15T14:11:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-2d97ff8c-fb42-4fb9-858d-0c1a8bdf5e23",
+ "requestSha256": "ea23f107ddbb9b342b2e52c72de8ae817434341ccf4404372b854611a691e310",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "be16c8c517ef5007230304a1c5d4d0fb3f083bce202125f1b3d7466f21379823",
+   "digestVersion": "2",
+   "executorCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+   "mainCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+   "propositionDigests": {
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe": "309027130d691b15b9be3252fa4599b67f3b2c90a6837cb4ebf77cb5120fcd3d"
+   },
+   "sourcesDigest": "c945836fdff37cdf310d4ce42295b3e8ae118939d798c99b726145d2f1fdcb08",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "94f68eb10e3b866f68ae4017be234b16f7f11268c3c67879c2c905ee3651d3b0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "2c82905fd1c535d41eba981c78ac9b7b82fb42e9bfd80938fb72c281eda63c5f"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 761dde1ab301; this record has 309027130d69",
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "309027130d691b15b9be3252fa4599b67f3b2c90a6837cb4ebf77cb5120fcd3d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-879fd3386b558db11de6aacb",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e1d35ac24e49240a85eda1f7",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-64c719cdb0e952b9cd0d51e9",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a42a60bcfe9dbc152f0f14db",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a42a60bcfe9dbc152f0f14db",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-deff2d08edc2fe25eacb98e1",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-4119770423d9dea987d8737e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr328-followup-20261214",
+ "status": "OK"
+}
