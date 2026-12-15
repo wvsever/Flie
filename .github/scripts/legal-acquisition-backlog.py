@@ -146,7 +146,8 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
         # Unknown version/language is not evidence that a different manifestation is satisfied.
         key_hash = hashlib.sha256(json.dumps(key).encode()).hexdigest()
         locations = sorted({r["url"] for r in rows if r.get("url")})
-        blocked = set().union(*(findings.get(i, set()) for i in ids))
+        matched_ids = set(ids) | {r["id"] for r in matches}
+        blocked = set().union(*(findings.get(i, set()) for i in matched_ids))
         fetches = [r for r in rows if r.get("mode") == "fetch" and r.get("authority") == "LEGISLATION"
                    and r.get("url", "").startswith("https://") and
                    "/mopdf/" not in r["url"].lower()]
@@ -208,6 +209,8 @@ def main():
                if line.strip() for r in [json.loads(line)]}
     reviewed, findings, assessment_leads = load_assessments(ROOT)
     unresolved, critical = load_dependencies(args.dependencies, findings)
+    # Explicit, structured manifest references are ranking hints, never legal conclusions.
+    critical |= {s["id"] for s in candidates if re.search(r"\bamend(?:ment|ing|s)?\b|\brepeal\b|\bcommencement\b|\bimplementing\b|\btransitional\b", s.get("title", ""), re.I)}
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else {}
     rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day, args.limit)
     # Markdown is authoritative for its owner checklist; preserve unresolved prose without guessing identities.
@@ -216,6 +219,11 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     def write(name, value):
         (args.output / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+    known_ids = {sid for row in rows for sid in row["sourceIds"]}
+    for lead in checklist:
+        lead["matchedSourceIds"] = sorted(set(re.findall(r"`([a-z0-9-]+)`", lead["text"])) & known_ids)
+    for row in rows:
+        row["checklistLines"] = [lead["line"] for lead in checklist if set(row["sourceIds"]) & set(lead["matchedSourceIds"])]
     write("backlog.json", {"schemaVersion":"1.0.0", "asOf":args.day, "rows":rows,
                           "counts":dict(collections.Counter(r["status"] for r in rows)),
                           "unresolvedChecklist":checklist, "assessmentLeads":assessment_leads,
