@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-769c551838d984e1a6ce262e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+  "startedAt": "2026-12-15T13:46:00Z",
+  "completedAt": "2026-12-15T13:50:00Z",
+  "assigned": [
+    "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a",
+    "lk-d89a8541-85ce-4798-be44-40a4ed608cc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+      "inputSha256": "0789bd73d7965ac0967bfb5b4fd42b5d063c194296ec86c261d93c64a0d0440a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "path": "/conditions",
+          "explanation": "Article 6.8.1.2 belongs to section 6.8.1 for non-classified stationary refrigeration installations and heat pumps; operative condition lacks the classification boundary. The 500 W exclusion is chapter-specific, not an exemption from EU ODS/F-gas rules.",
+          "proposedCorrection": "Bind section heading and scope; state installed motive power <=500 W, not thermal capacity, and retain separate EU prohibitions. Distinguish the narrower classified-installation exception under Article 5.16.3.3 §1.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "path": "/action",
+          "explanation": "The record combines use/possession prohibition, pre-commissioning technical standard and incorporation of several separate obligations; incorporated paragraphs are not resolved or bound.",
+          "proposedCorrection": "Separate independently testable duties or bind existing successors/dependencies to Article 5.16.3.3 §3 points 1-3 and §§4-8; keep EN 378 or equivalent code.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-778907386ee56bb7f3ba5602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0789bd73d7965ac0967bfb5b4fd42b5d063c194296ec86c261d93c64a0d0440a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "13 December Codex archive repeats 6.8.1.2 wording. No claim that small equipment is exempt from Regulation 2024/590."
+    },
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "path": "/title",
+          "explanation": "Title applies the company-recognition requirement to leak checks and gas recovery as well as installation, maintenance, repair and decommissioning; the second paragraph only names the latter four. Action is narrower than title.",
+          "proposedCorrection": "Correct title and separate technician and company requirements; preserve trainee and manufacturer-site exceptions and their F-gas scope.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "path": "/limitations",
+          "explanation": "Current EU references are not resolved: 2024/573 Article 37 and 2024/590 repeal/correlation provisions require interpreting legacy references with the successor instruments. 2025/625 replaces 304/2008 and includes relevant alternatives; existing certificates are subject to transitional provisions, not automatically void.",
+          "proposedCorrection": "Bind the relevant successor articles and certificate transition rules; distinguish Flemish recognition from EU certification; verify categories and scope without expanding the Flemish text.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfa71cb2bb57eca8bfa25b06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Primary EU https://eur-lex.europa.eu/eli/reg_impl/2025/625/oj ; https://eur-lex.europa.eu/eli/reg/2024/573/oj ; https://eur-lex.europa.eu/eli/reg/2024/590/oj. Archive binding of the EU successor sources remains needed."
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "path": "/action/text",
+          "explanation": "Action states EN 378 only, omitting the express alternative equivalent code of good practice. Regular examination must be by a competent technician depending on use, and register must be available to supervising official.",
+          "proposedCorrection": "Restore alternative, examiner and access requirement; separate operational duties with appropriate actors.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "path": "/conditions",
+          "explanation": "Article 5.16.3.1 confines direct scope to rubric 16.3; 6.8.1.2 incorporates specified paragraphs for covered non-classified installations. Scope and competent versus recognised technician distinction are relegated to limitations.",
+          "proposedCorrection": "Put scope and the §1bis certification interaction into operative conditions or explicit bound dependencies; distinguish immediate repairs and additional §6 outer time limit.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Relevant to Flemish HVAC maintenance; verify actual installation classification and permit. Later archive retains 2026 version header."
+    },
+    {
+      "propositionId": "lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a",
+      "inputSha256": "e8d11154ae624a46cc4194f1ad771c602b7b09a6abc59b0acd907cf583bd7489",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "path": "/conditions",
+          "explanation": "VLAREL 53/7 point 4 refers to the maximum relative leak loss under VLAREM II 5.16.3.3 §6 and 6.8.1.2. Record leaves applicable threshold and installation scope unresolved. §5 establishes 3 kg ODS or 5 t CO2e F-gas, with labelled hermetic exclusions; §6 sets 5% per calendar year.",
+          "proposedCorrection": "Bind applicable threshold, §5 scope and chapter 6.8 incorporation, while preserving the literal after-each-top-up check and conjunctive written-notice trigger (exceeded and measures needed). Do not impose an invented notice deadline.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e8d11154ae624a46cc4194f1ad771c602b7b09a6abc59b0acd907cf583bd7489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Official Codex VLAREL Art 53/7 points 3(d),4 verified https://codex.vlaanderen.be/printdocument.ashx?id=1019973. Five-year retention supported, distinct from notice timing."
+    },
+    {
+      "propositionId": "lk-d89a8541-85ce-4798-be44-40a4ed608cc7",
+      "inputSha256": "5c99500e22410425d92fb6eda33fef1993e7490bf8ad36065a83608e91b96eb6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "path": "/action/text",
+          "explanation": "Point 8 obliges the company to arrange F-gas recycling, reclamation or destruction when a cylinder containing that gas must be removed. Action omits trigger and F-gas scope, turning it into an unconditional general duty.",
+          "proposedCorrection": "Restore exact trigger and substance; separate equipment inspection, equipment provision, leakage prevention, cylinder disposal and staff information duties.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "path": "/conditions",
+          "explanation": "Annex 21 examples are not mapped to certificate categories. Official HTML Annex 21 shows manifold, recovery unit and scale I/II/III; two-stage vacuum pump I/II; electronic leak detector I/II/IV. Extraction of X columns is acknowledged unreliable.",
+          "proposedCorrection": "Bind original table structure and exact category applicability, including required precision and calibration; do not treat all equipment as mandatory for all categories. Keep Flemish category scheme distinct from EU 2024/2215 and transition.",
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5c99500e22410425d92fb6eda33fef1993e7490bf8ad36065a83608e91b96eb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Official Codex VLAREL Art 53/7 and Annex 21 confirmed https://codex.vlaanderen.be/printdocument.ashx?id=1019973. Annex incorrectly grouped under 92/1 in mechanical context."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    }
+  ],
+  "notes": "Independent review of archived Flemish propositions against blind evidence, newer archive excerpts and official EU successor regulations. All require remediation. Current complete source/dependency binding, classification and applicability not attested. No edits or readiness promotion."
+}
