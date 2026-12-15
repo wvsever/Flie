@@ -1,0 +1,518 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-42df786c7d50f77a91ca7763",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261214-readiness-1549"
+  },
+  "baseCommit": "bde169d77311cd649eb5d6f9c92431a701c814e1",
+  "startedAt": "2026-12-15T18:44:00Z",
+  "completedAt": "2026-12-15T18:47:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+    "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+    "lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008",
+    "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+    "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+    "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+    "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+    "lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006",
+    "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+    "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+      "inputSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The record refers to Article 8(9) without stating the operative scope. The first subparagraph is confined to renovation, refurbishment or demolition involving foam in laminated boards installed in cavities or built-up structures, containing Annex I or Annex II section 1 gases, from 1 January 2025. The documentation duty arises only where removal of that specific foam is technically infeasible, not for all laminated boards or all foam removal.",
+          "proposedCorrection": "Cite the first subparagraph, explicitly state these conditions and commencement, preserve the alternative owner/contractor actor and five-year retention with access on request.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Article 8(8) panel removal and Article 8(10) other equipment are distinct; do not extend the technical-infeasibility clause to either.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 8(9) directly applies to owners and contractors carrying out the specified Belgian building works, from 1 January 2025.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+      "inputSha256": "73c3de6f677bdceb852a8eab550a99d71612afe46fa1df4df499372e6f387226",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The record combines the owner/contractor emission-avoidance and destruction duty with a separate conditional restriction on the natural person who recovers the gas. Its single actor can incorrectly assign the qualification requirement to every owner and contractor, even if they arrange destruction without recovery.",
+          "proposedCorrection": "Retain a proposition for owners/contractors ensuring emissions are avoided as far as possible by destruction in qualifying work from 1 January 2025, and a linked proposition for the appropriately qualified natural person if recovery takes place. Preserve Article 8(11) applicable destruction technologies and distinguish the separate Article 8(9) laminated-board rule.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Article 10 specifies certifications and training for particular equipment; do not automatically equate those with the appropriate qualification for foam recovery without verifying the applicable regime.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "73c3de6f677bdceb852a8eab550a99d71612afe46fa1df4df499372e6f387226",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 8(8) applies directly to Belgian owners and contractors in qualifying renovation/refurbishment/demolition work; individual qualification applies only where gases are recovered.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008",
+      "inputSha256": "c68c06f9d421c161cc45b2fd590b0031e0202f755a56a4926c500159d0db5954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Permission accurately bounded to existing switchgear, parts installed for repair/service and no gas-type change increasing GWP or quantity. Does not authorize commissioning new switchgear or override other servicing rules, e.g. Article 13(7); Article 11(1) market supply of parts is a distinct rule.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c68c06f9d421c161cc45b2fd590b0031e0202f755a56a4926c500159d0db5954",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 13(18) is a directly applicable permission for repair/service of existing electrical switchgear; conditional relevance to construction electrical contractors and equipment operators undertaking such work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "inputSha256": "e035ca1c1ae120b90fd5282ce1598fb407a000e0a2a9feb3e6fc5f0e00b5ca48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Pre-order date strictly before 11 March 2024; evidence of order and at least five-year retention, on-request availability and notice to Member State competent authority upon commissioning are correctly represented. This derogation is from paragraph 9 only.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e035ca1c1ae120b90fd5282ce1598fb407a000e0a2a9feb3e6fc5f0e00b5ca48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 13(14), (16) and (17) apply directly to EU operators relying on the specific pre-order derogation, including qualifying Belgian construction equipment operators.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+      "inputSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e9",
+            "e13"
+          ],
+          "explanation": "Actual first placement is not the entire scope of Article 16. Paragraph 5 expressly deems emissions of HFCs during production to have been placed on the market in the year of emission. The wording can exclude this legally deemed placement and undercount producer quota usage.",
+          "proposedCorrection": "Add exact evidence from Article 16(5) and account for production emissions as deemed market placement in the year they occur; distinguish the production-rights regime under Article 14 and quota for precharged equipment under Article 19.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-490fc77ea106711239c4d58f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "The five Article 16(2) categories and the cumulative Article 16(4) exception criteria are substantively captured. Do not infer an individual exemption without its adopted act.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 16 directly applies to actual HFC producers/importers, including conditional relevance to Belgian firms that first place HFCs on the Union market.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+      "inputSha256": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Article 23(2) identifies the registered/quota-holding actors as applicable; paragraph 3 accurately specifies fallback declarant, five fields and where-relevant qualifier. Articles 22 and 23(6)-(8) contain separate licensing and documentation obligations, not substitutes for the five fields. Article 38 deferred application of Article 23(5), not (3).",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 23(3) directly governs covered customs transactions; Belgian construction/HVAC firms are affected only when occupying the specified importer/declarant/exporter role.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+      "inputSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The Annex IV threshold and date are correct, but the record is not a complete market prohibition: Article 11(1) exempts military equipment and permits qualifying repair/service parts; Article 11(2) provides the ecodesign life-cycle exemption, and Article 11(5) permits a specific temporary exemption by implementing act. The action only says that equipment is listed for restriction and fails to state the operative prohibition. Annex IV is within stationary HVAC/heat pump scope.",
+          "proposedCorrection": "Add Article 11(1), (2) and (5) evidence; state the actual prohibition from 1 January 2029, stationary split-system class and site safety exception, military/equivalent life-cycle exemption and specific adopted-act derogations, with repair-part scope where relevant. Keep commissioning under Article 13(19)-(20) separate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Annex IV 9(f) tightens threshold to 150 from 2033; Article 11(1) later supply proof rule and Article 13(19) commissioning/use are distinct.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 11(1) and Annex IV 9(e) apply to first market placement of qualifying stationary split air conditioning/heat pump systems in Belgium from 1 January 2029; future rule, not yet operative as of 15 December 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006",
+      "inputSha256": "92b9e327c049960c5ca416f7671e9af99a530ee6127ee04cd9b188153fe6e28a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "The definition matches the binding text and distinguishes actual control from mere ownership. No assertion that Belgium has designated owners generally; verify any specific designation in downstream application.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "92b9e327c049960c5ca416f7671e9af99a530ee6127ee04cd9b188153fe6e28a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 3(5) is a directly applicable definition. Relevant to Belgian construction/HVAC activities when identifying the entity with actual power over technical functioning or a specifically designated owner.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+      "inputSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Annex IV point 8 excludes chillers and is headed stationary air conditioning and stationary heat pumps; the proposition omits those boundaries, the operative Article 11(1) prohibition and its military/ecodesign/implementing-act exceptions. Its shorthand for safety does not explicitly state the site-specific condition for the GWP 750 limit.",
+          "proposedCorrection": "Specify the exact listed classes, stationary scope, chiller exclusion, Article 11 prohibition and cross-cutting exceptions, and the 750 limit when site safety prevents non-F-gas alternatives. Distinguish Annex IV 8(b) earlier 2027 limit and Article 13(19) commissioning/use. Add exact primary evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Do not treat this future prohibition as current, or use it for all types of HVAC equipment.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 11(1) and Annex IV 8(c) are a future restriction from 1 January 2032 for the listed stationary self-contained equipment not exceeding 12 kW in Belgium.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+      "inputSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Article 11(1) separately permits re-export of goods found non-compliant before release for free circulation and expressly disapplies Article 22(3) in such cases. The original record omits that material exception. The EU Official Journal also lists Commission Implementing Decision (EU) 2026/2702 of 10 December 2026, published 11 December 2026, authorising export of certain stocks of stationary heat pumps under Article 22(4). The full decision was not accessible in this turn, so scope/dates/beneficiaries cannot be inferred.",
+          "proposedCorrection": "Add exact Article 11(1) re-export evidence and obtain the complete decision and annex, identify its precise scope, add a restricted derogation record or link and do not infer applicability from its title. Retain the general prohibition, military/Annex IV exceptions and destination-law condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Commission Implementing Decision (EU) 2026/2702, https://eur-lex.europa.eu/eli/dec_impl/2026/2702/oj"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "notes": "Article 22(5) remains a separate duty on EU-established undertakings. Article 3(8) defines export; do not confuse intra-EU transfer with export.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 22(3)-(4) directly applies to qualifying exports outside the EU customs territory; conditional relevance to Belgian HVAC/construction firms actually exporting listed goods.",
+        "blind": true
+      },
+      "unreadSources": [
+        "Full Commission Implementing Decision (EU) 2026/2702 and any annex; official listing confirms title and publication date but direct HTML blocked by verification. No assertion of specific exporter, product, or expiry based on listing alone."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bde169d77311cd649eb5d6f9c92431a701c814e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bde169d77311cd649eb5d6f9c92431a701c814e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent blind assessment of the unchanged ten-member package. Read original archived Dutch statutory text and relevant Articles 2, 3, 8, 10, 11, 13, 16, 22, 23, 38 and Annex IV plus the context reading lists. Conditional product relevance is not a finding that a given Belgian company occupies the statutory role. Not an exhaustive review of all Belgian implementation or all future delegated/implementing acts. Review of specific EU 2026/2702 limited to the official listing; acquisition required. No proposition changes, no self-approval."
+}
