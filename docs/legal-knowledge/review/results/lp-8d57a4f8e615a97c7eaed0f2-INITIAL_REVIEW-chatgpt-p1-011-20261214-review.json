@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8d57a4f8e615a97c7eaed0f2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261214-review"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:26:00Z",
+  "completedAt": "2026-12-14T19:32:00Z",
+  "assigned": [
+    "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+    "lk-2ae9b0e8-b667-4ad6-9094-b620e6bdf29a",
+    "lk-2f21d536-90a0-455e-88ba-f52ea538c648",
+    "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+    "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+    "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+    "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+    "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+    "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+    "lk-63d471b7-bd01-45e8-9159-969158ca08da"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+      "inputSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.5 §5 fourth paragraph ties the additional double fine to continued default at expiry of the FIRST notice deadline plus control finding unmet EPB requirements. The phrase 'at the stated stage' does not identify that deadline and risks linking it to the later coercive-payment deadline.",
+          "proposedCorrection": "State both deadline triggers explicitly; retain the distinct mandatory base fine, new deadline, daily penalty, and separately triggered double Art. 13.4.6 amount calculated with control values.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The amount based on newly created protected volume must be read with the annex point 1.9 rules for determining volume when the EPB declaration is absent, late or defective. Without the calculation basis the formula is not safely executable.",
+          "proposedCorrection": "Link annex point 1.9 and retain the €10,000 per-declaration cap separately from the additional fine. Keep this non-executable unless complete calculation inputs and legal scope are validated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10d34c303408476458c499da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.5 §§1–6, art. 13.4.6 and the original 17 February 2017 amendment, art. 30 (annex 1.9), Staatsblad 30 March 2017 p. 42708. No blanket contractor liability."
+    },
+    {
+      "propositionId": "lk-2ae9b0e8-b667-4ad6-9094-b620e6bdf29a",
+      "inputSha256": "a1a448e6b35fd1a249f2b924957f466becdcaa2fe7af7cd08d3057d270e13904",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.10 §1, §1/0, §1/0/1 and §1/1 provide distinct triggers and outcomes: discretionary expert sanction, correction order, correction-default enforcement, and mandatory suspension-breach sanction. The owner-to-tenant copy duty is yet another actor-specific obligation.",
+          "proposedCorrection": "Separate the distinct sanctions, correction and delivery duties into atomic claims or link existing equivalent records; preserve the common correction procedure and all evidence. Distinguish mandatory and discretionary effects.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The cited actor is only the energy expert, but the claim also assigns an owner-to-tenant duty and a VEKA delivery alternative; the suspended expert predicate is not limited to the expert who issued the original faulty EPC.",
+          "proposedCorrection": "Assign actors and conditions to separate claims, keeping VEKA as decision maker and owner/user/tenant as applicable recipient.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read complete art. 13.4.10. Preserve €500–5,000 discretion, 30 days, €500 following default, €10/day after new deadline, and €500 per EPC for suspension breach; no automatic equivalence between triggers."
+    },
+    {
+      "propositionId": "lk-2f21d536-90a0-455e-88ba-f52ea538c648",
+      "inputSha256": "4739d3264fbc223a1d1e37484fa69603d4f1756935598b7a09298561d42274f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.7 §§1–5, including the surrounding assessment and enforcement procedure. The two 60-day triggers and immediate notification, delivery and costs are accurately distinguished. The record does not claim that paragraph 4 requires a prior fine or that the declarant rather than the reporter pays the resubmission costs. Applicability to a specific project remains unverified.",
+      "attestation": {
+        "propositionSha256": "4739d3264fbc223a1d1e37484fa69603d4f1756935598b7a09298561d42274f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+      "inputSha256": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 11.2/2.1 §1 second paragraph 2° says the new owner, erfpachter or opstalhouder has an ADDITIONAL obligation if the minimum target has been tightened in the specified transfer scenario; 'may create' understates the conditional legal consequence.",
+          "proposedCorrection": "Express the conditional additional obligation and separate the original remaining deadline from the new stricter target deadline. Preserve the exact succession transaction scope, including the distinction between establishment and transfer of rights in the statutory wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The summary's generic co-owner, relationship and expropriation exceptions omit decisive predicates: specified residential partial transfers, natural persons and continued main residence, both spouses/legal cohabitants retaining main residence in the third case, and the named expropriation authorities.",
+          "proposedCorrection": "State exact distinct statutory exceptions or cross-reference atomic propositions with verified digest-bound dependencies. Do not extend residential exceptions to non-residential properties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "This enabling and succession reference overlaps the corrected non-residential renovation transfer record lk-4160b06e-7988-43dd-a4b5-86e905631c13. The reference spans both residential and non-residential scopes, so a wholesale merge would risk losing unique material.",
+          "proposedCorrection": "Reconcile the current canonical successor and use dependency/exception relations where appropriate. Preserve group compliance enabling power and residential-specific exceptions; avoid duplicate operative claims.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 11.2/2.1 §§1–2 version 1540861 and implementing Energiebesluit arts. 9.3.1–9.3.4 (including multiple right holders under art. 9.3.3). The six-year implementing rules are not a universal deadline for all historical transactions."
+    },
+    {
+      "propositionId": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "inputSha256": "4f4c16429b88b842ec6a99a7781045691e804f90efa910c8cf5fb4b852b143ce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The §1 second paragraph 8°/1 purpose is not identified: monitoring and enforcing obligations by or under art. 7.7.3. The narrower permitted access group is VEKA, Vlaamse Belastingdienst, building owner and relevant real-right holder; the general group includes Flemish government services and the relevant municipality. A vague reference makes the access boundary unusable.",
+          "proposedCorrection": "Specify the exact purpose, both actor groups and the authorization boundary; add evidence from §1 and exact applicable implementing provisions. Do not infer access for every contractor or an unconditional API entitlement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Ordinary and exceptional personal-data access, third-party authorisation, government safeguards and release of anonymised data for statistical/scientific purposes are distinct legal effects.",
+          "proposedCorrection": "Separate access and anonymised-release claims, or make a clearly bounded contextual reference with linked canonical records, preserving privacy and purpose restrictions.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-915fff20ce85f1ea509c6954",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf65eddd6ef23384d538859",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 12.5.1 §§1–5. The 50-year retention and identifiers exception in §4 and database linkage in §5 are separate scopes. Do not treat authorised access as unrestricted personal-data reuse."
+    },
+    {
+      "propositionId": "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+      "inputSha256": "22dafa8ac03a11fd4e80bd340b1cd5af79d7afdb6ba1a0cc5ec7377dfbf4c751",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 12.3.1 applies to public administrations with legal personality and buildings with usable floor area at least 250 m², subject to statutory scope, including the special definition of user paying energy invoice or recharged consumption. The sanction reference omits these predicates.",
+          "proposedCorrection": "Add binding evidence for art. 12.3.1 §§0–1 and the relevant reporting timetable, shared-meter rule and scope of responsible administration; link to existing reporting proposition if present.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 12.3.1 §2 excludes Defence administrations except residential units or offices and authorises government exemptions/deviations for industrial or commercial activities. Art. 13.4.16 §2 applies art. 13.4.8 procedure by analogy.",
+          "proposedCorrection": "Preserve the exact exceptions and distinguish the discretionary fine/new deadline/daily penalty from the underlying reporting duty. Include the cross-referenced procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c62be3865430a1f96ce48a88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.16 §§1–2 and art. 12.3.1 version 1542375, as well as art. 13.4.8. The €500–50,000 inclusive range and €50/day discretionary coercive penalty are correct. Not a general construction contractor sanction."
+    },
+    {
+      "propositionId": "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+      "inputSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.10 §3/1/1 mandates initial fine when statutory conditions are met and mandates setting a new deadline; additional fine after default is discretionary. Actor wording and hearing condition in the source differ (owner/right-holder/user as predicate; owner or user heard or properly summoned).",
+          "proposedCorrection": "Preserve the precise mandatory/discretionary distinctions and quote the hearing condition without silently substituting actors. Flag any unresolved right-holder interpretation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Evidence e1–e5 and e11 concern separate EPC transfer, advertisement and instrumenting official sanctions, not the minimum-label sanction. They overlap lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a and weaken provenance.",
+          "proposedCorrection": "Keep e6–e10 for the narrow proposition; retain other evidence in its canonical related records and immutable history. Add art. 11.2.1 §1 fourth paragraph and the relevant implementing label regime evidence; distinguish art. 13.4.9/1.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read full art. 13.4.10 and art. 13.4.9/1 and implementing minimum-label regime. €500–200,000 and non-cumulation with §2 or art. 13.4.9/1 are supported."
+    },
+    {
+      "propositionId": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "inputSha256": "92efd2af1b7e0e89a0be8d59904fe9021d9f6dea5abd57639e5ed85fe8d6c6ce",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/14",
+          "explanation": "The archived consolidation prints m® in the volume cap. The actual published 17 February 2017 amending decree, art. 23, 5°, reproduced in the Belgian Staatsblad of 30 March 2017 p. 42708, visibly prints m³. The binding cap is €10 per cubic metre of protected volume newly built, renovated or subject to change of use, with €20,000 overall ceiling. Source intake is not yet complete in the repository.",
+          "proposedCorrection": "Acquire the printed official-gazette page from https://emis.vito.be/sites/emis/files/legislation/3331/2017/sb300317-2.pdf (PDF page 5, printed p.42708), preserve raw original Codex extraction, register the authoritative amendment and passage, and cite both. Verify the cap's amendment history before changing the proposition; no silent quote repair.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "missingSource": "Belgian Staatsblad 30 March 2017 p. 42708, decree of 17 February 2017, art. 23, 5° (NUMAC 2017011332)."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 13.4.7 §1 limits sanctioning of the reporter to five years following submission when control shows discrepancy with reality; §2 contains a historical half-fine rule with minimum €250 for start declarations filed in 2006. Neither qualification appears in the operative claim.",
+          "proposedCorrection": "Add the five-year trigger and clearly historical §2 exception; link earlier items 1–19 and full Annex section 2, and preserve non-cumulation and the €250 assessment floor. Keep the formula non-executable until all components are verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read full art. 13.4.7 §§1–5, current Codex and visually inspected published amendment p.42708 confirming cubic metres. The external source has not yet been registered in the factory. Incomplete disposition reflects repository evidence and full formula, not uncertainty about the printed unit.",
+      "unreadSources": [
+        "Complete authentic annex section 2 and its amendment chain; not fully checked for executable computation."
+      ]
+    },
+    {
+      "propositionId": "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+      "inputSha256": "5452d3d512f980e5c2b73d3a926f8b72abec570e724b7633a2a3ace370a70393",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.10 §§3, 3/1 and 3/2 concern distinct sanction predicates, actors and legal modalities: owner's failure to transfer or make EPC available; advertising deficiency by owner/user; mandatory alternative penalty for specified representative; official/third-party breach.",
+          "proposedCorrection": "Split into actor-specific sanctions, retaining each range, hearing requirement where expressly stated, discretionary versus mandatory effect, and distinct non-cumulation rules. Preserve art. 11.2.2 §§1–3 and art. 11.2.1 §3 references.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "e6–e10 are minimum-label enforcement under §3/1/1 and overlap lk-49c28c76-fae4-4862-aa8d-89324d7898d5; they do not evidence the listed transfer/advertising/official sanctions.",
+          "proposedCorrection": "Retain these in the minimum-label canonical proposition and immutable history rather than carrying them as evidence for unrelated claims.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read full art. 13.4.10 and art. 11.2.2. The amounts €500–5,000, €750–5,000, and €250–5,000 match the relevant predicates; do not extend hearing or non-cumulation conditions to unrelated subparagraphs."
+    },
+    {
+      "propositionId": "lk-63d471b7-bd01-45e8-9159-969158ca08da",
+      "inputSha256": "078a2966ae58b65570923865aca78d38553390acd408c5aec3dee3d02e9f637c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-59bba2c9e71928c630db4b7f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.5 §§1–6 and art. 11.1.13 plus published 17 February 2017 amendment arts. 21 and 30. The narrow claim accurately captures notice, persistent default, €250 + €1 per m³ newly created protected volume, new deadline and €25/day. Annex 1.9 supplies volume determination; not an executable formula and the record expressly bounds it. Reporter is not the declarant. Applicability to specific projects remains unverified.",
+      "attestation": {
+        "propositionSha256": "078a2966ae58b65570923865aca78d38553390acd408c5aec3dee3d02e9f637c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Independent substantive review of current archived primary instruments and official Codex, with visual comparison to the published 2017 decree for the corrupt unit. Non-blind attestations conservatively recorded. External source acquisition and full annex verification are explicit remediation tasks. No changes to proposition records."
+}
