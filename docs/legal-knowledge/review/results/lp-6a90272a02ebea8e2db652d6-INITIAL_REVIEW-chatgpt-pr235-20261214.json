@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6a90272a02ebea8e2db652d6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-pr235-20261214"
+  },
+  "baseCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+  "startedAt": "2026-12-15T14:08:00Z",
+  "completedAt": "2026-12-15T14:10:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+    "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+    "lk-cb91a56d-c94c-49b7-8435-434980794716",
+    "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+    "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+    "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+    "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+    "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+    "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+    "lk-de868649-83c3-4e2d-a304-72bbb714022f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+      "inputSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e5"],
+          "explanation": "The workplace scope restriction is only in limitations; III.3-28 must not be generalized to temporary/mobile construction sites.",
+          "proposedCorrection": "Put the III.3-1/III.1-1 scope into structured conditions, preserving application to construction contractors working at a covered host establishment.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "Article III.3-27 also requires the host to ensure the contractors understand the supplied information.",
+          "proposedCorrection": "Add or link this contextual obligation without confusing it with the prior-permission trigger.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-890d35b80b54dc9ef9153325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7839be2d915e765750a33507",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+      "inputSha256": "d68df09948fabd07f9c6519ab61e511e5f61e7cd7292bfb97c045a8adc1fafe0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "V.4-9 imposes a workbook per worker and a register per activity, with different record lifecycles.",
+          "proposedCorrection": "Split the workbook and register, retaining the rescue exception and retention on the register.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e4", "e15"],
+          "explanation": "V.4-29 expressly derogates from V.4-12 second paragraph item 5 for compressed-air caisson workers and imposes additional record information; the only structured exception is rescue work.",
+          "proposedCorrection": "Bind the register successor to the existing caisson proposition lk-491b0b6b-3004-4a59-b545-ee780133495c after checking its digest and applicability; retain rescue rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cf3e8d3f23b079e4a115592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825e69065c58db1905037a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986291d3ed20205c24aecedd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. V.4-29 caisson-specific register derogation."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-cb91a56d-c94c-49b7-8435-434980794716",
+      "inputSha256": "6ae6bdbfd50eb2dfa28be1206f822345c5dc49495275d0676f070ddc6b3fbd1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e3", "e7"],
+          "explanation": "Eligibility of removal companies, the employer work plan, and preservation of other provisions are separately applicable claims.",
+          "proposedCorrection": "Reconcile existing VI.3-50 successors before splitting; retain the simple-operations exception on the eligibility proposition.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "explanation": "VI.3-51 explicitly requires VI.3-43 second paragraph b-f contents in addition to the stated removal-before-demolition and clearance provisions; these required contents are absent.",
+          "proposedCorrection": "Include or bind the mandatory b-f contents using the archived VI.3-43 passage, then verify the 2025 amendments and annex conditions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86184b8f8d5e1edc8249485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VI.3-43 mandatory cross-referenced plan contents."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+      "inputSha256": "84bd2a6c2396be376001f64e08c2f63a3fcbf4d0c6e2495954a4830e13e92605",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "IV.4-10 through IV.4-14 prescribe separate storage, collision, stability, signaller, and manual slinging duties with distinct triggers.",
+          "proposedCorrection": "Use separate successors or verified existing records; preserve the non-guided load restriction in IV.4-11 to IV.4-13.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "explanation": "The mobile equipment and signaller obligations omit or blur the chapter III non-guided-load scope.",
+          "proposedCorrection": "Explicitly bind the applicable equipment and trigger on each successor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c0d26bb090dc4cc95a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea3fe353e19c345b8661ada2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c77b62aeb59b31d8537e6e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71078968a03208b400eb6967",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+      "inputSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "The text allows the union delegation to approve alternative heater placement only in the absence of the Committee; the proposition presents the two as alternatives without that prerequisite.",
+          "proposedCorrection": "Specify the fallback and retain the prior agreement requirement. Keep the existing below-5-degree quantity and weather trigger; do not invent a stop-work rule.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7d607fa09253d11b44919b7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+      "inputSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "explanation": "Access is limited to the employer, psychosocial prevention adviser, confidential person and prevention adviser heading the internal service. Generic 'advisers' is too broad for sensitive incident data. The internal service custodian fallback also needs precise role wording.",
+          "proposedCorrection": "Enumerate the exclusive access roles, separately distinguish the inspector's availability and the conditional custodian fallback; preserve anonymity and five-year retention.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3c119bf2613f85f5adfefef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+      "inputSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e7", "e11"],
+          "explanation": "The statutory presumption is that special measures were taken and paragraph 1 complied with; it is not a general compliance presumption.",
+          "proposedCorrection": "Restrict the presumption to paragraph 1, keep equivalent protection for alternative measures.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e4", "e5", "e9"],
+          "explanation": "Paragraph 5 requires measures adapted to concrete conditions taking account of risk analysis, expert/authority recommendations, circulation and the company's epidemic situation. The phase 1 minimum and phase 2/3 escalation need distinct treatment.",
+          "proposedCorrection": "Record the risk-based criteria and phase-specific applicability; no current epidemic emergency is asserted.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+      "inputSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e3", "e6", "e7"],
+          "explanation": "IV.4-6 to IV.4-9 have separate stability, lifting-persons, suspended-load and accessory obligations, with different exceptions.",
+          "proposedCorrection": "Split or link existing equivalent records, preserving exceptions and conditions on the respective claims.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e7", "e8"],
+          "explanation": "IV.4-9 also requires considering the method of slinging the load and type of lifting equipment; selection criteria are incomplete.",
+          "proposedCorrection": "Include those criteria in the accessory successor and keep the marking trigger limited to assemblies not dismantled after use.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+      "inputSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e2", "e4", "e9"],
+          "explanation": "VI.3-42 prior treatment assessment and VI.3-43 work-plan preparation/use are distinct obligations.",
+          "proposedCorrection": "Separate prior assessment and plan; bind the chapter IX scope and committee-advice obligation VI.3-41 to the existing record lk-dae08f54-571d-4a42-8892-524f066133cd after checking it.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e13", "e15", "e16"],
+          "explanation": "VI.3-43(f) explicitly includes protection of other persons on or near the workplace; generic equipment for protection and decontamination does not capture both populations. The plan must be consultable by workers, Committee and inspectors.",
+          "proposedCorrection": "Specify protection of nearby persons and access to the plan, preserving the prior-start copy on request, addendum and removal-risk exception.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    },
+    {
+      "propositionId": "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+      "inputSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e8"],
+          "explanation": "Annex VI.4-2 point 1.6.1 notification and point 2.1.3 general work-method validation are distinct duties with different triggers.",
+          "proposedCorrection": "Separate the notification procedure and representative exposure validation; identify which notification starts the two-year period before operational use.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e2", "e3", "e9", "e10", "e11"],
+          "explanation": "The structured action refers vaguely to listed data and the title omits the detailed processes for protection, decontamination, waste and relevant ventilation, asbestos exposure description, and number of persons.",
+          "proposedCorrection": "Enumerate all eight notification groups, retain conditional fields and distinguish the recognition technical referential from the separate statutory notification duty; reconcile existing notification record before adding successors.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c67d6e7c728f1ce7b3ae9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chain after the archived consolidation dated 3 June 2026 not exhaustively verified; legal currency remains unknown."
+      ],
+      "dependencyDigests": {},
+      "notes": "Reviewed cited archived article passages and relevant context. Construction relevance is conditional on the statutory actor and work situation. No compliance approval or current-force attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at fd8a46e1a6791ef7e2f00dc4037d9fb1a73ee5a8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run by the remote factory executor at fd8a46e1a6791ef7e2f00dc4037d9fb1a73ee5a8"
+    }
+  ],
+  "notes": "Independent initial review of the ten unchanged digest-bound records. Non-PASS findings from the archived text, not an exhaustive current-law certification. Archived Codex text and selected context inspected; no proposition edits. Six SPLIT, four CORRECT."
+}
