@@ -88,7 +88,7 @@ jobs:
         if: steps.scope.outputs.mode == 'markdown'
         run: npm run check:repo
 
-  reduced_legal:
+  format:
     # Formatting and repository checks are independent of legal_index once the scope and history guard pass.
     needs: scope
     if: needs.scope.outputs.mode == 'legal'
@@ -539,7 +539,7 @@ jobs:
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [scope, reduced_legal, static, backend, frontend, operations, browser, demo-guide, legal_index]
+    needs: [scope, format, static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -549,7 +549,7 @@ jobs:
         env:
           SCOPE_RESULT: ${{ needs.scope.result }}
           MODE: ${{ needs.scope.outputs.mode }}
-          REDUCED_LEGAL_RESULT: ${{ needs.reduced_legal.result }}
+          REDUCED_LEGAL_RESULT: ${{ needs.format.result }}
           STATIC_RESULT: ${{ needs.static.result }}
           BACKEND_RESULT: ${{ needs.backend.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
