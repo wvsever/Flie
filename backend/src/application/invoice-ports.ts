@@ -28,9 +28,23 @@ export interface Invoice {
   readonly sellerAddress: string | null;
   readonly sellerVatNumber: string | null;
   readonly sellerBankAccount: string | null;
+  /**
+   * The last day Flie keeps this issued invoice or credit note as the company's invoice archive
+   * (ADR 0045 choice 6, ADR 0068 amendment of 15 December 2026); null on a draft and while the
+   * archive is off. Flie deletes no issued invoice either way.
+   */
+  readonly archiveUntil: string | null;
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
+}
+
+/** An issued invoice or credit note an invoice refers to. */
+export interface EarlierDocument {
+  readonly id: string;
+  readonly kind: InvoiceKind;
+  readonly number: string;
+  readonly issuedOn: string;
 }
 
 /** An invoice as listed: with its project's label and, for a credit note, the number it corrects. */
@@ -198,6 +212,16 @@ export interface InvoiceStore {
    * `before` is set, only those issued before that instant.
    */
   previousProgress(projectId: string, invoiceId: string, before: string | null): Promise<number>;
+  /**
+   * The project's other issued invoices that claim progress and the issued credit notes that
+   * correct such a claim, in the order they were issued; when `before` is set, only those issued
+   * before that instant (royal decree no. 1, art. 5, § 1, 11°).
+   */
+  earlierProgressDocuments(
+    projectId: string,
+    invoiceId: string,
+    before: string | null,
+  ): Promise<EarlierDocument[]>;
   /** Whether the audit trail records that this invoice was discarded or this line removed. */
   wasRemoved(action: 'invoice.discarded' | 'invoice.line-removed', id: string): Promise<boolean>;
 

@@ -7,6 +7,7 @@ import {
   DEFAULT_CHOICES,
   INVOICE_ARCHIVE_YEARS,
   invoiceArchiveUntilSql,
+  issuedInvoiceArchiveUntilSql,
   type AgencyAttendance,
   type ChoiceCard,
   type CompanyChoiceValues,
@@ -210,6 +211,18 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
              WHERE state = 'approved' AND object_key IS NOT NULL AND archive_until IS NULL
                AND EXISTS (SELECT 1 FROM company_choices
                  WHERE id = 1 AND updated_at = ? AND version = ? AND invoice_archive = 1)`,
+          )
+          .bind(INVOICE_ARCHIVE_YEARS, now, expectedVersion + 1),
+        // And every invoice and credit note Flie issued: until 31 December of the seventh year
+        // after the year of issue (ADR 0068, amendment of 15 December 2026). Drafts get their
+        // date when they are issued.
+        this.db
+          .prepare(
+            `UPDATE invoices
+             SET archive_until = ${issuedInvoiceArchiveUntilSql(undefined, '?1')}
+             WHERE state = 'issued' AND archive_until IS NULL
+               AND EXISTS (SELECT 1 FROM company_choices
+                 WHERE id = 1 AND updated_at = ?2 AND version = ?3 AND invoice_archive = 1)`,
           )
           .bind(INVOICE_ARCHIVE_YEARS, now, expectedVersion + 1),
       );

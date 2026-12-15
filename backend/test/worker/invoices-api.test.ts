@@ -26,6 +26,7 @@ interface Invoice {
   issuedOn: string | null;
   dueOn: string | null;
   sellerName: string | null;
+  archiveUntil: string | null;
 }
 interface Line {
   id: string;
@@ -43,6 +44,7 @@ interface Detail {
   invoice: Invoice;
   lines: Line[];
   project: { contractValueCents: number | null; previousProgressCents: number };
+  earlierDocuments: { id: string; kind: string; number: string; issuedOn: string }[];
 }
 
 let admin = '';
@@ -363,6 +365,92 @@ describe('invoices', () => {
     expect(text).not.toContain('Example Client');
     expect(text).not.toContain('3600000');
     expect(audit.results.filter((row) => row.action === 'invoice.issued')).toHaveLength(4);
+  });
+
+  it('refers a later progress claim to the earlier ones and dates the invoice archive when it is on', async () => {
+    const read = async (id: string): Promise<Detail> =>
+      json<Detail>(await call(`/api/v1/invoices/${id}`, { cookie: admin }));
+    // Claim 1, issued while the archive is off (the default): no archive date.
+    const first = await draft();
+    const p1 = await added(
+      await add(first.id, { kind: 'progress', basisPoints: 1000, description: 'Claim 1: 10%' }),
+    );
+    const one = await issued(await issue(first.id));
+    expect(one.invoice.archiveUntil).toBeNull();
+    expect(one.earlierDocuments).toEqual([]);
+    // A credit note correcting claim 1 refers to it, and is not itself given earlier claims.
+    const credit = await draft({
+      kind: 'credit-note',
+      creditsInvoiceId: first.id,
+      projectId: undefined,
+    });
+    await added(await add(credit.id, { kind: 'credit', creditsLineId: p1.id }));
+    const cn = await issued(await issue(credit.id));
+    expect(cn.earlierDocuments).toEqual([]);
+    expect(cn.invoice.archiveUntil).toBeNull();
+
+    // The company switches its invoice archive on: issued invoices and credit notes get
+    // 31 December of the seventh year after the year of issue; a draft gets none.
+    const pending = await draft();
+    await added(await add(pending.id, labour(60)));
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        subcontractorCounting: current['subcontractorCounting'],
+        agencyAttendance: current['agencyAttendance'],
+        withholdingYears: current['withholdingYears'],
+        withholdingEvidence: current['withholdingEvidence'],
+        invoiceArchive: true,
+        version: current['version'],
+      },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    const year = Number(one.invoice.issuedOn?.slice(0, 4));
+    const until = `${String(year + 7)}-12-31`;
+    expect((await read(first.id)).invoice.archiveUntil).toBe(until);
+    expect((await read(credit.id)).invoice.archiveUntil).toBe(
+      `${String(Number(cn.invoice.issuedOn?.slice(0, 4)) + 7)}-12-31`,
+    );
+    expect((await read(pending.id)).invoice.archiveUntil).toBeNull();
+
+    // Claim 2 refers to claim 1 and its credit note, on the draft and once issued, and is
+    // dated for the archive when it is issued.
+    const second = await draft();
+    await added(
+      await add(second.id, { kind: 'progress', basisPoints: 2000, description: 'Claim 2: 20%' }),
+    );
+    expect((await read(second.id)).earlierDocuments.map((d) => [d.kind, d.number])).toEqual([
+      ['invoice', one.invoice.number],
+      ['credit-note', cn.invoice.number],
+    ]);
+    const two = await issued(await issue(second.id));
+    expect(two.invoice.archiveUntil).toBe(
+      `${String(Number(two.invoice.issuedOn?.slice(0, 4)) + 7)}-12-31`,
+    );
+    expect(two.earlierDocuments.map((d) => d.number)).toEqual([
+      one.invoice.number,
+      cn.invoice.number,
+    ]);
+    // Claim 1 has no earlier claim, and an invoice without a progress line refers to none.
+    expect((await read(first.id)).earlierDocuments).toEqual([]);
+    expect((await read(pending.id)).earlierDocuments).toEqual([]);
+    // Switching the archive off changes no date already set.
+    const after = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        subcontractorCounting: after['subcontractorCounting'],
+        agencyAttendance: after['agencyAttendance'],
+        withholdingYears: after['withholdingYears'],
+        withholdingEvidence: after['withholdingEvidence'],
+        invoiceArchive: false,
+        version: after['version'],
+      },
+    });
+    expect((await read(first.id)).invoice.archiveUntil).toBe(until);
   });
 
   it('refuses workers, supervisors and the signed-out alike, without saying invoices exist', async () => {

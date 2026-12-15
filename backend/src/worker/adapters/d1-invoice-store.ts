@@ -5,6 +5,7 @@ import type {
   BillingProject,
   BookingFacts,
   Cap,
+  EarlierDocument,
   Invoice,
   InvoiceLine,
   InvoiceLineView,
@@ -22,6 +23,7 @@ import {
   type LineKind,
   type SourceKind,
 } from '../../domain/invoices';
+import { INVOICE_ARCHIVE_YEARS, issuedInvoiceArchiveUntilSql } from '../../domain/company-choices';
 
 interface InvoiceRow {
   id: string;
@@ -46,6 +48,7 @@ interface InvoiceRow {
   seller_address: string | null;
   seller_vat_number: string | null;
   seller_bank_account: string | null;
+  archive_until: string | null;
   version: number;
   created_at: string;
   updated_at: string;
@@ -98,6 +101,7 @@ const toInvoice = (r: InvoiceRow): Invoice => ({
   sellerAddress: r.seller_address,
   sellerVatNumber: r.seller_vat_number,
   sellerBankAccount: r.seller_bank_account,
+  archiveUntil: r.archive_until,
   version: r.version,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
@@ -262,6 +266,34 @@ export class D1InvoiceStore implements InvoiceStore {
       .bind(projectId, invoiceId, before)
       .first<{ claimed: number }>();
     return row?.claimed ?? 0;
+  }
+
+  async earlierProgressDocuments(
+    projectId: string,
+    invoiceId: string,
+    before: string | null,
+  ): Promise<EarlierDocument[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT i.id, i.kind, i.number, i.issued_on FROM invoices i
+         WHERE i.project_id = ?1 AND i.id <> ?2 AND i.state = 'issued'
+           AND (?3 IS NULL OR i.issued_at < ?3)
+           AND EXISTS (
+             SELECT 1 FROM invoice_lines l LEFT JOIN invoice_lines o ON o.id = l.credits_line_id
+             WHERE l.invoice_id = i.id
+               AND ((l.source_kind = 'progress' AND l.source_key = ?1)
+                 OR (o.source_kind = 'progress' AND o.source_key = ?1)))
+         ORDER BY i.issued_at, i.number
+         LIMIT 200`,
+      )
+      .bind(projectId, invoiceId, before)
+      .all<{ id: string; kind: InvoiceKind; number: string; issued_on: string }>();
+    return rows.results.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      number: r.number,
+      issuedOn: r.issued_on,
+    }));
   }
 
   async wasRemoved(
@@ -710,6 +742,12 @@ export class D1InvoiceStore implements InvoiceStore {
              issued_on = ?4, due_on = ?5, issued_by = ?6, issued_at = ?7,
              net_cents = ?8, tax_cents = ?9, gross_cents = ?10,
              seller_name = ?11, seller_address = ?12, seller_vat_number = ?13, seller_bank_account = ?14,
+             -- Issued while the company keeps its invoice archive in Flie (ADR 0045 choice 6): kept
+             -- until 31 December of the seventh year after the year of issue (VAT Code art. 60).
+             archive_until = CASE
+               WHEN EXISTS (SELECT 1 FROM company_choices WHERE id = 1 AND invoice_archive = 1)
+               THEN ${issuedInvoiceArchiveUntilSql('?1', '?18')}
+               ELSE NULL END,
              version = version + 1, updated_at = ?7
            WHERE id = ?15 AND version = ?16 AND state = 'draft' AND changes() = 1`,
         )
@@ -732,6 +770,7 @@ export class D1InvoiceStore implements InvoiceStore {
           expectedVersion,
           // Bound as text: a number would print as "2026.0" when joined to text.
           String(issue.year),
+          INVOICE_ARCHIVE_YEARS,
         ),
       this.db
         .prepare(

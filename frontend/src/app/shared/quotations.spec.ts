@@ -33,7 +33,7 @@ describe('quotation totals in the browser (B1)', () => {
     expect(taxCents(25, 600)).toBe(2);
   });
 
-  it('taxes each code once on the sum of its rounded lines', () => {
+  it('taxes each rate once on the sum of its rounded lines', () => {
     expect(quotationTotals([line(500, 1), line(500, 1), line(500, 1)])).toMatchObject({
       netCents: 3,
       taxCents: 1,
@@ -45,6 +45,14 @@ describe('quotation totals in the browser (B1)', () => {
       line(1000, 1, A, 2100),
     ]);
     expect(totals).toMatchObject({ netCents: 15101, taxCents: 2414, grossCents: 17515 });
+  });
+
+  it('taxes two codes at the same rate once, like the server', () => {
+    const totals = quotationTotals([line(1000, 2, A, 2100), line(1000, 2, B, 2100)]);
+    expect(totals.byRate).toEqual([
+      { label: `${A} / ${B}`, rateBasisPoints: 2100, baseCents: 4, taxCents: 1 },
+    ]);
+    expect(totals.taxCents).toBe(1);
   });
 
   it('knows the margin only when every line has a cost', () => {

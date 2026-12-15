@@ -24,7 +24,7 @@ const empty = {
   grossCents: 0,
   costCents: 0,
   marginCents: 0,
-  byTaxCode: [],
+  byRate: [],
 };
 const revision = (patch: Record<string, unknown> = {}) => ({
   id: DRAFT,
@@ -160,7 +160,7 @@ describe('QuotationPage (B1)', () => {
           grossCents: 47190,
           costCents: 24000,
           marginCents: 15000,
-          byTaxCode: [],
+          byRate: [],
         },
       }),
     ]);

@@ -112,6 +112,9 @@ const MATERIAL_UNITS = new Set([
           {{ i18n.t('invoices.correctsInvoice', { number: credited.invoice.number ?? '—' }) }}
         </p>
       }
+      @if (earlierNumbers(); as numbers) {
+        <p data-earlier-documents>{{ i18n.t('invoices.earlierDocuments', { numbers }) }}</p>
+      }
       <div class="invoice-parties">
         <div>
           <h3 class="small">{{ i18n.t('invoices.from') }}</h3>
@@ -191,7 +194,7 @@ const MATERIAL_UNITS = new Set([
       </div>
 
       <dl [attr.aria-label]="i18n.t('invoices.totals')">
-        @for (group of totals().groups; track group.taxLabel + group.taxRateBasisPoints) {
+        @for (group of totals().groups; track group.taxRateBasisPoints) {
           <dt>
             {{
               i18n.t('invoices.taxOn', {
@@ -290,6 +293,15 @@ export class InvoicePrint {
     if (claimed === 0 || total === null) return null;
     const before = detail.project.previousProgressCents;
     return { total, before, claimed, after: before + claimed, left: total - before - claimed };
+  });
+
+  /**
+   * The numbers of the project's earlier progress claims and their credit notes, which a later
+   * claim refers to (royal decree no. 1, art. 5, § 1, 11°); null when there are none.
+   */
+  protected readonly earlierNumbers = computed(() => {
+    const numbers = this.detail().earlierDocuments.map((document) => document.number);
+    return numbers.length === 0 ? null : numbers.join(', ');
   });
 
   protected heading(): string {

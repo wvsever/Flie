@@ -34,6 +34,7 @@ import type { Actor } from './identity-ports';
 import type {
   BillableSources,
   Cap,
+  EarlierDocument,
   Invoice,
   InvoiceLine,
   InvoiceLineView,
@@ -103,6 +104,12 @@ export interface InvoiceDetail {
   readonly credited: { readonly invoice: Invoice; readonly lines: InvoiceLineView[] } | null;
   /** For an invoice: the credit notes that correct it. */
   readonly creditNotes: { id: string; number: string | null; state: string }[];
+  /**
+   * For an invoice that claims progress: the project's earlier issued progress claims and the
+   * credit notes that correct them, which it refers to (royal decree no. 1, art. 5, § 1, 11°).
+   * Derived from issued documents, which never change, so it reads the same every time.
+   */
+  readonly earlierDocuments: EarlierDocument[];
 }
 
 /** One invoice with its lines, for the page, the printable view and the export. */
@@ -119,14 +126,19 @@ export async function readInvoice(
 }
 
 async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetail> {
-  const [lines, project, previous, creditNotes, credited] = await Promise.all([
-    deps.invoices.lines(invoice.id),
+  const lines = await deps.invoices.lines(invoice.id);
+  const claimsProgress =
+    invoice.kind === 'invoice' && lines.some((line) => line.sourceKind === 'progress');
+  const [project, previous, creditNotes, credited, earlierDocuments] = await Promise.all([
     deps.invoices.project(invoice.projectId),
     deps.invoices.previousProgress(invoice.projectId, invoice.id, invoice.issuedAt),
     invoice.kind === 'invoice' ? deps.invoices.creditNotesOf(invoice.id) : Promise.resolve([]),
     invoice.creditsInvoiceId === null
       ? Promise.resolve(null)
       : deps.invoices.get(invoice.creditsInvoiceId),
+    claimsProgress
+      ? deps.invoices.earlierProgressDocuments(invoice.projectId, invoice.id, invoice.issuedAt)
+      : Promise.resolve([]),
   ]);
   return {
     invoice,
@@ -142,6 +154,7 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
         ? null
         : { invoice: credited, lines: await deps.invoices.lines(credited.id) },
     creditNotes,
+    earlierDocuments,
   };
 }
 
@@ -303,6 +316,7 @@ export async function createInvoice(
     sellerAddress: null,
     sellerVatNumber: null,
     sellerBankAccount: null,
+    archiveUntil: null,
     version: 1,
     createdAt: now,
     updatedAt: now,

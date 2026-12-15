@@ -137,6 +137,10 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(page.getByText(/· €135\.00$/)).toBeVisible();
   const second = await issue();
   expect(second).toMatch(/^Invoice \d{4}-0002$/);
+  // A later progress claim refers to the earlier one (royal decree no. 1, art. 5, § 1, 11°), and
+  // with the company's invoice archive off (the default) the page says Flie is not the archive.
+  await expect(sheet).toContainText(/Earlier invoices for this contract: \d{4}-0001\./);
+  await expect(page.getByText('Flie is not your invoice archive')).toBeVisible();
 
   // A correcting credit note for the three hours, which frees them again.
   await page.getByRole('button', { name: 'Correct with a credit note' }).click();

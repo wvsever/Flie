@@ -3,6 +3,7 @@ import {
   DEFAULT_CHOICES,
   changedCards,
   invoiceArchiveUntil,
+  issuedInvoiceArchiveUntil,
   readChoiceValues,
   workerScreens,
 } from '../../src/domain/company-choices';
@@ -110,5 +111,12 @@ describe('company choices', () => {
     expect(invoiceArchiveUntil('2026-12-30', '2026-12-31T23:30:00.000Z')).toBe('2034-12-31');
     // A payment date in a later year than the upload (a typing error) still counts.
     expect(invoiceArchiveUntil('2028-03-01', '2027-02-01T09:00:00.000Z')).toBe('2035-12-31');
+  });
+
+  it('keeps an issued invoice or credit note until 31 December, seven years after its year of issue', () => {
+    // VAT Code art. 60: seven years from 1 January of the year after the date of issue.
+    expect(issuedInvoiceArchiveUntil('2026-01-01')).toBe('2033-12-31');
+    expect(issuedInvoiceArchiveUntil('2026-12-31')).toBe('2033-12-31');
+    expect(issuedInvoiceArchiveUntil('2027-01-01')).toBe('2034-12-31');
   });
 });

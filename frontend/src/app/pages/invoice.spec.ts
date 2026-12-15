@@ -33,6 +33,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
     sellerAddress: null,
     sellerVatNumber: null,
     sellerBankAccount: null,
+    archiveUntil: null,
     version: 2,
     createdAt: '2026-12-07T08:00:00Z',
     updatedAt: '2026-12-07T08:00:00Z',
@@ -71,6 +72,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
   },
   credited: null,
   creditNotes: [],
+  earlierDocuments: [],
 });
 
 const OVERVIEW: InvoiceOverview = {
@@ -196,7 +198,37 @@ describe('invoice page', () => {
         b.textContent.includes('Correct with a credit note'),
       ),
     ).toBe(true);
+    expect(element.querySelector('[data-archive]')?.textContent).toContain(
+      'Flie is not your invoice archive',
+    );
     confirm.mockRestore();
+  });
+
+  it('refers to earlier progress claims and shows the archive date of an issued claim', async () => {
+    const issued = detail({
+      state: 'issued',
+      number: '2026-0003',
+      issuedOn: '2026-12-07',
+      netCents: 3_600_000,
+      taxCents: 756_000,
+      grossCents: 4_356_000,
+      archiveUntil: '2033-12-31',
+      version: 3,
+    });
+    const { element } = await render({
+      ...issued,
+      earlierDocuments: [
+        { id: 'a', kind: 'invoice', number: '2026-0001', issuedOn: '2026-10-01' },
+        { id: 'b', kind: 'credit-note', number: 'C2026-0001', issuedOn: '2026-11-02' },
+      ],
+    });
+    expect(element.querySelector('[data-earlier-documents]')?.textContent).toContain(
+      'Earlier invoices for this contract: 2026-0001, C2026-0001.',
+    );
+    expect(element.querySelector('[data-archive]')?.textContent).toContain(
+      'Kept in Flie as your invoice archive until',
+    );
+    expect(element.querySelector('[data-archive]')?.textContent).toContain('2033');
   });
 });
 

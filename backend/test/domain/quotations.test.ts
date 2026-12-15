@@ -64,7 +64,7 @@ describe('quotation rounding', () => {
         expect(lineNetCents(quantity, price)).toBe(reference(quantity, price, 1000));
   });
 
-  it('rounds tax half up once per tax code', () => {
+  it('rounds tax half up once per rate', () => {
     // €0.50 at 21% = 10.5 cents → 11; €0.02 at 6% = 0.12 → 0; €0.25 at 6% = 1.5 → 2.
     expect(taxCents(50, 2100)).toBe(11);
     expect(taxCents(2, 600)).toBe(0);
@@ -82,9 +82,8 @@ describe('quotation rounding', () => {
     // Tax at 21% on 3 cents = 0.63 → 1 cent (line by line it would be 0 + 0 + 0).
     const totals = quotationTotals([line(500, 1), line(500, 1), line(500, 1)]);
     expect(totals).toMatchObject({ netCents: 3, taxCents: 1, grossCents: 4 });
-    expect(totals.byTaxCode).toEqual([
+    expect(totals.byRate).toEqual([
       {
-        taxCodeId: CODE_A,
         label: 'Company rate A',
         rateBasisPoints: 2100,
         baseCents: 3,
@@ -93,18 +92,32 @@ describe('quotation rounding', () => {
     ]);
   });
 
-  it('keeps each tax code apart', () => {
+  it('keeps each rate apart', () => {
     const totals = quotationTotals([
       line(1000, 10050, CODE_A, 2100),
       line(2000, 2525, CODE_B, 600),
       line(1000, 1, CODE_A, 2100),
     ]);
-    // A: 10050 + 1 = 10051 × 21% = 2110.71 → 2111. B: 5050 × 6% = 303.
-    expect(totals.byTaxCode.map((each) => [each.baseCents, each.taxCents])).toEqual([
+    // 21%: 10050 + 1 = 10051 × 21% = 2110.71 → 2111. 6%: 5050 × 6% = 303.
+    expect(totals.byRate.map((each) => [each.baseCents, each.taxCents])).toEqual([
       [10051, 2111],
       [5050, 303],
     ]);
     expect(totals).toMatchObject({ netCents: 15101, taxCents: 2414, grossCents: 17515 });
+  });
+
+  it('taxes two codes at the same rate once, on their joint sum', () => {
+    // Each code has 2 cents at 21%: per code 0.42 → 0 twice; per rate 0.84 → 1.
+    const totals = quotationTotals([line(1000, 2, CODE_A, 2100), line(1000, 2, CODE_B, 2100)]);
+    expect(totals.byRate).toEqual([
+      {
+        label: 'Company rate A / Company rate B',
+        rateBasisPoints: 2100,
+        baseCents: 4,
+        taxCents: 1,
+      },
+    ]);
+    expect(totals).toMatchObject({ netCents: 4, taxCents: 1, grossCents: 5 });
   });
 
   it('recomputes many lines exactly as a reference sum would', () => {
@@ -172,7 +185,7 @@ describe('quotation rounding', () => {
       grossCents: 0,
       costCents: 0,
       marginCents: 0,
-      byTaxCode: [],
+      byRate: [],
     });
   });
 

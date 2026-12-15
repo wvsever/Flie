@@ -454,6 +454,15 @@ const text = (form: FormData, name: string): string => {
             </section>
           }
         }
+        @if (detail.invoice.state === 'issued') {
+          <p class="small" data-archive>
+            @if (detail.invoice.archiveUntil; as until) {
+              {{ i18n.t('invoices.archiveUntil', { date: i18n.formatLocalDate(until) }) }}
+            } @else {
+              {{ i18n.t('invoices.archiveOff') }}
+            }
+          </p>
+        }
         <p class="small muted">{{ i18n.t('invoices.notSent') }}</p>
       }
     </div>

@@ -3242,7 +3242,7 @@ export const pagesEn = {
   'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
   'choices.archive.on': 'Yes: keep the invoice files in Flie for the seven-year VAT period',
   'choices.archive.onNote':
-    'Approved expense receipts are then kept until 31 December of the seventh year after the later of the year they were paid and the year they were sent in, because the VAT Code counts from the invoice’s date, which Flie does not record. They keep the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file may be kept electronically (VAT Code art. 60 § 6).',
+    'Invoices and credit notes issued in Flie are then marked as kept until 31 December of the seventh year after the year they were issued; Flie deletes no issued invoice in any case. Approved expense receipts are then kept until 31 December of the seventh year after the later of the year they were paid and the year they were sent in, because the VAT Code counts from the invoice’s date, which Flie does not record. They keep the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file may be kept electronically (VAT Code art. 60 § 6).',
   'choices.archive.offNote':
     'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
   'choices.archive.who': 'Your accountant.',
@@ -3529,6 +3529,10 @@ export const pagesEn = {
   'invoices.confirmDiscard': 'Discard this draft? Its lines become billable again.',
   'invoices.issued': 'Issued. Flie has not sent it to anyone.',
   'invoices.correctsInvoice': 'Corrects invoice {number}.',
+  'invoices.earlierDocuments': 'Earlier invoices for this contract: {numbers}.',
+  'invoices.archiveUntil': 'Kept in Flie as your invoice archive until {date}.',
+  'invoices.archiveOff':
+    'Flie is not your invoice archive (Settings → Company choices). Keep this invoice in your own archive too.',
   'invoices.from': 'From',
   'invoices.to': 'To',
   'invoices.vatNumber': 'VAT {number}',
