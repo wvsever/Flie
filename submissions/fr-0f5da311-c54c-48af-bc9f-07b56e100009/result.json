@@ -1,0 +1,892 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-84c7e1a5a0ee5af69c0d6a83",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-009-20261213-review"
+  },
+  "baseCommit": "c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+  "startedAt": "2026-12-15T13:42:00Z",
+  "completedAt": "2026-12-15T21:20:00Z",
+  "assigned": [
+    "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+    "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+    "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+    "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+    "lk-ace55480-b20f-4709-9634-dd265e061228",
+    "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+    "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+      "inputSha256": "e605f7bc534412c385475c578c42e2170d1dcef7a964597ddb13201190f5afc4",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Point 5.8 requires minimum A2FL-s2 materials only in a strip where vegetation is prohibited because the computed surrounding-vegetation limit is negative or too small; neither a universal fixed width nor unconditional bare strip follows. Annex 1 terminology/calculation is not directly evidenced.",
+          "proposedCorrection": "Bind Annex 1 points 1.25–1.26 and relevant authentic figures, specify the negative/too-small trigger and minimum class without inventing a fixed strip width.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Annex 1 terminology and authentic geometric figures"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Annex 1 terminology and authentic geometric figures"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+      "inputSha256": "9cf20c58ae4c9745d07c0a952ef149e902e84ecf42b36575f811df831048252f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "Point 5.3 correctly records minimum 3 cm, conditional organic matter maximum 20 mass percent at thickness <=10 cm, and the alternative test at 15 degrees dry without vegetation. The separate industrial maximum 10 cm is not waived by the alternative test. Existing record correctly says so, but structured conditions should separate the alternative path from the independently applicable industrial cap.",
+          "proposedCorrection": "Preserve exact inclusive limits and dry-state/vegetation-free CEN/TS 1187 testing conditions. Make the independent industrial cap a separately identifiable condition; verify authentic class/test reference without reproducing restricted standards.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic referenced test method/edition if implementing design verification"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Authentic referenced test method/edition if implementing design verification"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+      "inputSha256": "389112f2c3d5807d9fab7705abf7add263e22c55265c7a7ba3829a4b7df0dc58",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Point 5.6 uses the edge of roof opening (skylight, fan, smoke exhaust pipe or other opening) as reference and sets he to the height of E30 walls when raised by those walls. It does not impose an arbitrary radius or generic wall-height credit. The Annex 1 calculation and geometry are missing from evidence.",
+          "proposedCorrection": "Link authoritative Annex 1 vegetation definition and formula and figure; encode opening-edge reference and conditional E30 elevation; do not extend credit to unverified wall assemblies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Annex 1 terminology and authentic figure"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Annex 1 terminology and authentic figure"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+      "inputSha256": "1404ae48cdd52927db73339d49c65fd848b258aac6c4f9987444ca57ef91e044",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 restrict application to qualifying new industrial buildings/extensions for applications from 15 August 2009, with conditional inclusion of non-industrial spaces and specific exclusions. Article 1 and Article 2 also apply. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Point 8.2.1 requires sufficient adapted extinguishing equipment. The operator determines type and quantity in consultation with the territorially competent fire brigade according to the nature and extent of fire risk. The phrase 'with the competent brigade' should not imply the brigade is the operator or that it imposes a fixed universal count. Point 8.2.2 water supply is distinct.",
+          "proposedCorrection": "Preserve operator as deciding party, consultation, nature and extent of risk, and sufficiency. Avoid adding unsupported quantities or conflating extinguishing equipment with primary/secondary water supply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established."
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+      "inputSha256": "ba377a47df342eed43ee1b76434e82545bd1bab431d47eb7079f6ac9323a093d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Point 5.7 applies to windows, fans, smoke exhaust pipes and other openings embedded in facades facing green roofs. The limit must be evaluated both perpendicular and parallel to the facade, with he equal to height of an E30 supporting wall at the opening. The referenced calculation and original geometry are not evidenced.",
+          "proposedCorrection": "Bind Annex 1 points 1.25–1.26 and authoritative figure, retain both geometric directions and specific E30 supporting-wall condition; avoid substituting the roof-opening geometry.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Annex 1 terminology and authentic figure"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Annex 1 terminology and authentic figure"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+      "inputSha256": "a384dfcdff706abb4d579d3dbd3b583e81937d5fda503d8dbaf461fa8676aa86",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "The vegetation-boundary obligation duplicates the vegetation clause already included in lk-b10e7fb2-7644-4a4b-8d35-775428940dcc. This record supplies the distinct E30 he condition and should retain that specific context; the other record should focus on 40 m compartment length. Missing Annex 1 formula/figure remains material.",
+          "proposedCorrection": "Keep the vegetation rule in one canonical record, remove its duplicated operative clause from the length record through recorded improvement, link both where necessary and preserve all original evidence/review history. Bind authoritative calculation and figure before executable use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Annex 1 terminology and authentic figure"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Annex 1 terminology and authentic figure"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-ace55480-b20f-4709-9634-dd265e061228",
+      "inputSha256": "2be5d56fa0af32e54f44376ab1d72633a6440025ad8e85d814064feedec125b5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Point 5.5 sets the vegetation limit on both sides of the median axis, with he equal to height of an E30 wall on that axis if present. It does not equate median axis with every property boundary. The original geometric figure and terminology are missing from the archived text.",
+          "proposedCorrection": "Acquire and bind authoritative figure and relevant Annex 1 definition/calculation; preserve both sides, actual median-axis reference and E30 condition without assuming a fixed setback.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Annex 1 terminology and authentic figure"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Annex 1 terminology and authentic figure"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+      "inputSha256": "bc320a5fe430621659183aeffaad19d3962de9d15bc37a038ebfc729b1064629",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 5.2 limits chapter 5 to green roofs referred to by Annex 5/1 point 8.1 and Annex 6 point 6.6; those provisions exempt green roofs satisfying point 5 from their roof classification requirement. The relief does not establish that alternative compliance is impossible. Article 1 new buildings/extensions, Annex 5/1 category and Annex 6 permit scope/exclusions are material. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Point 5.4 sets a maximum compartment length of 40 m and separately imposes vegetation height at both sides of the boundary. The action combines both and overlaps lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd, whose action includes the E30 wall rule.",
+          "proposedCorrection": "Retain the 40 m inclusive length limit as the atomic operative rule, link canonical boundary vegetation record with verified digest rather than duplicating it. Preserve original evidence and immutable review history; distinguish length from surface area.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established."
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+      "inputSha256": "683ef3c9aec2a95ba6675cd7053f463dcf9b6dfcb56efd9178cbe77a5c1b7dde",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 restrict application to qualifying new industrial buildings/extensions for applications from 15 August 2009, with conditional inclusion of non-industrial spaces and specific exclusions. Article 1 and Article 2 also apply. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Point 8.3 makes the operator's information obligation conditional on a request by the territorially competent fire brigade, and concerns information needed for that brigade to prepare an industrial-building intervention plan. No unconditional operator duty to prepare the plan or fixed deadline follows from this clause.",
+          "proposedCorrection": "Keep the exact request trigger, competent brigade and information purpose; do not infer a submission deadline or transfer plan authorship to the operator. Distinguish other independently applicable emergency planning rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established."
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+      "inputSha256": "b64083a3c721d6bca5a6d918dd8af91cde9f34b3b7d5cb18daa8c719409d1d61",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 restrict application to qualifying new industrial buildings/extensions for applications from 15 August 2009, with conditional inclusion of non-industrial spaces and specific exclusions. Article 1 and Article 2 also apply. Existing scope or generic limitation does not fully bind the applicable statutory context.",
+          "proposedCorrection": "Link relevant current scope and relief provisions with evidence, preserve permit-specific applicability and project exclusions; do not promote to unconditional compliance rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Point 7.3 requires both minimum 0.8 m and at least the required useful width br calculated according to Annex 1 using maximum normal compartment occupancy. Only doors opening in the escape direction count toward useful width. The referenced Annex 1 width method, including passage-unit treatment, is not directly evidenced and the companion door-counting proposition lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017 must be reconciled.",
+          "proposedCorrection": "Bind authentic Annex 1 calculation (including applicable passage units and rounding), link the door-counting proposition after verifying current digest; distinguish required and measured useful width and maintain both minimum criteria. Do not assert an executable calculator before verifying complete definitions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Annex 1 useful-width calculation and definitions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing legal provision and surrounding context; no new proposition created."
+        }
+      ],
+      "registerLinks": [
+        "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+      ],
+      "unreadSources": [
+        "Project-specific permit regime and individual derogations not established.",
+        "Authentic Annex 1 useful-width calculation and definitions"
+      ],
+      "notes": "Construction-related design or operational research, conditionally applicable. Material scope/evidence or duplication remains. No PASS or final applicability attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "Ten-record substantive review of archived Royal Decree 7 July 1994. External coordinated publication was previously inspected, but missing Annex 1 figures and formula are not yet bound as archived evidence. No new legal propositions, no PASS or blind attestation."
+}
