@@ -65,6 +65,12 @@ The classifier and branch-local read-only worker now share one job and one check
 
 Agents should synchronize their request branches with main once after the rollout, preserving all request files, then use multi-record operations and atomic commits for independent requests, polling existing response IDs without creating retry pushes. An interrupted or superseded workflow is not by itself a reason to create a new request ID.
 
+## Amendment: batched request sweeps and request-level telemetry (15 December 2026)
+
+Status: accepted by the agent on 2026-12-15 at the owner's request to improve stressed Factory throughput and measure genuine failure. Global pending scans and sweeps fetch all request refs in one scoped Git fetch, pruning only that remote-tracking namespace, then inspect the fetched tips. Branch-local routing still fetches only its own branch. The existing single-writer group, request order, immutable response store, lease expiry and recovery remain unchanged.
+
+Every serialized sweep emits a compact Actions job summary with newly written response statuses, skipped branches, infrastructure failures, elapsed time and expired leases. The read-only CLI command `python3 scripts/legal-factory-remote.py report` compares current request IDs on live branches against response IDs, reports ages and lanes of unanswered work, duplicate IDs, recent response statuses and responses/hour, executor ERROR and non-OK rates, and bounded P50/P95 execution, queue and end-to-end response latency samples. Scheduled/manual recovery runs attach the report to their existing runner's job summary; it is advisory, never an acceptance gate, and adds no job per push. Recent counts use durable response commit subjects and commit times; latency uses sampled digest-checked request bodies and executor timestamps. Agent timestamps are not authoritative, invalid/missing timing and binding mismatches are reported, and the snapshot is non-atomic during concurrent pushes. Deleted request branches are outside the current backlog. A cancellation is not a request outcome; FAILED/INVALID/STALE/CONFLICT are distinguished from ERROR. No claim is made about runner-minute savings or sustained throughput until measured after merge.
+
 ## Owner actions
 
 1. Merge the pull request: the push trigger only exists once the workflow file is on main.
