@@ -63,6 +63,20 @@ describe('invoice rules', () => {
     ).toBe(141_000);
   });
 
+  it('groups tax per rate like the server, rounding once per rate', () => {
+    const totals = totalsOf([
+      { netCents: 2, taxLabel: 'A', taxRateBasisPoints: 2100 },
+      { netCents: 20_000, taxLabel: 'Reverse charge', taxRateBasisPoints: 0 },
+      { netCents: 2, taxLabel: 'B', taxRateBasisPoints: 2100 },
+    ]);
+    // 4 cents × 21% = 0.84 → 1 once for the rate; per label it would be 0.42 → 0 twice.
+    expect(totals.groups).toEqual([
+      { taxLabel: 'A / B', taxRateBasisPoints: 2100, netCents: 4, taxCents: 1 },
+      { taxLabel: 'Reverse charge', taxRateBasisPoints: 0, netCents: 20_000, taxCents: 0 },
+    ]);
+    expect(totalsOf([{ netCents: -6, taxLabel: 'A', taxRateBasisPoints: 2100 }]).taxCents).toBe(-1);
+  });
+
   it('reads amounts as people type them', () => {
     expect(parseCents('45')).toBe(4500);
     expect(parseCents('45,5')).toBe(4550);
@@ -158,6 +172,7 @@ describe('invoice rules', () => {
       sellerAddress: '1 Example Street',
       sellerVatNumber: 'BE0000000000',
       sellerBankAccount: null,
+      archiveUntil: null,
       version: 3,
       createdAt: '2026-12-07T08:00:00Z',
       updatedAt: '2026-12-07T09:00:00Z',
@@ -172,6 +187,7 @@ describe('invoice rules', () => {
     },
     credited: null,
     creditNotes: [],
+    earlierDocuments: [],
   });
 
   it('exports one row per line with the invoice figures and neutralised formulas', () => {

@@ -397,7 +397,7 @@ type Parsed = TotalsLine & {
           <dl class="quote-totals" data-totals>
             <dt>{{ i18n.t('quotes.net') }}</dt>
             <dd data-total="net">{{ euro(totals().netCents) }}</dd>
-            @for (group of totals().byTaxCode; track group.taxCodeId) {
+            @for (group of totals().byRate; track group.rateBasisPoints) {
               <dt>
                 {{
                   i18n.t('quotes.taxOn', {

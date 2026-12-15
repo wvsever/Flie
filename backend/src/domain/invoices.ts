@@ -4,10 +4,13 @@
  * Money is a whole number of cents and a quantity a whole number of thousandths, so no floating
  * point enters an amount. One rounding rule everywhere: a product or share is computed exactly
  * with big integers and rounded once to the nearest cent, halves away from zero. A line's net is
- * rounded once; tax is rounded once per tax code and rate, on the sum of that group's nets. This
- * is the company's documented rule, not a statutory one: the regulations register holds no
- * rounding rule for invoices (REG-019a5498-2f02-43db-8529-6529811af2ee), so the browser says to
- * check it with the company's accountant.
+ * rounded once; tax is rounded once per rate, on the sum of the nets at that rate. Royal decree
+ * no. 8, art. 1 (legal-sources/vat-royal-decree-8-art-1.html) rounds per document and allows
+ * rounding "per goed of dienst, per tarief of anderzins"; Peppol BIS Billing 3.0 (not law,
+ * legal-sources/peppol-bis-billing-3.html) gives one VAT breakdown per category code and rate.
+ * Flie has no category code yet (B4), so it groups per rate. The direction of halves for negative
+ * amounts is not in a saved text (ADR 0068, amendment of 15 December 2026), so the browser still
+ * says to check the rule with the company's accountant.
  */
 import { addDays } from './timesheets';
 import type { LocalDate } from './dates';
@@ -74,7 +77,11 @@ export interface TaxedAmount {
   readonly taxRateBasisPoints: number;
 }
 
+/** Joins the labels of the tax codes that share one rate in a tax group. */
+export const TAX_LABEL_SEPARATOR = ' / ';
+
 export interface TaxGroup {
+  /** The labels of the tax codes at this rate, in the order first met, joined by " / ". */
   readonly taxLabel: string;
   readonly taxRateBasisPoints: number;
   readonly netCents: number;
@@ -89,23 +96,23 @@ export interface InvoiceTotals {
 }
 
 /**
- * An invoice's totals: lines grouped by tax label and rate in the order first met, tax rounded
- * once per group, and the gross the sum of nets and taxes.
+ * An invoice's totals: lines grouped by rate in the order first met, tax rounded once per group,
+ * and the gross the sum of nets and taxes. Two tax codes at the same rate share one group.
  */
 export function invoiceTotals(lines: readonly TaxedAmount[]): InvoiceTotals {
-  const groups = new Map<string, { label: string; rate: number; net: number }>();
+  const groups = new Map<number, { labels: string[]; rate: number; net: number }>();
   for (const line of lines) {
-    const key = `${String(line.taxRateBasisPoints)}\u0000${line.taxLabel}`;
-    const group = groups.get(key) ?? {
-      label: line.taxLabel,
+    const group = groups.get(line.taxRateBasisPoints) ?? {
+      labels: [],
       rate: line.taxRateBasisPoints,
       net: 0,
     };
+    if (!group.labels.includes(line.taxLabel)) group.labels.push(line.taxLabel);
     group.net += line.netCents;
-    groups.set(key, group);
+    groups.set(line.taxRateBasisPoints, group);
   }
   const list = [...groups.values()].map((group) => ({
-    taxLabel: group.label,
+    taxLabel: group.labels.join(TAX_LABEL_SEPARATOR),
     taxRateBasisPoints: group.rate,
     netCents: group.net,
     taxCents: taxOn(group.net, group.rate),

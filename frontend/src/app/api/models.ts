@@ -1379,6 +1379,8 @@ export interface Invoice {
   readonly sellerAddress: string | null;
   readonly sellerVatNumber: string | null;
   readonly sellerBankAccount: string | null;
+  /** The last day Flie keeps it as the company's invoice archive; null on a draft or when off. */
+  readonly archiveUntil: string | null;
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
@@ -1432,6 +1434,13 @@ export interface InvoiceDetail {
     readonly id: string;
     readonly number: string | null;
     readonly state: InvoiceState;
+  }[];
+  /** For a progress claim: the project's earlier issued claims and their credit notes. */
+  readonly earlierDocuments: readonly {
+    readonly id: string;
+    readonly kind: InvoiceKind;
+    readonly number: string;
+    readonly issuedOn: string;
   }[];
 }
 

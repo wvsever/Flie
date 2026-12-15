@@ -3337,7 +3337,7 @@ export const pagesFr: PageMessages = {
   'choices.archive.on':
     'Oui : conserver les fichiers de factures dans Flie pendant la durée TVA de sept ans',
   'choices.archive.onNote':
-    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas. Ils gardent l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
+    'Les factures et notes de crédit émises dans Flie sont alors marquées comme conservées jusqu’au 31 décembre de la septième année qui suit l’année de leur émission ; Flie ne supprime de toute façon aucune facture émise. Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas. Ils gardent l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
@@ -3636,6 +3636,10 @@ export const pagesFr: PageMessages = {
   'invoices.confirmDiscard': 'Supprimer ce brouillon ? Ses lignes redeviennent facturables.',
   'invoices.issued': 'Émise. Flie ne l’a envoyée à personne.',
   'invoices.correctsInvoice': 'Corrige la facture {number}.',
+  'invoices.earlierDocuments': 'Factures antérieures pour ce contrat : {numbers}.',
+  'invoices.archiveUntil': 'Conservée dans Flie comme archive de vos factures jusqu’au {date}.',
+  'invoices.archiveOff':
+    'Flie n’est pas votre archive de factures (Paramètres → Choix de l’entreprise). Conservez aussi cette facture dans votre propre archive.',
   'invoices.from': 'De',
   'invoices.to': 'À',
   'invoices.vatNumber': 'TVA {number}',

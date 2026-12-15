@@ -50,7 +50,7 @@ test('an administrator prepares, accepts and amends a quotation', async ({ page 
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Send for review' }).click();
-  await expect(page.getByText('Sent for review.')).toBeVisible();
+  await expect(page.getByText('Sent for review.', { exact: true })).toBeVisible();
   page.once('dialog', (dialog) => void dialog.accept());
   await page.getByRole('button', { name: 'Customer accepted' }).click();
   await expect(

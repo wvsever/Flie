@@ -3300,7 +3300,7 @@ export const pagesNl: PageMessages = {
   'choices.archive.on':
     'Ja: de factuurbestanden in Flie bewaren gedurende de btw-termijn van zeven jaar',
   'choices.archive.onNote':
-    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt. Ze behouden de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
+    'Facturen en creditnota’s die in Flie uitgereikt zijn, krijgen dan als bewaartermijn 31 december van het zevende jaar na het jaar van uitreiking; Flie verwijdert sowieso geen uitgereikte factuur. Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt. Ze behouden de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
   'choices.archive.offNote':
     'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
   'choices.archive.who': 'Uw boekhouder.',
@@ -3597,6 +3597,10 @@ export const pagesNl: PageMessages = {
   'invoices.confirmDiscard': 'Dit ontwerp verwijderen? De lijnen worden weer aanrekenbaar.',
   'invoices.issued': 'Uitgereikt. Flie heeft ze naar niemand verstuurd.',
   'invoices.correctsInvoice': 'Corrigeert factuur {number}.',
+  'invoices.earlierDocuments': 'Eerdere facturen voor deze opdracht: {numbers}.',
+  'invoices.archiveUntil': 'Bewaard in Flie als je facturenarchief tot {date}.',
+  'invoices.archiveOff':
+    'Flie is niet je facturenarchief (Instellingen → Keuzes van het bedrijf). Bewaar deze factuur ook in je eigen archief.',
   'invoices.from': 'Van',
   'invoices.to': 'Aan',
   'invoices.vatNumber': 'Btw {number}',

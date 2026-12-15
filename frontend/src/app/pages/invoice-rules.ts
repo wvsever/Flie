@@ -5,7 +5,8 @@
  * a line is added and when the invoice is issued, and its figures are the ones kept.
  *
  * One rounding rule: a product or share is rounded once to the nearest cent, halves away from
- * zero; tax is rounded once per tax label and rate on the sum of that group's nets.
+ * zero; tax is rounded once per rate on the sum of the nets at that rate (ADR 0068, amendment of
+ * 15 December 2026). Two tax codes at the same rate share one group.
  */
 import type { BillableSources, InvoiceDetail, InvoiceLine } from '../api/models';
 import { csvField } from '../shared/trip-csv';
@@ -33,7 +34,11 @@ export function hoursFromMinutes(minutes: number): number {
   return Number(divideRounded(BigInt(minutes) * 1000n, 60n));
 }
 
+/** Joins the labels of the tax codes that share one rate in a tax group, as the server does. */
+export const TAX_LABEL_SEPARATOR = ' / ';
+
 export interface TaxGroup {
+  /** The labels of the tax codes at this rate, in the order first met, joined by " / ". */
   readonly taxLabel: string;
   readonly taxRateBasisPoints: number;
   readonly netCents: number;
@@ -50,19 +55,19 @@ export interface Totals {
 export function totalsOf(
   lines: readonly Pick<InvoiceLine, 'netCents' | 'taxLabel' | 'taxRateBasisPoints'>[],
 ): Totals {
-  const groups = new Map<string, { label: string; rate: number; net: number }>();
+  const groups = new Map<number, { labels: string[]; rate: number; net: number }>();
   for (const line of lines) {
-    const key = `${String(line.taxRateBasisPoints)}\u0000${line.taxLabel}`;
-    const group = groups.get(key) ?? {
-      label: line.taxLabel,
+    const group = groups.get(line.taxRateBasisPoints) ?? {
+      labels: [],
       rate: line.taxRateBasisPoints,
       net: 0,
     };
+    if (!group.labels.includes(line.taxLabel)) group.labels.push(line.taxLabel);
     group.net += line.netCents;
-    groups.set(key, group);
+    groups.set(line.taxRateBasisPoints, group);
   }
   const list = [...groups.values()].map((group) => ({
-    taxLabel: group.label,
+    taxLabel: group.labels.join(TAX_LABEL_SEPARATOR),
     taxRateBasisPoints: group.rate,
     netCents: group.net,
     taxCents: taxOn(group.net, group.rate),

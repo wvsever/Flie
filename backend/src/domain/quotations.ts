@@ -10,8 +10,9 @@
  *
  * 1. Each line: net = quantity × unit price ÷ 1000, rounded half up to a whole cent. The cost of a
  *    line is worked out the same way from the cost per unit.
- * 2. Tax: the rounded line amounts are added up per tax code; each code's tax is that sum × rate
- *    ÷ 10,000, rounded half up to a whole cent, once per code.
+ * 2. Tax: the rounded line amounts are added up per rate; each rate's tax is that sum × rate
+ *    ÷ 10,000, rounded half up to a whole cent, once per rate. Two tax codes at the same rate share
+ *    one subtotal, as on an invoice (ADR 0067 and ADR 0068, amendments of 15 December 2026).
  * 3. Totals: net is the sum of the rounded line amounts, tax the sum of the per-code taxes, and
  *    gross is net plus tax. Nothing is rounded twice.
  *
@@ -81,8 +82,9 @@ export interface QuotationLine {
   readonly netCents: number;
 }
 
+/** The tax of one rate (ADR 0067, amendment of 15 December 2026). */
 export interface TaxSubtotal {
-  readonly taxCodeId: string;
+  /** The labels of the tax codes at this rate, in the order first met, joined by " / ". */
   readonly label: string;
   readonly rateBasisPoints: number;
   readonly baseCents: number;
@@ -97,7 +99,7 @@ export interface QuotationTotals {
   readonly costCents: number | null;
   /** Net minus cost, before tax; null when the cost is unknown. */
   readonly marginCents: number | null;
-  readonly byTaxCode: readonly TaxSubtotal[];
+  readonly byRate: readonly TaxSubtotal[];
 }
 
 export interface QuotationRevision {
@@ -133,7 +135,7 @@ export function lineNetCents(quantityThousandths: number, unitPriceCents: number
   return mulDivHalfUp(quantityThousandths, unitPriceCents, 1000);
 }
 
-/** Tax on one code's base, rounded half up. */
+/** Tax on one rate's base, rounded half up. */
 export function taxCents(baseCents: number, rateBasisPoints: number): number {
   return mulDivHalfUp(baseCents, rateBasisPoints, RATE_MAX_BASIS_POINTS);
 }
@@ -152,7 +154,7 @@ type TotalsLine = Pick<
 export function quotationTotals(lines: readonly TotalsLine[]): QuotationTotals {
   let net = 0;
   let cost: number | null = 0;
-  const groups = new Map<string, { label: string; rate: number; base: number }>();
+  const groups = new Map<number, { labels: string[]; rate: number; base: number }>();
   for (const line of lines) {
     const amount = lineNetCents(line.quantityThousandths, line.unitPriceCents);
     net += amount;
@@ -160,30 +162,32 @@ export function quotationTotals(lines: readonly TotalsLine[]): QuotationTotals {
       cost === null || line.unitCostCents === null
         ? null
         : cost + lineNetCents(line.quantityThousandths, line.unitCostCents);
-    const group = groups.get(line.taxCodeId);
+    const group = groups.get(line.taxRateBasisPoints);
     if (group === undefined)
-      groups.set(line.taxCodeId, {
-        label: line.taxLabel,
+      groups.set(line.taxRateBasisPoints, {
+        labels: [line.taxLabel],
         rate: line.taxRateBasisPoints,
         base: amount,
       });
-    else group.base += amount;
+    else {
+      group.base += amount;
+      if (!group.labels.includes(line.taxLabel)) group.labels.push(line.taxLabel);
+    }
   }
-  const byTaxCode = [...groups.entries()].map(([taxCodeId, group]) => ({
-    taxCodeId,
-    label: group.label,
+  const byRate = [...groups.values()].map((group) => ({
+    label: group.labels.join(' / '),
     rateBasisPoints: group.rate,
     baseCents: group.base,
     taxCents: taxCents(group.base, group.rate),
   }));
-  const tax = byTaxCode.reduce((sum, each) => sum + each.taxCents, 0);
+  const tax = byRate.reduce((sum, each) => sum + each.taxCents, 0);
   return {
     netCents: net,
     taxCents: tax,
     grossCents: net + tax,
     costCents: cost,
     marginCents: cost === null ? null : net - cost,
-    byTaxCode,
+    byRate,
   };
 }
 

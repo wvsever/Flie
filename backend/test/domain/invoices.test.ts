@@ -78,23 +78,44 @@ describe('invoice rounding', () => {
     expect(invoiceTotals(small).taxCents).toBe(3);
   });
 
-  it('keeps tax groups apart by label and rate, in the order first met', () => {
+  it('groups tax per rate, in the order first met, whatever the label', () => {
     const totals = invoiceTotals([
       { netCents: 100_000, taxLabel: '21%', taxRateBasisPoints: 2100 },
       { netCents: 50_000, taxLabel: '6% renovation', taxRateBasisPoints: 600 },
       { netCents: 20_000, taxLabel: 'Reverse charge', taxRateBasisPoints: 0 },
       { netCents: 33_333, taxLabel: '21%', taxRateBasisPoints: 2100 },
       { netCents: 10_000, taxLabel: 'Other 21%', taxRateBasisPoints: 2100 },
+      { netCents: 5_000, taxLabel: 'Exempt', taxRateBasisPoints: 0 },
     ]);
-    expect(totals.groups.map((g) => [g.taxLabel, g.netCents, g.taxCents])).toEqual([
-      ['21%', 133_333, 28_000], // 133,333 × 0.21 = 27,999.93 → 28,000
-      ['6% renovation', 50_000, 3_000],
-      ['Reverse charge', 20_000, 0],
-      ['Other 21%', 10_000, 2_100],
+    expect(
+      totals.groups.map((g) => [g.taxLabel, g.taxRateBasisPoints, g.netCents, g.taxCents]),
+    ).toEqual([
+      // 143,333 × 0.21 = 30,099.93 → 30,100, rounded once for the rate (per label it was 28,000 + 2,100).
+      ['21% / Other 21%', 2100, 143_333, 30_100],
+      ['6% renovation', 600, 50_000, 3_000],
+      ['Reverse charge / Exempt', 0, 25_000, 0],
     ]);
-    expect(totals.netCents).toBe(213_333);
+    expect(totals.netCents).toBe(218_333);
     expect(totals.taxCents).toBe(33_100);
-    expect(totals.grossCents).toBe(246_433);
+    expect(totals.grossCents).toBe(251_433);
+  });
+
+  it('rounds once per rate, not once per label, when two labels share a rate', () => {
+    // Two codes at 21%, each with a net of 2 cents: per label 0.42 → 0 twice, per rate 0.84 → 1.
+    const totals = invoiceTotals([
+      { netCents: 2, taxLabel: 'A', taxRateBasisPoints: 2100 },
+      { netCents: 2, taxLabel: 'B', taxRateBasisPoints: 2100 },
+    ]);
+    expect(totals.groups).toEqual([
+      { taxLabel: 'A / B', taxRateBasisPoints: 2100, netCents: 4, taxCents: 1 },
+    ]);
+    // A credit note at one rate rounds the negative sum once, halves away from zero.
+    expect(
+      invoiceTotals([
+        { netCents: -2, taxLabel: 'A', taxRateBasisPoints: 2100 },
+        { netCents: -2, taxLabel: 'B', taxRateBasisPoints: 2100 },
+      ]).taxCents,
+    ).toBe(-1);
   });
 
   it('nets a full credit note to the negative of the invoice', () => {

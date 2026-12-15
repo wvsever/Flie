@@ -248,3 +248,26 @@ export function invoiceArchiveUntilSql(years = String(INVOICE_ARCHIVE_YEARS)): s
   return `printf('%04d-12-31', max(CAST(substr(spent_on, 1, 4) AS INTEGER),
     CAST(strftime('%Y', COALESCE(submitted_at, created_at), ${shift}) AS INTEGER)) + ${years})`;
 }
+
+/**
+ * The last day the invoice archive keeps an invoice or credit note Flie issued: 31 December of the
+ * seventh year after the year of its date of issue. VAT Code art. 60, § 3 keeps invoices "gedurende
+ * zeven jaar te rekenen vanaf 1 januari van het jaar volgend op" their date
+ * (legal-sources/vat-code-art-60.html), and art. 53, § 2 makes a document that corrects an invoice
+ * count as an invoice (legal-sources/vat-code-art-53.html). Flie records the date of issue as the
+ * company's local day, so no time-zone margin is needed (ADR 0068, amendment of 15 December 2026).
+ */
+export function issuedInvoiceArchiveUntil(issuedOn: string): string {
+  return `${String(Number(issuedOn.slice(0, 4)) + INVOICE_ARCHIVE_YEARS).padStart(4, '0')}-12-31`;
+}
+
+/**
+ * The same day as `issuedInvoiceArchiveUntil`, as SQL: `year` is the SQL for the year of issue
+ * (a bound parameter or a column expression), `years` the SQL for the number of years.
+ */
+export function issuedInvoiceArchiveUntilSql(
+  year = 'CAST(substr(issued_on, 1, 4) AS INTEGER)',
+  years = String(INVOICE_ARCHIVE_YEARS),
+): string {
+  return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
+}

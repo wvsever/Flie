@@ -356,7 +356,7 @@ Compare estimated and actual labour, material and machine costs by project, task
 
 **Progress billing and credits**
 
-**Status** — Partly implemented in B3's first slice, locally, 7 December 2026 ([ADR 0068](adr/0068-invoices.md), accepted by the agent): administrators draft invoices per project from approved hours, material bookings, accepted work orders, progress claims on the contract value and typed lines, issue them with a gap-free number given once, correct them with credit notes, and print or export them as CSV. Peppol and delivery (B4), payments, partial credits and quotation links (B1) are not built.
+**Status** — Partly implemented in B3's first slice, locally, 7 December 2026 ([ADR 0068](adr/0068-invoices.md), accepted by the agent): administrators draft invoices per project from approved hours, material bookings, accepted work orders, progress claims on the contract value and typed lines, issue them with a gap-free number given once, correct them with credit notes, and print or export them as CSV. Since 15 December 2026 ([amendment](adr/0068-invoices.md#amendment-what-the-saved-texts-say-15-december-2026)) tax is totalled per rate, a later progress claim lists the numbers of the earlier ones, and an issued invoice shows until when Flie keeps it when the company has made Flie its invoice archive. Peppol and delivery (B4), payments, partial credits and quotation links (B1) are not built.
 
 Draft fixed-price, time-and-materials and progress invoices. Link a signed work-order revision, accepted quantities and previously billed amounts. Export a draft for accounting or enable a separately qualified invoicing adapter.
 

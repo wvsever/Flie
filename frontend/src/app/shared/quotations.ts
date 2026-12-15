@@ -4,8 +4,8 @@
  * server recomputes everything on save; what this file works out is for display only.
  *
  * The rule: each line is quantity × unit price ÷ 1000 rounded half up to a whole cent; the
- * rounded lines are added up per tax code, and each code's tax is that sum × rate ÷ 10,000,
- * rounded half up once; gross is net plus tax.
+ * rounded lines are added up per rate, and each rate's tax is that sum × rate ÷ 10,000, rounded
+ * half up once; gross is net plus tax. Two tax codes at the same rate share one subtotal.
  */
 import type { MaterialUnit } from '../api/models';
 import { MATERIAL_UNITS } from '../pages/materials';
@@ -71,8 +71,9 @@ export interface QuotationRevision {
   readonly totals: StoredTotals | null;
 }
 
+/** The tax of one rate (ADR 0067, amendment of 15 December 2026). */
 export interface TaxSubtotal {
-  readonly taxCodeId: string;
+  /** The labels of the tax codes at this rate, in the order first met, joined by " / ". */
   readonly label: string;
   readonly rateBasisPoints: number;
   readonly baseCents: number;
@@ -85,7 +86,7 @@ export interface QuotationTotals {
   readonly grossCents: number;
   readonly costCents: number | null;
   readonly marginCents: number | null;
-  readonly byTaxCode: readonly TaxSubtotal[];
+  readonly byRate: readonly TaxSubtotal[];
 }
 
 export interface RevisionView extends QuotationRevision {
@@ -131,11 +132,11 @@ export type TotalsLine = Pick<
   | 'taxRateBasisPoints'
 >;
 
-/** Totals by the rule above, in the order tax codes first appear. */
+/** Totals by the rule above, in the order rates first appear. */
 export function quotationTotals(lines: readonly TotalsLine[]): QuotationTotals {
   let net = 0;
   let cost: number | null = 0;
-  const groups = new Map<string, { label: string; rate: number; base: number }>();
+  const groups = new Map<number, { labels: string[]; rate: number; base: number }>();
   for (const line of lines) {
     const amount = lineNetCents(line.quantityThousandths, line.unitPriceCents);
     net += amount;
@@ -143,30 +144,32 @@ export function quotationTotals(lines: readonly TotalsLine[]): QuotationTotals {
       cost === null || line.unitCostCents === null
         ? null
         : cost + lineNetCents(line.quantityThousandths, line.unitCostCents);
-    const group = groups.get(line.taxCodeId);
+    const group = groups.get(line.taxRateBasisPoints);
     if (group === undefined)
-      groups.set(line.taxCodeId, {
-        label: line.taxLabel,
+      groups.set(line.taxRateBasisPoints, {
+        labels: [line.taxLabel],
         rate: line.taxRateBasisPoints,
         base: amount,
       });
-    else group.base += amount;
+    else {
+      group.base += amount;
+      if (!group.labels.includes(line.taxLabel)) group.labels.push(line.taxLabel);
+    }
   }
-  const byTaxCode = [...groups.entries()].map(([taxCodeId, group]) => ({
-    taxCodeId,
-    label: group.label,
+  const byRate = [...groups.values()].map((group) => ({
+    label: group.labels.join(' / '),
     rateBasisPoints: group.rate,
     baseCents: group.base,
     taxCents: taxCents(group.base, group.rate),
   }));
-  const tax = byTaxCode.reduce((sum, each) => sum + each.taxCents, 0);
+  const tax = byRate.reduce((sum, each) => sum + each.taxCents, 0);
   return {
     netCents: net,
     taxCents: tax,
     grossCents: net + tax,
     costCents: cost,
     marginCents: cost === null ? null : net - cost,
-    byTaxCode,
+    byRate,
   };
 }
 
