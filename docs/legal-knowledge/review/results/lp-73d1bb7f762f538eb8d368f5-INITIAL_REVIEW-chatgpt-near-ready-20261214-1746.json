@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-73d1bb7f762f538eb8d368f5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+  "startedAt": "2026-12-14T20:19:00Z",
+  "completedAt": "2026-12-15T09:21:28Z",
+  "assigned": [
+    "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+    "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+    "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+    "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+    "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+      "inputSha256": "c869fdc59b11b3ea42e4c3eae29f40c028fbcb679ac5dd83d38b8fb0a78251ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Implementing Regulation (EU) 2026/286 Article 2 expressly derogates from Annex IV 7(d) for stationary chillers above 12 kW cooling capacity, using gases GWP >=750, operating below -50 °C, supporting semiconductor manufacturing, subject to Article 12(2) labelling; applies 1 January 2027 through 31 December 2029. Generic instruction to assess derogations misses this enacted exception.",
+          "proposedCorrection": "Add exact official evidence and scope, temperature and date boundaries; distinguish this from 7(b), and from ordinary construction applications.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "path": "/action",
+          "explanation": "The cited Annex IV listing is a placing-on-market prohibition under Article 11(1), not simply a restriction with unspecified legal consequence.",
+          "proposedCorrection": "Express prohibition with Article 11(1) evidence and Article 3(6) definition; keep commissioning distinct.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archive binding of 2026/286 and full implementing-source coverage not verified."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c869fdc59b11b3ea42e4c3eae29f40c028fbcb679ac5dd83d38b8fb0a78251ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Verified EUR-Lex https://eur-lex.europa.eu/eli/reg_impl/2026/286/oj. Strict capacity >12 kW and inclusive GWP >=750 confirmed. Annex passages incorrectly indexed as Article 20 in context bundle."
+    },
+    {
+      "propositionId": "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+      "inputSha256": "eb640eb4edd844e14ff838ceec5a650b333f38bdaf2a5e573559823d55bc639a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "path": "/action",
+          "explanation": "Annex IV point 9(f) states the category and prohibition date; Article 11(1) makes placing on market prohibited. The action only says listed for restriction. Need define site safety under Article 3(42), preserve distinction from commissioning and second supply.",
+          "proposedCorrection": "Add explicit Article 11(1) prohibition and evidence, exact scope under Article 3(39) and Annex IV footnote on fixed double-duct equipment, and applicable safety exception. No blanket prohibition on servicing existing equipment.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "eb640eb4edd844e14ff838ceec5a650b333f38bdaf2a5e573559823d55bc639a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Core >12 kW, >=150 GWP and 2033 start supported. Distinguish prior 2029 GWP >=750 phase."
+    },
+    {
+      "propositionId": "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+      "inputSha256": "0ed87070442cb51d27f4ccbd020ec0f57cab29d07bc8c3ffcdf5aeef2bc50862",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 13(6) as corrected permits a Commission implementing-act exemption to paragraphs 4 or 5 only after substantiated Member State authority request, verified shortage assessment, for up to four years and only to the extent needed. Existing generic limitation omits procedural and temporal boundaries.",
+          "proposedCorrection": "Add exact evidence from p-aa659c85502089811022d3b2, state mechanism as contingent on adopted implementing act; no automatic exemption. Keep distinct from reclaimed/recycled exception ending 1 January 2032.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0ed87070442cb51d27f4ccbd020ec0f57cab29d07bc8c3ffcdf5aeef2bc50862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Annex I, inclusive 2500 threshold, 2026 commencement, existing equipment, recovery actor and label requirements supported. Source https://eur-lex.europa.eu/eli/reg/2024/573/corrigendum/2025-03-24/oj/eng."
+    },
+    {
+      "propositionId": "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+      "inputSha256": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "path": "/timing",
+          "explanation": "Article 38 makes Article 12 applicable from 1 January 2025; record has no application date. Previous regulation's Article 12 continues to 31 December 2024 under Article 37(2).",
+          "proposedCorrection": "Cite Article 38 and add application date; avoid suggesting all labelling duties originated in 2025.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "path": "/conditions",
+          "explanation": "Article 12(16) refers to information in paragraphs 3 and 5. The proposition only points to those paragraphs without evidence of actual information required or a dependency; retrieval alone cannot establish manual content.",
+          "proposedCorrection": "Bind exact paragraph 3 and 5 evidence or validated dependencies; distinguish manual information from threshold-triggered advertising information.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Actor appropriately qualified in limitations; GWP threshold inclusive 150 confirmed."
+    },
+    {
+      "propositionId": "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
+      "inputSha256": "00bac5e97c648f8519baf46222b9007790b252868cf5604be5e919ba2097248b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Implementing Regulation (EU) 2026/1975 Article 2 authorises specified stationary self-contained air-conditioning equipment up to and including 12 kW with GWP >=150 used as compressed-air refrigerated dryers, labelled under Article 12(2), 1 January 2027 through 31 December 2030. The generic safety exception is not this derogation.",
+          "proposedCorrection": "Add primary evidence for the narrow CARD exemption, capacity, purpose, label condition and dates. Clarify that it is not a general heat-pump exemption; cite Article 11(1) and Annex IV category 8(b).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Full archive binding of Implementing Regulation 2026/1975 not verified."],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "00bac5e97c648f8519baf46222b9007790b252868cf5604be5e919ba2097248b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Verified https://eur-lex.europa.eu/eli/reg_impl/2026/1975/oj. Core threshold <=12 kW and >=150 supported; safety GWP limit 750."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Independent review resumed after overnight expiry; fresh fenced claims pin identical digests. Source and legal context assessed, no other reviewer conclusions read. Non-passes identify material defects; no proposition edits or readiness promotion asserted."
+}

@@ -17,6 +17,14 @@ Status: built and tested on 12 December 2026 against a local stand-in for GitHub
 
 Claims go through the same ledger as local work (`legal-factory/claims`). Publication builds `legal-factory/publish/<requestId>`; a session or the owner opens the pull request, and required CI and review gates apply as for any other change. Because GitHub holds pull-request runs triggered by the workflow token for approval, the workflow then starts CI by `workflow_dispatch` on every open publication branch whose head has no other CI run (`.github/scripts/dispatch-publication-ci.py`). That dispatched run is not enough to merge: on 14 December 2026 GitHub refused to merge a publication whose dispatched CI had passed, because the held `pull_request` run of the same head kept the required check *expected*. The [merge queue](../../merge-queue.md) therefore approves the held runs of a queued publication. Owner-authored publications need no approving review once queued. A sweep every six hours, and `workflow_dispatch`, answers requests a failed run left unanswered and requeues expired leases.
 
+## Request health under load
+
+Push-triggered serialized sweeps and merge-queue wake-ups reuse a warm worker for up to three passes, checking only changed request branch tips after the first pass. They stop admitting additional passes on a changed main, a no-work or failed pass, or after 120 seconds; they never interrupt an in-flight operation. The merge queue dispatches with `mode: serialized`, without the full recovery report. Default manual dispatch and scheduled sweeps retain full recovery and health telemetry.
+
+Run `python3 scripts/legal-factory-remote.py report --hours 6 --sample-limit 100` from a repository checkout with access to the request and response refs. The same read-only report is appended to the scheduled/manual recovery job summary. It creates no request, publishes no response and changes no claim or branch. Each sweep also reports the outcomes it actually wrote. Global scans now fetch all request branch tips in one Git operation rather than one fetch per branch.
+
+Use `currentUnansweredIds`, `unansweredByLane`, `unansweredOver15Minutes` and `oldestUnanswered` to distinguish a harmless cancelled wake-up from outstanding durable work. Use `responseStatuses` and `executorErrorRate` (ERROR only) to distinguish executor defects from refusals and validation failures; `nonOkResponseRate` includes all non-OK outcomes. Throughput is durable responses per hour over the selected window, not successful workflows. P50/P95 are nearest-rank over bounded recent latency samples, with separate missing/binding counts. Queue delay uses the agent's createdAt until executor start, and end-to-end latency until the response commit. These are non-atomic snapshots and agent clocks can be wrong. No legal results are inferred from workflow cancellation.
+
 ## Operations
 
 | Operation | Parameters (required in bold) | Result and files |
