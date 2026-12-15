@@ -3321,7 +3321,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-70f10500-b052-48d8-abb9-aaa47da89cef](lk-70f10500-b052-48d8-abb9-aaa47da89cef.json) | RVA E21 guidance: days assimilated or not assimilated to resumption of work during the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-11ed7d68-ff3b-4b48-9219-54200676283f](lk-11ed7d68-ff3b-4b48-9219-54200676283f.json) | RVA E21 guidance: days that may not be declared as economic unemployment days | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4](lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4.json) | RVA E21 guidance: economic-unemployment regimes and maximum durations in construction | PROPOSED | ACTIVE |
-| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: electronic declaration ASR scenario 2 at the start of temporary… | PROPOSED | ACTIVE |
+| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: employer ASR scenario 2 for economic temporary unemployment in… | PROPOSED | ACTIVE |
 | [lk-86a57bd3-b162-4802-890d-6788f9fc1cbd](lk-86a57bd3-b162-4802-890d-6788f9fc1cbd.json) | RVA E21 guidance: employer supplements on top of economic temporary unemployment benefits… | PROPOSED | ACTIVE |
 | [lk-cfa2967a-2bad-44e0-9f25-93198a7047d2](lk-cfa2967a-2bad-44e0-9f25-93198a7047d2.json) | RVA E21 guidance: exceptions to electronic prior communication (registered post or fax) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061](lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061.json) | RVA E21 guidance: first effective unemployment day coinciding with another suspension | RESEARCH_REVIEWED | ACTIVE |
@@ -4044,7 +4044,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215](lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215.json) | VLAREBO Annex I: historical rubric 1.5. category B | PROPOSED | ACTIVE |
 | [lk-617f13db-769e-4eae-bae7-f9e5df1ca510](lk-617f13db-769e-4eae-bae7-f9e5df1ca510.json) | VLAREBO Annex I: historical rubric 13.1. category A | PROPOSED | ACTIVE |
 | [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3](lk-3ddbbc43-882d-403f-af80-dec29ca41aa3.json) | VLAREBO Annex I: historical rubric 15.2. category A | PROPOSED | ACTIVE |
-| [lk-1241ac74-12bd-45b8-9241-925e1d39cefe](lk-1241ac74-12bd-45b8-9241-925e1d39cefe.json) | VLAREBO Annex I: historical rubric 15.5. category A | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1241ac74-12bd-45b8-9241-925e1d39cefe](lk-1241ac74-12bd-45b8-9241-925e1d39cefe.json) | VLAREBO Annex I: historical rubric 15.5. category A | PROPOSED | ACTIVE |
 | [lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64](lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64.json) | VLAREBO Annex I: historical rubric 17.2.1. category B | PROPOSED | ACTIVE |
 | [lk-167a27b0-ee65-499e-b636-75a109b403d8](lk-167a27b0-ee65-499e-b636-75a109b403d8.json) | VLAREBO Annex I: historical rubric 17.2.2. category B | PROPOSED | ACTIVE |
 | [lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133](lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133.json) | VLAREBO Annex I: historical rubric 2.1.1. category A | PROPOSED | ACTIVE |
@@ -4060,7 +4060,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-8787ca72-6e5b-46a3-928e-f9467b5b474e](lk-8787ca72-6e5b-46a3-928e-f9467b5b474e.json) | VLAREBO Annex I: historical rubric 27.1. category O | PROPOSED | ACTIVE |
 | [lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f](lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f.json) | VLAREBO Annex I: historical rubric 29.2.2. category B | PROPOSED | ACTIVE |
 | [lk-ef94152b-f3af-4198-bba0-ca99287bef19](lk-ef94152b-f3af-4198-bba0-ca99287bef19.json) | VLAREBO Annex I: historical rubric 29.5.8. category O | PROPOSED | ACTIVE |
-| [lk-1516d83e-492d-4910-a844-fc92dc83624e](lk-1516d83e-492d-4910-a844-fc92dc83624e.json) | VLAREBO Annex I: historical rubric 30.4. category A | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1516d83e-492d-4910-a844-fc92dc83624e](lk-1516d83e-492d-4910-a844-fc92dc83624e.json) | VLAREBO Annex I: historical rubric 30.4. category A | PROPOSED | ACTIVE |
 | [lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5](lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5.json) | VLAREBO Annex I: historical rubric 30.5. category B | PROPOSED | ACTIVE |
 | [lk-93fe33b2-6e29-4891-b425-b574fc979746](lk-93fe33b2-6e29-4891-b425-b574fc979746.json) | VLAREBO Annex I: historical rubric 30.9. category O | PROPOSED | ACTIVE |
 | [lk-0b0de976-a97c-404c-9778-39bce6ef86a8](lk-0b0de976-a97c-404c-9778-39bce6ef86a8.json) | VLAREBO Annex I: historical rubric 33.1. category O | PROPOSED | ACTIVE |
@@ -4146,7 +4146,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-baccbdbd-5446-492c-923a-828d4096c1ec](lk-baccbdbd-5446-492c-923a-828d4096c1ec.json) | VLAREBO: deep excavation technical report mineral potential | RESEARCH_REVIEWED | ACTIVE |
 | [lk-601b8290-78dd-4edf-91fb-dfe2d60a2214](lk-601b8290-78dd-4edf-91fb-dfe2d60a2214.json) | VLAREBO: deviation application processing fee | PROPOSED | ACTIVE |
 | [lk-90f0dda3-905c-4ef8-b819-af9953f85f5c](lk-90f0dda3-905c-4ef8-b819-af9953f85f5c.json) | VLAREBO: dewatered sediment removal or use | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3b97731e-7026-40a6-a1c5-6492fec690fe](lk-3b97731e-7026-40a6-a1c5-6492fec690fe.json) | VLAREBO: earthmoving documentation and conditional exemptions | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3b97731e-7026-40a6-a1c5-6492fec690fe](lk-3b97731e-7026-40a6-a1c5-6492fec690fe.json) | VLAREBO: earthmoving documentation and conditional exemptions | PROPOSED | ACTIVE |
 | [lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d](lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d.json) | VLAREBO: evaluation of best available remediation techniques | PROPOSED | ACTIVE |
 | [lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b](lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b.json) | VLAREBO: fee for OVAM ex officio intervention | PROPOSED | ACTIVE |
 | [lk-17685048-6e38-4b93-b391-935ea8d267dc](lk-17685048-6e38-4b93-b391-935ea8d267dc.json) | VLAREBO: financial security amount and adjustment | REJECTED | ACTIVE |
